@@ -132,6 +132,9 @@ func verifyRepositoryCertificate(root string) error {
 		"authority_review_references": "contracts/authority-review-references.json",
 		"authority_review_eval":       "evals/authority-review/cases.json",
 		"authority_review_policy":     "docs/AUTHORITY_REVIEW_ROUTING.md",
+		"definitive_eval_references":  "contracts/definitive-eval-references.json",
+		"definitive_eval_suite":       "evals/definitive-routing/cases.json",
+		"definitive_eval_policy":      "docs/DEFINITIVE_EVAL_ROUTING.md",
 	}
 	for id, relative := range artifacts {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))

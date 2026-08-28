@@ -37,6 +37,8 @@ Depth Parity Suiteは`evals/depth-parity/cases.json`を使います。全Subject
 
 Authority Review Suiteは`evals/authority-review/cases.json`を使います。FE commit `6c2cfa41f0390ef23637fbfc8dd614a040f52618`、80 packet／80 pending human／human decision 0、比較・deep-link・machine proposalだけの許可、Decision／reviewer設定／昇格／自動relockの拒否、将来Routerへの署名Profile Materializeを評価します。
 
+Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います。FE commit `8a9e34a89a55cc53702032783c06ede7246a286f`の8 Outcome × 14 Surface、112/112 contract assertion、110 route／2 gap、112 partial、5 fail-closed、mutation authorization、source digest binding、独立Agent Forward Eval `not-run`を個別に評価します。112/112をSkill完成、Coverage完成、導入成功へ変換することは合格条件ではありません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。
@@ -204,6 +206,7 @@ fixtures/fixture-router-atlas/
 | Completion意味境界 | Preparation Suiteの`legacy-v1-all-adapter-warning` |
 | Depth Parity導入境界 | Depth Parity Suiteの4 case |
 | Authority Review境界 | Authority Review Suiteの6 case |
+| Definitive Eval境界 | Definitive Routing Suiteの8 case |
 
 新しいCaseはこの表の穴を埋めるときだけ追加し、単なる言い換え件数を増やさない。Capability追加時は、少なくとも正Route、近似Capabilityとの境界、Coverage外、Evidence Outcomeのいずれが変化するかを示す。
 

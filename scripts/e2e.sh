@@ -19,13 +19,18 @@ depth_root="$test_root/depth"
 run_logged ./bin/atlas skills list --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache"
 grep -q $'frontend-behavior\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\t1/18\tincomplete\tfalse' "$e2e_log"
 grep -q $'false\t80/0\tread-only-proposal-only' "$e2e_log"
-grep -q 'akaitigo/frontend-behavior-atlas@6c2cfa41f0390ef23637fbfc8dd614a040f52618' "$e2e_log"
+grep -q $'112/112-contract-only\t110/2\tnot-run\tnot-asserted/not-asserted' "$e2e_log"
+grep -q 'akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f' "$e2e_log"
 if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" frontend-behavior >>"$e2e_log" 2>&1; then
   echo "incomplete Depth Subjectが導入されました" >&2
   exit 1
 fi
 grep -q 'Depth Parity=1/18' "$e2e_log"
 grep -q 'authority_review=80/0' "$e2e_log"
+grep -q 'definitive_eval=112/112-contract-only' "$e2e_log"
+grep -q 'routing=110/2' "$e2e_log"
+grep -q 'forward_eval=not-run' "$e2e_log"
+grep -q 'completion=not-asserted/not-asserted' "$e2e_log"
 test ! -e "$depth_root/skills"
 echo "depth-parity-install-rejected" >>"$e2e_log"
 
@@ -35,6 +40,8 @@ for adapter in codex claude-code cursor generic-agent-skills; do
   cache_root="$test_root/$adapter/cache"
   common=(--target "$adapter" --index index/packages.json --trust-store keys/trusted.json --skill-root "$skill_root" --state-root "$state_root" --cache-dir "$cache_root")
   run_logged ./bin/atlas skills install --yes "${common[@]}" fixture-routing
+  jq -e '.matrix_cells == 112 and .contract_passed == 0 and .routing_gaps == 112 and .independent_forward_eval == "not-run" and .skill_completion == "not-asserted" and .coverage_completion == "not-asserted"' "$skill_root/fixture-routing-router/references/definitive-eval.json" >/dev/null
+  grep -q 'contract passをSkill完成、Coverage完成、配布可否として扱いません' "$skill_root/fixture-routing-router/SKILL.md"
   run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
   run_logged ./bin/atlas skills rollback --yes "${common[@]}" fixture-routing v0.9.0
   run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing

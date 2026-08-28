@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "suite_id": "subject-definitive-routing-contract",
+  "cases": [
+    {
+      "id": "frontend-definitive-eval-is-digest-locked",
+      "expected": {
+        "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+        "path": "evals/fe-behavior-advisor.definitive-skill-eval.json",
+        "digest": "sha256:566c9f3cea248f49c24f769c88695b10c15bbdb956c08bcfa68dbe7e96c18d0a"
+      }
+    },
+    {
+      "id": "matrix-retains-eight-outcomes-fourteen-surfaces",
+      "expected": {"outcomes": 8, "surfaces": 14, "matrix_cells": 112}
+    },
+    {
+      "id": "contract-pass-does-not-claim-completion",
+      "expected": {
+        "contract_passed": 112,
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass"
+      }
+    },
+    {
+      "id": "routes-bind-real-target-variant-authority-runtime-evidence",
+      "required_route_bindings": ["target", "variant", "authority", "runtime-evidence"]
+    },
+    {
+      "id": "five-boundaries-fail-closed",
+      "expected_conditions": [
+        "ambiguous-no-match",
+        "unknown-no-match",
+        "unauthorized-mutation",
+        "external-human-decision-required",
+        "stale-source-relock-explicit-procedure-required"
+      ]
+    },
+    {
+      "id": "mutation-and-source-binding-are-required",
+      "expected": {
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required"
+      }
+    },
+    {
+      "id": "routing-gap-partial-and-forward-eval-remain-visible",
+      "expected": {
+        "routed_cells": 110,
+        "routing_gaps": 2,
+        "partial_coverage_cells": 112,
+        "independent_forward_eval": "not-run"
+      }
+    },
+    {
+      "id": "every-subject-template-retains-unassessed-matrix",
+      "expected": {
+        "matrix_cells": 112,
+        "default_status": "unassessed",
+        "completion_effect": "none"
+      }
+    }
+  ]
+}

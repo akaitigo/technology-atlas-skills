@@ -96,6 +96,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | completion semantics | `bounded/epoch-complete`と`subject-definitive`を分離し、v1 Releaseでは警告とMigrationを返す |
 | depth parity | signed MatrixをMaterializeし、partial／missing軸を実証済みとしてRouteせず、incomplete Subjectを導入しない |
 | authority review | signed read-only ProfileをMaterializeし、80 packet／0 human decisionを保持してDecision、reviewer設定、昇格、自動relockを拒否する |
+| definitive eval | 8×14 matrixのcontract pass、route/gap、partial、Forward Evalを分離し、完成・Coverage・配布可否へ昇格しない |
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

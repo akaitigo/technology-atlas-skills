@@ -18,6 +18,7 @@
 - 非後退: Skill、Eval case、Outcome／Surface、Failure Fixture、Required ProfileをBaselineに固定し、Coverage不足のScope外化、case集約、skip、optional化、閾値緩和を拒否する。
 - Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
+- Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。contract passを完成・Coverage・配布判定へ使用しない。
 
 ## 意図的な非主張
 

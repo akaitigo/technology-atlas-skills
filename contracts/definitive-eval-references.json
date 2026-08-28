@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "subjects": [
+    {
+      "subject": "frontend-behavior",
+      "atlas_id": "frontend-behavior-atlas",
+      "schema_version": 1,
+      "status": "incomplete-mastery-routing-gaps",
+      "semantic_scope": "deterministic-router-contract-not-independent-agent-forward-eval",
+      "outcome_count": 8,
+      "surface_count": 14,
+      "matrix_cells": 112,
+      "contract_passed": 112,
+      "routed_cells": 110,
+      "routing_gaps": 2,
+      "partial_coverage_cells": 112,
+      "boundary_cases": 5,
+      "boundary_passed": 5,
+      "independent_forward_eval": "not-run",
+      "skill_completion": "not-asserted",
+      "coverage_completion": "not-asserted",
+      "distribution_decision": "not-derived-from-contract-pass",
+      "mutation_authorization": "explicit-authorization-required-for-mutation",
+      "source_digest_binding": "required",
+      "required_route_bindings": [
+        "target",
+        "variant",
+        "authority",
+        "runtime-evidence"
+      ],
+      "fail_closed_conditions": [
+        "ambiguous-no-match",
+        "unknown-no-match",
+        "unauthorized-mutation",
+        "external-human-decision-required",
+        "stale-source-relock-explicit-procedure-required"
+      ],
+      "outcome_ids": [
+        "understand",
+        "choose",
+        "build",
+        "verify",
+        "operate",
+        "troubleshoot",
+        "evolve",
+        "delegate"
+      ],
+      "surface_ids": [
+        "orientation-scope",
+        "foundations-mechanics",
+        "architecture-design",
+        "implementation-construction",
+        "testing-verification",
+        "failure-recovery",
+        "operations-observability",
+        "security-privacy-safety",
+        "performance-capacity-cost",
+        "compatibility-integration",
+        "migration-evolution-deprecation",
+        "decision-comparison",
+        "provenance-rights",
+        "agent-skill"
+      ],
+      "reason_codes": [
+        "contract-pass-not-completion",
+        "2-mastery-routing-gaps",
+        "112-partial-coverage-cells",
+        "independent-forward-eval-not-run"
+      ],
+      "references": [
+        {
+          "repository": "akaitigo/frontend-behavior-atlas",
+          "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+          "path": "evals/fe-behavior-advisor.definitive-skill-eval.json",
+          "digest": "sha256:566c9f3cea248f49c24f769c88695b10c15bbdb956c08bcfa68dbe7e96c18d0a"
+        },
+        {
+          "repository": "akaitigo/frontend-behavior-atlas",
+          "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+          "path": ".agents/skills/fe-behavior-advisor/references/mastery-contract.json",
+          "digest": "sha256:f2d6ec5bc979cacaee6a8086654449b739d1b88a36134ea8c72b109baf5f376e"
+        },
+        {
+          "repository": "akaitigo/frontend-behavior-atlas",
+          "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+          "path": ".agents/skills/fe-behavior-advisor/scripts/advisor-router.mjs",
+          "digest": "sha256:993326210fecfafa4843d9c11929cddc5bd93c2c9fac6c85a79b9dcf43120c07"
+        },
+        {
+          "repository": "akaitigo/frontend-behavior-atlas",
+          "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+          "path": ".agents/skills/fe-behavior-advisor/SKILL.md",
+          "digest": "sha256:f75c967091762dda6b9da253da969436cbad0f6f8b0855e3b8e71e3c930a59a2"
+        },
+        {
+          "repository": "akaitigo/frontend-behavior-atlas",
+          "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+          "path": "evidence/core-v1/skill-eval.evidence.yaml",
+          "digest": "sha256:02a648ae4b252fbafb8f52eb807d8c1a97d1b776a625866eef652de61be9c813"
+        }
+      ]
+    }
+  ]
+}

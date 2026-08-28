@@ -64,6 +64,24 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 				document["packages"].([]any)[0].(map[string]any)["completion"].(map[string]any)["subject_definitive"] = "verified"
 			},
 		},
+		{
+			name: "matrix-pass-as-skill-complete", path: "contracts/definitive-eval-references.json", message: "非完成境界",
+			mutate: func(document map[string]any) {
+				document["subjects"].([]any)[0].(map[string]any)["skill_completion"] = "complete"
+			},
+		},
+		{
+			name: "routing-gap-hidden", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
+			mutate: func(document map[string]any) {
+				document["subjects"].([]any)[0].(map[string]any)["routing_gaps"] = float64(0)
+			},
+		},
+		{
+			name: "forward-eval-fabricated", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
+			mutate: func(document map[string]any) {
+				document["subjects"].([]any)[0].(map[string]any)["independent_forward_eval"] = "pass"
+			},
+		},
 	}
 	for _, current := range tests {
 		t.Run(current.name, func(t *testing.T) {
@@ -171,10 +189,12 @@ func copyInputs(t *testing.T, repository string) string {
 		"contracts/non-regression-baseline.v1.json",
 		"contracts/depth-parity-references.json",
 		"contracts/authority-review-references.json",
+		"contracts/definitive-eval-references.json",
 		"migrations/non-regression-replacements.json",
 		"evals/cases.json",
 		"evals/depth-parity/cases.json",
 		"evals/authority-review/cases.json",
+		"evals/definitive-routing/cases.json",
 		"evals/results/fixture-v1/result.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",

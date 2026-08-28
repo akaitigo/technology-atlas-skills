@@ -61,4 +61,6 @@ Frontend Behaviorの固定Depth Referenceは18軸中1 satisfied／17 partialで`
 
 FE Authority review packet／Portal exportは80 packet・human decision 0のread-only比較資料として接続しています。Skillはpacket比較、一次資料deep-link、machine proposal提示だけを行い、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを行いません。詳細は[Authority Review Routing契約](docs/AUTHORITY_REVIEW_ROUTING.md)を参照してください。
 
+FE Definitive Evalは8 Outcome × 14 Surfaceの112/112 contract passですが、実Route 110、routing gap 2、全112 cell partial、独立Agent Forward Eval未実施です。`112/112`をSkill完成、Coverage完成、配布判定として扱いません。共通Subject template、CLI、Index、Evalの分離規則は[Definitive Eval Routing契約](docs/DEFINITIVE_EVAL_ROUTING.md)を参照してください。
+
 SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。

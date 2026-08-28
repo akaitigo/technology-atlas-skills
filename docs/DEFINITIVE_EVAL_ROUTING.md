@@ -1,0 +1,36 @@
+# Definitive Eval Routing契約
+
+Skills基盤はFrontend Behavior Atlas commit `8a9e34a89a55cc53702032783c06ede7246a286f`の`evals/fe-behavior-advisor.definitive-skill-eval.json`をcommit、path、SHA-256で固定参照します。参照元の知識や実装をPackageへ複製しません。
+
+## 評価状態の分離
+
+| 項目 | 固定値 | 意味 |
+|---|---:|---|
+| Outcome | 8 | 共通Mastery Outcome denominator |
+| Surface | 14 | 共通Surface denominator |
+| Matrix cell | 112 | Router contractの評価対象 |
+| Contract pass | 112 | cellの契約assertionが通った数 |
+| 実Route | 110 | TargetへRouteできたcell |
+| Routing gap | 2 | `operate/troubleshoot × foundations-mechanics` |
+| Partial coverage | 112 | Target completeではないcell |
+| Boundary pass | 5/5 | fail-closed契約の結果 |
+| Independent Agent Forward Eval | not-run | 実Projectの変更品質は未評価 |
+
+`112/112`はRouter contract conformanceであり、Skill完成、Coverage完成、`subject-definitive`、導入推奨、配布可否を意味しません。CLIは`112/112-contract-only`、`110/2`、`not-run`、`not-asserted/not-asserted`を別列で表示します。配布判定はDepth Parity、Completion意味論、署名済みArtifactなどの独立Gateで行います。
+
+## Route Binding
+
+評価済みRouteは次の4要素を固定Releaseのpathとdigestへ結びます。
+
+- Target: Coverage TargetとTarget Set
+- Variant: 実装VariantのID、path、digest
+- Authority: 一次資料URL、locked digest、bytes
+- Runtime Evidence: Capture、Benchmark、Compatibility、Local/Container E2E record
+
+いずれかが欠ける、staleである、またはdigestが一致しない場合は実証済みRouteとして扱いません。
+
+## Fail closedとMutation
+
+共通Subject templateはambiguous request、unknown request、未承認Mutation、人によるAuthority semantic decision、明示手続を伴わないstale source relockの5条件で停止します。Mutationは利用者が明示した変更Scopeに承認がある場合だけ実行します。
+
+新規生成するSubject Skillは`references/definitive-eval-contract.json`に8×14の全cellを`unassessed`で保持します。Installerは署名済みIndexの評価Profileを`references/definitive-eval.json`へMaterializeします。旧Core v1 Packageは履歴bytesを変更せず、Materialize時のOverlayで同じ境界を追加します。

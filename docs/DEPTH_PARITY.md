@@ -2,7 +2,7 @@
 
 ## 契約
 
-Package Index schema v4は、配布PackageとArtifact未発行の候補Subjectの両方に`depth_parity`を必須とします。Matrixは正本Repository、commit、Path、SHA-256、軸ごとの`satisfied`／`partial`／`missing`を署名対象に含めます。
+Package Index schema v5は、配布PackageとArtifact未発行の候補Subjectの両方に`depth_parity`を必須とします。Matrixは正本Repository、commit、Path、SHA-256、軸ごとの`satisfied`／`partial`／`missing`を署名対象に含めます。
 
 Routerが実証済みとしてRouteできるのは`satisfied_axes`だけです。`partial_axes`と`missing_axes`は未実証として一覧、導入拒否理由、Evalに残し、Routing対象外やScope外への移動で隠しません。Depth Parityが`incomplete`のSubjectは`install_eligible=false`であり、Artifactが後から追加されてもMatrixが更新されるまで導入対象になりません。
 

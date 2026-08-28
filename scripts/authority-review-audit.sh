@@ -49,11 +49,11 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 4 and .sequence >= 4 and
+  .schema_version == 5 and .sequence >= 5 and
   ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
   (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.authority_review == $expected and
-  $subject.source == "akaitigo/frontend-behavior-atlas@6c2cfa41f0390ef23637fbfc8dd614a040f52618" and
+  $subject.source == "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f" and
   $subject.depth_parity.install_eligible == false and
   $subject.depth_parity.subject_definitive == "not-asserted"
 ' "$index" >/dev/null

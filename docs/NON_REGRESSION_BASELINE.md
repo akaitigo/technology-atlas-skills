@@ -6,6 +6,8 @@
 
 Authority ReviewについてもFE commit、80 packet／0 human decision、許可Action 3件、禁止Action 4件、Eval 6 caseを固定します。packetをDecisionとして扱う変更、reviewer自動設定、human-reviewed昇格、stale自動relock、case削除を拒否します。
 
+Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、112 contract pass、110 route、2 routing gap、112 partial、5 fail-closed、Forward Eval未実施、実Route Binding 4種、Eval 8 caseを固定します。gap／partial／未実施状態の削除、caseのskip・optional化、112/112からSkill完成・Coverage完成・配布可否を導く変更を拒否します。
+
 ## 禁止する回避
 
 - Coverage不足を`excluded`、`infeasible`、`optional`、`out-of-scope`等へ変更し、Routing対象外またはScope外として閉じること。

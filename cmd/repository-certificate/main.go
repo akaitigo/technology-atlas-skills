@@ -47,6 +47,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"authority_review_references":    "contracts/authority-review-references.json",
 		"authority_review_eval":          "evals/authority-review/cases.json",
 		"authority_review_policy":        "docs/AUTHORITY_REVIEW_ROUTING.md",
+		"definitive_eval_references":     "contracts/definitive-eval-references.json",
+		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
+		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -72,6 +75,7 @@ func run(root, sourceCommit, issuedAt string) error {
 			"neutral_language":        "pass",
 			"depth_parity":            "pass",
 			"authority_review":        "pass",
+			"definitive_eval":         "pass-contract-only-not-completion",
 		},
 		"artifact_digests": digests,
 		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},

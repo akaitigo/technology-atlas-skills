@@ -43,6 +43,8 @@ InstallerはArtifact検証後、IndexのCompletion Profileを`references/distrib
 
 SubjectがAuthority Review Profileを持つ場合、Installerは`references/authority-review.json`もMaterializeします。Routerはpacket比較、一次資料deep-link、machine proposal提示に限定され、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを拒否します。
 
+全Subject Skill templateは`references/definitive-eval-contract.json`に8 Outcome × 14 Surfaceの112 cellを保持します。未評価cellは`unassessed`であり、実Target、Variant、Authority、Runtime Evidenceのdigest bindingがそろうまで実証済みにしません。Installerは署名済み`definitive_eval`を`references/definitive-eval.json`へMaterializeします。contract passはSkill完成、Coverage完成、配布可否へ昇格せず、routing gap、partial、独立Agent Forward Eval未実施を残します。
+
 `portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
 
 ## 検証

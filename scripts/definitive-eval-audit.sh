@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+frontend_root="$repo_root/../frontend-behavior-atlas"
+lock="$repo_root/contracts/definitive-eval-references.json"
+index="$repo_root/index/packages.json"
+
+jq -e '
+  .schema_version == 1 and (.subjects | length) == 1 and
+  (.subjects[0] |
+    .subject == "frontend-behavior" and
+    .status == "incomplete-mastery-routing-gaps" and
+    .semantic_scope == "deterministic-router-contract-not-independent-agent-forward-eval" and
+    .outcome_count == 8 and .surface_count == 14 and .matrix_cells == 112 and
+    .contract_passed == 112 and .routed_cells == 110 and .routing_gaps == 2 and
+    .partial_coverage_cells == 112 and .boundary_cases == 5 and .boundary_passed == 5 and
+    .independent_forward_eval == "not-run" and
+    .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
+    .distribution_decision == "not-derived-from-contract-pass" and
+    .mutation_authorization == "explicit-authorization-required-for-mutation" and
+    .source_digest_binding == "required" and
+    .required_route_bindings == ["target", "variant", "authority", "runtime-evidence"] and
+    .fail_closed_conditions == ["ambiguous-no-match", "unknown-no-match", "unauthorized-mutation", "external-human-decision-required", "stale-source-relock-explicit-procedure-required"] and
+    (.references | length) == 5 and
+    (.references | all(.commit == "8a9e34a89a55cc53702032783c06ede7246a286f"))
+  )
+' "$lock" >/dev/null
+
+if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
+  snapshot_root="$(mktemp -d)"
+  trap 'rm -rf "$snapshot_root"' EXIT
+  while IFS=$'\t' read -r source_commit relative expected_digest; do
+    output="$snapshot_root/$(printf '%s' "$relative" | tr '/' '_')"
+    git -C "$frontend_root" show "$source_commit:$relative" >"$output"
+    actual_digest="sha256:$(openssl dgst -sha256 "$output" | awk '{print $NF}')"
+    test "$actual_digest" = "$expected_digest"
+  done < <(jq -r '.subjects[].references[] | [.commit, .path, .digest] | @tsv' "$lock")
+
+  evaluation="$snapshot_root/evals_fe-behavior-advisor.definitive-skill-eval.json"
+  jq -e '
+    .status == "incomplete-mastery-routing-gaps" and
+    .semantic_scope == "deterministic-router-contract-not-independent-agent-forward-eval" and
+    .summary == {
+      "outcomes": 8, "surfaces": 14, "matrix_cells": 112, "passed": 112, "failed": 0,
+      "routed": 110, "mastery_routing_gaps": 2, "partial_coverage_cells": 112,
+      "boundary_cases": 5, "boundary_passed": 5, "boundary_failed": 0
+    } and
+    ([.matrix[].id] | unique | length) == 112 and
+    ([.matrix[] | (.outcome + "/" + .surface)] | unique | length) == 112 and
+    ([.matrix[] | select(.support_status == "routed")] | length) == 110 and
+    ([.matrix[] | select(.support_status == "mastery-routing-gap")] | length) == 2 and
+    ([.matrix[] | select(.coverage_state == "partial")] | length) == 112 and
+    ([.matrix[] | select(
+      (.implementation_bindings | length) > 0 and (.implementation_bindings | all(.path != "" and (.digest | test("^sha256:[0-9a-f]{64}$")))) and
+      (.source_bindings | length) > 0 and (.source_bindings | all(.url != "" and (.digest | test("^sha256:[0-9a-f]{64}$")) and .bytes > 0)) and
+      (.evidence_bindings | length) > 0 and (.evidence_bindings | all(.path != "" and (.digest | test("^sha256:[0-9a-f]{64}$")) and .bytes > 0)) and
+      (.evidence_records.capture_ids | length) > 0 and
+      (.evidence_records.benchmark_ids | length) > 0 and
+      (.evidence_records.compatibility_ids | length) > 0 and
+      .evidence_records.local_e2e_status == "passed" and .evidence_records.container_e2e_status == "passed"
+    )] | length) == 112 and
+    ([.matrix[] | select(
+      (.mutation_policy == "read-only" and .mutation_status == "read-only") or
+      (.mutation_policy == "explicit-authorization-required" and .mutation_status == "authorized-for-request-scope")
+    )] | length) == 112 and
+    ([.boundary_cases[].id] | sort) == (["boundary.ambiguous", "boundary.human-authority-decision", "boundary.stale-relock", "boundary.unauthorized-build", "boundary.unknown"] | sort) and
+    ([.boundary_cases[] | select(.result == "pass")] | length) == 5 and
+    (.boundary_cases[] | select(.id == "boundary.unauthorized-build") | .mutation_status == "blocked" and (.blocked_reasons | index("unauthorized-mutation"))) and
+    (.completion_limits | index("全Coverage Targetがpartialであり、matrix passはTarget completeを意味しない。")) and
+    (.completion_limits | index("実Projectへの変更品質を測る独立Agent forward evalは未実施である。"))
+  ' "$evaluation" >/dev/null
+fi
+
+jq -e --slurpfile lock "$lock" '
+  .schema_version == 5 and .sequence >= 5 and
+  ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
+  (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
+  $subject.definitive_eval == $expected and
+  $subject.source == "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f" and
+  $subject.depth_parity.install_eligible == false and
+  (.packages | all(
+    .definitive_eval.matrix_cells == 112 and
+    .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.skill_completion == "not-asserted" and
+    .definitive_eval.coverage_completion == "not-asserted" and
+    .definitive_eval.distribution_decision == "not-derived-from-contract-pass"
+  ))
+' "$index" >/dev/null
+
+echo "Definitive Eval監査済み: contract=112/112 route=110 gap=2 partial=112 forward-eval=not-run completion=not-asserted"

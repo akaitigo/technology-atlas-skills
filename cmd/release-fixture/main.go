@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"github.com/akaitigo/technology-atlas-skills/internal/skills"
-	"github.com/akaitigo/technology-atlas-skills/internal/subject"
 )
 
 const (
@@ -79,6 +78,9 @@ func run(root string) error {
 	if err := attachAuthorityReview(root, depthSubjects); err != nil {
 		return err
 	}
+	if err := attachDefinitiveEval(root, depthSubjects); err != nil {
+		return err
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -111,7 +113,7 @@ func run(root string) error {
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Completion: completion, DepthParity: depthParity, Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
+			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()), Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
 				Path: "artifacts/" + artifactName, Digest: artifactDigest,
@@ -121,8 +123,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 4,
-		Sequence:      4,
+		SchemaVersion: 5,
+		Sequence:      5,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -142,6 +144,48 @@ func run(root string) error {
 		KeyID: fixtureKeyID, Algorithm: "ed25519",
 		Signature: base64.StdEncoding.EncodeToString(indexSignature),
 	})
+}
+
+func definitiveProfile(profile skills.DefinitiveEval) *skills.DefinitiveEval { return &profile }
+
+func attachDefinitiveEval(root string, entries []skills.SubjectEntry) error {
+	data, err := os.ReadFile(filepath.Join(root, "contracts", "definitive-eval-references.json"))
+	if err != nil {
+		return err
+	}
+	var document struct {
+		Subjects []struct {
+			Subject string `json:"subject"`
+			AtlasID string `json:"atlas_id"`
+			skills.DefinitiveEval
+		} `json:"subjects"`
+	}
+	if err := json.Unmarshal(data, &document); err != nil {
+		return err
+	}
+	for _, evaluation := range document.Subjects {
+		if err := evaluation.DefinitiveEval.Validate(); err != nil {
+			return fmt.Errorf("%sのDefinitive Eval契約が不正です: %w", evaluation.Subject, err)
+		}
+		matched := false
+		for position := range entries {
+			if entries[position].Subject == evaluation.Subject && entries[position].AtlasID == evaluation.AtlasID {
+				profile := evaluation.DefinitiveEval
+				entries[position].DefinitiveEval = &profile
+				entries[position].Source = profile.References[0].Repository + "@" + profile.References[0].Commit
+				matched = true
+			}
+		}
+		if !matched {
+			return fmt.Errorf("Definitive Eval契約に対応するSubjectがありません: %s", evaluation.Subject)
+		}
+	}
+	for position := range entries {
+		if entries[position].DefinitiveEval == nil {
+			entries[position].DefinitiveEval = definitiveProfile(skills.NewUnassessedDefinitiveEval())
+		}
+	}
+	return nil
 }
 
 func attachAuthorityReview(root string, entries []skills.SubjectEntry) error {
@@ -343,30 +387,15 @@ func prepareFixtureAtlas(root string) error {
 	if err := copyFile(filepath.Join(root, "evals", "cases.json"), filepath.Join(fixture, "evals", "cases.json"), 0o644); err != nil {
 		return err
 	}
-	packageRoot := filepath.Join(root, "packages", "fixture-routing", "v1.0.0")
-	generatedParent, err := os.MkdirTemp("", "fixture-subject-package-")
-	if err != nil {
-		return err
-	}
-	defer os.RemoveAll(generatedParent)
-	generatedRoot := filepath.Join(generatedParent, "package")
-	if err := subject.Generate(fixture, "fixture-routing", generatedRoot); err != nil {
-		return fmt.Errorf("共通Subject Generatorに失敗しました: %w", err)
-	}
-	if err := copyTree(generatedRoot, packageRoot); err != nil {
-		return err
-	}
-	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
-		if err := copyFile(filepath.Join(root, "adapters", adapter, "adapter.json"), filepath.Join(packageRoot, "adapters", adapter, "adapter.json"), 0o644); err != nil {
-			return err
+	// Core v1のPackage、Router、Certificateは履歴Artifactとしてbyte固定する。
+	// 現行Subject templateはscripts/validate-subject-generation.shで別に再生成・検証する。
+	for _, required := range []string{
+		filepath.Join(root, "packages", "fixture-routing", "v1.0.0", "skill.package.yaml"),
+		filepath.Join(fixture, ".agents", "skills", "fixture-routing-router", "SKILL.md"),
+	} {
+		if _, err := os.Stat(required); err != nil {
+			return fmt.Errorf("固定Core v1 Artifactがありません: %s", required)
 		}
-	}
-	fixtureSkill := filepath.Join(fixture, ".agents", "skills", "fixture-routing-router")
-	if err := copyTree(filepath.Join(packageRoot, "portable"), fixtureSkill); err != nil {
-		return err
-	}
-	if err := copyTree(filepath.Join(packageRoot, "adapters", "codex"), fixtureSkill); err != nil {
-		return err
 	}
 	return nil
 }

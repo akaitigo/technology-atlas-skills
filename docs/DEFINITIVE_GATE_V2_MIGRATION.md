@@ -10,7 +10,7 @@ Coverage不足を解消したように見せるため、対象をRouting対象�
 
 ## 配布時の保守的解釈
 
-Package Index schema v4は各PackageにCompletion意味論とDepth Parityを署名対象として持ち、Artifact未発行の候補Subjectも`subjects`に残します。Authority Review対象Subjectはread-only Review Profileも署名対象にします。
+Package Index schema v5は各PackageにCompletion意味論、Depth Parity、Definitive Eval Profileを署名対象として持ち、Artifact未発行の候補Subjectも`subjects`に残します。Authority Review対象Subjectはread-only Review Profileも署名対象にします。Definitive Evalのmatrix contract passはCompletionや配布可否へ変換しません。
 
 - `scope: bounded`
 - `status: epoch-complete`

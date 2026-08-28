@@ -1,6 +1,7 @@
 package subject
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,6 +21,34 @@ func TestGenerateFixtureAndValidate(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join(out, "portable", "references", "capability-index.json"))
 	if err != nil || !strings.Contains(string(data), "atlas://fixture-router-atlas/v1.0.0/") {
 		t.Fatalf("固定Release URIが生成されませんでした: %v", err)
+	}
+	contractData, err := os.ReadFile(filepath.Join(out, "portable", "references", "definitive-eval-contract.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var contract definitiveEvalContract
+	if err := json.Unmarshal(contractData, &contract); err != nil || len(contract.OutcomeIDs) != 8 || len(contract.SurfaceIDs) != 14 || len(contract.MatrixCells) != 112 {
+		t.Fatalf("8 Outcome x 14 Surface契約が生成されませんでした: %+v %v", contract, err)
+	}
+	for _, cell := range contract.MatrixCells {
+		if cell.Status != "unassessed" || cell.CompletionEffect != "none" || len(cell.RequiredBindings) != 4 {
+			t.Fatalf("未実証cellが完成扱いされています: %+v", cell)
+		}
+	}
+}
+
+func TestValidatePackageRejectsMissingDefinitiveEvalContract(t *testing.T) {
+	repository := repositoryRoot(t)
+	atlas := filepath.Join(repository, "fixtures", "fixture-router-atlas")
+	out := filepath.Join(t.TempDir(), "fixture-routing")
+	if err := Generate(atlas, "fixture-routing", out); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(filepath.Join(out, "portable", "references", "definitive-eval-contract.json")); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidatePackage(atlas, out); err == nil {
+		t.Fatal("Definitive Eval共通契約を削除したPackageが受理されました")
 	}
 }
 

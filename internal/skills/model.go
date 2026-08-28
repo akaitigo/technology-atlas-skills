@@ -20,6 +20,7 @@ type SubjectEntry struct {
 	Adapters        []string         `json:"adapters"`
 	DepthParity     DepthParity      `json:"depth_parity"`
 	AuthorityReview *AuthorityReview `json:"authority_review,omitempty"`
+	DefinitiveEval  *DefinitiveEval  `json:"definitive_eval"`
 }
 
 type PackageEntry struct {
@@ -33,9 +34,37 @@ type PackageEntry struct {
 	Completion      CompletionSemantics             `json:"completion"`
 	DepthParity     DepthParity                     `json:"depth_parity"`
 	AuthorityReview *AuthorityReview                `json:"authority_review,omitempty"`
+	DefinitiveEval  *DefinitiveEval                 `json:"definitive_eval"`
 	Source          string                          `json:"source"`
 	Binding         ReleaseBinding                  `json:"release_binding"`
 	Artifact        ArtifactEntry                   `json:"artifact"`
+}
+
+type DefinitiveEval struct {
+	SchemaVersion          int              `json:"schema_version"`
+	Status                 string           `json:"status"`
+	SemanticScope          string           `json:"semantic_scope"`
+	OutcomeCount           int              `json:"outcome_count"`
+	SurfaceCount           int              `json:"surface_count"`
+	MatrixCells            int              `json:"matrix_cells"`
+	ContractPassed         int              `json:"contract_passed"`
+	RoutedCells            int              `json:"routed_cells"`
+	RoutingGaps            int              `json:"routing_gaps"`
+	PartialCoverageCells   int              `json:"partial_coverage_cells"`
+	BoundaryCases          int              `json:"boundary_cases"`
+	BoundaryPassed         int              `json:"boundary_passed"`
+	IndependentForwardEval string           `json:"independent_forward_eval"`
+	SkillCompletion        string           `json:"skill_completion"`
+	CoverageCompletion     string           `json:"coverage_completion"`
+	DistributionDecision   string           `json:"distribution_decision"`
+	MutationAuthorization  string           `json:"mutation_authorization"`
+	SourceDigestBinding    string           `json:"source_digest_binding"`
+	RequiredRouteBindings  []string         `json:"required_route_bindings"`
+	FailClosedConditions   []string         `json:"fail_closed_conditions"`
+	OutcomeIDs             []string         `json:"outcome_ids"`
+	SurfaceIDs             []string         `json:"surface_ids"`
+	ReasonCodes            []string         `json:"reason_codes"`
+	References             []DepthReference `json:"references,omitempty"`
 }
 
 type AuthorityReview struct {

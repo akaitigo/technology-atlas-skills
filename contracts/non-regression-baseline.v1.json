@@ -68,6 +68,39 @@
       "automatic-stale-relock"
     ]
   },
+  "definitive_eval": {
+    "reference_path": "contracts/definitive-eval-references.json",
+    "eval_suite_path": "evals/definitive-routing/cases.json",
+    "required_case_ids": [
+      "frontend-definitive-eval-is-digest-locked",
+      "matrix-retains-eight-outcomes-fourteen-surfaces",
+      "contract-pass-does-not-claim-completion",
+      "routes-bind-real-target-variant-authority-runtime-evidence",
+      "five-boundaries-fail-closed",
+      "mutation-and-source-binding-are-required",
+      "routing-gap-partial-and-forward-eval-remain-visible",
+      "every-subject-template-retains-unassessed-matrix"
+    ],
+    "subject": "frontend-behavior",
+    "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
+    "outcome_count": 8,
+    "surface_count": 14,
+    "matrix_cells": 112,
+    "contract_passed": 112,
+    "routed_cells": 110,
+    "routing_gaps": 2,
+    "partial_coverage_cells": 112,
+    "boundary_cases": 5,
+    "independent_forward_eval": "not-run",
+    "required_route_bindings": ["target", "variant", "authority", "runtime-evidence"],
+    "fail_closed_conditions": [
+      "ambiguous-no-match",
+      "unknown-no-match",
+      "unauthorized-mutation",
+      "external-human-decision-required",
+      "stale-source-relock-explicit-procedure-required"
+    ]
+  },
   "skills": [
     {
       "id": "fixture-routing-router",

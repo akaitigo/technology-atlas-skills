@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 4 and .sequence >= 4 and
+  .schema_version == 5 and .sequence >= 5 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -74,6 +74,11 @@ jq -e '
     .depth_parity.install_eligible == true and
     .depth_parity.routing_mode == "satisfied-only" and
     .depth_parity.subject_definitive == "not-asserted"
+    and .definitive_eval.matrix_cells == 112
+    and .definitive_eval.independent_forward_eval == "not-run"
+    and .definitive_eval.skill_completion == "not-asserted"
+    and .definitive_eval.coverage_completion == "not-asserted"
+    and .definitive_eval.distribution_decision == "not-derived-from-contract-pass"
   )) and
   (.subjects | any(
     .subject == "frontend-behavior" and
@@ -89,12 +94,21 @@ jq -e '
     .authority_review.pending_human == 80 and
     .authority_review.human_decisions == 0 and
     .authority_review.source_lock_updates == 0
+    and .definitive_eval.status == "incomplete-mastery-routing-gaps"
+    and .definitive_eval.contract_passed == 112
+    and .definitive_eval.routed_cells == 110
+    and .definitive_eval.routing_gaps == 2
+    and .definitive_eval.partial_coverage_cells == 112
+    and .definitive_eval.independent_forward_eval == "not-run"
+    and .definitive_eval.skill_completion == "not-asserted"
+    and .definitive_eval.coverage_completion == "not-asserted"
   ))
 ' index/packages.json >/dev/null
 
 ./scripts/verify-legacy-v1.sh
 ./scripts/depth-parity-audit.sh
 ./scripts/authority-review-audit.sh
+./scripts/definitive-eval-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
@@ -108,7 +122,8 @@ jq -e '
   .gates.neutral_language == "pass" and
   .gates.depth_parity == "pass" and
   .gates.authority_review == "pass"
+  and .gates.definitive_eval == "pass-contract-only-not-completion"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、legacy v1履歴、tracked files、archives"
+echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、Definitive Eval、legacy v1履歴、tracked files、archives"

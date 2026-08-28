@@ -238,6 +238,13 @@ func stableE2ELog(text string) string {
 		if strings.HasPrefix(line, "Completion: ") || strings.HasPrefix(line, "Subject Definitive: ") || strings.HasPrefix(line, "警告[") || strings.HasPrefix(line, "Migration: ") {
 			continue
 		}
+		// Definitive Evalはdistributor v5の契約であり、固定Core v1 Subject
+		// Evidenceへ新しい意味をback-portしない。
+		if strings.HasPrefix(line, "Definitive Eval contract: ") || strings.HasPrefix(line, "Definitive Routing: ") ||
+			strings.HasPrefix(line, "Skill completion: ") || strings.HasPrefix(line, "Coverage completion: ") ||
+			strings.HasPrefix(line, "Independent Agent Forward Eval: ") || strings.HasPrefix(line, "配布判定: ") {
+			continue
+		}
 		line = volatileDigest.ReplaceAllString(line, "<verified-sha256>")
 		line = volatileSize.ReplaceAllStringFunc(line, func(value string) string {
 			name := strings.SplitN(value, "=", 2)[0]

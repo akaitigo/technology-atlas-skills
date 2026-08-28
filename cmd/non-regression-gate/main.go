@@ -40,6 +40,24 @@ type baseline struct {
 		AllowedActions   []string `json:"allowed_actions"`
 		ForbiddenActions []string `json:"forbidden_actions"`
 	} `json:"authority_review"`
+	DefinitiveEval struct {
+		ReferencePath          string   `json:"reference_path"`
+		EvalSuitePath          string   `json:"eval_suite_path"`
+		RequiredCaseIDs        []string `json:"required_case_ids"`
+		Subject                string   `json:"subject"`
+		Commit                 string   `json:"commit"`
+		OutcomeCount           int      `json:"outcome_count"`
+		SurfaceCount           int      `json:"surface_count"`
+		MatrixCells            int      `json:"matrix_cells"`
+		ContractPassed         int      `json:"contract_passed"`
+		RoutedCells            int      `json:"routed_cells"`
+		RoutingGaps            int      `json:"routing_gaps"`
+		PartialCoverageCells   int      `json:"partial_coverage_cells"`
+		BoundaryCases          int      `json:"boundary_cases"`
+		IndependentForwardEval string   `json:"independent_forward_eval"`
+		RequiredRouteBindings  []string `json:"required_route_bindings"`
+		FailClosedConditions   []string `json:"fail_closed_conditions"`
+	} `json:"definitive_eval"`
 	Skills []struct {
 		ID       string   `json:"id"`
 		Subject  string   `json:"subject"`
@@ -195,7 +213,83 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyAuthorityReviewBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifyDefinitiveEvalBaseline(root, base); err != nil {
+		return err
+	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyDefinitiveEvalBaseline(root string, base baseline) error {
+	var document struct {
+		Subjects []struct {
+			Subject                string   `json:"subject"`
+			Status                 string   `json:"status"`
+			OutcomeCount           int      `json:"outcome_count"`
+			SurfaceCount           int      `json:"surface_count"`
+			MatrixCells            int      `json:"matrix_cells"`
+			ContractPassed         int      `json:"contract_passed"`
+			RoutedCells            int      `json:"routed_cells"`
+			RoutingGaps            int      `json:"routing_gaps"`
+			PartialCoverageCells   int      `json:"partial_coverage_cells"`
+			BoundaryCases          int      `json:"boundary_cases"`
+			IndependentForwardEval string   `json:"independent_forward_eval"`
+			SkillCompletion        string   `json:"skill_completion"`
+			CoverageCompletion     string   `json:"coverage_completion"`
+			DistributionDecision   string   `json:"distribution_decision"`
+			MutationAuthorization  string   `json:"mutation_authorization"`
+			SourceDigestBinding    string   `json:"source_digest_binding"`
+			RequiredRouteBindings  []string `json:"required_route_bindings"`
+			FailClosedConditions   []string `json:"fail_closed_conditions"`
+			References             []struct {
+				Commit string `json:"commit"`
+			} `json:"references"`
+		} `json:"subjects"`
+	}
+	if err := readJSON(resolve(root, base.DefinitiveEval.ReferencePath), &document); err != nil {
+		return err
+	}
+	matched := false
+	for _, current := range document.Subjects {
+		if current.Subject != base.DefinitiveEval.Subject {
+			continue
+		}
+		matched = true
+		if current.Status != "incomplete-mastery-routing-gaps" || current.OutcomeCount != base.DefinitiveEval.OutcomeCount || current.SurfaceCount != base.DefinitiveEval.SurfaceCount || current.MatrixCells != base.DefinitiveEval.MatrixCells || current.ContractPassed != base.DefinitiveEval.ContractPassed || current.RoutedCells != base.DefinitiveEval.RoutedCells || current.RoutingGaps != base.DefinitiveEval.RoutingGaps || current.PartialCoverageCells != base.DefinitiveEval.PartialCoverageCells || current.BoundaryCases != base.DefinitiveEval.BoundaryCases || current.IndependentForwardEval != base.DefinitiveEval.IndependentForwardEval || current.SkillCompletion != "not-asserted" || current.CoverageCompletion != "not-asserted" || current.DistributionDecision != "not-derived-from-contract-pass" || current.MutationAuthorization != "explicit-authorization-required-for-mutation" || current.SourceDigestBinding != "required" || !sameSet(current.RequiredRouteBindings, base.DefinitiveEval.RequiredRouteBindings) || !sameSet(current.FailClosedConditions, base.DefinitiveEval.FailClosedConditions) {
+			return fmt.Errorf("Definitive Evalのmatrix、gap、partial、Forward Evalまたは非完成境界が非後退baseline未満です")
+		}
+		for _, reference := range current.References {
+			if reference.Commit != base.DefinitiveEval.Commit {
+				return fmt.Errorf("Definitive Eval正本commitが変更されています")
+			}
+		}
+	}
+	if !matched {
+		return fmt.Errorf("Definitive Eval Subjectが削除されています: %s", base.DefinitiveEval.Subject)
+	}
+	var suite struct {
+		Cases []struct {
+			ID       string `json:"id"`
+			Disabled bool   `json:"disabled,omitempty"`
+			Optional bool   `json:"optional,omitempty"`
+			Skip     bool   `json:"skip,omitempty"`
+		} `json:"cases"`
+	}
+	if err := readJSON(resolve(root, base.DefinitiveEval.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	cases := map[string]bool{}
+	for _, item := range suite.Cases {
+		if item.Disabled || item.Optional || item.Skip {
+			return fmt.Errorf("Definitive Eval case=%sのskip/disabled/optional化は禁止です", item.ID)
+		}
+		cases[item.ID] = true
+	}
+	for _, id := range base.DefinitiveEval.RequiredCaseIDs {
+		if !cases[id] {
+			return fmt.Errorf("Definitive Eval case=%sを削除できません", id)
+		}
+	}
+	return nil
 }
 
 func verifyAuthorityReviewBaseline(root string, base baseline) error {

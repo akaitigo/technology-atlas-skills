@@ -1,21 +1,24 @@
 {
   "artifact_digests": {
     "authority_review_eval": "sha256:cbd92b0fd35bdf84b3b08dc48eb9628e614520898931d8ef8389ab0c66b36a09",
-    "authority_review_policy": "sha256:89737c2c2022e988f2f2cb79eeed302df5f3f42e45a4743d9963626df88328dc",
+    "authority_review_policy": "sha256:4f9f9cb023e0cbd6bb04d47c0b14a76288abbeaf7befc35f0a12412d0e69d8fa",
     "authority_review_references": "sha256:53e62cc39c46a19a84999b240ebd5adb3c7e4bb515cb9d51d0ffd58ec59c44a3",
+    "definitive_eval_policy": "sha256:7a11241ff81036f11c0e56bad82852a38b5d2f08fa9f17e6d750c5a3568fe64f",
+    "definitive_eval_references": "sha256:de9938851ac3661f43384a8b0617241bab7eef5d057f859edd5154038a506e8c",
+    "definitive_eval_suite": "sha256:d7274b18781b84b709bdd0aaab5d550b2b66f3ca8c25e59ebf27dc22a03cc55a",
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:3c68dc8fbe30b4d8a9994f180e5d2b22f6054a0b6bc2bdb648a6fb40faf4d278",
+    "depth_parity_policy": "sha256:f6b1cdc9bd62516091d1b267dc72d59bdfc9d9c1e51714d8631e73f5255785bf",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "non_regression_baseline": "sha256:b1b5f511ebecce4a80a969bc73f86e5696d66091fbf4912e31a737a466aaeca0",
-    "package_index": "sha256:ed757da69f1da693570852360c19f45a36e882ac9532caa5f3d3128468e25070",
-    "package_index_signature": "sha256:e574047956483666c73ab6f15eddcbab8d5d772224fd031dcff5e41854f40c9e",
+    "non_regression_baseline": "sha256:0758838e5a30dbc66710ea1f83fa93a01d32d9227ac2cc2d336e30dbed15bc68",
+    "package_index": "sha256:b17a0046a6d33478a4d94a24c8ad53ef3bee2e70242adc5a00b6116a878800c2",
+    "package_index_signature": "sha256:1ce25a87ac6a61accd4b0c02c05ec30a67e1f7009de0c672d1f7a857d53c6eaa",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "repository_release_lock": "sha256:331c68d450a1af8c3d124c956771410313ca6b9a6d6a766c8dfe19995303b2c0",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:ccc5b78e1a83d92d4e84ad3d98cead3f4ed288dc6f73998357c976f6c633c093"
+    "self_audit": "sha256:0b4d5aefd102fa8e4874e2ccbf22839c1eccde13f027f5f119349db645c981e7"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -32,6 +35,7 @@
     "authority_review": "pass",
     "core_audit": "pass",
     "dco": "pass",
+    "definitive_eval": "pass-contract-only-not-completion",
     "depth_parity": "pass",
     "failure_recovery": "pass",
     "neutral_language": "pass",
@@ -50,7 +54,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:e8b685f2029f2f74c03ad2e8db7bb9351a9a80bc3e7f52c38354f9a6c80e436c",
+    "digest": "sha256:0c2b5d2a8249b25db9d7eb2f24d65b62c64360846da16d79fbc1e395a02d603e",
     "type": "payload-sha256"
   },
   "source_commit": "f98f061ad82c21d4dbc3e05d14b68901a54a75c6",

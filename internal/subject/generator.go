@@ -177,6 +177,9 @@ func Generate(atlasRoot, subjectID, destination string) error {
 	if err := writeFile(filepath.Join(staging, "portable", "scripts", "route.py"), []byte(routeScript), 0o755); err != nil {
 		return err
 	}
+	if err := writeDefinitiveEvalContract(filepath.Join(staging, "portable", "references", "definitive-eval-contract.json")); err != nil {
+		return err
+	}
 	for _, name := range []string{"LICENSE", "NOTICE"} {
 		data, err := os.ReadFile(filepath.Join(atlasRoot, name))
 		if err != nil {
@@ -313,6 +316,9 @@ func ValidatePackage(atlasRoot, packageRoot string) error {
 		if _, err := os.Stat(filepath.Join(packageRoot, "adapters", adapter)); err != nil {
 			return fmt.Errorf("宣言Adapterがありません: %s", adapter)
 		}
+	}
+	if err := validateDefinitiveEvalContract(packageRoot); err != nil {
+		return err
 	}
 	if err := validateReleaseBinding(atlasRoot, packageRoot, model); err != nil {
 		return err
@@ -454,6 +460,16 @@ license: Apache-2.0
 3. `+"`scripts/route.py <kind> <id>`"+`で固定URIとDigestを取得する。
 4. Coverage外は`+"`coverage-gap`"+`として返し、存在しない機能を作らない。
 5. 読取要求では変更せず、実行要求でもAgent Hostの権限・承認・Sandboxを守る。
+
+<!-- atlas-definitive-eval-contract-v1 -->
+## Definitive Eval共通契約
+
+`+"`references/definitive-eval-contract.json`"+`の8 Outcome × 14 Surfaceを保持する。各cellは実Target、Variant、Authority、Runtime Evidenceのdigest-bound Routeがそろうまで`+"`unassessed`"+`またはgapとして扱う。
+
+- Matrix contract passはRouter契約適合であり、Skill完成、Coverage完成、配布可否ではない。
+- Mutationは利用者が明示的に承認した変更Scopeだけで実行する。
+- ambiguous、unknown、unauthorized mutation、human Authority decision、stale source relockはfail closedとする。
+- routing gap、partial coverage、独立Agent Forward Eval未実施を削除または完成扱いしない。
 `, model.Package.Router.ID, model.Package.Router.Description, model.Atlas.Title, model.Atlas.ID, model.Package.AtlasRelease)
 }
 
