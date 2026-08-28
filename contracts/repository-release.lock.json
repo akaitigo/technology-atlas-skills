@@ -1,5 +1,5 @@
 {
   "schema_version": 1,
-  "source_commit": "b89dff3ff2b4f1f88f8deabebaa1767bad05377f",
+  "source_commit": "7129f6ff6a82f6a8a607e9d9ea26b08a0d866cff",
   "purpose": "DCO付き配布基盤source commitをRepository Completion Certificateへ固定する"
 }
