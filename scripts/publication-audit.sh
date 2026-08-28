@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$repo_root"
+
+test -z "$(git status --porcelain)"
+git rev-parse --verify HEAD >/dev/null
+
+missing_dco=0
+while IFS= read -r commit; do
+  if ! git show -s --format=%B "$commit" | grep -q '^Signed-off-by: '; then
+    echo "DCO署名がないCommitです: $commit" >&2
+    missing_dco=1
+  fi
+done < <(git rev-list HEAD)
+test "$missing_dco" -eq 0
+
+secret_pattern='(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|sk-(proj-)?[0-9A-Za-z_-]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|aws_secret_access_key[[:space:]]*[:=]|_authToken[[:space:]]*=)'
+user_path='/'"Users/"
+home_path='/'"home/"
+personal_name='nakayama''ryuuukei'
+private_workspace='private''-code'
+internal_suffix='inter''nal'
+corp_suffix='co''rp'
+private_pattern="($user_path|$home_path[^<[:space:]]+|$personal_name|$private_workspace|@[A-Za-z0-9.-]+\\.($internal_suffix|$corp_suffix)([^A-Za-z0-9.-]|$))"
+
+if git grep -nIE "$secret_pattern" -- .; then
+  echo "追跡Fileに秘密情報候補があります" >&2
+  exit 1
+fi
+if git grep -nIE "$private_pattern" -- .; then
+  echo "追跡Fileに個人・内部情報候補があります" >&2
+  exit 1
+fi
+if git ls-files | grep -E -i '(^|/)(\.env($|\.)|id_(rsa|ed25519)|credentials?|secrets?|.*\.pem$|.*\.p12$|.*\.key$)'; then
+  echo "追跡対象に秘密File名候補があります" >&2
+  exit 1
+fi
+test -z "$(git ls-files -s | awk '$1 == 120000 {print $4}')"
+
+archive_count=0
+while IFS= read -r -d '' archive; do
+  archive_count=$((archive_count + 1))
+  tar -tzf "$archive" >/dev/null
+  if tar -xOzf "$archive" | LC_ALL=C grep -aE "$secret_pattern|$private_pattern"; then
+    echo "配布Archiveに公開不可情報候補があります: $archive" >&2
+    exit 1
+  fi
+done < <(git ls-files -z '*.tgz')
+test "$archive_count" -gt 0
+
+while IFS=$'\t' read -r relative expected_digest expected_size; do
+  archive="index/$relative"
+  git ls-files --error-unmatch "$archive" >/dev/null
+  actual_digest="sha256:$(openssl dgst -sha256 "$archive" | awk '{print $NF}')"
+  actual_size="$(wc -c <"$archive" | tr -d ' ')"
+  test "$actual_digest" = "$expected_digest"
+  test "$actual_size" = "$expected_size"
+done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
+
+./scripts/verify-evidence.sh
+test "$(jq -r .status evidence/repository-completion-certificate.json)" = "local-complete"
+test -z "$(git status --porcelain)"
+
+echo "公開監査済み: DCO、Completion Certificate、tracked files、archives"

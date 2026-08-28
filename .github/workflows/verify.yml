@@ -1,0 +1,70 @@
+name: verify
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout skills repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          path: technology-atlas-skills
+          persist-credentials: false
+
+      - name: Read locked Core commit
+        id: core-lock
+        working-directory: technology-atlas-skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          commit="$(jq -r '.commit' contracts/core.lock.json)"
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout locked Core
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: akaitigo/reference-atlas-core
+          ref: ${{ steps.core-lock.outputs.commit }}
+          fetch-depth: 1
+          path: reference-atlas-core
+          persist-credentials: false
+
+      - name: Set up pinned Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.23.12"
+          check-latest: false
+          cache: false
+
+      - name: Verify contracts and evidence
+        working-directory: technology-atlas-skills
+        env:
+          GOTOOLCHAIN: local
+        run: make verify
+
+      - name: Audit publication closure
+        working-directory: technology-atlas-skills
+        run: ./scripts/publication-audit.sh
+
+      - name: Require deterministic regeneration
+        working-directory: technology-atlas-skills
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

@@ -18,7 +18,7 @@ materialized="$test_root/materialized/fixture-routing-router"
 mkdir -p "$materialized"
 cp -R "$package_root/portable/." "$materialized/"
 cp -R "$package_root/adapters/codex/." "$materialized/"
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" "$materialized"
+"$repo_root/bin/atlas" skills validate --skill "$materialized"
 python3 "$package_root/portable/scripts/route.py" capability request-routing >/dev/null
 
 marker="$test_root/user-owned"

@@ -123,17 +123,18 @@ func runSubjectCommand(command string, args []string, output, stderr io.Writer) 
 	set.SetOutput(stderr)
 	atlasRoot := set.String("atlas", "", "固定Subject Atlas Release Directory")
 	packageRoot := set.String("package", "", "検証するRouter Skill Package Directory")
+	skillRoot := set.String("skill", "", "検証するPortable Agent Skill Directory")
 	subjectID := set.String("subject", "", "英語kebab-caseのSubject ID")
 	out := set.String("out", "", "新規Package出力先（既存Pathは上書きしない）")
 	if err := set.Parse(args); err != nil {
 		return err
 	}
-	if len(set.Args()) != 0 || *atlasRoot == "" {
-		return fmt.Errorf("--atlasが必要です")
+	if len(set.Args()) != 0 {
+		return fmt.Errorf("位置引数は指定できません")
 	}
 	switch command {
 	case "generate":
-		if *subjectID == "" || *out == "" || *packageRoot != "" {
+		if *atlasRoot == "" || *subjectID == "" || *out == "" || *packageRoot != "" || *skillRoot != "" {
 			return fmt.Errorf("使い方: atlas skills generate --atlas <dir> --subject <id> --out <new-dir>")
 		}
 		if err := subject.Generate(*atlasRoot, *subjectID, *out); err != nil {
@@ -142,7 +143,17 @@ func runSubjectCommand(command string, args []string, output, stderr io.Writer) 
 		fmt.Fprintf(output, "Subject Skill生成済み: %s -> %s\n", *subjectID, *out)
 		return nil
 	case "validate":
-		if *packageRoot == "" || *subjectID != "" || *out != "" {
+		if *skillRoot != "" {
+			if *atlasRoot != "" || *packageRoot != "" || *subjectID != "" || *out != "" {
+				return fmt.Errorf("使い方: atlas skills validate --skill <dir>")
+			}
+			if err := subject.ValidateAgentSkill(*skillRoot); err != nil {
+				return err
+			}
+			fmt.Fprintf(output, "Agent Skill形式検証済み: %s\n", *skillRoot)
+			return nil
+		}
+		if *atlasRoot == "" || *packageRoot == "" || *subjectID != "" || *out != "" {
 			return fmt.Errorf("使い方: atlas skills validate --atlas <dir> --package <dir>")
 		}
 		if err := subject.ValidatePackage(*atlasRoot, *packageRoot); err != nil {

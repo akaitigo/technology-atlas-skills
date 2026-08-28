@@ -6,7 +6,7 @@ core_root="$(cd "$repo_root/../reference-atlas-core" && pwd)"
 fixture_root="$repo_root/fixtures/fixture-router-atlas"
 
 expected_commit="$(jq -r '.commit' "$repo_root/contracts/core.lock.json")"
-actual_commit="$(git -C "$core_root" rev-parse main)"
+actual_commit="$(git -C "$core_root" rev-parse HEAD)"
 test "$actual_commit" = "$expected_commit"
 certificate_commit="$expected_commit"
 if test -f "$repo_root/contracts/release.lock.json"; then

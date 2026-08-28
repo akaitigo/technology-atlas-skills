@@ -1,6 +1,10 @@
 # Technology Atlas Skills
 
+[![verify](https://github.com/akaitigo/technology-atlas-skills/actions/workflows/verify.yml/badge.svg)](https://github.com/akaitigo/technology-atlas-skills/actions/workflows/verify.yml)
+
 固定されたSubject Atlas Releaseを、知識を複製せずAgent Skillへ段階的にRouteする配布基盤です。利用者向け文書とCLIメッセージは日本語、機械識別子は英語を正本とします。
+
+公開正本は[akaitigo/technology-atlas-skills](https://github.com/akaitigo/technology-atlas-skills)の`main`です。GitHub Actionsは固定Action SHAとCore lock commitを使い、秘密情報なし・`contents: read`で完全検証と公開監査を再現します。
 
 本Repositoryは`reference-atlas-core`の`docs/SKILL_CONTRACT.md`、Mastery Contract v1、Schemaを正本とし、Core commitは`contracts/core.lock.json`に固定します。
 
@@ -43,6 +47,7 @@ make build
 
 ```console
 make verify
+make publication-audit
 ```
 
-Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
+Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
