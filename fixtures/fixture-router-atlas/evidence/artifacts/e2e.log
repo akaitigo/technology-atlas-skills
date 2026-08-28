@@ -331,7 +331,7 @@ Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをClean
 tampered-cache-rejected
 ?   	github.com/akaitigo/technology-atlas-skills/cmd/atlas	[no test files]
 ?   	github.com/akaitigo/technology-atlas-skills/cmd/eval-fixture	[no test files]
-?   	github.com/akaitigo/technology-atlas-skills/cmd/generate-evidence	[no test files]
+ok  	github.com/akaitigo/technology-atlas-skills/cmd/generate-evidence	<verified>
 ?   	github.com/akaitigo/technology-atlas-skills/cmd/release-fixture	[no test files]
 ?   	github.com/akaitigo/technology-atlas-skills/cmd/repository-certificate	[no test files]
 ?   	github.com/akaitigo/technology-atlas-skills/cmd/verify-evidence	[no test files]

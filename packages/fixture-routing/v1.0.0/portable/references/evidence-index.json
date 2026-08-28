@@ -8,7 +8,7 @@
     {
       "id": "fixture.cleanup",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.cleanup.evidence.json",
-      "digest": "sha256:e29cfe27721d8c2cff6eb2d7fce00c29ffd6dc6a672ae4bffaaefda6ad212dd4",
+      "digest": "sha256:928f1f46963154c735bf5cde92014709058739f14742e87b102e3f58b67f8190",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -16,7 +16,7 @@
     {
       "id": "fixture.compatibility",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.compatibility.evidence.json",
-      "digest": "sha256:ac6543507955222d2202ce89516eac2387c78f80723954532bdaade997c3e054",
+      "digest": "sha256:af77f04e6822f1dbbe5c092aaf750396594316a8886eee0a7eb2d043abe1ea09",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -24,7 +24,7 @@
     {
       "id": "fixture.failure-recovery",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json",
-      "digest": "sha256:1957720917ffc3fc92d9de44ba6e5978e3587cbf1a90ad4e0e3be264dc485411",
+      "digest": "sha256:f2f2be5e70db76a9c0e7fda71e8be4df60844802dc2a1acfccb0b14d1e55ce5a",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -32,7 +32,7 @@
     {
       "id": "fixture.rights",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.rights.evidence.json",
-      "digest": "sha256:db26697bf5bc3b89274507a7b8aeb842d30de43c5fa5caaef76697aaa12f63f1",
+      "digest": "sha256:9fa0235d230979a65371ad615b30363f62bccbace513813df27cd7e0916bcd33",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -48,7 +48,7 @@
     {
       "id": "fixture.supply-chain",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.supply-chain.evidence.json",
-      "digest": "sha256:5cd171e6cc7d56ed12a861fb4b01531c916d3eed6fd4750db0c40ff19eca8b2b",
+      "digest": "sha256:20329594ac7b16a02940e4b1fadab8aa6e7fec77fef890bc616b91534d7833c0",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }

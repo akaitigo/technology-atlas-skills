@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:52ec82befb4c591366b64607ca4bfc430d581e2f1cf4ea26325f8dbc19bdb905",
+    "digest": "sha256:9d9a3c6fcd3439ffa04c0f04ed278719df43e4bf9d48877eec689ab24f1b9d24",
     "media_type": "application/json",
     "size_bytes": 379,
     "uri": "evidence/artifacts/compatibility.json"

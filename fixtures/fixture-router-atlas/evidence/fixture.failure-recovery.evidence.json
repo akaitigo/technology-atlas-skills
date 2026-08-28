@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:1e2a030bcdae2011ec6e0915935684f70272ed9ec2f9888859b9558af29b0976",
+    "digest": "sha256:e6f0e42c24b356da2e536ccfc03a8a1c148b2da65540a7b9bd2288b522a68d3d",
     "media_type": "application/json",
     "size_bytes": 261,
     "uri": "evidence/artifacts/failure-recovery.json"

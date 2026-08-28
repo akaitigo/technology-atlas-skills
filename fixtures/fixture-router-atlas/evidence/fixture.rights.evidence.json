@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:9a368323d7dc59d16d89c36a9255641ac7c4a9ef43dcb450c004f2a8e55f62ed",
+    "digest": "sha256:955faec75533203579eef2e92d3e649e5e3dd267c8ec1d94c916bafa2177c96d",
     "media_type": "application/json",
     "size_bytes": 241,
     "uri": "evidence/artifacts/rights.json"

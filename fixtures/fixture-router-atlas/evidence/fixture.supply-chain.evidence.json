@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:b594950e2dd57dcb547a94e3c74282641a42921f497358a4e06d2d524709273b",
+    "digest": "sha256:3cf3b0856ed43a8277c5303273e28838b1bbb1387cb83447e8d8928b7fdc6fce",
     "media_type": "application/json",
     "size_bytes": 259,
     "uri": "evidence/artifacts/supply-chain.json"

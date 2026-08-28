@@ -44,24 +44,24 @@
       },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {
-        "certificate_digest": "sha256:90aa5084f53a3d2e5f2b7cb9a7e0144a3c6fc5ff3ce28b74571b902d95e86fe3",
+        "certificate_digest": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
         "authority_lock_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
-        "evidence_set_digest": "sha256:1b1fb08fbcb89990f4c88fd91a8088f548f9b9274023d9632cc29f11c8cf6997",
+        "evidence_set_digest": "sha256:2e96c0c3fa5eaceeb35ac79adf54584c423bfa3f056b4385f866829764bdc8d2",
         "skill_eval_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
         "route_index_digests": {
           "capability": "sha256:008df0c2f421b040b4417020d95c171c68e874460ae239a5519a5aa22e18ab11",
           "decision": "sha256:71b173c8e384a77c006c12d7079ad3d08870a132485e7eebc377863ad0c6e73d",
-          "evidence": "sha256:902446bbab50e1bc30432c2b883646d0e31311d06d17d5c2e59fdb448edef7fd",
+          "evidence": "sha256:53d09022709b753ce9ec3903d363a7e161c9f714dbfa7412ceda930f28eb1f6f",
           "lab": "sha256:5fc4d079e33d8f5f103bce467eae34a39fe20a837fa5662cf8b4c5508f03fdab",
           "runbook": "sha256:18b5fc4a5915447306bd7b5b0250689e199d5f08940d8162d8e32d2d10e275d6"
         }
       },
       "artifact": {
         "path": "artifacts/fixture-routing-v0.9.0.tgz",
-        "digest": "sha256:20f0f8450de7c661122f1b94a7ac90a219e354dd9bb923a02f74172d842482a7",
-        "signature": "mwXhnis8loeU4j1sstU3OIjqec3yIWhqQEUaiLboSJHWeaabeerZO74JUAA7DGnERmyPAQq8sPQNQt5ePVk2CQ==",
+        "digest": "sha256:73f8b0aa14a5a169f2863a9d20dc7416ee4a2d0e49ac0bb46f7afb115721a7fa",
+        "signature": "wJO16vx0tPrBiG6Z7DPBg6WGXHd4GlDXIZlRhuh0xUByTZhL8E2v8v1MzctFSKow+AF7Qdne/S8pv3ZVzwSFAg==",
         "key_id": "fixture-release-key-v1",
-        "size_bytes": 13569
+        "size_bytes": 13573
       }
     },
     {
@@ -104,24 +104,24 @@
       },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {
-        "certificate_digest": "sha256:90aa5084f53a3d2e5f2b7cb9a7e0144a3c6fc5ff3ce28b74571b902d95e86fe3",
+        "certificate_digest": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
         "authority_lock_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
-        "evidence_set_digest": "sha256:1b1fb08fbcb89990f4c88fd91a8088f548f9b9274023d9632cc29f11c8cf6997",
+        "evidence_set_digest": "sha256:2e96c0c3fa5eaceeb35ac79adf54584c423bfa3f056b4385f866829764bdc8d2",
         "skill_eval_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
         "route_index_digests": {
           "capability": "sha256:008df0c2f421b040b4417020d95c171c68e874460ae239a5519a5aa22e18ab11",
           "decision": "sha256:71b173c8e384a77c006c12d7079ad3d08870a132485e7eebc377863ad0c6e73d",
-          "evidence": "sha256:902446bbab50e1bc30432c2b883646d0e31311d06d17d5c2e59fdb448edef7fd",
+          "evidence": "sha256:53d09022709b753ce9ec3903d363a7e161c9f714dbfa7412ceda930f28eb1f6f",
           "lab": "sha256:5fc4d079e33d8f5f103bce467eae34a39fe20a837fa5662cf8b4c5508f03fdab",
           "runbook": "sha256:18b5fc4a5915447306bd7b5b0250689e199d5f08940d8162d8e32d2d10e275d6"
         }
       },
       "artifact": {
         "path": "artifacts/fixture-routing-v1.0.0.tgz",
-        "digest": "sha256:93967ced0da4cae023c20377299ca914cc6fd6debaf2be8c5d045cdae7b7a0bf",
-        "signature": "QtY0PzUvD/BQFiP2oVe/1LgDd9EklaRkcK84CvRvqttWW5MfnxLcrXWbdpV7BGW3fOCFXYU0mcqX70UYJ+XECw==",
+        "digest": "sha256:1edded01f358f3175d5b16786e583af48333fdb8be1714e7952e675f40301606",
+        "signature": "u79y8MmM0nXqmyvuIBAtRfm//h8IFPHLZF2oPVFRtbmsMq7s24QkMJSNJdGmbqVRtyS1uX1mXucJY47U0WQdBg==",
         "key_id": "fixture-release-key-v1",
-        "size_bytes": 13564
+        "size_bytes": 13568
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:3bf6ed83078f96733cd9dc63698d465023813d10a370abf09308144d94ba1a9e",
+    "digest": "sha256:41a74b2445abb311f39a4539b5cc4791bb7e7707675d33dbed8f749c6b324082",
     "media_type": "application/json",
     "size_bytes": 243,
     "uri": "evidence/artifacts/cleanup.json"

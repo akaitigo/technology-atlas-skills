@@ -1,9 +1,9 @@
 {
   "artifact_digests": {
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
-    "fixture_completion_certificate": "sha256:90aa5084f53a3d2e5f2b7cb9a7e0144a3c6fc5ff3ce28b74571b902d95e86fe3",
-    "package_index": "sha256:9108d040ec225058d1f292207c51af66cd32772b7d647892c90d315d29881d9b",
-    "package_index_signature": "sha256:05b06c0a507d333a3b74f3158c1f9762d05a65372e0048059133933e9d144488",
+    "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
+    "package_index": "sha256:26186774ec92bb8ef41b6fdd805b354c59065fef9c461131fb279a5a98b11971",
+    "package_index_signature": "sha256:deaa2489472323773865333e55a0e110ee8dbced474222f2216db6b89f513975",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
     "self_audit": "sha256:c00525507ec9a149224b9d1c5252f1557a0781d8dd234caf63eff22d7d0a4bdf"
   },
@@ -28,7 +28,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:4dd58da3f9c79747ab0e7680041400d5c37f014f6ef87f63c2ef990b5823412d",
+    "digest": "sha256:f545e1fb04cafc7b70bcc0f0aa24ee58f9ae0c31fb9924b01dc55d88273bd093",
     "type": "payload-sha256"
   },
   "source_commit": "9873dc470836ec77d61918e9894169754e17362d",

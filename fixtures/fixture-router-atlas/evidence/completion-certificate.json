@@ -5,10 +5,10 @@
   "commit": "9873dc470836ec77d61918e9894169754e17362d",
   "core_policy_version": "1.0.0",
   "coverage_epoch": "2026-08-28",
-  "evidence_set_digest": "sha256:1b1fb08fbcb89990f4c88fd91a8088f548f9b9274023d9632cc29f11c8cf6997",
-  "graph_digest": "sha256:e16f9577248b6f9c4c24fb53134782c326b2178998b6f54f877ebec2b4774b48",
+  "evidence_set_digest": "sha256:2e96c0c3fa5eaceeb35ac79adf54584c423bfa3f056b4385f866829764bdc8d2",
+  "graph_digest": "sha256:312d53f8acfee69039a5b07286c19f0eb7cdc21cd31426cbb2e2b2e62327fb39",
   "issued_at": "2026-08-28T06:04:19Z",
-  "provenance_digest": "sha256:3af4a60c964ed4ecdce2b68c5301e3dbaf0916c08443dd00aee487e4da5a888e",
+  "provenance_digest": "sha256:f6cce59bdce2c1e7660c85fb9e82f6268471143b797a3621806036ea34c13648",
   "required_profiles": [
     {
       "evidence_ids": [
@@ -26,7 +26,7 @@
   "sbom_digest": "sha256:84fa3801b00c57ab9783c7a57469fe96bb1f230d45dbc29162e1465c96e411af",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:635f3e0b81ead3f4dbc9080b38e0c352decaeb76cef3e8ec2d5561cd6bea734d",
+    "digest": "sha256:92b871a79e15d141f10c3ae4ab457d27ac0bd9c53d07a913eac1cdc12a4518cf",
     "type": "payload-sha256"
   },
   "skill_eval": {

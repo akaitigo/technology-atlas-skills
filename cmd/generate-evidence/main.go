@@ -20,6 +20,7 @@ const evidenceGoVersion = "go1.26.0"
 var volatileDigest = regexp.MustCompile(`sha256:[0-9a-f]{64}`)
 var volatileSize = regexp.MustCompile(`\b(expected|actual)=[0-9]+\b`)
 var volatileGoTestDuration = regexp.MustCompile(`(?m)^(ok\s+\S+)\s+(?:[0-9.]+s|\(cached\))$`)
+var volatileMakeDirectory = regexp.MustCompile(`^make\[[0-9]+\]: (?:Entering|Leaving) directory `)
 
 func main() {
 	root := flag.String("root", ".", "repository root")
@@ -211,7 +212,7 @@ func run(root, e2eLog string) error {
 func stableE2ELog(text string) string {
 	var lines []string
 	for _, line := range strings.Split(text, "\n") {
-		if strings.HasPrefix(line, "go: writing stat cache:") {
+		if strings.HasPrefix(line, "go: writing stat cache:") || volatileMakeDirectory.MatchString(line) {
 			continue
 		}
 		line = volatileDigest.ReplaceAllString(line, "<verified-sha256>")
