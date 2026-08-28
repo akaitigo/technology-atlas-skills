@@ -1,7 +1,7 @@
 {
   "artifact_digests": {
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:bd9f4dca473e731c76c134bb432e12c6e770b9c3911adde84cf74b4d840ea958",
+    "depth_parity_policy": "sha256:50c2308fbb3c93f9a83ea5446065d52d9ef89548541722946fe873c86d5839c8",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
@@ -10,7 +10,7 @@
     "package_index": "sha256:10401b0eae71cc6f4cf8f34982d22ae41fdf576937964ea84526daa316974db7",
     "package_index_signature": "sha256:aa689af864061c0088300b7b22fd1bdff911dbe8dad979537793779598157485",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_release_lock": "sha256:3ea81bc41b52fe040c5af791e03f98dbcebbc79b4a05e7c65669d7accff0b751",
+    "repository_release_lock": "sha256:996fb0364637e96f8dc7e57b2c1b43ec443b917829832d51704b4c34779b2436",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
     "self_audit": "sha256:70928cd51846c2e3f9d10cf2abeff617d0f02cc92e8b4cc9f887194b9926e80a"
   },
@@ -46,9 +46,9 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:e1090ea523d82498bfc2ac999c282891ab4acbbd17213f64e9bfdf217bf86819",
+    "digest": "sha256:c5633296ce38bc514adc1631f6c000bfae2d6adcce3dd0b3fad1f0adf313678b",
     "type": "payload-sha256"
   },
-  "source_commit": "30343654e5cdb5ec264467205a990c37898be0aa",
+  "source_commit": "0c3304c5a4279f25ea5cecf4c4e846f89dba6943",
   "status": "local-complete"
 }
