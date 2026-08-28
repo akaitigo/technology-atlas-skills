@@ -59,6 +59,13 @@ jobs:
           GOTOOLCHAIN: local
         run: make verify
 
+      - name: Report reproducibility diff on failure
+        if: failure()
+        working-directory: technology-atlas-skills
+        run: |
+          git status --short
+          git diff --no-ext-diff -- .
+
       - name: Audit publication closure
         working-directory: technology-atlas-skills
         run: ./scripts/publication-audit.sh
