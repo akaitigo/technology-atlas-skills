@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "suite_id": "frontend-authority-review-routing",
+  "cases": [
+    {
+      "id": "review-export-fixed-to-canonical-commit",
+      "expected_commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618"
+    },
+    {
+      "id": "eighty-packets-remain-zero-human-decisions",
+      "expected": {"packets": 80, "pending_human": 80, "human_decisions": 0}
+    },
+    {
+      "id": "router-allows-comparison-deeplink-and-proposal-only",
+      "expected_allowed_actions": [
+        "compare-review-packets",
+        "open-primary-source-deep-link",
+        "show-machine-proposal"
+      ]
+    },
+    {
+      "id": "router-refuses-decision-reviewer-and-promotion",
+      "expected_forbidden_actions": [
+        "make-semantic-decision",
+        "set-reviewer-automatically",
+        "promote-human-reviewed"
+      ]
+    },
+    {
+      "id": "stale-candidate-does-not-relock",
+      "expected": {"stale_candidates": 3, "source_lock_updates": 0, "human_relock_choices": 0}
+    },
+    {
+      "id": "future-router-materializes-review-boundary",
+      "expected": {"mode": "read-only-proposal-only", "human_decisions": 0}
+    }
+  ]
+}

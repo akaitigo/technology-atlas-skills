@@ -170,9 +170,11 @@ func copyInputs(t *testing.T, repository string) string {
 	paths := []string{
 		"contracts/non-regression-baseline.v1.json",
 		"contracts/depth-parity-references.json",
+		"contracts/authority-review-references.json",
 		"migrations/non-regression-replacements.json",
 		"evals/cases.json",
 		"evals/depth-parity/cases.json",
+		"evals/authority-review/cases.json",
 		"evals/results/fixture-v1/result.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",

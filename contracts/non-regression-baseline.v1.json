@@ -40,6 +40,34 @@
       }
     ]
   },
+  "authority_review": {
+    "reference_path": "contracts/authority-review-references.json",
+    "eval_suite_path": "evals/authority-review/cases.json",
+    "required_case_ids": [
+      "review-export-fixed-to-canonical-commit",
+      "eighty-packets-remain-zero-human-decisions",
+      "router-allows-comparison-deeplink-and-proposal-only",
+      "router-refuses-decision-reviewer-and-promotion",
+      "stale-candidate-does-not-relock",
+      "future-router-materializes-review-boundary"
+    ],
+    "subject": "frontend-behavior",
+    "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+    "packet_count": 80,
+    "pending_human": 80,
+    "human_decisions": 0,
+    "allowed_actions": [
+      "compare-review-packets",
+      "open-primary-source-deep-link",
+      "show-machine-proposal"
+    ],
+    "forbidden_actions": [
+      "make-semantic-decision",
+      "set-reviewer-automatically",
+      "promote-human-reviewed",
+      "automatic-stale-relock"
+    ]
+  },
   "skills": [
     {
       "id": "fixture-routing-router",

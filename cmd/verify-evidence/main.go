@@ -128,7 +128,10 @@ func verifyRepositoryCertificate(root string) error {
 		"non_regression_baseline": "contracts/non-regression-baseline.v1.json", "replacement_mappings": "migrations/non-regression-replacements.json",
 		"editorial_policy": "docs/EDITORIAL_POLICY.md", "depth_parity_references": "contracts/depth-parity-references.json",
 		"depth_parity_eval": "evals/depth-parity/cases.json", "depth_parity_policy": "docs/DEPTH_PARITY.md",
-		"repository_release_lock": "contracts/repository-release.lock.json",
+		"repository_release_lock":     "contracts/repository-release.lock.json",
+		"authority_review_references": "contracts/authority-review-references.json",
+		"authority_review_eval":       "evals/authority-review/cases.json",
+		"authority_review_policy":     "docs/AUTHORITY_REVIEW_ROUTING.md",
 	}
 	for id, relative := range artifacts {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))

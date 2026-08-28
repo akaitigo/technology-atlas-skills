@@ -100,7 +100,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion != 1 && index.SchemaVersion != 2 && index.SchemaVersion != 3 || index.Sequence < 1 {
+	if index.SchemaVersion != 1 && index.SchemaVersion != 2 && index.SchemaVersion != 3 && index.SchemaVersion != 4 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -119,6 +119,14 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		}
 		if entry.DepthParity.InstallEligible {
 			return PackageIndex{}, fmt.Errorf("Artifactを持たないSubject候補は導入対象にできません: %s", entry.Subject)
+		}
+		if entry.AuthorityReview != nil {
+			if index.SchemaVersion < 4 {
+				return PackageIndex{}, fmt.Errorf("schema_version %dにAuthority Reviewは宣言できません", index.SchemaVersion)
+			}
+			if err := entry.AuthorityReview.Validate(); err != nil {
+				return PackageIndex{}, fmt.Errorf("Subject候補%sのAuthority Reviewが不正です: %w", entry.Subject, err)
+			}
 		}
 		for _, adapter := range entry.Adapters {
 			if !supportedAdapters[adapter] {
@@ -141,9 +149,17 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		if index.SchemaVersion == 2 {
 			entry.DepthParity = legacyUnknownDepthParity()
 		}
-		if index.SchemaVersion == 3 {
+		if index.SchemaVersion == 3 || index.SchemaVersion == 4 {
 			if err := entry.DepthParity.Validate(); err != nil {
 				return PackageIndex{}, fmt.Errorf("Package %s@%sのDepth Parityが不正です: %w", entry.Subject, entry.Version, err)
+			}
+		}
+		if entry.AuthorityReview != nil {
+			if index.SchemaVersion < 4 {
+				return PackageIndex{}, fmt.Errorf("schema_version %dにAuthority Reviewは宣言できません", index.SchemaVersion)
+			}
+			if err := entry.AuthorityReview.Validate(); err != nil {
+				return PackageIndex{}, fmt.Errorf("Package %s@%sのAuthority Reviewが不正です: %w", entry.Subject, entry.Version, err)
 			}
 		}
 		key := entry.Subject + "@" + entry.Version

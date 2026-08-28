@@ -335,6 +335,11 @@ func TestFrontendDepthParityEval(t *testing.T) {
 					t.Fatalf("listに%sがありません: %s", expected, listed)
 				}
 			}
+			for _, expected := range []string{"80/0", "read-only-proposal-only"} {
+				if !strings.Contains(listed, expected) {
+					t.Fatalf("listにAuthority Review境界%sがありません: %s", expected, listed)
+				}
+			}
 			output.Reset()
 			err := manager.Install("frontend-behavior", "", "eval-install")
 			if err == nil || !strings.Contains(err.Error(), "導入対象外") || !strings.Contains(err.Error(), "1/18") || !strings.Contains(err.Error(), "17-depth-axes-partial") {
@@ -344,6 +349,68 @@ func TestFrontendDepthParityEval(t *testing.T) {
 				t.Fatal("導入対象外SubjectがFilesystemを変更しました")
 			}
 		})
+	}
+}
+
+func TestFrontendAuthorityReviewEval(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	data, err := os.ReadFile(filepath.Join(repositoryRoot, "evals", "authority-review", "cases.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var suite struct {
+		Cases []json.RawMessage `json:"cases"`
+	}
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 6 {
+		t.Fatalf("Authority Review Evalが不正です: %v", err)
+	}
+	index, err := LoadVerifiedIndex(filepath.Join(repositoryRoot, "index", "packages.json"), filepath.Join(repositoryRoot, "keys", "trusted.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var profile *AuthorityReview
+	for _, subject := range index.Subjects {
+		if subject.Subject == "frontend-behavior" {
+			profile = subject.AuthorityReview
+		}
+	}
+	if profile == nil || profile.Validate() != nil || profile.PacketCount != 80 || profile.PendingHuman != 80 || profile.HumanDecisions != 0 {
+		t.Fatalf("Authority Review契約がIndexにありません: %+v", profile)
+	}
+	for _, action := range []string{"compare-review-packets", "open-primary-source-deep-link", "show-machine-proposal"} {
+		if !profile.Permits(action) {
+			t.Fatalf("許可Actionが拒否されました: %s", action)
+		}
+	}
+	for _, action := range []string{"make-semantic-decision", "set-reviewer-automatically", "promote-human-reviewed", "automatic-stale-relock"} {
+		if profile.Permits(action) {
+			t.Fatalf("禁止Actionが許可されました: %s", action)
+		}
+	}
+	staging := t.TempDir()
+	skill := []byte("---\nname: authority-review-test\ndescription: 固定Authority review packetをread-onlyで比較する検証用Skillです。\n---\n\n# Authority review test\n")
+	if err := os.WriteFile(filepath.Join(staging, "SKILL.md"), skill, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(staging, "references"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := materializeAuthorityReviewOverlay(staging, profile); err != nil {
+		t.Fatal(err)
+	}
+	materialized, err := os.ReadFile(filepath.Join(staging, "SKILL.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, boundary := range []string{"比較、一次資料deep-linkの提示、machine proposalの提示", "Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relock", "80 / 0"} {
+		if !strings.Contains(string(materialized), boundary) {
+			t.Fatalf("Router境界がありません: %s", boundary)
+		}
+	}
+	var installed AuthorityReview
+	profileData, err := os.ReadFile(filepath.Join(staging, "references", "authority-review.json"))
+	if err != nil || json.Unmarshal(profileData, &installed) != nil || installed.Validate() != nil || installed.HumanDecisions != 0 {
+		t.Fatalf("Materialize済みAuthority Reviewが不正です: %+v %v", installed, err)
 	}
 }
 

@@ -199,7 +199,7 @@ func copyRegularTree(source, destination string) error {
 	})
 }
 
-func materializePackage(packageRoot, staging, target string, completion CompletionSemantics, depth DepthParity) error {
+func materializePackage(packageRoot, staging, target string, completion CompletionSemantics, depth DepthParity, review *AuthorityReview) error {
 	portable := filepath.Join(packageRoot, "portable")
 	adapter := filepath.Join(packageRoot, "adapters", target)
 	if info, err := os.Stat(portable); err != nil || !info.IsDir() {
@@ -217,7 +217,10 @@ func materializePackage(packageRoot, staging, target string, completion Completi
 	if err := materializeCompletionOverlay(staging, completion); err != nil {
 		return err
 	}
-	return materializeDepthOverlay(staging, depth)
+	if err := materializeDepthOverlay(staging, depth); err != nil {
+		return err
+	}
+	return materializeAuthorityReviewOverlay(staging, review)
 }
 
 func overlayAdapter(source, destination string) error {

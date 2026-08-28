@@ -14,26 +14,47 @@ type PackageIndex struct {
 }
 
 type SubjectEntry struct {
-	Subject     string      `json:"subject"`
-	AtlasID     string      `json:"atlas_id"`
-	Source      string      `json:"source"`
-	Adapters    []string    `json:"adapters"`
-	DepthParity DepthParity `json:"depth_parity"`
+	Subject         string           `json:"subject"`
+	AtlasID         string           `json:"atlas_id"`
+	Source          string           `json:"source"`
+	Adapters        []string         `json:"adapters"`
+	DepthParity     DepthParity      `json:"depth_parity"`
+	AuthorityReview *AuthorityReview `json:"authority_review,omitempty"`
 }
 
 type PackageEntry struct {
-	Subject       string                          `json:"subject"`
-	AtlasID       string                          `json:"atlas_id"`
-	AtlasRelease  string                          `json:"atlas_release"`
-	Version       string                          `json:"version"`
-	RouterID      string                          `json:"router_id"`
-	Adapters      []string                        `json:"adapters"`
-	Compatibility map[string]AdapterCompatibility `json:"compatibility"`
-	Completion    CompletionSemantics             `json:"completion"`
-	DepthParity   DepthParity                     `json:"depth_parity"`
-	Source        string                          `json:"source"`
-	Binding       ReleaseBinding                  `json:"release_binding"`
-	Artifact      ArtifactEntry                   `json:"artifact"`
+	Subject         string                          `json:"subject"`
+	AtlasID         string                          `json:"atlas_id"`
+	AtlasRelease    string                          `json:"atlas_release"`
+	Version         string                          `json:"version"`
+	RouterID        string                          `json:"router_id"`
+	Adapters        []string                        `json:"adapters"`
+	Compatibility   map[string]AdapterCompatibility `json:"compatibility"`
+	Completion      CompletionSemantics             `json:"completion"`
+	DepthParity     DepthParity                     `json:"depth_parity"`
+	AuthorityReview *AuthorityReview                `json:"authority_review,omitempty"`
+	Source          string                          `json:"source"`
+	Binding         ReleaseBinding                  `json:"release_binding"`
+	Artifact        ArtifactEntry                   `json:"artifact"`
+}
+
+type AuthorityReview struct {
+	SchemaVersion              int              `json:"schema_version"`
+	Status                     string           `json:"status"`
+	Mode                       string           `json:"mode"`
+	PacketCount                int              `json:"packet_count"`
+	DeepLinkCount              int              `json:"deep_link_count"`
+	CandidateDomainProjections int              `json:"candidate_domain_projections"`
+	MachineProposalClusters    int              `json:"machine_proposal_clusters"`
+	PendingHuman               int              `json:"pending_human"`
+	HumanDecisions             int              `json:"human_decisions"`
+	StaleHolds                 int              `json:"stale_holds"`
+	StaleCandidates            int              `json:"stale_candidates"`
+	SourceLockUpdates          int              `json:"source_lock_updates"`
+	HumanRelockChoices         int              `json:"human_relock_choices"`
+	AllowedActions             []string         `json:"allowed_actions"`
+	ForbiddenActions           []string         `json:"forbidden_actions"`
+	References                 []DepthReference `json:"references"`
 }
 
 type DepthParity struct {

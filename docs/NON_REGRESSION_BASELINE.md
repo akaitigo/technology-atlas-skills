@@ -4,6 +4,8 @@
 
 同BaselineはFrontend BehaviorのDepth正本commit、18軸、1 satisfied／17 partial、導入非対象、およびDepth Parity Eval 4 caseも固定します。軸やcaseの削除、partialの可視性喪失、`subject-definitive`または導入対象への根拠なしの変更はGateで拒否します。
 
+Authority ReviewについてもFE commit、80 packet／0 human decision、許可Action 3件、禁止Action 4件、Eval 6 caseを固定します。packetをDecisionとして扱う変更、reviewer自動設定、human-reviewed昇格、stale自動relock、case削除を拒否します。
+
 ## 禁止する回避
 
 - Coverage不足を`excluded`、`infeasible`、`optional`、`out-of-scope`等へ変更し、Routing対象外またはScope外として閉じること。

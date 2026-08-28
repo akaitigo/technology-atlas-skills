@@ -76,6 +76,9 @@ func run(root string) error {
 	if err != nil {
 		return err
 	}
+	if err := attachAuthorityReview(root, depthSubjects); err != nil {
+		return err
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -118,8 +121,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 3,
-		Sequence:      3,
+		SchemaVersion: 4,
+		Sequence:      4,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -139,6 +142,41 @@ func run(root string) error {
 		KeyID: fixtureKeyID, Algorithm: "ed25519",
 		Signature: base64.StdEncoding.EncodeToString(indexSignature),
 	})
+}
+
+func attachAuthorityReview(root string, entries []skills.SubjectEntry) error {
+	data, err := os.ReadFile(filepath.Join(root, "contracts", "authority-review-references.json"))
+	if err != nil {
+		return err
+	}
+	var document struct {
+		Subjects []struct {
+			Subject string `json:"subject"`
+			AtlasID string `json:"atlas_id"`
+			skills.AuthorityReview
+		} `json:"subjects"`
+	}
+	if err := json.Unmarshal(data, &document); err != nil {
+		return err
+	}
+	for _, review := range document.Subjects {
+		if err := review.AuthorityReview.Validate(); err != nil {
+			return fmt.Errorf("%sのAuthority Review契約が不正です: %w", review.Subject, err)
+		}
+		matched := false
+		for position := range entries {
+			if entries[position].Subject == review.Subject && entries[position].AtlasID == review.AtlasID {
+				profile := review.AuthorityReview
+				entries[position].AuthorityReview = &profile
+				entries[position].Source = profile.References[0].Repository + "@" + profile.References[0].Commit
+				matched = true
+			}
+		}
+		if !matched {
+			return fmt.Errorf("Authority Review契約に対応するSubjectがありません: %s", review.Subject)
+		}
+	}
+	return nil
 }
 
 func fixtureDepthParity(root string) (skills.DepthParity, error) {

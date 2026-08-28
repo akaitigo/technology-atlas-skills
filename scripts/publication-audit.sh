@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 3 and .sequence >= 3 and
+  .schema_version == 4 and .sequence >= 4 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -82,12 +82,19 @@ jq -e '
     (.depth_parity.satisfied_axes | length) == 1 and
     (.depth_parity.partial_axes | length) == 17 and
     .depth_parity.install_eligible == false and
-    .depth_parity.subject_definitive == "not-asserted"
+    .depth_parity.subject_definitive == "not-asserted" and
+    .authority_review.status == "incomplete-human-review-required" and
+    .authority_review.mode == "read-only-proposal-only" and
+    .authority_review.packet_count == 80 and
+    .authority_review.pending_human == 80 and
+    .authority_review.human_decisions == 0 and
+    .authority_review.source_lock_updates == 0
   ))
 ' index/packages.json >/dev/null
 
 ./scripts/verify-legacy-v1.sh
 ./scripts/depth-parity-audit.sh
+./scripts/authority-review-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
@@ -99,8 +106,9 @@ jq -e '
   .completion_semantics.coverage_policy == "coverage-gap-must-remain-visible" and
   .gates.non_regression_baseline == "pass" and
   .gates.neutral_language == "pass" and
-  .gates.depth_parity == "pass"
+  .gates.depth_parity == "pass" and
+  .gates.authority_review == "pass"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、bounded Completion、Depth Parity、legacy v1履歴、tracked files、archives"
+echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、legacy v1履歴、tracked files、archives"

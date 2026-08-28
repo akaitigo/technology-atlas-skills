@@ -59,4 +59,6 @@ Coverage不足はRouting対象外やScope外にして回避せず、[非後退Ba
 
 Frontend Behaviorの固定Depth Referenceは18軸中1 satisfied／17 partialで`incomplete`です。`list`では可視ですが、`subject-definitive`としてRouteせず、導入対象にもなりません。判定契約は[Depth Parity配布判定](docs/DEPTH_PARITY.md)を参照してください。
 
+FE Authority review packet／Portal exportは80 packet・human decision 0のread-only比較資料として接続しています。Skillはpacket比較、一次資料deep-link、machine proposal提示だけを行い、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを行いません。詳細は[Authority Review Routing契約](docs/AUTHORITY_REVIEW_ROUTING.md)を参照してください。
+
 SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。

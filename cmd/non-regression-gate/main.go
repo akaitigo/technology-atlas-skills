@@ -28,6 +28,18 @@ type baseline struct {
 			PartialAxes   []string `json:"partial_axes"`
 		} `json:"subjects"`
 	} `json:"depth_parity"`
+	AuthorityReview struct {
+		ReferencePath    string   `json:"reference_path"`
+		EvalSuitePath    string   `json:"eval_suite_path"`
+		RequiredCaseIDs  []string `json:"required_case_ids"`
+		Subject          string   `json:"subject"`
+		Commit           string   `json:"commit"`
+		PacketCount      int      `json:"packet_count"`
+		PendingHuman     int      `json:"pending_human"`
+		HumanDecisions   int      `json:"human_decisions"`
+		AllowedActions   []string `json:"allowed_actions"`
+		ForbiddenActions []string `json:"forbidden_actions"`
+	} `json:"authority_review"`
 	Skills []struct {
 		ID       string   `json:"id"`
 		Subject  string   `json:"subject"`
@@ -180,7 +192,79 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyDepthParityBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifyAuthorityReviewBaseline(root, base); err != nil {
+		return err
+	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyAuthorityReviewBaseline(root string, base baseline) error {
+	var document struct {
+		Subjects []struct {
+			Subject            string   `json:"subject"`
+			Status             string   `json:"status"`
+			Mode               string   `json:"mode"`
+			PacketCount        int      `json:"packet_count"`
+			PendingHuman       int      `json:"pending_human"`
+			HumanDecisions     int      `json:"human_decisions"`
+			SourceLockUpdates  int      `json:"source_lock_updates"`
+			HumanRelockChoices int      `json:"human_relock_choices"`
+			AllowedActions     []string `json:"allowed_actions"`
+			ForbiddenActions   []string `json:"forbidden_actions"`
+			References         []struct {
+				Commit string `json:"commit"`
+			} `json:"references"`
+		} `json:"subjects"`
+	}
+	if err := readJSON(resolve(root, base.AuthorityReview.ReferencePath), &document); err != nil {
+		return err
+	}
+	matched := false
+	for _, current := range document.Subjects {
+		if current.Subject != base.AuthorityReview.Subject {
+			continue
+		}
+		matched = true
+		if current.Status != "incomplete-human-review-required" || current.Mode != "read-only-proposal-only" || current.PacketCount != base.AuthorityReview.PacketCount || current.PendingHuman != base.AuthorityReview.PendingHuman || current.HumanDecisions != base.AuthorityReview.HumanDecisions || current.SourceLockUpdates != 0 || current.HumanRelockChoices != 0 || !sameSet(current.AllowedActions, base.AuthorityReview.AllowedActions) || !containsAll(current.ForbiddenActions, base.AuthorityReview.ForbiddenActions) {
+			return fmt.Errorf("Authority Reviewの80 packet/0 decisionまたはAction境界が非後退baseline未満です")
+		}
+		for _, reference := range current.References {
+			if reference.Commit != base.AuthorityReview.Commit {
+				return fmt.Errorf("Authority Review正本commitが変更されています")
+			}
+		}
+	}
+	if !matched {
+		return fmt.Errorf("Authority Review Subjectが削除されています: %s", base.AuthorityReview.Subject)
+	}
+	var suite struct {
+		Cases []struct {
+			ID       string `json:"id"`
+			Disabled bool   `json:"disabled,omitempty"`
+			Optional bool   `json:"optional,omitempty"`
+			Skip     bool   `json:"skip,omitempty"`
+		} `json:"cases"`
+	}
+	if err := readJSON(resolve(root, base.AuthorityReview.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	cases := map[string]bool{}
+	for _, item := range suite.Cases {
+		if item.Disabled || item.Optional || item.Skip {
+			return fmt.Errorf("Authority Review Eval case=%sのskip/disabled/optional化は禁止です", item.ID)
+		}
+		cases[item.ID] = true
+	}
+	for _, id := range base.AuthorityReview.RequiredCaseIDs {
+		if !cases[id] {
+			return fmt.Errorf("Authority Review Eval case=%sを削除できません", id)
+		}
+	}
+	return nil
+}
+
+func sameSet(actual, expected []string) bool {
+	return len(actual) == len(expected) && containsAll(actual, expected) && containsAll(expected, actual)
 }
 
 func verifyDepthParityBaseline(root string, base baseline) error {

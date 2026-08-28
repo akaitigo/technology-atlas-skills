@@ -95,6 +95,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | cleanup | Uninstall後に管理対象だけが消え、既存Skill、Backup、共有Cacheを壊さない |
 | completion semantics | `bounded/epoch-complete`と`subject-definitive`を分離し、v1 Releaseでは警告とMigrationを返す |
 | depth parity | signed MatrixをMaterializeし、partial／missing軸を実証済みとしてRouteせず、incomplete Subjectを導入しない |
+| authority review | signed read-only ProfileをMaterializeし、80 packet／0 human decisionを保持してDecision、reviewer設定、昇格、自動relockを拒否する |
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

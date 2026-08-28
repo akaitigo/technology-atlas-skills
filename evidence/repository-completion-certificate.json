@@ -1,18 +1,21 @@
 {
   "artifact_digests": {
+    "authority_review_eval": "sha256:cbd92b0fd35bdf84b3b08dc48eb9628e614520898931d8ef8389ab0c66b36a09",
+    "authority_review_policy": "sha256:89737c2c2022e988f2f2cb79eeed302df5f3f42e45a4743d9963626df88328dc",
+    "authority_review_references": "sha256:53e62cc39c46a19a84999b240ebd5adb3c7e4bb515cb9d51d0ffd58ec59c44a3",
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:50c2308fbb3c93f9a83ea5446065d52d9ef89548541722946fe873c86d5839c8",
+    "depth_parity_policy": "sha256:3c68dc8fbe30b4d8a9994f180e5d2b22f6054a0b6bc2bdb648a6fb40faf4d278",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "non_regression_baseline": "sha256:a8852ae87a1aee5fdda63df6d21ffc6e76df1899e4ef2f8062cbae5a19b5ebe3",
-    "package_index": "sha256:10401b0eae71cc6f4cf8f34982d22ae41fdf576937964ea84526daa316974db7",
-    "package_index_signature": "sha256:aa689af864061c0088300b7b22fd1bdff911dbe8dad979537793779598157485",
+    "non_regression_baseline": "sha256:b1b5f511ebecce4a80a969bc73f86e5696d66091fbf4912e31a737a466aaeca0",
+    "package_index": "sha256:ed757da69f1da693570852360c19f45a36e882ac9532caa5f3d3128468e25070",
+    "package_index_signature": "sha256:e574047956483666c73ab6f15eddcbab8d5d772224fd031dcff5e41854f40c9e",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "repository_release_lock": "sha256:996fb0364637e96f8dc7e57b2c1b43ec443b917829832d51704b4c34779b2436",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:70928cd51846c2e3f9d10cf2abeff617d0f02cc92e8b4cc9f887194b9926e80a"
+    "self_audit": "sha256:ccc5b78e1a83d92d4e84ad3d98cead3f4ed288dc6f73998357c976f6c633c093"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -26,6 +29,7 @@
   "gates": {
     "adapter_e2e": "pass",
     "agent_skill_validation": "pass",
+    "authority_review": "pass",
     "core_audit": "pass",
     "dco": "pass",
     "depth_parity": "pass",
@@ -46,7 +50,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:c5633296ce38bc514adc1631f6c000bfae2d6adcce3dd0b3fad1f0adf313678b",
+    "digest": "sha256:0a468127056c9e831ef5226054ed64a0b8821db82b4c9d3501b109289df24605",
     "type": "payload-sha256"
   },
   "source_commit": "0c3304c5a4279f25ea5cecf4c4e846f89dba6943",

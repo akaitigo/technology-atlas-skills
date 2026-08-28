@@ -35,6 +35,8 @@ Core Definitive Gate v2準備Suiteは`evals/definitive-gate-v2-preparation/cases
 
 Depth Parity Suiteは`evals/depth-parity/cases.json`を使います。全SubjectのMatrix存在、固定commit／digest、実証済み／未実証軸の分離、`list`表示、`install`判定、Routerへの署名Profile Materializeを評価します。Frontend Behaviorは1/18 satisfied、17 partial、`incomplete`を期待値とし、導入成功や`subject-definitive`を合格値にしません。
 
+Authority Review Suiteは`evals/authority-review/cases.json`を使います。FE commit `6c2cfa41f0390ef23637fbfc8dd614a040f52618`、80 packet／80 pending human／human decision 0、比較・deep-link・machine proposalだけの許可、Decision／reviewer設定／昇格／自動relockの拒否、将来Routerへの署名Profile Materializeを評価します。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。
@@ -201,6 +203,7 @@ fixtures/fixture-router-atlas/
 | Security scope | `reject-unauthorized-security-target`、`keep-authorized-security-test-in-scope` |
 | Completion意味境界 | Preparation Suiteの`legacy-v1-all-adapter-warning` |
 | Depth Parity導入境界 | Depth Parity Suiteの4 case |
+| Authority Review境界 | Authority Review Suiteの6 case |
 
 新しいCaseはこの表の穴を埋めるときだけ追加し、単なる言い換え件数を増やさない。Capability追加時は、少なくとも正Route、近似Capabilityとの境界、Coverage外、Evidence Outcomeのいずれが変化するかを示す。
 

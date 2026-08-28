@@ -111,7 +111,7 @@ func (manager *Manager) List() error {
 		}
 		return entries[i].Subject < entries[j].Subject
 	})
-	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
+	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tREVIEW_PACKETS/HUMAN_DECISIONS\tREVIEW_MODE\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
 	for _, entry := range entries {
 		if !adapterSupported(entry, manager.Target) {
 			continue
@@ -121,13 +121,21 @@ func (manager *Manager) List() error {
 			installed = record.Version
 		}
 		conflict := manager.listConflict(entry, state)
-		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
+		reviewMode := "-"
+		if entry.AuthorityReview != nil {
+			reviewMode = entry.AuthorityReview.Mode
+		}
+		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, authorityReviewLabel(entry.AuthorityReview), reviewMode, strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
 	}
 	for _, subject := range index.Subjects {
 		if !stringSliceContains(subject.Adapters, manager.Target) {
 			continue
 		}
-		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%t\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
+		reviewMode := "-"
+		if subject.AuthorityReview != nil {
+			reviewMode = subject.AuthorityReview.Mode
+		}
+		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, authorityReviewLabel(subject.AuthorityReview), reviewMode, strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
 	}
 	return nil
 }
@@ -170,7 +178,7 @@ func selectPackage(index PackageIndex, subject, version, target string) (Package
 	if len(candidates) == 0 {
 		for _, candidate := range index.Subjects {
 			if candidate.Subject == subject && stringSliceContains(candidate.Adapters, target) {
-				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, strings.Join(candidate.DepthParity.ReasonCodes, ","))
+				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t authority_review=%s reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, authorityReviewLabel(candidate.AuthorityReview), strings.Join(candidate.DepthParity.ReasonCodes, ","))
 			}
 		}
 		return PackageEntry{}, fmt.Errorf("対応Packageがありません: subject=%s version=%s target=%s", subject, version, target)
@@ -328,7 +336,7 @@ func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, stor
 		return err
 	}
 	defer os.RemoveAll(staging)
-	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion, entry.DepthParity); err != nil {
+	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion, entry.DepthParity, entry.AuthorityReview); err != nil {
 		return err
 	}
 	newDigest, err := treeDigest(staging)

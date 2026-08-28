@@ -1,13 +1,13 @@
 {
-  "schema_version": 3,
-  "sequence": 3,
+  "schema_version": 4,
+  "sequence": 4,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subjects": [
     {
       "subject": "frontend-behavior",
       "atlas_id": "frontend-behavior-atlas",
-      "source": "akaitigo/frontend-behavior-atlas@4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
+      "source": "akaitigo/frontend-behavior-atlas@6c2cfa41f0390ef23637fbfc8dd614a040f52618",
       "adapters": [
         "codex",
         "claude-code",
@@ -55,6 +55,64 @@
           "path": "FE_DEPTH_REFERENCE.json",
           "digest": "sha256:2452696f9807b7d4a8ffb22b3ba37f079a25a34ac2370d78423445b96064582a"
         }
+      },
+      "authority_review": {
+        "schema_version": 1,
+        "status": "incomplete-human-review-required",
+        "mode": "read-only-proposal-only",
+        "packet_count": 80,
+        "deep_link_count": 80,
+        "candidate_domain_projections": 230,
+        "machine_proposal_clusters": 113,
+        "pending_human": 80,
+        "human_decisions": 0,
+        "stale_holds": 3,
+        "stale_candidates": 3,
+        "source_lock_updates": 0,
+        "human_relock_choices": 0,
+        "allowed_actions": [
+          "compare-review-packets",
+          "open-primary-source-deep-link",
+          "show-machine-proposal"
+        ],
+        "forbidden_actions": [
+          "make-semantic-decision",
+          "set-reviewer-automatically",
+          "promote-human-reviewed",
+          "automatic-stale-relock"
+        ],
+        "references": [
+          {
+            "repository": "akaitigo/frontend-behavior-atlas",
+            "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+            "path": "authority/portal/review-export.v1.json",
+            "digest": "sha256:e88a06b067e49117907a8f71bd6d1fe67e2ef17b2282e35ddbd2414dbf6bd5db"
+          },
+          {
+            "repository": "akaitigo/frontend-behavior-atlas",
+            "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+            "path": "authority/review-packets/priority-0.snapshot.json",
+            "digest": "sha256:168ed5b2332edf7df67ce1d124d7d12bdbaa012cecdbf3987f83a30d5e624507"
+          },
+          {
+            "repository": "akaitigo/frontend-behavior-atlas",
+            "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+            "path": "authority/portal/review-export.v1.schema.json",
+            "digest": "sha256:62992e927528bcfad9b8349ac0a2b821397554a53b4ae40f57d27bf4821e2d8f"
+          },
+          {
+            "repository": "akaitigo/frontend-behavior-atlas",
+            "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+            "path": "authority/portal/review-packet.v1.schema.json",
+            "digest": "sha256:ae7698ae1ce6809d49dade2bb8a23678f9f90442e880828f85cd727102f49448"
+          },
+          {
+            "repository": "akaitigo/frontend-behavior-atlas",
+            "commit": "6c2cfa41f0390ef23637fbfc8dd614a040f52618",
+            "path": "authority/stale-relock-candidates.json",
+            "digest": "sha256:3c611bd71289e9df111fc59c65d616c0d5b7a32e72bb23b0e06ed23e80b59ce8"
+          }
+        ]
       }
     }
   ],

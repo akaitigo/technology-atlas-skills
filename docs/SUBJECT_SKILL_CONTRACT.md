@@ -41,6 +41,8 @@
 
 InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`、Depth Parity Profileを`references/depth-parity.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界とsatisfied軸だけをRouteする境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
 
+SubjectがAuthority Review Profileを持つ場合、Installerは`references/authority-review.json`もMaterializeします。Routerはpacket比較、一次資料deep-link、machine proposal提示に限定され、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを拒否します。
+
 `portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
 
 ## 検証

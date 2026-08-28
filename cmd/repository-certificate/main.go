@@ -44,6 +44,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"depth_parity_eval":              "evals/depth-parity/cases.json",
 		"depth_parity_policy":            "docs/DEPTH_PARITY.md",
 		"repository_release_lock":        "contracts/repository-release.lock.json",
+		"authority_review_references":    "contracts/authority-review-references.json",
+		"authority_review_eval":          "evals/authority-review/cases.json",
+		"authority_review_policy":        "docs/AUTHORITY_REVIEW_ROUTING.md",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -68,6 +71,7 @@ func run(root, sourceCommit, issuedAt string) error {
 			"non_regression_baseline": "pass",
 			"neutral_language":        "pass",
 			"depth_parity":            "pass",
+			"authority_review":        "pass",
 		},
 		"artifact_digests": digests,
 		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
