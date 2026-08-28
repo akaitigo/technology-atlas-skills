@@ -46,25 +46,6 @@ jobs:
           path: reference-atlas-core
           persist-credentials: false
 
-      - name: Read locked Frontend Depth Reference commit
-        id: frontend-depth-lock
-        working-directory: technology-atlas-skills
-        shell: bash
-        run: |
-          set -euo pipefail
-          commit="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .commit' contracts/depth-parity-references.json)"
-          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
-
-      - name: Checkout locked Frontend Depth Reference
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          repository: akaitigo/frontend-behavior-atlas
-          ref: ${{ steps.frontend-depth-lock.outputs.commit }}
-          fetch-depth: 1
-          path: frontend-behavior-atlas
-          persist-credentials: false
-
       - name: Set up pinned Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:

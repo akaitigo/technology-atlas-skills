@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-frontend_root="$(cd "$repo_root/../frontend-behavior-atlas" && pwd)"
+frontend_root="$repo_root/../frontend-behavior-atlas"
 lock="$repo_root/contracts/depth-parity-references.json"
 index="$repo_root/index/packages.json"
 
@@ -12,20 +12,22 @@ path="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .path' 
 expected_digest="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .digest' "$lock")"
 [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
 
-snapshot="$(mktemp)"
-trap 'rm -f "$snapshot"' EXIT
-git -C "$frontend_root" show "$commit:$path" >"$snapshot"
-actual_digest="sha256:$(openssl dgst -sha256 "$snapshot" | awk '{print $NF}')"
-test "$actual_digest" = "$expected_digest"
+if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
+  snapshot="$(mktemp)"
+  trap 'rm -f "$snapshot"' EXIT
+  git -C "$frontend_root" show "$commit:$path" >"$snapshot"
+  actual_digest="sha256:$(openssl dgst -sha256 "$snapshot" | awk '{print $NF}')"
+  test "$actual_digest" = "$expected_digest"
 
-jq -e --slurpfile lock "$lock" '
-  ($lock[0].references[] | select(.subject == "frontend-behavior")) as $expected |
-  .status == $expected.status and
-  (.axes | length) == $expected.total_axes and
-  ([.axes[] | select(.status == "satisfied") | .id] | sort) == ($expected.satisfied_axes | sort) and
-  ([.axes[] | select(.status == "partial") | .id] | sort) == ($expected.partial_axes | sort) and
-  ([.axes[] | select(.status == "missing") | .id] | sort) == ($expected.missing_axes | sort)
-' "$snapshot" >/dev/null
+  jq -e --slurpfile lock "$lock" '
+    ($lock[0].references[] | select(.subject == "frontend-behavior")) as $expected |
+    .status == $expected.status and
+    (.axes | length) == $expected.total_axes and
+    ([.axes[] | select(.status == "satisfied") | .id] | sort) == ($expected.satisfied_axes | sort) and
+    ([.axes[] | select(.status == "partial") | .id] | sort) == ($expected.partial_axes | sort) and
+    ([.axes[] | select(.status == "missing") | .id] | sort) == ($expected.missing_axes | sort)
+  ' "$snapshot" >/dev/null
+fi
 
 jq -e --slurpfile lock "$lock" '
   . as $index |

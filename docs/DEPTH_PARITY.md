@@ -23,6 +23,6 @@ Depth Parityの`satisfied`は`subject-definitive`を意味しません。Core v2
 
 ## Gate
 
-`make depth-parity-audit`はdirty working treeではなく固定commitのGit objectを読み、正本digest、status、全軸IDをLockと照合します。続いて署名済みIndexの全Package／候補SubjectにMatrixがあること、Fixture Packageだけが導入可能であることを検査します。
+`make depth-parity-audit`はsibling正本Repositoryが利用可能な環境ではdirty working treeではなく固定commitのGit objectを読み、正本digest、status、全軸IDをLockと照合します。秘密情報を持たない公開CIでは非公開正本をcheckoutせず、追跡済みLockと署名済みIndexの一致、全Package／候補SubjectのMatrix、Fixture Packageだけが導入可能であることを検査します。正本Git objectとの再照合はローカルGateで必須です。
 
 `evals/depth-parity/cases.json`とGo integration testは4 Adapterで一覧境界、FE導入拒否、Filesystem非変更、Fixture Routerへの`references/depth-parity.json` Materializeを実行します。
