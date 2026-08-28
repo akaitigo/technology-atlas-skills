@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -63,6 +64,10 @@ func run(root string) error {
 	if err := json.Unmarshal(bindingData, &releaseBinding); err != nil {
 		return fmt.Errorf("Release Bindingが不正です: %w", err)
 	}
+	completion, err := completionSemantics(root)
+	if err != nil {
+		return err
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -73,7 +78,7 @@ func run(root string) error {
 		if adapter == "generic-agent-skills" {
 			supportLevel = "conditional"
 		}
-		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData)}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route"}
 	}
 	var packages []skills.PackageEntry
 	for _, version := range []string{"v0.9.0", "v1.0.0"} {
@@ -94,8 +99,8 @@ func run(root string) error {
 		packages = append(packages, skills.PackageEntry{
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
-			Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Source:   "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
+			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
+			Completion: completion, Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
 				Path: "artifacts/" + artifactName, Digest: artifactDigest,
@@ -105,8 +110,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 1,
-		Sequence:      1,
+		SchemaVersion: 2,
+		Sequence:      2,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Packages:      packages,
@@ -127,6 +132,44 @@ func run(root string) error {
 	})
 }
 
+func completionSemantics(root string) (skills.CompletionSemantics, error) {
+	certificateData, err := os.ReadFile(filepath.Join(root, "fixtures", "fixture-router-atlas", "evidence", "completion-certificate.json"))
+	if err != nil {
+		return skills.CompletionSemantics{}, err
+	}
+	var certificate struct {
+		CorePolicyVersion string `json:"core_policy_version"`
+		CoverageEpoch     string `json:"coverage_epoch"`
+	}
+	if err := json.Unmarshal(certificateData, &certificate); err != nil {
+		return skills.CompletionSemantics{}, err
+	}
+	coverageData, err := os.ReadFile(filepath.Join(root, "fixtures", "fixture-router-atlas", "coverage.yaml"))
+	if err != nil {
+		return skills.CompletionSemantics{}, err
+	}
+	var coverage struct {
+		Targets []struct {
+			ID    string `json:"id"`
+			State string `json:"state"`
+		} `json:"targets"`
+	}
+	if err := json.Unmarshal(coverageData, &coverage); err != nil {
+		return skills.CompletionSemantics{}, err
+	}
+	var exceptions []skills.CoverageException
+	for _, target := range coverage.Targets {
+		if target.State == "excluded" || target.State == "infeasible" {
+			exceptions = append(exceptions, skills.CoverageException{TargetID: target.ID, State: target.State})
+		}
+	}
+	profile := skills.NewBoundedEpochCompletion(certificate.CorePolicyVersion, certificate.CoverageEpoch, exceptions)
+	if err := profile.Validate(true); err != nil {
+		return skills.CompletionSemantics{}, err
+	}
+	return profile, nil
+}
+
 func prepareFixtureAtlas(root string) error {
 	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
 	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "core.lock.json"))
@@ -139,10 +182,10 @@ func prepareFixtureAtlas(root string) error {
 	if err := json.Unmarshal(coreLockData, &coreLock); err != nil || len(coreLock.Commit) != 40 {
 		return fmt.Errorf("Core Lockのcommitが不正です")
 	}
-	coreContract := filepath.Join(root, "..", "reference-atlas-core", "docs", "SKILL_CONTRACT.md")
-	contractData, err := os.ReadFile(coreContract)
+	coreRoot := filepath.Join(root, "..", "reference-atlas-core")
+	contractData, err := readCoreFileAtCommit(coreRoot, coreLock.Commit, "docs/SKILL_CONTRACT.md")
 	if err != nil {
-		return fmt.Errorf("Core契約を読み込めません: %w", err)
+		return fmt.Errorf("ロック済みCore契約を読み込めません: %w", err)
 	}
 	sourcesPath := filepath.Join(fixture, "sources.lock.yaml")
 	sources, err := os.ReadFile(sourcesPath)
@@ -222,6 +265,18 @@ func prepareFixtureAtlas(root string) error {
 		return err
 	}
 	return nil
+}
+
+// readCoreFileAtCommit deliberately reads the locked Git object rather than
+// the sibling working tree. Core v2 preparation may coexist there, but it must
+// never rewrite or re-sign the immutable Core v1 fixture release.
+func readCoreFileAtCommit(coreRoot, commit, path string) ([]byte, error) {
+	command := exec.Command("git", "-C", coreRoot, "show", commit+":"+path)
+	data, err := command.Output()
+	if err != nil {
+		return nil, fmt.Errorf("git show %s:%s: %w", commit, path, err)
+	}
+	return data, nil
 }
 
 func buildArchive(root, destination, packageVersion string) error {

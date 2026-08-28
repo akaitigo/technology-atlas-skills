@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "sequence": 1,
+  "schema_version": 2,
+  "sequence": 2,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "packages": [
@@ -21,25 +21,44 @@
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0"
+          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6"
+          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f"
+          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92"
+          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
+          "definitive_handling": "warn-and-preserve-bounded-route"
+        }
+      },
+      "completion": {
+        "scope": "bounded",
+        "status": "epoch-complete",
+        "subject_definitive": "not-asserted",
+        "core_policy_version": "1.0.0",
+        "coverage_epoch": "2026-08-28",
+        "warning_codes": [
+          "legacy-v1-not-subject-definitive"
+        ],
+        "migration": {
+          "status": "required",
+          "target": "core-v2-subject-definitive",
+          "guide": "references/definitive-gate-migration.md"
         }
       },
       "source": "fixture-router-atlas@v1.0.0",
@@ -81,25 +100,44 @@
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0"
+          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6"
+          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f"
+          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
+          "definitive_handling": "warn-and-preserve-bounded-route"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
-          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92"
+          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
+          "definitive_handling": "warn-and-preserve-bounded-route"
+        }
+      },
+      "completion": {
+        "scope": "bounded",
+        "status": "epoch-complete",
+        "subject_definitive": "not-asserted",
+        "core_policy_version": "1.0.0",
+        "coverage_epoch": "2026-08-28",
+        "warning_codes": [
+          "legacy-v1-not-subject-definitive"
+        ],
+        "migration": {
+          "status": "required",
+          "target": "core-v2-subject-definitive",
+          "guide": "references/definitive-gate-migration.md"
         }
       },
       "source": "fixture-router-atlas@v1.0.0",

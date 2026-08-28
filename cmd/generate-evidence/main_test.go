@@ -10,6 +10,10 @@ func TestStableE2ELogRemovesHostSpecificMakeChatter(t *testing.T) {
 		"make[1]: Entering directory '/workspace/technology-atlas-skills'",
 		"mkdir -p bin",
 		"make[1]: Leaving directory '/workspace/technology-atlas-skills'",
+		"Completion: bounded/epoch-complete",
+		"Subject Definitive: not-asserted",
+		"警告[legacy-v1-not-subject-definitive]: historical warning",
+		"Migration: required -> core-v2-subject-definitive",
 		"adapter-pass:codex",
 		"",
 	}, "\n")
@@ -38,6 +42,14 @@ func TestStableE2ELogNormalizesVolatileVerificationValues(t *testing.T) {
 		"",
 	}, "\n")
 	if got != want {
+		t.Fatalf("stableE2ELog() mismatch\nwant: %q\n got: %q", want, got)
+	}
+}
+
+func TestStableE2ELogPreservesLegacyReleaseFixtureObservation(t *testing.T) {
+	input := "ok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t0.123s\n"
+	want := "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t[no test files]\n"
+	if got := stableE2ELog(input); got != want {
 		t.Fatalf("stableE2ELog() mismatch\nwant: %q\n got: %q", want, got)
 	}
 }

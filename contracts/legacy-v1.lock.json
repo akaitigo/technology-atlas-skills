@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_commit": "e3143fad240773b4e4913d04b2ee98395efedef6",
+  "meaning": "Core v1のbounded/epoch-complete履歴。subject-definitiveを主張しない。",
+  "artifacts": [
+    {
+      "path": "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
+      "sha256": "a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
+      "size": 1420
+    },
+    {
+      "path": "index/artifacts/fixture-routing-v0.9.0.tgz",
+      "sha256": "73f8b0aa14a5a169f2863a9d20dc7416ee4a2d0e49ac0bb46f7afb115721a7fa",
+      "size": 13573
+    },
+    {
+      "path": "index/artifacts/fixture-routing-v1.0.0.tgz",
+      "sha256": "1edded01f358f3175d5b16786e583af48333fdb8be1714e7952e675f40301606",
+      "size": 13568
+    }
+  ]
+}

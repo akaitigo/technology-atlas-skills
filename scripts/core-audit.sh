@@ -6,8 +6,12 @@ core_root="$(cd "$repo_root/../reference-atlas-core" && pwd)"
 fixture_root="$repo_root/fixtures/fixture-router-atlas"
 
 expected_commit="$(jq -r '.commit' "$repo_root/contracts/core.lock.json")"
-actual_commit="$(git -C "$core_root" rev-parse HEAD)"
-test "$actual_commit" = "$expected_commit"
+git -C "$core_root" cat-file -e "$expected_commit^{commit}"
+snapshot_root="$(mktemp -d)"
+trap 'rm -rf "$snapshot_root"' EXIT
+core_snapshot="$snapshot_root/reference-atlas-core"
+mkdir -p "$core_snapshot"
+git -C "$core_root" archive "$expected_commit" | tar -x -C "$core_snapshot"
 certificate_commit="$expected_commit"
 if test -f "$repo_root/contracts/release.lock.json"; then
   certificate_commit="$(jq -r '.source_commit' "$repo_root/contracts/release.lock.json")"
@@ -16,7 +20,7 @@ if test -f "$repo_root/contracts/release.lock.json"; then
 fi
 
 (
-  cd "$core_root"
+  cd "$core_snapshot"
   GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas validate \
     "$fixture_root/atlas.yaml" \
     "$fixture_root/mastery.yaml" \

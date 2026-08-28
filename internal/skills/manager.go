@@ -111,7 +111,7 @@ func (manager *Manager) List() error {
 		}
 		return entries[i].Subject < entries[j].Subject
 	})
-	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tINSTALLED\tCONFLICT\tSOURCE")
+	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
 	for _, entry := range entries {
 		if !adapterSupported(entry, manager.Target) {
 			continue
@@ -121,7 +121,7 @@ func (manager *Manager) List() error {
 			installed = record.Version
 		}
 		conflict := manager.listConflict(entry, state)
-		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, installed, conflict, entry.Source)
+		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
 	}
 	return nil
 }
@@ -249,6 +249,7 @@ func (manager *Manager) updateUnlocked() error {
 		}
 		if state.Installs[installKey(manager.Target, subject)].Version == entry.Version {
 			fmt.Fprintf(manager.Out, "更新不要: %s %s\n", subject, entry.Version)
+			manager.printCompletion(entry.Completion)
 			continue
 		}
 		if err := manager.installUnlocked(subject, entry.Version, "update"); err != nil {
@@ -304,7 +305,7 @@ func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, stor
 		return err
 	}
 	defer os.RemoveAll(staging)
-	if err := materializePackage(workRoot, staging, manager.Target); err != nil {
+	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion); err != nil {
 		return err
 	}
 	newDigest, err := treeDigest(staging)
@@ -351,6 +352,13 @@ func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, stor
 func (manager *Manager) printPlan(action string, entry PackageEntry, targetDirectory, conflict string) {
 	fmt.Fprintf(manager.Out, "変更予定: %s\nSubject: %s\nSource: %s\nVersion: %s\nAtlas Release: %s\nTarget: %s\nTarget Directory: %s\nConflict: %s\nArtifact Digest: %s\nSignature Key: %s\n",
 		action, entry.Subject, entry.Source, entry.Version, entry.AtlasRelease, manager.Target, targetDirectory, conflict, entry.Artifact.Digest, entry.Artifact.KeyID)
+	manager.printCompletion(entry.Completion)
+}
+
+func (manager *Manager) printCompletion(profile CompletionSemantics) {
+	for _, line := range completionWarningLines(profile) {
+		fmt.Fprintln(manager.Out, line)
+	}
 }
 
 func (manager *Manager) approve() error {
@@ -444,6 +452,7 @@ func (manager *Manager) commitInstall(entry PackageEntry, indexSequence int, sta
 		}
 	}
 	fmt.Fprintf(manager.Out, "完了: %s %s -> %s\n", entry.Subject, entry.Version, targetDirectory)
+	manager.printCompletion(entry.Completion)
 	return nil
 }
 
@@ -487,6 +496,7 @@ func (manager *Manager) verifyUnlocked(subject string) error {
 			return fmt.Errorf("Install Tree Digestが一致しません: subject=%s expected=%s actual=%s", record.Subject, record.TreeDigest, digest)
 		}
 		fmt.Fprintf(manager.Out, "検証済み: %s %s tree=%s artifact=%s\n", record.Subject, record.Version, digest, record.ArtifactDigest)
+		manager.printCompletion(entry.Completion)
 		verified++
 	}
 	if verified == 0 {

@@ -2,7 +2,7 @@
 
 ## 判定
 
-`technology-atlas-skills`のローカル完成条件は、`contracts/core.lock.json`が固定するCore v1に対して`local-complete`です。GitHub公開、Remote作成、Organization Policyはローカル完成Gateへ混在させません。
+`technology-atlas-skills`の配布基盤Gateは`local-complete`です。配布対象であるCore v1 Subject Certificateの意味は固定Epochに対する`bounded/epoch-complete`であり、`subject-definitive`を主張しません。GitHub公開、Remote作成、Organization Policyはローカル完成Gateへ混在させません。
 
 ## 合格Gate
 
@@ -14,6 +14,7 @@
 - Eval: 署名Packageを4 Adapterへ実Materializeし、Router scriptとCanonical Record Digestを実行検証する12 Case／8 Category。
 - Publication: LICENSE、NOTICE、SBOM、third-party manifest、provenance、秘密／内部Pathを含まないEvidence。
 - 回復とCleanup: State Commit故障注入、改ざんCache拒否、未承認・管理外Skill保持、Subject所有ResourceだけのUninstall Cleanup。
+- Completion意味論: Index、全CLI出力、全Adapter Routerで`bounded/epoch-complete`と`subject-definitive`を分離し、Core v1へ警告とMigrationを付ける。
 
 ## 意図的な非主張
 
@@ -21,6 +22,7 @@
 - Adapter Evalは`deterministic-materialized-router-v1`であり、Vendor LLM、Cloud Session、Enterprise Registryを起動した認証済みRuntime Testではない。
 - 電源断をまたぐDurable Journal Recoveryは完成Claimに含めない。証明対象は通常Error PathとState Commit故障注入である。
 - GitHub公開はローカル完成と分離し、Remote不在や外部権限不足でCompletion Certificateを失効させない。
+- Core v1の`complete`から`subject-definitive`を推論しない。Core v2確定前はDefinitive Certificateを生成・受理しない。
 
 ## 再現
 

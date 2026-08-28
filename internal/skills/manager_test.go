@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -219,6 +220,85 @@ func TestStateLockSerializesDifferentSubjects(t *testing.T) {
 	if second, err := acquireStateLock(root); err == nil {
 		releaseStateLock(second)
 		t.Fatal("共有Stateへの並行Transactionが拒否されませんでした")
+	}
+}
+
+func TestDefinitiveGateV2PreparationEval(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	data, err := os.ReadFile(filepath.Join(repositoryRoot, "evals", "definitive-gate-v2-preparation", "cases.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var suite struct {
+		Cases []struct {
+			Subject                   string   `json:"subject"`
+			Version                   string   `json:"version"`
+			Adapters                  []string `json:"adapters"`
+			ExpectedCompletion        string   `json:"expected_completion"`
+			ExpectedSubjectDefinitive string   `json:"expected_subject_definitive"`
+			ExpectedWarning           string   `json:"expected_warning"`
+			ExpectedMigration         string   `json:"expected_migration"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 1 {
+		t.Fatalf("Preparation Evalが不正です: %v", err)
+	}
+	current := suite.Cases[0]
+	for _, adapter := range current.Adapters {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{
+				IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"),
+				Target: adapter, SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"),
+				Yes: true, In: strings.NewReader(""), Out: &output,
+			}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), current.ExpectedCompletion) || !strings.Contains(output.String(), current.ExpectedSubjectDefinitive) {
+				t.Fatalf("listがCompletion境界を表示しません: %s", output.String())
+			}
+			output.Reset()
+			if err := manager.Install(current.Subject, current.Version, "eval-install"); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), "警告["+current.ExpectedWarning+"]") || !strings.Contains(output.String(), current.ExpectedMigration) {
+				t.Fatalf("installが警告とMigrationを表示しません: %s", output.String())
+			}
+			skillRoot := filepath.Join(root, "skills", "fixture-routing-router")
+			skillData, err := os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
+			if err != nil || !strings.Contains(string(skillData), "表現またはRouteしてはいけません") {
+				t.Fatalf("Routerが非Definitive境界を持ちません: %v", err)
+			}
+			var profile CompletionSemantics
+			profileData, err := os.ReadFile(filepath.Join(skillRoot, "references", "distribution-completion.json"))
+			if err != nil || json.Unmarshal(profileData, &profile) != nil {
+				t.Fatalf("Materialize済みCompletion Profileが不正です: %v", err)
+			}
+			if completionLabel(profile) != current.ExpectedCompletion || profile.SubjectDefinitive != current.ExpectedSubjectDefinitive {
+				t.Fatalf("Materialize済みProfileが期待と一致しません: %+v", profile)
+			}
+			command := exec.Command("python3", filepath.Join(skillRoot, "scripts", "route.py"), "capability", "request-routing", "--atlas-root", filepath.Join(repositoryRoot, "fixtures", "fixture-router-atlas"))
+			routeData, err := command.Output()
+			if err != nil || !strings.Contains(string(routeData), `"disposition": "route"`) {
+				t.Fatalf("bounded Routeが保持されませんでした: %v %s", err, routeData)
+			}
+			output.Reset()
+			if err := manager.Update(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), current.ExpectedWarning) {
+				t.Fatalf("updateがCompletion警告を表示しません: %s", output.String())
+			}
+			output.Reset()
+			if err := manager.Verify(current.Subject); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), current.ExpectedWarning) {
+				t.Fatalf("verifyがCompletion警告を表示しません: %s", output.String())
+			}
+		})
 	}
 }
 

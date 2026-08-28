@@ -59,8 +59,22 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
   test "$actual_size" = "$expected_size"
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
+jq -e '
+  .schema_version == 2 and .sequence >= 2 and
+  (.packages | all(
+    .completion.scope == "bounded" and
+    .completion.status == "epoch-complete" and
+    .completion.subject_definitive == "not-asserted" and
+    (.completion.warning_codes | index("legacy-v1-not-subject-definitive")) and
+    .completion.migration.status == "required" and
+    .completion.migration.target == "core-v2-subject-definitive" and
+    (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route"))
+  ))
+' index/packages.json >/dev/null
+
+./scripts/verify-legacy-v1.sh
 ./scripts/verify-evidence.sh
 test "$(jq -r .status evidence/repository-completion-certificate.json)" = "local-complete"
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、Completion Certificate、tracked files、archives"
+echo "公開監査済み: DCO、bounded Completion、legacy v1履歴、tracked files、archives"

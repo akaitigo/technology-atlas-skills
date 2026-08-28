@@ -100,7 +100,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion != 1 || index.Sequence < 1 {
+	if index.SchemaVersion != 1 && index.SchemaVersion != 2 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -109,7 +109,17 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	}
 	seen := map[string]bool{}
 	routers := map[string]string{}
-	for _, entry := range index.Packages {
+	for position := range index.Packages {
+		entry := &index.Packages[position]
+		if index.SchemaVersion == 1 {
+			entry.Completion = legacyIndexCompletion()
+			for adapter, compatibility := range entry.Compatibility {
+				compatibility.DefinitiveHandling = definitiveHandlingWarn
+				entry.Compatibility[adapter] = compatibility
+			}
+		} else if err := entry.Completion.Validate(true); err != nil {
+			return PackageIndex{}, fmt.Errorf("Package %s@%sのCompletion意味論が不正です: %w", entry.Subject, entry.Version, err)
+		}
 		key := entry.Subject + "@" + entry.Version
 		if seen[key] {
 			return PackageIndex{}, fmt.Errorf("Package Indexに重複があります: %s", key)
@@ -135,7 +145,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 			seenAdapters[adapter] = true
 			compatibility, ok := entry.Compatibility[adapter]
-			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" {
+			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn {
 				return PackageIndex{}, fmt.Errorf("Package %sの%s Compatibility Evidenceが不正です", key, adapter)
 			}
 		}

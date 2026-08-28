@@ -49,6 +49,10 @@ func run(root, sourceCommit, issuedAt string) error {
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
 		"source_commit": sourceCommit, "core_commit": coreLock["commit"], "issued_at": issuedAt,
+		"completion_semantics": map[string]any{
+			"subject_release": "bounded/epoch-complete", "subject_definitive": "not-asserted",
+			"warning_code": "legacy-v1-not-subject-definitive", "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
+		},
 		"gates": map[string]any{
 			"core_audit": "pass", "subject_generation": "pass", "agent_skill_validation": "pass",
 			"adapter_e2e": "pass", "semantic_eval": "12/12", "supply_chain": "pass",

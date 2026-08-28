@@ -2,10 +2,16 @@
   "artifact_digests": {
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "package_index": "sha256:26186774ec92bb8ef41b6fdd805b354c59065fef9c461131fb279a5a98b11971",
-    "package_index_signature": "sha256:deaa2489472323773865333e55a0e110ee8dbced474222f2216db6b89f513975",
+    "package_index": "sha256:9ba8c4266c2ec1461ac0752de882f15be1bdd581383eaad1f27e27f6019f0ec1",
+    "package_index_signature": "sha256:78e039b7dea910894b95e2ebd2f97c80b5e4b4756cb653ebb479573b7c83ac02",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:c00525507ec9a149224b9d1c5252f1557a0781d8dd234caf63eff22d7d0a4bdf"
+    "self_audit": "sha256:d2f7dd8201740ddde9da90a0d98e41acb32a25a733aee78fde3e6a7b7e3815ef"
+  },
+  "completion_semantics": {
+    "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
+    "subject_definitive": "not-asserted",
+    "subject_release": "bounded/epoch-complete",
+    "warning_code": "legacy-v1-not-subject-definitive"
   },
   "core_commit": "b32f6afe888e2e07eef0e2e016f6f7d139582159",
   "gates": {
@@ -28,7 +34,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:f545e1fb04cafc7b70bcc0f0aa24ee58f9ae0c31fb9924b01dc55d88273bd093",
+    "digest": "sha256:e193ce6a60babf74bf0c6af0313099b16330ee643a45ba6bf06ff35b7f76f975",
     "type": "payload-sha256"
   },
   "source_commit": "9873dc470836ec77d61918e9894169754e17362d",

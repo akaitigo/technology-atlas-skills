@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit skill-validate certificate publication-audit verify clean
+.PHONY: build test fixture e2e subject-validate core-audit skill-validate legacy-v1-audit certificate publication-audit verify clean
 
 build:
 	mkdir -p bin
@@ -19,6 +19,9 @@ core-audit:
 skill-validate:
 	./scripts/validate-skills.sh
 
+legacy-v1-audit:
+	./scripts/verify-legacy-v1.sh
+
 certificate:
 	./scripts/repository-certificate.sh
 
@@ -28,7 +31,7 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit
+verify: test e2e subject-validate skill-validate core-audit legacy-v1-audit
 	./scripts/verify-evidence.sh
 
 clean:

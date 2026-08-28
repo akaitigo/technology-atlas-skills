@@ -21,7 +21,7 @@ make build
 
 `install`、`update`、`rollback`、`uninstall`は変更予定、Source、Version、Target Directory、Conflictを表示し、対話承認または明示的な`--yes`なしでは変更しません。未管理の既存Skillと利用者変更済みSkillは、`--yes`でも置換・削除しません。
 
-任意の完成Subject Atlasから、既存出力先を上書きせず共通Router Packageを生成・検証できます。
+任意の固定Epoch完成Subject Atlasから、既存出力先を上書きせず共通Router Packageを生成・検証できます。Core v1の`complete`は`bounded/epoch-complete`として表示し、`subject-definitive`とは扱いません。
 
 ```console
 ./bin/atlas skills generate \
@@ -51,3 +51,5 @@ make publication-audit
 ```
 
 Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
+
+Core Definitive Gate v2確定前の意味境界と旧v1 Package／Certificateの検証・Migrationは[`docs/DEFINITIVE_GATE_V2_MIGRATION.md`](docs/DEFINITIVE_GATE_V2_MIGRATION.md)を参照してください。v2確定前に`subject-definitive`を生成または受理しません。

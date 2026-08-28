@@ -20,16 +20,40 @@ type PackageEntry struct {
 	RouterID      string                          `json:"router_id"`
 	Adapters      []string                        `json:"adapters"`
 	Compatibility map[string]AdapterCompatibility `json:"compatibility"`
+	Completion    CompletionSemantics             `json:"completion"`
 	Source        string                          `json:"source"`
 	Binding       ReleaseBinding                  `json:"release_binding"`
 	Artifact      ArtifactEntry                   `json:"artifact"`
 }
 
 type AdapterCompatibility struct {
-	SupportLevel   string `json:"support_level"`
-	Runtime        string `json:"runtime"`
-	EvidenceDigest string `json:"evidence_digest"`
-	ContractDigest string `json:"contract_digest"`
+	SupportLevel       string `json:"support_level"`
+	Runtime            string `json:"runtime"`
+	EvidenceDigest     string `json:"evidence_digest"`
+	ContractDigest     string `json:"contract_digest"`
+	DefinitiveHandling string `json:"definitive_handling"`
+}
+
+type CompletionSemantics struct {
+	Scope              string              `json:"scope"`
+	Status             string              `json:"status"`
+	SubjectDefinitive  string              `json:"subject_definitive"`
+	CorePolicyVersion  string              `json:"core_policy_version,omitempty"`
+	CoverageEpoch      string              `json:"coverage_epoch,omitempty"`
+	CoverageExceptions []CoverageException `json:"coverage_exceptions,omitempty"`
+	WarningCodes       []string            `json:"warning_codes"`
+	Migration          CompletionMigration `json:"migration"`
+}
+
+type CoverageException struct {
+	TargetID string `json:"target_id"`
+	State    string `json:"state"`
+}
+
+type CompletionMigration struct {
+	Status string `json:"status"`
+	Target string `json:"target"`
+	Guide  string `json:"guide"`
 }
 
 type ReleaseBinding struct {

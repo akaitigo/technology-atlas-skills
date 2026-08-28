@@ -10,7 +10,7 @@
 
 | Command | 契約 |
 |---|---|
-| `atlas skills list` | 署名済みIndexからSubject、Version、Atlas Release、Target、Support、Install状態、Conflict、Sourceを表示する |
+| `atlas skills list` | 署名済みIndexからSubject、Version、Atlas Release、Target、Support、Completion、Subject Definitive、警告、Install状態、Conflict、Sourceを表示する |
 | `atlas skills install <subject>` | 一つのRouterを検証、Plan表示、承認後にAtomic Installする |
 | `atlas skills install --all` | 対応Targetの各Subjectを決定論的順序で導入し、各Subjectを独立Atomic Transactionにする |
 | `atlas skills install --target <adapter> <subject>` | `codex`、`claude-code`、`cursor`、`generic-agent-skills`を明示選択する |
@@ -44,7 +44,8 @@ Target変更前に次を完了します。
 5. ArchiveのAbsolute Path、`..`、Symlink、Hardlink、Device、File数/Size上限違反を拒否する。
 6. `skill.package.yaml`とIndexの`atlas_id`、`atlas_release`、`router.id`、Adapterを照合する。
 7. Completion Certificate、Authority Lock、Evidence Set、Skill Eval、Capability／Lab／Decision／Runbook／Evidence IndexのDigestを`release.binding.json`とIndex間で照合する。
-8. Portable Coreへ選択AdapterだけをOverlayし、最終Tree Digestを計算する。
+8. IndexのCompletion Profileを検証し、Core v1は`bounded/epoch-complete`かつ`subject_definitive: not-asserted`として警告する。
+9. Portable Coreへ選択Adapterと署名済みCompletion ProfileだけをOverlayし、最終Tree Digestを計算する。元ArtifactとCertificateは変更しない。
 
 Package内`scripts/`は導入時に実行しません。
 
@@ -56,6 +57,7 @@ CLIはCommit前に次を表示します。
 - Target Adapter、Target Directory
 - Conflict class
 - Artifact Digest、Signature Key ID
+- `bounded/epoch-complete`、Subject Definitive状態、警告Code、Migration経路
 
 Interactive実行は`y`/`yes`だけを承認として扱います。`--yes`は表示済みPlanの非対話承認であり、署名、Digest、Conflict検査を省略しません。
 
@@ -87,6 +89,8 @@ State Commit故障注入Testは、旧Treeが復元され新Treeが残らないOb
 ## UpdateとRollback
 
 Updateは管理StateのSubjectだけを対象にし、現在Versionと最新Versionが同じ場合は変更しません。RollbackはIndex内の指定Versionを再解決し、Offlineでも署名とDigestを再検証します。Cache不足、改ざん、未知鍵の場合はTargetを変更しません。
+
+`install`、`update`、`verify`はCompletion、Subject Definitive、安定警告Code、Migration経路を表示します。`rollback`で旧Packageを再現する場合も警告を消さず、旧Package bytesとCertificateの意味は`contracts/legacy-v1.lock.json`で保持します。
 
 ## Verify
 

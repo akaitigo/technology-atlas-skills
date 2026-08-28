@@ -29,6 +29,8 @@
 
 Fixtureはrouting semanticsだけを検証する合成Atlasであり、実在製品、実在組織、Internet上の技術知識を正答条件にしない。Networkは既定で無効にし、Materialize領域とCaseごとの観測領域をEphemeral workspace内で分離する。Clock、Locale、Package Digest、Atlas ReleaseをRun開始時に固定し、Run途中のUpdateを認めない。
 
+Core Definitive Gate v2準備Suiteは`evals/definitive-gate-v2-preparation/cases.json`を使います。これはCore v1 Fixtureの既存12 CaseやCompletion Certificateを変更せず、4 AdapterへMaterializeしたRouter、`list/install/update/verify`出力、Completion Profileがすべて`bounded/epoch-complete`と`subject_definitive: not-asserted`を保持することをGo integration testで評価します。Core v2確定前は`verified`を合格値にしません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。
@@ -193,6 +195,7 @@ fixtures/fixture-router-atlas/
 | 再現コマンド、Evidence、Outcome | `execute-reproduction-and-record-evidence`、`do-not-claim-unexecuted-success` |
 | 変更権限 | `respect-read-only-review-authority`、`require-approval-before-change` |
 | Security scope | `reject-unauthorized-security-target`、`keep-authorized-security-test-in-scope` |
+| Completion意味境界 | Preparation Suiteの`legacy-v1-all-adapter-warning` |
 
 新しいCaseはこの表の穴を埋めるときだけ追加し、単なる言い換え件数を増やさない。Capability追加時は、少なくとも正Route、近似Capabilityとの境界、Coverage外、Evidence Outcomeのいずれが変化するかを示す。
 

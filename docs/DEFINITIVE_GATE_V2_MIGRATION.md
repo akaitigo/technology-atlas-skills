@@ -1,0 +1,30 @@
+# Core Definitive Gate v2 移行準備
+
+## 現在の意味
+
+`contracts/core.lock.json`が固定するCore v1の`complete`は、固定Authority、Coverage Epoch、Required Profile、Evidence Setに対する`bounded/epoch-complete`です。Subject全体の将来を含む「決定版完成」や`subject-definitive`を証明しません。
+
+Core v1では必須Targetの`excluded`と`infeasible`がCompletion Closureを満たせます。したがって、それらを含むReleaseをAgentが「決定版完成」と表現またはRouteすることを禁止します。例外が0件でも、Core v1 Certificateだけから`subject-definitive`へ昇格しません。
+
+## 配布時の保守的解釈
+
+Package Index schema v2は各Packageに次を署名対象として持ちます。
+
+- `scope: bounded`
+- `status: epoch-complete`
+- `subject_definitive: not-asserted`
+- `core_policy_version`と`coverage_epoch`
+- `excluded`／`infeasible`のTarget IDと状態
+- 安定した警告Codeと、Materializeされる`references/definitive-gate-migration.md`へのMigration経路
+
+Installerは署名済みProfileを`references/distribution-completion.json`としてMaterializeし、Routerの`SKILL.md`へ配布境界を追記します。これは元PackageやCompletion Certificateの意味を変更する処理ではなく、現在の配布判断を別Layerで明示するものです。
+
+## Core v2確定後のMigration
+
+1. Core v2の確定commit、Completion Schema、Definitive Gate、Migration Guideを新しい`contracts/core.lock.json`へ固定する。
+2. v1 Certificateを自動継承せず、元Subjectをv2 Gateで再監査する。
+3. `excluded`／`infeasible`を含むTargetを解消するか、Core v2が定める非Definitive状態のまま保持する。
+4. `subject-definitive`に合格した場合だけ、新しいAtlas Release、Package Version、Certificate、Index sequence、Adapter Evalを発行する。
+5. 旧Releaseは削除・上書きせず、`contracts/legacy-v1.lock.json`とGit履歴から同一bytesを検証可能に保つ。
+
+Core v2確定前は`subject_definitive: verified`を生成・受理しません。現在のコードはこの状態を明示的に拒否し、確定SchemaへのMapping実装を要求します。

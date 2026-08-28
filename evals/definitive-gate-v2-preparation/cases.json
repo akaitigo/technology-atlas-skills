@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "suite_id": "definitive-gate-v2-preparation",
+  "core_contract_state": "pending-v2-final",
+  "cases": [
+    {
+      "id": "legacy-v1-all-adapter-warning",
+      "subject": "fixture-routing",
+      "version": "v1.0.0",
+      "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"],
+      "expected_completion": "bounded/epoch-complete",
+      "expected_subject_definitive": "not-asserted",
+      "expected_warning": "legacy-v1-not-subject-definitive",
+      "expected_migration": "core-v2-subject-definitive"
+    }
+  ]
+}
