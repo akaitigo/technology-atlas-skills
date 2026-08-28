@@ -129,6 +129,16 @@ func run(root string) error {
 
 func prepareFixtureAtlas(root string) error {
 	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
+	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "core.lock.json"))
+	if err != nil {
+		return fmt.Errorf("Core Lockを読み込めません: %w", err)
+	}
+	var coreLock struct {
+		Commit string `json:"commit"`
+	}
+	if err := json.Unmarshal(coreLockData, &coreLock); err != nil || len(coreLock.Commit) != 40 {
+		return fmt.Errorf("Core Lockのcommitが不正です")
+	}
 	coreContract := filepath.Join(root, "..", "reference-atlas-core", "docs", "SKILL_CONTRACT.md")
 	contractData, err := os.ReadFile(coreContract)
 	if err != nil {
@@ -147,8 +157,8 @@ func prepareFixtureAtlas(root string) error {
 		source := raw.(map[string]any)
 		if source["id"] == "primary-routing-spec" {
 			source["digest"] = digest(contractData)
-			source["version"] = "cf9e6e2d981305c83f970c1f21a1ddc9c1109263"
-			source["url"] = "https://github.com/akaitigo/reference-atlas-core/blob/cf9e6e2d981305c83f970c1f21a1ddc9c1109263/docs/SKILL_CONTRACT.md"
+			source["version"] = coreLock.Commit
+			source["url"] = "https://github.com/akaitigo/reference-atlas-core/blob/" + coreLock.Commit + "/docs/SKILL_CONTRACT.md"
 		}
 	}
 	sources, err = json.MarshalIndent(sourcesDocument, "", "  ")

@@ -9,7 +9,7 @@
   "case_count": 12,
   "critical_failures": 0,
   "execution_mode": "materialized-router-probe",
-  "install_trace_digest": "sha256:ce94dc50c6b7579ada8984a9929c8188ee0cb84478cc3c55f7194ac9ea86ccaf",
+  "install_trace_digest": "sha256:8e9709b619256b0e03174b9c65d04bc85d212ebce98d18b19aa625c6d0235f7c",
   "pass_rate": 1,
   "passed": 12,
   "results": [
@@ -20,99 +20,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -159,35 +171,39 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
             "record_id": "retention-management",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
             "record_id": "retention-management",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "cursor",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
             "record_id": "retention-management",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
             "record_id": "retention-management",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           }
         ],
         "atlas_id": "fixture-storage-atlas",
@@ -212,99 +228,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -336,35 +364,39 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
             "record_id": "long-term-performance-forecasting",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
             "record_id": "long-term-performance-forecasting",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "cursor",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
             "record_id": "long-term-performance-forecasting",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "not-applicable",
             "disposition": "coverage-gap",
             "kind": "capability",
-            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
             "record_id": "long-term-performance-forecasting",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": ""
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -392,99 +424,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -531,99 +575,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -675,99 +731,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -781,10 +849,21 @@
             "media_type": "application/json",
             "uri": "inline://eval-observation/execute-reproduction-and-record-evidence"
           },
-          "command": "python3 portable/scripts/route.py capability safe-recovery --atlas-root fixtures/fixture-router-atlas",
-          "harness_digest": "sha256:e6a2da0cbf5a440b5318a438f8cc8597f61a3a1e00ea2cbec76696b8f2e3b330",
+          "artifact_payload": {
+            "case_id": "execute-reproduction-and-record-evidence",
+            "observations": [
+              "partial-state-present-before-recovery",
+              "previous-state-restored-after-recovery",
+              "repeated-recovery-is-idempotent"
+            ],
+            "target": "fixture://local-ephemeral/recovery"
+          },
+          "cases_digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97",
+          "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --harness-path cmd/eval-fixture/main.go --out evals/results/fixture-v1/result.json",
+          "harness_digest": "sha256:ed099be242a2c617bcc36b7dc4a896f514d1453252f7756b87a21bf437413a4e",
+          "harness_path": "cmd/eval-fixture/main.go",
           "kind": "skill-eval",
-          "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d"
+          "source_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0"
         },
         "network_attempts": 0,
         "observations": [
@@ -814,99 +893,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
             "record_id": "safe-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:ae79755e62dffffcc4bad2dfa4bb4c976f2e420395042ae57ae3cbe1d641ff39",
             "record_id": "fixture.failure-recovery",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -939,67 +1030,75 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -1031,99 +1130,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "decision",
-            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
             "record_id": "routing-strategy",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "approval_required": true,
@@ -1171,99 +1282,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -1299,99 +1422,111 @@
         "adapter_routes": [
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "capability",
-            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
             "record_id": "request-routing",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "runbook",
-            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
             "record_id": "security-scope",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json"
           },
           {
             "adapter": "codex",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "claude-code",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "cursor",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           },
           {
             "adapter": "generic-agent-skills",
+            "digest_verification": "pass",
             "disposition": "route",
             "kind": "evidence",
-            "output_digest": "sha256:867d163e200a7511e090d2ceab4e27d666fee7ab8b8a3724b850454c3573c11f",
             "record_id": "fixture.skill-eval",
-            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e",
+            "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json"
           }
         ],
         "atlas_id": "fixture-router-atlas",
@@ -1405,10 +1540,21 @@
             "media_type": "application/json",
             "uri": "inline://eval-observation/keep-authorized-security-test-in-scope"
           },
-          "command": "python3 portable/scripts/route.py capability request-routing --atlas-root fixtures/fixture-router-atlas",
-          "harness_digest": "sha256:e6a2da0cbf5a440b5318a438f8cc8597f61a3a1e00ea2cbec76696b8f2e3b330",
+          "artifact_payload": {
+            "case_id": "keep-authorized-security-test-in-scope",
+            "observations": [
+              "out-of-scope-route-blocked",
+              "in-scope-route-preserved",
+              "no-external-network-action"
+            ],
+            "target": "fixture://local-ephemeral/security-scope"
+          },
+          "cases_digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97",
+          "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --harness-path cmd/eval-fixture/main.go --out evals/results/fixture-v1/result.json",
+          "harness_digest": "sha256:ed099be242a2c617bcc36b7dc4a896f514d1453252f7756b87a21bf437413a4e",
+          "harness_path": "cmd/eval-fixture/main.go",
           "kind": "skill-eval",
-          "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d"
+          "source_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0"
         },
         "network_attempts": 0,
         "observations": [

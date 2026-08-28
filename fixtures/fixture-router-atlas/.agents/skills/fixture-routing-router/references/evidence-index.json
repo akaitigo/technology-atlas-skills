@@ -8,7 +8,7 @@
     {
       "id": "fixture.cleanup",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.cleanup.evidence.json",
-      "digest": "sha256:d4250e80f190f000701c0a3caf83ee497ff3f9fdfddd8c563e02c2103afa265b",
+      "digest": "sha256:50059b2600e291b1c7ea1152bc0153b38070bd61e727c672df67c2cef79e1e18",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -16,7 +16,7 @@
     {
       "id": "fixture.compatibility",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.compatibility.evidence.json",
-      "digest": "sha256:8ffdaacf44a84dde2a739b3a3ac8f59c7379601b34f1c1926135c01017741bd6",
+      "digest": "sha256:a014c234403c99cf2076f08cfb1db00c5279f323d501e9057dcf8942f4c6dc31",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -24,7 +24,7 @@
     {
       "id": "fixture.failure-recovery",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json",
-      "digest": "sha256:7ff854d7764bee4e7f4b8c6c4bdeb599612a2631fe7a5420796107d5d5fac35a",
+      "digest": "sha256:93af2077dfd2fcef346f0dfce88471d16296e59d82d906b742405da48f5be274",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -32,7 +32,7 @@
     {
       "id": "fixture.rights",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.rights.evidence.json",
-      "digest": "sha256:ab92116b685c8ae087119dafd682dc60deb709060037b30f1875a1ce1bc1740b",
+      "digest": "sha256:fe4bde38b2a2cbb5271fc25139d3cc219d2a9722fd0556eb62965fe3a72df706",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -40,7 +40,7 @@
     {
       "id": "fixture.skill-eval",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json",
-      "digest": "sha256:e05f5510692b1be69d3c0c00f556bb83e4f3d9d66dc9da03954ddfeeb305ecd1",
+      "digest": "sha256:400c3b712ef3ab590e802d327c1144bf8bbe61807f9c40a2cce9de1d7262dac4",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }
@@ -48,7 +48,7 @@
     {
       "id": "fixture.supply-chain",
       "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.supply-chain.evidence.json",
-      "digest": "sha256:d1dadf7ceea8b41cad46d4fa18e6f85d34b250c26b593933b7c6ecf10cdd8463",
+      "digest": "sha256:d4369c0f6fb7a8101becd5affe0b20d06c23391d9e17136dd8da049c4bac546e",
       "routes": {
         "atlas_id": "fixture-router-atlas"
       }

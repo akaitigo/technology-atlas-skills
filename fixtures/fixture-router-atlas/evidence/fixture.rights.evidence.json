@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:aa3b9ef1d3e9b316f9ffce1c2f5272c5b3b8f51dd18146b4f2ab95de075bcce9",
+    "digest": "sha256:9a368323d7dc59d16d89c36a9255641ac7c4a9ef43dcb450c004f2a8e55f62ed",
     "media_type": "application/json",
     "size_bytes": 241,
     "uri": "evidence/artifacts/rights.json"
@@ -24,6 +24,6 @@
   "producer": "technology-atlas-skills",
   "retention": "git",
   "schema_version": 1,
-  "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "source_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
   "verdict": "pass"
 }

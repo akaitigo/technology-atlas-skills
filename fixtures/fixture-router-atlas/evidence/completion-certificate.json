@@ -1,14 +1,14 @@
 {
   "atlas_id": "fixture-router-atlas",
   "atlas_release": "v1.0.0",
-  "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
-  "commit": "cf9e6e2d981305c83f970c1f21a1ddc9c1109263",
+  "authority_lock_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
+  "commit": "9873dc470836ec77d61918e9894169754e17362d",
   "core_policy_version": "1.0.0",
   "coverage_epoch": "2026-08-28",
-  "evidence_set_digest": "sha256:a2a655263a7c9098410202d39ed19200286a088f08a43e3e098f5785d5d64996",
-  "graph_digest": "sha256:0102c04b5c3f827a681e03a07cfc17ece1df54a08e6265057f1ca89a31fb652a",
+  "evidence_set_digest": "sha256:ae9add88d7362897bdf89512d4fbc4cc74ea19f56ef3ef384e04dde904d7969c",
+  "graph_digest": "sha256:f972ba68eecd7a54555c832d930c95f549e3d8f2c3ebb2c3017d4f939fef9493",
   "issued_at": "2026-08-28T06:04:19Z",
-  "provenance_digest": "sha256:e31fcffe5706b5958945151e1229d01a8dd2405272b08ab168c4067a9087ccfa",
+  "provenance_digest": "sha256:3af4a60c964ed4ecdce2b68c5301e3dbaf0916c08443dd00aee487e4da5a888e",
   "required_profiles": [
     {
       "evidence_ids": [
@@ -26,7 +26,7 @@
   "sbom_digest": "sha256:84fa3801b00c57ab9783c7a57469fe96bb1f230d45dbc29162e1465c96e411af",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:0c89cf41dde523c880f92321977a8eb59a7b60fd953403e63d9f9bee05f67dce",
+    "digest": "sha256:18a10958badf9721c71cc968780013b9949673e3e98b0444a5125343e6d3a347",
     "type": "payload-sha256"
   },
   "skill_eval": {

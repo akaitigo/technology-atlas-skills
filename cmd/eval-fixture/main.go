@@ -189,13 +189,14 @@ func materializeRouters(indexPath, trustStore, workspace string) ([]materialized
 	}
 	adapters := []string{"codex", "claude-code", "cursor", "generic-agent-skills"}
 	var routers []materializedRouter
-	var trace bytes.Buffer
+	var managerOutput bytes.Buffer
+	var trace []map[string]any
 	for _, adapter := range adapters {
 		root := filepath.Join(workspace, "adapter", adapter)
 		manager := &skills.Manager{
 			IndexPath: indexPath, TrustStore: trustStore, Target: adapter,
 			SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"),
-			CacheDir: filepath.Join(root, "cache"), Yes: true, In: strings.NewReader(""), Out: &trace,
+			CacheDir: filepath.Join(root, "cache"), Yes: true, In: strings.NewReader(""), Out: &managerOutput,
 		}
 		if err := manager.Install("fixture-routing", "v1.0.0", "eval-install"); err != nil {
 			return nil, nil, fmt.Errorf("adapter=%sのMaterializeに失敗しました: %w", adapter, err)
@@ -208,9 +209,18 @@ func materializeRouters(indexPath, trustStore, workspace string) ([]materialized
 		if err != nil {
 			return nil, nil, fmt.Errorf("adapter=%sのRouter scriptがありません: %w", adapter, err)
 		}
-		routers = append(routers, materializedRouter{Adapter: adapter, ScriptPath: script, ScriptDigest: digest(data)})
+		scriptDigest := digest(data)
+		routers = append(routers, materializedRouter{Adapter: adapter, ScriptPath: script, ScriptDigest: scriptDigest})
+		trace = append(trace, map[string]any{
+			"adapter": adapter, "router_id": "fixture-routing-router", "version": "v1.0.0",
+			"installed": true, "verified": true, "script_digest": scriptDigest,
+		})
 	}
-	return routers, trace.Bytes(), nil
+	traceData, err := json.Marshal(trace)
+	if err != nil {
+		return nil, nil, err
+	}
+	return routers, traceData, nil
 }
 
 func executeProbe(current testCase, routers []materializedRouter, atlasRoot string, evidence evidenceContext, workspace string) (map[string]any, error) {
@@ -237,15 +247,22 @@ func routeAll(routers []materializedRouter, kind, recordID, atlasRoot string, tr
 	}
 	var observed []routerResponse
 	for _, router := range routers {
-		response, raw, err := runRouter(router.ScriptPath, kind, recordID, atlasRoot)
+		response, _, err := runRouter(router.ScriptPath, kind, recordID, atlasRoot)
 		if err != nil {
 			return routerResponse{}, fmt.Errorf("adapter=%s kind=%s id=%s: %w", router.Adapter, kind, recordID, err)
 		}
 		observed = append(observed, response)
+		digestVerification := "not-applicable"
+		if response.Disposition == "route" {
+			if response.Verified.Digest == "" || response.Verified.Digest != stringValue(response.Record["digest"]) {
+				return routerResponse{}, fmt.Errorf("adapter=%s kind=%s id=%s: Router Digest宣言が一致しません", router.Adapter, kind, recordID)
+			}
+			digestVerification = "pass"
+		}
 		*traces = append(*traces, map[string]any{
 			"adapter": router.Adapter, "script_digest": router.ScriptDigest,
-			"kind": kind, "record_id": recordID, "output_digest": digest(raw),
-			"disposition": response.Disposition,
+			"kind": kind, "record_id": recordID, "uri": stringValue(response.Record["uri"]),
+			"digest_verification": digestVerification, "disposition": response.Disposition,
 		})
 	}
 	for index := 1; index < len(observed); index++ {

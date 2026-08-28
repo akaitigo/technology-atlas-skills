@@ -1,6 +1,6 @@
 {
   "artifact": {
-    "digest": "sha256:18cf616f66814fdebe0c8b629d4338e4fcb907790f4ffdb26ed30561db63c38b",
+    "digest": "sha256:b594950e2dd57dcb547a94e3c74282641a42921f497358a4e06d2d524709273b",
     "media_type": "application/json",
     "size_bytes": 259,
     "uri": "evidence/artifacts/supply-chain.json"
@@ -24,6 +24,6 @@
   "producer": "technology-atlas-skills",
   "retention": "git",
   "schema_version": 1,
-  "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "source_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
   "verdict": "pass"
 }

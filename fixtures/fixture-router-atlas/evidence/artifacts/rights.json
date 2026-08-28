@@ -5,6 +5,6 @@
   "command": "./scripts/e2e.sh",
   "id": "fixture.rights",
   "schema_version": 1,
-  "source_log_digest": "sha256:71f14b4f4e8d7868c04b8193b413e5250f3eb8c5bab8da4489e5cb5dadb50015",
+  "source_log_digest": "sha256:c2d1ccd8fe52488b3a12717b27212dff868b176fcad2a17785af8aa4f946958b",
   "verdict": "pass"
 }

@@ -26,11 +26,12 @@ func obtainArtifact(indexPath string, entry PackageEntry, cacheDir, trustStorePa
 	}
 	cached := filepath.Join(cacheDir, cacheArtifactName(entry))
 	if _, err := os.Stat(cached); err == nil {
-		if _, err := verifyArtifact(cached, entry, trustStorePath); err == nil {
+		_, verifyErr := verifyArtifact(cached, entry, trustStorePath)
+		if verifyErr == nil {
 			return cached, nil
 		}
 		if offline {
-			return "", fmt.Errorf("Offline CacheのArtifact検証に失敗しました: %w", err)
+			return "", fmt.Errorf("Offline CacheのArtifact検証に失敗しました: %w", verifyErr)
 		}
 		_ = os.Remove(cached)
 	}

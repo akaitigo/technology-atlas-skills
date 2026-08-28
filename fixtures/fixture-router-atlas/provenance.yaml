@@ -1,7 +1,7 @@
 {
   "artifacts": [
     {
-      "digest": "sha256:71f14b4f4e8d7868c04b8193b413e5250f3eb8c5bab8da4489e5cb5dadb50015",
+      "digest": "sha256:c2d1ccd8fe52488b3a12717b27212dff868b176fcad2a17785af8aa4f946958b",
       "generated_by": "scripts/e2e.sh",
       "kind": "test-report",
       "license": "Apache-2.0",
@@ -11,7 +11,7 @@
       ]
     },
     {
-      "digest": "sha256:09484cf25b32ff6f638dcc778888d5d71d3511be601abf971ea02a90f95d28dc",
+      "digest": "sha256:81abbc3e919331ecc419d21f4335d695bd0f3872d8443337b3c42e24ee52b90b",
       "generated_by": "cmd/eval-fixture",
       "kind": "skill-eval",
       "license": "Apache-2.0",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "digest": "sha256:18cf616f66814fdebe0c8b629d4338e4fcb907790f4ffdb26ed30561db63c38b",
+      "digest": "sha256:b594950e2dd57dcb547a94e3c74282641a42921f497358a4e06d2d524709273b",
       "generated_by": "cmd/generate-evidence",
       "kind": "test-report",
       "license": "Apache-2.0",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "digest": "sha256:fdf1778472587dd21433859ddb8a08a67d651f31d8e78a56b22f16d2b721a9de",
+      "digest": "sha256:1e2a030bcdae2011ec6e0915935684f70272ed9ec2f9888859b9558af29b0976",
       "generated_by": "cmd/generate-evidence",
       "kind": "test-report",
       "license": "Apache-2.0",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "digest": "sha256:c1d7d25b0aaf22bc9fcdfb8ca19a6b2c97f338e0e203a73c0c59b560bd2053fb",
+      "digest": "sha256:52ec82befb4c591366b64607ca4bfc430d581e2f1cf4ea26325f8dbc19bdb905",
       "generated_by": "cmd/generate-evidence",
       "kind": "test-report",
       "license": "Apache-2.0",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "digest": "sha256:aa3b9ef1d3e9b316f9ffce1c2f5272c5b3b8f51dd18146b4f2ab95de075bcce9",
+      "digest": "sha256:9a368323d7dc59d16d89c36a9255641ac7c4a9ef43dcb450c004f2a8e55f62ed",
       "generated_by": "cmd/generate-evidence",
       "kind": "test-report",
       "license": "Apache-2.0",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "digest": "sha256:150b684b1593f63a164fc65d3e7d8ed9cc536ce7cae6dfa5cdee5527b73814db",
+      "digest": "sha256:3bf6ed83078f96733cd9dc63698d465023813d10a370abf09308144d94ba1a9e",
       "generated_by": "cmd/generate-evidence",
       "kind": "test-report",
       "license": "Apache-2.0",

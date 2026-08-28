@@ -63,6 +63,24 @@ func TestVerifySignatureRejectsTamper(t *testing.T) {
 	}
 }
 
+func TestOfflineCacheReportsArtifactVerificationCause(t *testing.T) {
+	cacheDir := filepath.Join(t.TempDir(), "cache")
+	if err := os.MkdirAll(cacheDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	entry := PackageEntry{
+		Subject: "fixture-routing", Version: "v1.0.0",
+		Artifact: ArtifactEntry{Digest: "sha256:" + strings.Repeat("0", 64), SizeBytes: 99},
+	}
+	if err := os.WriteFile(filepath.Join(cacheDir, cacheArtifactName(entry)), []byte("tampered"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_, err := obtainArtifact("", entry, cacheDir, "", true)
+	if err == nil || !strings.Contains(err.Error(), "Artifact sizeが一致しません") || strings.Contains(err.Error(), "%!w") {
+		t.Fatalf("Offline Cacheの検証原因が正しく伝播されませんでした: %v", err)
+	}
+}
+
 func TestCommitInstallRollsBackWhenStateCommitFails(t *testing.T) {
 	root := t.TempDir()
 	skillRoot := filepath.Join(root, "skills")

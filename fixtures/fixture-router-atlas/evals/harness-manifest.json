@@ -1,12 +1,12 @@
 {
   "components": [
     {
-      "digest": "sha256:e6a2da0cbf5a440b5318a438f8cc8597f61a3a1e00ea2cbec76696b8f2e3b330",
+      "digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97",
       "path": "evals/cases.json",
       "role": "cases"
     },
     {
-      "digest": "sha256:46e338e9ad8473dd4472c4819ab9c04a84e2fc21400975a9aab3a5ea019d8627",
+      "digest": "sha256:ed099be242a2c617bcc36b7dc4a896f514d1453252f7756b87a21bf437413a4e",
       "path": "cmd/eval-fixture/main.go",
       "role": "implementation"
     }

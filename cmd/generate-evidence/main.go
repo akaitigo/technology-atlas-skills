@@ -8,12 +8,17 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"sort"
 	"strings"
 )
 
 const createdAt = "2026-08-28T06:04:19Z"
+
+var volatileDigest = regexp.MustCompile(`sha256:[0-9a-f]{64}`)
+var volatileSize = regexp.MustCompile(`\b(expected|actual)=[0-9]+\b`)
+var volatileGoTestDuration = regexp.MustCompile(`(?m)^(ok\s+\S+)\s+(?:[0-9.]+s|\(cached\))$`)
 
 func main() {
 	root := flag.String("root", ".", "repository root")
@@ -45,6 +50,7 @@ func run(root, e2eLog string) error {
 	if userHome, homeErr := os.UserHomeDir(); homeErr == nil {
 		logText = strings.ReplaceAll(logText, filepath.Clean(userHome), "<user-home>")
 	}
+	logText = stableE2ELog(logText)
 	logData = []byte(logText)
 	logPath := filepath.Join(artifactRoot, "e2e.log")
 	if err := os.WriteFile(logPath, logData, 0o644); err != nil {
@@ -190,6 +196,25 @@ func run(root, e2eLog string) error {
 	return writeJSON(filepath.Join(root, "evidence", "manifest.json"), map[string]any{
 		"schema_version": 1, "fixture": "fixtures/fixture-router-atlas", "certificate": "fixtures/fixture-router-atlas/evidence/completion-certificate.json", "evidence_ids": evidenceIDs,
 	})
+}
+
+// stableE2ELog preserves the observed operations and verdict markers while
+// removing values derived from the package that embeds this Evidence. Keeping
+// those values would create a package -> log -> Evidence -> package digest cycle.
+func stableE2ELog(text string) string {
+	var lines []string
+	for _, line := range strings.Split(text, "\n") {
+		if strings.HasPrefix(line, "go: writing stat cache:") {
+			continue
+		}
+		line = volatileDigest.ReplaceAllString(line, "<verified-sha256>")
+		line = volatileSize.ReplaceAllStringFunc(line, func(value string) string {
+			name := strings.SplitN(value, "=", 2)[0]
+			return name + "=<verified-size>"
+		})
+		lines = append(lines, line)
+	}
+	return volatileGoTestDuration.ReplaceAllString(strings.Join(lines, "\n"), "$1\t<verified>")
 }
 
 func hasLine(text, expected string) bool {

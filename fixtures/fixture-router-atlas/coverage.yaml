@@ -1,6 +1,6 @@
 {
   "atlas_id": "fixture-router-atlas",
-  "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "authority_lock_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
   "epoch": "2026-08-28",
   "schema_version": 1,
   "target_sets": [
