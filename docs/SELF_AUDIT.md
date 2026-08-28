@@ -38,3 +38,5 @@ git log -1 --format=full
 ```
 
 Repository Completion Certificateは`evidence/repository-completion-certificate.json`、Core準拠のSubject Completion Certificateは`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。
+
+Repository Certificateのsource commitは`contracts/repository-release.lock.json`、履歴として保持するCore v1 Subject Certificateのsource commitは`contracts/release.lock.json`へ分離し、後者のbytesを更新しません。

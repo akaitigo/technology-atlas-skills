@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-source_commit="$(jq -r '.source_commit' "$repo_root/contracts/release.lock.json")"
+source_commit="$(jq -r '.source_commit' "$repo_root/contracts/repository-release.lock.json")"
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/repository-certificate \
   --root "$repo_root" \
   --source-commit "$source_commit" \

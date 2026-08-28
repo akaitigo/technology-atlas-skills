@@ -111,7 +111,7 @@ func verifyRepositoryCertificate(root string) error {
 		return fmt.Errorf("Repository Completion Certificateがlocal-completeではありません")
 	}
 	var releaseLock map[string]any
-	if err := readJSON(filepath.Join(root, "contracts", "release.lock.json"), &releaseLock); err != nil {
+	if err := readJSON(filepath.Join(root, "contracts", "repository-release.lock.json"), &releaseLock); err != nil {
 		return err
 	}
 	if certificate["source_commit"] != releaseLock["source_commit"] {
@@ -125,6 +125,10 @@ func verifyRepositoryCertificate(root string) error {
 		"fixture_completion_certificate": "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
 		"package_index":                  "index/packages.json", "package_index_signature": "index/packages.json.sig",
 		"evidence_manifest": "evidence/manifest.json", "sbom": "sbom.spdx.json", "self_audit": "docs/SELF_AUDIT.md",
+		"non_regression_baseline": "contracts/non-regression-baseline.v1.json", "replacement_mappings": "migrations/non-regression-replacements.json",
+		"editorial_policy": "docs/EDITORIAL_POLICY.md", "depth_parity_references": "contracts/depth-parity-references.json",
+		"depth_parity_eval": "evals/depth-parity/cases.json", "depth_parity_policy": "docs/DEPTH_PARITY.md",
+		"repository_release_lock": "contracts/repository-release.lock.json",
 	}
 	for id, relative := range artifacts {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))

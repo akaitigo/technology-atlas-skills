@@ -43,6 +43,7 @@ func run(root, sourceCommit, issuedAt string) error {
 		"depth_parity_references":        "contracts/depth-parity-references.json",
 		"depth_parity_eval":              "evals/depth-parity/cases.json",
 		"depth_parity_policy":            "docs/DEPTH_PARITY.md",
+		"repository_release_lock":        "contracts/repository-release.lock.json",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
