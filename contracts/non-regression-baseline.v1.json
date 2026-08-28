@@ -101,6 +101,30 @@
       "stale-source-relock-explicit-procedure-required"
     ]
   },
+  "evidence_dependency": {
+    "reference_path": "contracts/evidence-dependency-references.json",
+    "eval_suite_path": "evals/evidence-dependency/cases.json",
+    "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+    "required_case_ids": [
+      "core-main-reference-is-digest-locked",
+      "four-input-kinds-trigger-gate",
+      "stale-or-missing-target-fails-answers",
+      "digest-only-closure-is-refused",
+      "required-evidence-set-cannot-shrink",
+      "proof-and-closure-structure-cannot-shrink",
+      "subject-specific-actual-rerun-route-is-required",
+      "all-adapters-materialize-machine-reference"
+    ],
+    "input_kinds": ["source", "harness", "runtime", "profile"],
+    "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
+    "forbidden_actions": [
+      "rewrite-digest-without-actual-rerun",
+      "move-evidence-outside-required-set",
+      "shrink-scenario-proof-structure",
+      "shrink-scenario-closure-plan"
+    ],
+    "fail_closed_outputs": ["completion-answer", "recommendation-answer"]
+  },
   "skills": [
     {
       "id": "fixture-routing-router",

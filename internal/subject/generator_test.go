@@ -35,6 +35,29 @@ func TestGenerateFixtureAndValidate(t *testing.T) {
 			t.Fatalf("未実証cellが完成扱いされています: %+v", cell)
 		}
 	}
+	dependencyData, err := os.ReadFile(filepath.Join(out, "portable", "references", "evidence-dependency-contract.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var dependency evidenceDependencyContract
+	if err := json.Unmarshal(dependencyData, &dependency); err != nil || dependency.ContractState != "main-final" || dependency.CoreCommit != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || len(dependency.TriggerInputKinds) != 4 {
+		t.Fatalf("Evidence Dependency共通契約が生成されませんでした: %+v %v", dependency, err)
+	}
+}
+
+func TestValidatePackageRejectsMissingEvidenceDependencyContract(t *testing.T) {
+	repository := repositoryRoot(t)
+	atlas := filepath.Join(repository, "fixtures", "fixture-router-atlas")
+	out := filepath.Join(t.TempDir(), "fixture-routing")
+	if err := Generate(atlas, "fixture-routing", out); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(filepath.Join(out, "portable", "references", "evidence-dependency-contract.json")); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidatePackage(atlas, out); err == nil {
+		t.Fatal("Evidence Dependency共通契約を削除したPackageが受理されました")
+	}
 }
 
 func TestValidatePackageRejectsMissingDefinitiveEvalContract(t *testing.T) {

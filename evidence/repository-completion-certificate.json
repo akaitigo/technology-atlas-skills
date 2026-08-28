@@ -1,24 +1,27 @@
 {
   "artifact_digests": {
     "authority_review_eval": "sha256:cbd92b0fd35bdf84b3b08dc48eb9628e614520898931d8ef8389ab0c66b36a09",
-    "authority_review_policy": "sha256:4f9f9cb023e0cbd6bb04d47c0b14a76288abbeaf7befc35f0a12412d0e69d8fa",
+    "authority_review_policy": "sha256:ca5229d8de443738ea863d6343fbf538bc216cbdacfdf904832cf70c1b10e5c2",
     "authority_review_references": "sha256:53e62cc39c46a19a84999b240ebd5adb3c7e4bb515cb9d51d0ffd58ec59c44a3",
     "definitive_eval_policy": "sha256:7a11241ff81036f11c0e56bad82852a38b5d2f08fa9f17e6d750c5a3568fe64f",
     "definitive_eval_references": "sha256:de9938851ac3661f43384a8b0617241bab7eef5d057f859edd5154038a506e8c",
     "definitive_eval_suite": "sha256:d7274b18781b84b709bdd0aaab5d550b2b66f3ca8c25e59ebf27dc22a03cc55a",
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:f6b1cdc9bd62516091d1b267dc72d59bdfc9d9c1e51714d8631e73f5255785bf",
+    "depth_parity_policy": "sha256:a202d964ed8c36970db12548438ebc77bd2889c519b04b888150f328a735e232",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
+    "evidence_dependency_policy": "sha256:19f01bac5947a81045131f70512247556daf52ba04730c6be1d1fb34a8e48221",
+    "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
+    "evidence_dependency_suite": "sha256:04c3206e7a6259a45a91bed2134a933d30681df599454b5b9a49cda386fa3269",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "non_regression_baseline": "sha256:0758838e5a30dbc66710ea1f83fa93a01d32d9227ac2cc2d336e30dbed15bc68",
-    "package_index": "sha256:b17a0046a6d33478a4d94a24c8ad53ef3bee2e70242adc5a00b6116a878800c2",
-    "package_index_signature": "sha256:1ce25a87ac6a61accd4b0c02c05ec30a67e1f7009de0c672d1f7a857d53c6eaa",
+    "non_regression_baseline": "sha256:ac75f1fdaae3ebad8e8211b980c588e36da29049e76ca79581c6619b6692cfb6",
+    "package_index": "sha256:8b7b20c504836730af01c92711cf27433b22d6c4597e0c5f4013d1c378fa423a",
+    "package_index_signature": "sha256:aae19a62651842dda0e0682e6de2091bd0e388d9ace52cfeeb11fb3be981e4d7",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "repository_release_lock": "sha256:5a2205e153d3e16fa5ed91916e41f31bc2c878814ef92b06b717785c46f1c766",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:0b4d5aefd102fa8e4874e2ccbf22839c1eccde13f027f5f119349db645c981e7"
+    "self_audit": "sha256:bda977cbf5af15af772d775dd2eec05a4781d34ba1dd3228f3c16baa0bc67dd2"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -37,6 +40,7 @@
     "dco": "pass",
     "definitive_eval": "pass-contract-only-not-completion",
     "depth_parity": "pass",
+    "evidence_dependency": "pass-fail-closed",
     "failure_recovery": "pass",
     "neutral_language": "pass",
     "non_regression_baseline": "pass",
@@ -54,7 +58,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:08b1b49e9365f1f04e8f32433b5fcb4da3cfe83ab6c279af541412060019f3b3",
+    "digest": "sha256:855dd633947d9d404e11b14559fc4bd9360ddd74cbf68696399f6e1a7258c671",
     "type": "payload-sha256"
   },
   "source_commit": "b89dff3ff2b4f1f88f8deabebaa1767bad05377f",

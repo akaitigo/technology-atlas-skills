@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "suite_id": "evidence-dependency-routing-v1",
+  "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+  "cases": [
+    {"id":"core-main-reference-is-digest-locked","status":"required","assertions":["commit-main-final","document-digest","schema-digest","validator-digest"]},
+    {"id":"four-input-kinds-trigger-gate","status":"required","assertions":["source","harness","runtime","profile","gate-after-change"]},
+    {"id":"stale-or-missing-target-fails-answers","status":"required","assertions":["completion-fail-closed","recommendation-fail-closed","missing-target-visible"]},
+    {"id":"digest-only-closure-is-refused","status":"required","assertions":["actual-rerun-required","run-after-observation","current-input-binding"]},
+    {"id":"required-evidence-set-cannot-shrink","status":"required","assertions":["automatic-output-discovery","required-output-preserved","missing-output-fails"]},
+    {"id":"proof-and-closure-structure-cannot-shrink","status":"required","assertions":["proof-structure-invariant","closure-plan-structure-invariant"]},
+    {"id":"subject-specific-actual-rerun-route-is-required","status":"required","assertions":["subject-id","atlas-id","procedure","commands","final-core-gate"]},
+    {"id":"all-adapters-materialize-machine-reference","status":"required","assertions":["codex","claude-code","cursor","generic-agent-skills","signed-index-binding"]}
+  ]
+}

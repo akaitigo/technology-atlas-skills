@@ -128,13 +128,16 @@ func verifyRepositoryCertificate(root string) error {
 		"non_regression_baseline": "contracts/non-regression-baseline.v1.json", "replacement_mappings": "migrations/non-regression-replacements.json",
 		"editorial_policy": "docs/EDITORIAL_POLICY.md", "depth_parity_references": "contracts/depth-parity-references.json",
 		"depth_parity_eval": "evals/depth-parity/cases.json", "depth_parity_policy": "docs/DEPTH_PARITY.md",
-		"repository_release_lock":     "contracts/repository-release.lock.json",
-		"authority_review_references": "contracts/authority-review-references.json",
-		"authority_review_eval":       "evals/authority-review/cases.json",
-		"authority_review_policy":     "docs/AUTHORITY_REVIEW_ROUTING.md",
-		"definitive_eval_references":  "contracts/definitive-eval-references.json",
-		"definitive_eval_suite":       "evals/definitive-routing/cases.json",
-		"definitive_eval_policy":      "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"repository_release_lock":        "contracts/repository-release.lock.json",
+		"authority_review_references":    "contracts/authority-review-references.json",
+		"authority_review_eval":          "evals/authority-review/cases.json",
+		"authority_review_policy":        "docs/AUTHORITY_REVIEW_ROUTING.md",
+		"definitive_eval_references":     "contracts/definitive-eval-references.json",
+		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
+		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
+		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
+		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
 	}
 	for id, relative := range artifacts {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))

@@ -81,6 +81,7 @@ func run(root string) error {
 	if err := attachDefinitiveEval(root, depthSubjects); err != nil {
 		return err
 	}
+	attachEvidenceDependency(depthSubjects)
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -113,7 +114,9 @@ func run(root string) error {
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()), Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
+			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()),
+			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json", []string{"make e2e", "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"})),
+			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
 				Path: "artifacts/" + artifactName, Digest: artifactDigest,
@@ -123,8 +126,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 5,
-		Sequence:      5,
+		SchemaVersion: 6,
+		Sequence:      6,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -147,6 +150,18 @@ func run(root string) error {
 }
 
 func definitiveProfile(profile skills.DefinitiveEval) *skills.DefinitiveEval { return &profile }
+func evidenceDependencyProfile(profile skills.EvidenceDependency) *skills.EvidenceDependency {
+	return &profile
+}
+
+func attachEvidenceDependency(entries []skills.SubjectEntry) {
+	for position := range entries {
+		entry := &entries[position]
+		procedure := "operations/runbooks/evidence-dependency-rerun.json"
+		commands := []string{"make verify", "atlas audit . --gate evidence-dependency"}
+		entry.EvidenceDependency = evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands))
+	}
+}
 
 func attachDefinitiveEval(root string, entries []skills.SubjectEntry) error {
 	data, err := os.ReadFile(filepath.Join(root, "contracts", "definitive-eval-references.json"))

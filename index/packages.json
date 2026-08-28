@@ -1,6 +1,6 @@
 {
-  "schema_version": 5,
-  "sequence": 5,
+  "schema_version": 6,
+  "sequence": 6,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subjects": [
@@ -210,6 +210,69 @@
             "digest": "sha256:02a648ae4b252fbafb8f52eb807d8c1a97d1b776a625866eef652de61be9c813"
           }
         ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "frontend-behavior",
+          "atlas_id": "frontend-behavior-atlas",
+          "procedure": "operations/runbooks/evidence-dependency-rerun.json",
+          "commands": [
+            "make verify",
+            "atlas audit . --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
       }
     }
   ],
@@ -366,6 +429,69 @@
           "matrix-contract-not-assessed",
           "independent-forward-eval-not-run",
           "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "fixture-routing",
+          "atlas_id": "fixture-router-atlas",
+          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "commands": [
+            "make e2e",
+            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
         ]
       },
       "source": "fixture-router-atlas@v1.0.0",
@@ -542,6 +668,69 @@
           "matrix-contract-not-assessed",
           "independent-forward-eval-not-run",
           "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "fixture-routing",
+          "atlas_id": "fixture-router-atlas",
+          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "commands": [
+            "make e2e",
+            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
         ]
       },
       "source": "fixture-router-atlas@v1.0.0",

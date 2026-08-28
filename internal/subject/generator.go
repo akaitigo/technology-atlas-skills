@@ -180,6 +180,9 @@ func Generate(atlasRoot, subjectID, destination string) error {
 	if err := writeDefinitiveEvalContract(filepath.Join(staging, "portable", "references", "definitive-eval-contract.json")); err != nil {
 		return err
 	}
+	if err := writeEvidenceDependencyContract(filepath.Join(staging, "portable", "references", "evidence-dependency-contract.json")); err != nil {
+		return err
+	}
 	for _, name := range []string{"LICENSE", "NOTICE"} {
 		data, err := os.ReadFile(filepath.Join(atlasRoot, name))
 		if err != nil {
@@ -318,6 +321,9 @@ func ValidatePackage(atlasRoot, packageRoot string) error {
 		}
 	}
 	if err := validateDefinitiveEvalContract(packageRoot); err != nil {
+		return err
+	}
+	if err := validateEvidenceDependencyContract(packageRoot); err != nil {
 		return err
 	}
 	if err := validateReleaseBinding(atlasRoot, packageRoot, model); err != nil {
@@ -470,6 +476,14 @@ license: Apache-2.0
 - Mutationは利用者が明示的に承認した変更Scopeだけで実行する。
 - ambiguous、unknown、unauthorized mutation、human Authority decision、stale source relockはfail closedとする。
 - routing gap、partial coverage、独立Agent Forward Eval未実施を削除または完成扱いしない。
+
+<!-- atlas-evidence-dependency-contract-v1 -->
+## Evidence Dependency共通契約
+
+`+"`references/evidence-dependency-contract.json`"+`はCore main `+"`072d7ca77981f51754e824d70c6d4ecd55ea67e5`"+`を正本とする。Source、Harness、Runtime、Profile変更後はSubject固有の実再実行手順へRouteし、Core `+"`--gate evidence-dependency`"+`を実行する。
+
+- staleまたはmissing rerun targetならCompletion回答と推奨回答をfail closedにする。
+- digestだけの書換え、Evidenceのrequired set外への移動、Proof/Closure構造の縮小を行わない。
 `, model.Package.Router.ID, model.Package.Router.Description, model.Atlas.Title, model.Atlas.ID, model.Package.AtlasRelease)
 }
 

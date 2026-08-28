@@ -111,7 +111,7 @@ func (manager *Manager) List() error {
 		}
 		return entries[i].Subject < entries[j].Subject
 	})
-	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tREVIEW_PACKETS/HUMAN_DECISIONS\tREVIEW_MODE\tMATRIX_CONTRACT_ONLY\tROUTED/GAPS\tFORWARD_EVAL\tSKILL/COVERAGE_COMPLETION\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
+	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tREVIEW_PACKETS/HUMAN_DECISIONS\tREVIEW_MODE\tMATRIX_CONTRACT_ONLY\tROUTED/GAPS\tFORWARD_EVAL\tSKILL/COVERAGE_COMPLETION\tEVIDENCE_DEPENDENCY\tCOMPLETION/RECOMMENDATION_ANSWER\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
 	for _, entry := range entries {
 		if !adapterSupported(entry, manager.Target) {
 			continue
@@ -125,7 +125,7 @@ func (manager *Manager) List() error {
 		if entry.AuthorityReview != nil {
 			reviewMode = entry.AuthorityReview.Mode
 		}
-		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, authorityReviewLabel(entry.AuthorityReview), reviewMode, definitiveContractLabel(entry.DefinitiveEval), definitiveRoutingLabel(entry.DefinitiveEval), definitiveForwardLabel(entry.DefinitiveEval), definitiveCompletionLabel(entry.DefinitiveEval), strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
+		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, authorityReviewLabel(entry.AuthorityReview), reviewMode, definitiveContractLabel(entry.DefinitiveEval), definitiveRoutingLabel(entry.DefinitiveEval), definitiveForwardLabel(entry.DefinitiveEval), definitiveCompletionLabel(entry.DefinitiveEval), evidenceDependencyLabel(entry.EvidenceDependency), evidenceDependencyAnswerLabel(entry.EvidenceDependency), strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
 	}
 	for _, subject := range index.Subjects {
 		if !stringSliceContains(subject.Adapters, manager.Target) {
@@ -135,7 +135,7 @@ func (manager *Manager) List() error {
 		if subject.AuthorityReview != nil {
 			reviewMode = subject.AuthorityReview.Mode
 		}
-		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, authorityReviewLabel(subject.AuthorityReview), reviewMode, definitiveContractLabel(subject.DefinitiveEval), definitiveRoutingLabel(subject.DefinitiveEval), definitiveForwardLabel(subject.DefinitiveEval), definitiveCompletionLabel(subject.DefinitiveEval), strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
+		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, authorityReviewLabel(subject.AuthorityReview), reviewMode, definitiveContractLabel(subject.DefinitiveEval), definitiveRoutingLabel(subject.DefinitiveEval), definitiveForwardLabel(subject.DefinitiveEval), definitiveCompletionLabel(subject.DefinitiveEval), evidenceDependencyLabel(subject.EvidenceDependency), evidenceDependencyAnswerLabel(subject.EvidenceDependency), strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
 	}
 	return nil
 }
@@ -178,7 +178,7 @@ func selectPackage(index PackageIndex, subject, version, target string) (Package
 	if len(candidates) == 0 {
 		for _, candidate := range index.Subjects {
 			if candidate.Subject == subject && stringSliceContains(candidate.Adapters, target) {
-				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t authority_review=%s definitive_eval=%s routing=%s forward_eval=%s completion=%s reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, authorityReviewLabel(candidate.AuthorityReview), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), definitiveCompletionLabel(candidate.DefinitiveEval), strings.Join(candidate.DepthParity.ReasonCodes, ","))
+				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t authority_review=%s definitive_eval=%s routing=%s forward_eval=%s completion=%s evidence_dependency=%s answers=%s rerun=%s reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, authorityReviewLabel(candidate.AuthorityReview), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), definitiveCompletionLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency), strings.Join(candidate.DepthParity.ReasonCodes, ","))
 			}
 		}
 		return PackageEntry{}, fmt.Errorf("対応Packageがありません: subject=%s version=%s target=%s", subject, version, target)
@@ -282,6 +282,7 @@ func (manager *Manager) updateUnlocked() error {
 			fmt.Fprintf(manager.Out, "更新不要: %s %s\n", subject, entry.Version)
 			manager.printCompletion(entry.Completion)
 			manager.printDefinitiveEval(entry.DefinitiveEval)
+			manager.printEvidenceDependency(entry.EvidenceDependency)
 			continue
 		}
 		if err := manager.installUnlocked(subject, entry.Version, "update"); err != nil {
@@ -337,7 +338,7 @@ func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, stor
 		return err
 	}
 	defer os.RemoveAll(staging)
-	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion, entry.DepthParity, entry.AuthorityReview, entry.DefinitiveEval); err != nil {
+	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion, entry.DepthParity, entry.AuthorityReview, entry.DefinitiveEval, entry.EvidenceDependency); err != nil {
 		return err
 	}
 	newDigest, err := treeDigest(staging)
@@ -387,6 +388,7 @@ func (manager *Manager) printPlan(action string, entry PackageEntry, targetDirec
 	manager.printCompletion(entry.Completion)
 	manager.printDepth(entry.DepthParity)
 	manager.printDefinitiveEval(entry.DefinitiveEval)
+	manager.printEvidenceDependency(entry.EvidenceDependency)
 }
 
 func (manager *Manager) printCompletion(profile CompletionSemantics) {
@@ -403,6 +405,12 @@ func (manager *Manager) printDepth(profile DepthParity) {
 
 func (manager *Manager) printDefinitiveEval(profile *DefinitiveEval) {
 	for _, line := range definitiveEvalWarningLines(profile) {
+		fmt.Fprintln(manager.Out, line)
+	}
+}
+
+func (manager *Manager) printEvidenceDependency(profile *EvidenceDependency) {
+	for _, line := range evidenceDependencyWarningLines(profile) {
 		fmt.Fprintln(manager.Out, line)
 	}
 }
@@ -499,6 +507,7 @@ func (manager *Manager) commitInstall(entry PackageEntry, indexSequence int, sta
 	}
 	fmt.Fprintf(manager.Out, "完了: %s %s -> %s\n", entry.Subject, entry.Version, targetDirectory)
 	manager.printCompletion(entry.Completion)
+	manager.printEvidenceDependency(entry.EvidenceDependency)
 	return nil
 }
 
@@ -545,6 +554,7 @@ func (manager *Manager) verifyUnlocked(subject string) error {
 		manager.printCompletion(entry.Completion)
 		manager.printDepth(entry.DepthParity)
 		manager.printDefinitiveEval(entry.DefinitiveEval)
+		manager.printEvidenceDependency(entry.EvidenceDependency)
 		verified++
 	}
 	if verified == 0 {

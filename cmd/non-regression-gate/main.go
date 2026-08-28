@@ -58,6 +58,16 @@ type baseline struct {
 		RequiredRouteBindings  []string `json:"required_route_bindings"`
 		FailClosedConditions   []string `json:"fail_closed_conditions"`
 	} `json:"definitive_eval"`
+	EvidenceDependency struct {
+		ReferencePath      string   `json:"reference_path"`
+		EvalSuitePath      string   `json:"eval_suite_path"`
+		CoreCommit         string   `json:"core_commit"`
+		RequiredCaseIDs    []string `json:"required_case_ids"`
+		InputKinds         []string `json:"input_kinds"`
+		RequiredStructures []string `json:"required_structures"`
+		ForbiddenActions   []string `json:"forbidden_actions"`
+		FailClosedOutputs  []string `json:"fail_closed_outputs"`
+	} `json:"evidence_dependency"`
 	Skills []struct {
 		ID       string   `json:"id"`
 		Subject  string   `json:"subject"`
@@ -198,6 +208,9 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifySkills(root, base, caseByID, resultByID, lookup); err != nil {
 		return err
 	}
+	if err := verifyEvidenceDependencyBaseline(root, base); err != nil {
+		return err
+	}
 	if err := verifyMastery(root, base, caseByID, resultByID, lookup); err != nil {
 		return err
 	}
@@ -217,6 +230,66 @@ func verify(root, baselinePath, replacementsPath string) error {
 		return err
 	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyEvidenceDependencyBaseline(root string, base baseline) error {
+	if len(base.EvidenceDependency.CoreCommit) != 40 || len(base.EvidenceDependency.RequiredCaseIDs) != 8 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 {
+		return fmt.Errorf("Evidence Dependency非後退baselineが不足しています")
+	}
+	var references struct {
+		ContractState      string   `json:"contract_state"`
+		CoreCommit         string   `json:"core_commit"`
+		InputKinds         []string `json:"input_kinds"`
+		RequiredStructures []string `json:"required_structures"`
+		ForbiddenActions   []string `json:"forbidden_actions"`
+		FailClosedOutputs  []string `json:"fail_closed_outputs"`
+	}
+	if err := readJSON(resolve(root, base.EvidenceDependency.ReferencePath), &references); err != nil {
+		return err
+	}
+	if references.ContractState != "main-final" || references.CoreCommit != base.EvidenceDependency.CoreCommit || !sameStrings(references.InputKinds, base.EvidenceDependency.InputKinds) || !sameStrings(references.RequiredStructures, base.EvidenceDependency.RequiredStructures) || !sameStrings(references.ForbiddenActions, base.EvidenceDependency.ForbiddenActions) || !sameStrings(references.FailClosedOutputs, base.EvidenceDependency.FailClosedOutputs) {
+		return fmt.Errorf("Evidence Dependency参照が非後退baseline未満です")
+	}
+	var suite struct {
+		CoreCommit string `json:"core_commit"`
+		Cases      []struct {
+			ID     string `json:"id"`
+			Status string `json:"status"`
+		} `json:"cases"`
+	}
+	if err := readJSON(resolve(root, base.EvidenceDependency.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	caseIDs := make([]string, 0, len(suite.Cases))
+	for _, item := range suite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Evidence Dependency Eval caseをskip/optional化できません: %s", item.ID)
+		}
+		caseIDs = append(caseIDs, item.ID)
+	}
+	if suite.CoreCommit != base.EvidenceDependency.CoreCommit || !sameStrings(caseIDs, base.EvidenceDependency.RequiredCaseIDs) {
+		return fmt.Errorf("Evidence Dependency Eval caseが削除または集約されています")
+	}
+	return nil
+}
+
+func sameStrings(left, right []string) bool {
+	if len(left) != len(right) {
+		return false
+	}
+	counts := map[string]int{}
+	for _, value := range left {
+		counts[value]++
+	}
+	for _, value := range right {
+		counts[value]--
+	}
+	for _, count := range counts {
+		if count != 0 {
+			return false
+		}
+	}
+	return true
 }
 
 func verifyDefinitiveEvalBaseline(root string, base baseline) error {

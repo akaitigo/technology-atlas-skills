@@ -100,7 +100,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion != 1 && index.SchemaVersion != 2 && index.SchemaVersion != 3 && index.SchemaVersion != 4 && index.SchemaVersion != 5 || index.Sequence < 1 {
+	if index.SchemaVersion < 1 || index.SchemaVersion > 6 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -135,6 +135,13 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		} else if entry.DefinitiveEval == nil || entry.DefinitiveEval.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのDefinitive Evalが不正です", entry.Subject)
 		}
+		if index.SchemaVersion < 6 {
+			if entry.EvidenceDependency != nil {
+				return PackageIndex{}, fmt.Errorf("schema_version %dにEvidence Dependencyは宣言できません", index.SchemaVersion)
+			}
+		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
+			return PackageIndex{}, fmt.Errorf("Subject候補%sのEvidence Dependencyが不正です", entry.Subject)
+		}
 		for _, adapter := range entry.Adapters {
 			if !supportedAdapters[adapter] {
 				return PackageIndex{}, fmt.Errorf("Subject候補%sのAdapterが不正です: %s", entry.Subject, adapter)
@@ -156,7 +163,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		if index.SchemaVersion == 2 {
 			entry.DepthParity = legacyUnknownDepthParity()
 		}
-		if index.SchemaVersion == 3 || index.SchemaVersion == 4 || index.SchemaVersion == 5 {
+		if index.SchemaVersion >= 3 {
 			if err := entry.DepthParity.Validate(); err != nil {
 				return PackageIndex{}, fmt.Errorf("Package %s@%sのDepth Parityが不正です: %w", entry.Subject, entry.Version, err)
 			}
@@ -175,6 +182,13 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 		} else if entry.DefinitiveEval == nil || entry.DefinitiveEval.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Package %s@%sのDefinitive Evalが不正です", entry.Subject, entry.Version)
+		}
+		if index.SchemaVersion < 6 {
+			if entry.EvidenceDependency != nil {
+				return PackageIndex{}, fmt.Errorf("schema_version %dにEvidence Dependencyは宣言できません", index.SchemaVersion)
+			}
+		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
+			return PackageIndex{}, fmt.Errorf("Package %s@%sのEvidence Dependencyが不正です", entry.Subject, entry.Version)
 		}
 		key := entry.Subject + "@" + entry.Version
 		if seen[key] {

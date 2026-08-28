@@ -245,6 +245,12 @@ func stableE2ELog(text string) string {
 			strings.HasPrefix(line, "Independent Agent Forward Eval: ") || strings.HasPrefix(line, "配布判定: ") {
 			continue
 		}
+		// Evidence Dependencyはdistributor v6の契約であり、固定Core v1
+		// Subject Evidenceへ新しい意味をback-portしない。
+		if strings.HasPrefix(line, "Evidence Dependency: ") || strings.HasPrefix(line, "Completion answer / recommendation answer: ") ||
+			strings.HasPrefix(line, "実再実行手順: ") || strings.HasPrefix(line, "Core gate: ") {
+			continue
+		}
 		line = volatileDigest.ReplaceAllString(line, "<verified-sha256>")
 		line = volatileSize.ReplaceAllStringFunc(line, func(value string) string {
 			name := strings.SplitN(value, "=", 2)[0]

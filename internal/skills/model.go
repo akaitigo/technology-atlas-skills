@@ -14,30 +14,65 @@ type PackageIndex struct {
 }
 
 type SubjectEntry struct {
-	Subject         string           `json:"subject"`
-	AtlasID         string           `json:"atlas_id"`
-	Source          string           `json:"source"`
-	Adapters        []string         `json:"adapters"`
-	DepthParity     DepthParity      `json:"depth_parity"`
-	AuthorityReview *AuthorityReview `json:"authority_review,omitempty"`
-	DefinitiveEval  *DefinitiveEval  `json:"definitive_eval"`
+	Subject            string              `json:"subject"`
+	AtlasID            string              `json:"atlas_id"`
+	Source             string              `json:"source"`
+	Adapters           []string            `json:"adapters"`
+	DepthParity        DepthParity         `json:"depth_parity"`
+	AuthorityReview    *AuthorityReview    `json:"authority_review,omitempty"`
+	DefinitiveEval     *DefinitiveEval     `json:"definitive_eval"`
+	EvidenceDependency *EvidenceDependency `json:"evidence_dependency"`
 }
 
 type PackageEntry struct {
-	Subject         string                          `json:"subject"`
-	AtlasID         string                          `json:"atlas_id"`
-	AtlasRelease    string                          `json:"atlas_release"`
-	Version         string                          `json:"version"`
-	RouterID        string                          `json:"router_id"`
-	Adapters        []string                        `json:"adapters"`
-	Compatibility   map[string]AdapterCompatibility `json:"compatibility"`
-	Completion      CompletionSemantics             `json:"completion"`
-	DepthParity     DepthParity                     `json:"depth_parity"`
-	AuthorityReview *AuthorityReview                `json:"authority_review,omitempty"`
-	DefinitiveEval  *DefinitiveEval                 `json:"definitive_eval"`
-	Source          string                          `json:"source"`
-	Binding         ReleaseBinding                  `json:"release_binding"`
-	Artifact        ArtifactEntry                   `json:"artifact"`
+	Subject            string                          `json:"subject"`
+	AtlasID            string                          `json:"atlas_id"`
+	AtlasRelease       string                          `json:"atlas_release"`
+	Version            string                          `json:"version"`
+	RouterID           string                          `json:"router_id"`
+	Adapters           []string                        `json:"adapters"`
+	Compatibility      map[string]AdapterCompatibility `json:"compatibility"`
+	Completion         CompletionSemantics             `json:"completion"`
+	DepthParity        DepthParity                     `json:"depth_parity"`
+	AuthorityReview    *AuthorityReview                `json:"authority_review,omitempty"`
+	DefinitiveEval     *DefinitiveEval                 `json:"definitive_eval"`
+	EvidenceDependency *EvidenceDependency             `json:"evidence_dependency"`
+	Source             string                          `json:"source"`
+	Binding            ReleaseBinding                  `json:"release_binding"`
+	Artifact           ArtifactEntry                   `json:"artifact"`
+}
+
+type EvidenceDependency struct {
+	SchemaVersion        int                      `json:"schema_version"`
+	Status               string                   `json:"status"`
+	ContractState        string                   `json:"contract_state"`
+	CoreCommit           string                   `json:"core_commit"`
+	GateCommand          string                   `json:"gate_command"`
+	InputKinds           []string                 `json:"input_kinds"`
+	Policy               EvidenceDependencyPolicy `json:"policy"`
+	RequiredStructures   []string                 `json:"required_structures"`
+	ForbiddenActions     []string                 `json:"forbidden_actions"`
+	CompletionAnswer     string                   `json:"completion_answer"`
+	RecommendationAnswer string                   `json:"recommendation_answer"`
+	RerunRoute           EvidenceRerunRoute       `json:"rerun_route"`
+	References           []DepthReference         `json:"references"`
+}
+
+type EvidenceDependencyPolicy struct {
+	TransitiveStaleness           bool `json:"transitive_staleness"`
+	DigestOnlyClosureForbidden    bool `json:"digest_only_closure_forbidden"`
+	ActualRerunRequired           bool `json:"actual_rerun_required"`
+	MissingRerunTargetsFail       bool `json:"missing_rerun_targets_fail"`
+	ProofStructureInvariant       bool `json:"proof_structure_invariant"`
+	ClosurePlanStructureInvariant bool `json:"closure_plan_structure_invariant"`
+}
+
+type EvidenceRerunRoute struct {
+	Status    string   `json:"status"`
+	Subject   string   `json:"subject"`
+	AtlasID   string   `json:"atlas_id"`
+	Procedure string   `json:"procedure"`
+	Commands  []string `json:"commands"`
 }
 
 type DefinitiveEval struct {

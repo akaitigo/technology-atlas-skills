@@ -50,6 +50,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"definitive_eval_references":     "contracts/definitive-eval-references.json",
 		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
 		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
+		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
+		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -76,6 +79,7 @@ func run(root, sourceCommit, issuedAt string) error {
 			"depth_parity":            "pass",
 			"authority_review":        "pass",
 			"definitive_eval":         "pass-contract-only-not-completion",
+			"evidence_dependency":     "pass-fail-closed",
 		},
 		"artifact_digests": digests,
 		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},

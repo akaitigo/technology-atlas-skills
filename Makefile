@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
+.PHONY: build test fixture e2e subject-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
 
 build:
 	mkdir -p bin
@@ -25,6 +25,9 @@ authority-review-audit:
 definitive-eval-audit:
 	./scripts/definitive-eval-audit.sh
 
+evidence-dependency-audit:
+	./scripts/evidence-dependency-audit.sh
+
 skill-validate:
 	./scripts/validate-skills.sh
 
@@ -47,7 +50,7 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit legacy-v1-audit non-regression-gate language-audit
+verify: test e2e subject-validate skill-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

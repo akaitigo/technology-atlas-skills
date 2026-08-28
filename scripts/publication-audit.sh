@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 5 and .sequence >= 5 and
+  .schema_version == 6 and .sequence >= 6 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -79,6 +79,10 @@ jq -e '
     and .definitive_eval.skill_completion == "not-asserted"
     and .definitive_eval.coverage_completion == "not-asserted"
     and .definitive_eval.distribution_decision == "not-derived-from-contract-pass"
+    and .evidence_dependency.contract_state == "main-final"
+    and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
+    and .evidence_dependency.completion_answer == "fail-closed"
+    and .evidence_dependency.recommendation_answer == "fail-closed"
   )) and
   (.subjects | any(
     .subject == "frontend-behavior" and
@@ -102,6 +106,8 @@ jq -e '
     and .definitive_eval.independent_forward_eval == "not-run"
     and .definitive_eval.skill_completion == "not-asserted"
     and .definitive_eval.coverage_completion == "not-asserted"
+    and .evidence_dependency.status == "missing-graph-fail-closed"
+    and .evidence_dependency.rerun_route.status == "actual-rerun-required"
   ))
 ' index/packages.json >/dev/null
 
@@ -109,6 +115,7 @@ jq -e '
 ./scripts/depth-parity-audit.sh
 ./scripts/authority-review-audit.sh
 ./scripts/definitive-eval-audit.sh
+./scripts/evidence-dependency-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
@@ -123,7 +130,8 @@ jq -e '
   .gates.depth_parity == "pass" and
   .gates.authority_review == "pass"
   and .gates.definitive_eval == "pass-contract-only-not-completion"
+  and .gates.evidence_dependency == "pass-fail-closed"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、Definitive Eval、legacy v1履歴、tracked files、archives"
+echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、Definitive Eval、Evidence Dependency、legacy v1履歴、tracked files、archives"

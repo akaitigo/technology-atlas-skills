@@ -27,13 +27,13 @@ jobs:
           path: technology-atlas-skills
           persist-credentials: false
 
-      - name: Read locked Core commit
+      - name: Read Evidence Dependency Core main commit
         id: core-lock
         working-directory: technology-atlas-skills
         shell: bash
         run: |
           set -euo pipefail
-          commit="$(jq -r '.commit' contracts/core.lock.json)"
+          commit="$(jq -r '.core_commit' contracts/evidence-dependency-references.json)"
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
@@ -42,7 +42,7 @@ jobs:
         with:
           repository: akaitigo/reference-atlas-core
           ref: ${{ steps.core-lock.outputs.commit }}
-          fetch-depth: 1
+          fetch-depth: 0
           path: reference-atlas-core
           persist-credentials: false
 

@@ -19,6 +19,7 @@
 - Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
 - Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。contract passを完成・Coverage・配布判定へ使用しない。
+- Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。
 
 ## 意図的な非主張
 
@@ -30,6 +31,7 @@
 - 未達のCoverage・Eval caseは削除やScope外化で合格へ変換せず、未完了・boundedの根拠として残す。
 - Frontend Behavior Depth Referenceは`incomplete`であり、partial 17軸を実証済み能力または導入対象として扱わない。
 - Authority review packet 80件とmachine proposalは人のDecisionではなく、human decisionは0件のままです。
+- 現行SubjectのEvidence Dependency graphは未評価または欠落として保持し、Completion回答と推奨回答をfail closedにする。Index／Artifact署名合格をEvidence Dependency gate合格へ読み替えない。
 
 ## 再現
 

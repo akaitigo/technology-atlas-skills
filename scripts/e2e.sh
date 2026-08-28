@@ -28,6 +28,8 @@ fi
 grep -q 'Depth Parity=1/18' "$e2e_log"
 grep -q 'authority_review=80/0' "$e2e_log"
 grep -q 'definitive_eval=112/112-contract-only' "$e2e_log"
+grep -q 'evidence_dependency=missing-graph-fail-closed' "$e2e_log"
+grep -q 'answers=fail-closed/fail-closed' "$e2e_log"
 grep -q 'routing=110/2' "$e2e_log"
 grep -q 'forward_eval=not-run' "$e2e_log"
 grep -q 'completion=not-asserted/not-asserted' "$e2e_log"
@@ -41,6 +43,7 @@ for adapter in codex claude-code cursor generic-agent-skills; do
   common=(--target "$adapter" --index index/packages.json --trust-store keys/trusted.json --skill-root "$skill_root" --state-root "$state_root" --cache-dir "$cache_root")
   run_logged ./bin/atlas skills install --yes "${common[@]}" fixture-routing
   jq -e '.matrix_cells == 112 and .contract_passed == 0 and .routing_gaps == 112 and .independent_forward_eval == "not-run" and .skill_completion == "not-asserted" and .coverage_completion == "not-asserted"' "$skill_root/fixture-routing-router/references/definitive-eval.json" >/dev/null
+  jq -e '.contract_state == "main-final" and .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and .status == "missing-graph-fail-closed" and .completion_answer == "fail-closed" and .recommendation_answer == "fail-closed" and .rerun_route.status == "actual-rerun-required"' "$skill_root/fixture-routing-router/references/evidence-dependency.json" >/dev/null
   grep -q 'contract passをSkill完成、Coverage完成、配布可否として扱いません' "$skill_root/fixture-routing-router/SKILL.md"
   run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
   run_logged ./bin/atlas skills rollback --yes "${common[@]}" fixture-routing v0.9.0

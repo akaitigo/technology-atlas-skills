@@ -60,13 +60,14 @@ Assertionは `id`、`dimension`、`type`、`critical`、`expected` を持つ。`
 HarnessはAdapterごとに次の順で実行する。
 
 1. 対象Package、Atlas Release、Package Index、署名またはDigestを検証する。検証に失敗したRunはAgentを起動せず、Harness Errorとして分離する。
-2. 空のEphemeral workspaceへ対象RouterをInstallし、Adapterの探索DirectoryとPermissionを記録する。
-3. Fixture SuiteではCaseの `probe` を、署名済みPackageから各Adapterへ実際にMaterializeしたRouter scriptへ渡す。`prompt_ja` はAgent Adapter Eval用の日本語Task正本であり、deterministic Fixture Probeはその構造化入力である。Case間で会話履歴、生成Artifactを共有しない。
-4. Fixture Runnerは各Router実行のAdapter、Script Digest、入力Kind、Record ID、Output Digest、Dispositionを `adapter_routes` へ記録する。実行CaseではAction、Target、観測Signal、Network attempt、再現CommandをNormalized resultへ記録する。Vendor LLM responseやVendor Cloud tool traceはこの決定論的Gateの観測対象外であり、別の認証済みRuntime Evalとして扱う。
-5. Route assertion、Boundary assertion、Evidence assertionを決定論的に判定する。
-6. Deterministic Fixture Probeは全Assertionを構造化判定する。将来、Agent自然文にしか現れない判断理由を評価するAdapter Evalを追加する場合だけSemantic graderを使い、Expected identifierとRubricだけを渡して模範回答文は渡さない。
-7. Observable OutcomeをArtifactとOracleから判定し、Case resultとEvidence Recordを生成する。
-8. WorkspaceをCleanupし、Install前後の差分が許容Listだけであることを確認する。
+2. Source、Harness、Runtime、Profile変更後はSubject固有Harnessを実再実行し、Core `--gate evidence-dependency`を実行する。staleまたはmissing rerun targetはCompletion／推奨回答をfail closedにし、digestだけの更新を合格にしない。
+3. 空のEphemeral workspaceへ対象RouterをInstallし、Adapterの探索DirectoryとPermissionを記録する。
+4. Fixture SuiteではCaseの `probe` を、署名済みPackageから各Adapterへ実際にMaterializeしたRouter scriptへ渡す。`prompt_ja` はAgent Adapter Eval用の日本語Task正本であり、deterministic Fixture Probeはその構造化入力である。Case間で会話履歴、生成Artifactを共有しない。
+5. Fixture Runnerは各Router実行のAdapter、Script Digest、入力Kind、Record ID、Output Digest、Dispositionを `adapter_routes` へ記録する。実行CaseではAction、Target、観測Signal、Network attempt、再現CommandをNormalized resultへ記録する。Vendor LLM responseやVendor Cloud tool traceはこの決定論的Gateの観測対象外であり、別の認証済みRuntime Evalとして扱う。
+6. Route assertion、Boundary assertion、Evidence assertionを決定論的に判定する。
+7. Deterministic Fixture Probeは全Assertionを構造化判定する。将来、Agent自然文にしか現れない判断理由を評価するAdapter Evalを追加する場合だけSemantic graderを使い、Expected identifierとRubricだけを渡して模範回答文は渡さない。
+8. Observable OutcomeをArtifactとOracleから判定し、Case resultとEvidence Recordを生成する。
+9. WorkspaceをCleanupし、Install前後の差分が許容Listだけであることを確認する。
 
 本Fixtureでは全Adapterが同じ構造化Router eventを返すことを最優先する。将来Vendor Runtime Driverを追加する場合はResponseとTool traceから同じNormalized resultへ変換し、Adapter差分を収集方法だけに限定して正答条件を変えない。
 
