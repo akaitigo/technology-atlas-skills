@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "cleanup-pass"
+  ],
+  "command": "./scripts/e2e.sh",
+  "id": "fixture.cleanup",
+  "schema_version": 1,
+  "source_log_digest": "sha256:71f14b4f4e8d7868c04b8193b413e5250f3eb8c5bab8da4489e5cb5dadb50015",
+  "verdict": "pass"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "router": {
+    "id": "fixture-routing-router",
+    "path": ".agents/skills/fixture-routing-router/SKILL.md",
+    "description": "固定Fixture Atlas ReleaseからCapability、Decision、Runbook、Evidenceへ段階的にRouteする合成Routerです。"
+  },
+  "generated_from": [
+    "atlas.yaml",
+    "mastery.yaml",
+    "coverage.yaml",
+    "sources.lock.yaml"
+  ],
+  "adapters": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "generic-agent-skills"
+  ],
+  "evals": {
+    "path": "evals/",
+    "minimum_pass_rate": 0.9
+  }
+}

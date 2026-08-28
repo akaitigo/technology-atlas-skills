@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "subject_id": "fixture-routing",
+  "kind": "capability",
+  "records": [
+    {
+      "id": "coverage-gap",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/coverage-gap.json",
+      "digest": "sha256:619d299c22e308ef19ed85157d83871d37f940f85fd86c2212a7d32851a7fed5",
+      "routes": {
+        "coverage_uri": "coverage.yaml"
+      }
+    },
+    {
+      "id": "request-routing",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json",
+      "digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c",
+      "routes": {
+        "decision_id": "routing-strategy",
+        "evidence_id": "fixture.skill-eval",
+        "lab_uri": "labs/request-routing.json"
+      }
+    },
+    {
+      "id": "safe-recovery",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/safe-recovery.json",
+      "digest": "sha256:d5cfe0c5492f809241dd112e5bcc58d62410080cfd20ef5d7ab3a0138b46ab0e",
+      "routes": {
+        "evidence_id": "fixture.failure-recovery",
+        "runbook_id": "safe-recovery"
+      }
+    }
+  ]
+}

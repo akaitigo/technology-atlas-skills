@@ -1,0 +1,116 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "epoch": "2026-08-28",
+  "schema_version": 1,
+  "target_sets": [
+    {
+      "completion_required": true,
+      "exit_criteria": [
+        "全Adapterで固定Releaseへ同じ意味Routeを返します。",
+        "Supply Chain、失敗回復、CleanupのEvidenceがpassです。"
+      ],
+      "id": "fixture-routing-contract",
+      "sequence": 1,
+      "title": "Fixture Routing Contract"
+    }
+  ],
+  "targets": [
+    {
+      "claim_ids": [
+        "fixture.skill-route"
+      ],
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "exclusion": null,
+      "id": "fixture.skill-route",
+      "kind": "skill",
+      "rationale": "Capability、Decision、Runbook、Evidenceへの段階Routeを実証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Router Eval"
+    },
+    {
+      "claim_ids": [
+        "fixture.supply-chain"
+      ],
+      "evidence_ids": [
+        "fixture.supply-chain"
+      ],
+      "exclusion": null,
+      "id": "fixture.supply-chain",
+      "kind": "security",
+      "rationale": "IndexとArtifactの署名およびDigest拒否を実証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Supply Chain"
+    },
+    {
+      "claim_ids": [
+        "fixture.failure-recovery"
+      ],
+      "evidence_ids": [
+        "fixture.failure-recovery"
+      ],
+      "exclusion": null,
+      "id": "fixture.failure-recovery",
+      "kind": "failure",
+      "rationale": "Transaction途中失敗後に直前状態へ戻ることを実証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Failure Recovery"
+    },
+    {
+      "claim_ids": [
+        "fixture.compatibility"
+      ],
+      "evidence_ids": [
+        "fixture.compatibility"
+      ],
+      "exclusion": null,
+      "id": "fixture.compatibility",
+      "kind": "compatibility",
+      "rationale": "4 AdapterのMaterializeと検証を実証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Adapter Compatibility"
+    },
+    {
+      "claim_ids": [
+        "fixture.rights"
+      ],
+      "evidence_ids": [
+        "fixture.rights"
+      ],
+      "exclusion": null,
+      "id": "fixture.rights",
+      "kind": "operation",
+      "rationale": "License、NOTICE、SBOM、第三者Manifestを検証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Rights Closure"
+    },
+    {
+      "claim_ids": [
+        "fixture.cleanup"
+      ],
+      "evidence_ids": [
+        "fixture.cleanup"
+      ],
+      "exclusion": null,
+      "id": "fixture.cleanup",
+      "kind": "operation",
+      "rationale": "Uninstall後に管理対象と一時Resourceが残らないことを実証します。",
+      "requirement": "required",
+      "state": "covered",
+      "target_set": "fixture-routing-contract",
+      "title": "Uninstall Cleanup"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "commit": "cf9e6e2d981305c83f970c1f21a1ddc9c1109263",
+  "core_policy_version": "1.0.0",
+  "coverage_epoch": "2026-08-28",
+  "evidence_set_digest": "sha256:a2a655263a7c9098410202d39ed19200286a088f08a43e3e098f5785d5d64996",
+  "graph_digest": "sha256:0102c04b5c3f827a681e03a07cfc17ece1df54a08e6265057f1ca89a31fb652a",
+  "issued_at": "2026-08-28T06:04:19Z",
+  "provenance_digest": "sha256:e31fcffe5706b5958945151e1229d01a8dd2405272b08ab168c4067a9087ccfa",
+  "required_profiles": [
+    {
+      "evidence_ids": [
+        "fixture.cleanup",
+        "fixture.compatibility",
+        "fixture.failure-recovery",
+        "fixture.rights",
+        "fixture.skill-eval",
+        "fixture.supply-chain"
+      ],
+      "profile": "local",
+      "result": "pass"
+    }
+  ],
+  "sbom_digest": "sha256:84fa3801b00c57ab9783c7a57469fe96bb1f230d45dbc29162e1465c96e411af",
+  "schema_version": 1,
+  "signature": {
+    "digest": "sha256:0c89cf41dde523c880f92321977a8eb59a7b60fd953403e63d9f9bee05f67dce",
+    "type": "payload-sha256"
+  },
+  "skill_eval": {
+    "digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+    "pass_rate": 1
+  },
+  "skill_package_digest": "sha256:d0d3f1c1390f771e0b5481299beace0480bf1d575c87bdccbf41f96f3e4a700b"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "safe-recovery",
+  "release": "v1.0.0",
+  "purpose_ja": "部分状態を隔離Fixture内の直前状態へ戻します。",
+  "runbook_id": "safe-recovery",
+  "evidence_id": "fixture.failure-recovery"
+}

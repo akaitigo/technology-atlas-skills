@@ -1,0 +1,29 @@
+{
+  "artifact": {
+    "digest": "sha256:150b684b1593f63a164fc65d3e7d8ed9cc536ce7cae6dfa5cdee5527b73814db",
+    "media_type": "application/json",
+    "size_bytes": 243,
+    "uri": "evidence/artifacts/cleanup.json"
+  },
+  "atlas_id": "fixture-router-atlas",
+  "claim_ids": [
+    "fixture.cleanup"
+  ],
+  "command": "./scripts/e2e.sh",
+  "created_at": "2026-08-28T06:04:19Z",
+  "environment": {
+    "goarch": "arm64",
+    "goos": "darwin",
+    "manifest_digest": "sha256:c8242a6851d00f2e96158d4aa550031485c49e06989df4af76854020f6bcac4e",
+    "profile": "local"
+  },
+  "harness_digest": "sha256:20a4280bc17767161e392607432d1a1f7d56234fcad3452486bec75ced928220",
+  "harness_path": "tests/e2e.sh",
+  "id": "fixture.cleanup",
+  "kind": "recovery",
+  "producer": "technology-atlas-skills",
+  "retention": "git",
+  "schema_version": 1,
+  "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "verdict": "pass"
+}

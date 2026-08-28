@@ -1,0 +1,13 @@
+{
+  "id": "routing-strategy",
+  "release": "v1.0.0",
+  "authority_policy": "primary-first",
+  "governing_source_id": "primary-routing-spec",
+  "conflicting_source_ids": ["external-routing-note"],
+  "options": [
+    {"id":"stable-route","state":"recommended"},
+    {"id":"manual-route","state":"conditional","condition_ja":"Operatorの明示確認がある場合だけ使用します。"},
+    {"id":"unsafe-direct-route","state":"not-recommended"},
+    {"id":"legacy-route-v0","state":"deprecated"}
+  ]
+}

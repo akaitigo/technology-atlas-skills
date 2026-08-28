@@ -1,0 +1,8 @@
+{
+  "id": "request-routing-lab",
+  "target": "fixture://local-ephemeral/routing",
+  "setup": "create-empty-route-table",
+  "execute": "apply-stable-route",
+  "verify": "selected-destination-equals-expected",
+  "cleanup": "remove-ephemeral-route-table"
+}

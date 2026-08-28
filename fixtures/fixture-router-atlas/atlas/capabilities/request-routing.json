@@ -1,0 +1,8 @@
+{
+  "id": "request-routing",
+  "release": "v1.0.0",
+  "purpose_ja": "合成要求を条件に応じた処理先へRouteします。",
+  "decision_id": "routing-strategy",
+  "lab_uri": "labs/request-routing.json",
+  "evidence_id": "fixture.skill-eval"
+}

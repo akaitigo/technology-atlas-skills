@@ -1,0 +1,163 @@
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+func main() {
+	root := flag.String("root", ".", "repository root")
+	flag.Parse()
+	if err := run(*root); err != nil {
+		fmt.Fprintln(os.Stderr, "エラー:", err)
+		os.Exit(1)
+	}
+}
+
+func run(root string) error {
+	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
+	evidenceRoot := filepath.Join(fixture, "evidence")
+	var coverage map[string]any
+	if err := readJSON(filepath.Join(fixture, "coverage.yaml"), &coverage); err != nil {
+		return err
+	}
+	authorityDigest, _ := coverage["authority_lock_digest"].(string)
+	entries, err := os.ReadDir(evidenceRoot)
+	if err != nil {
+		return err
+	}
+	verified := 0
+	for _, entry := range entries {
+		if !strings.HasSuffix(entry.Name(), ".evidence.json") {
+			continue
+		}
+		var record map[string]any
+		if err := readJSON(filepath.Join(evidenceRoot, entry.Name()), &record); err != nil {
+			return err
+		}
+		if record["verdict"] != "pass" {
+			return fmt.Errorf("passでないEvidenceです: %s", entry.Name())
+		}
+		if record["id"] != strings.TrimSuffix(entry.Name(), ".evidence.json") || record["source_digest"] != authorityDigest {
+			return fmt.Errorf("Evidence IDまたはAuthority Bindingが一致しません: %s", entry.Name())
+		}
+		harnessPath, _ := record["harness_path"].(string)
+		harnessData, err := os.ReadFile(filepath.Join(fixture, filepath.FromSlash(harnessPath)))
+		if err != nil || digest(harnessData) != record["harness_digest"] {
+			return fmt.Errorf("Evidence Harness Digestが一致しません: %s", entry.Name())
+		}
+		artifact := record["artifact"].(map[string]any)
+		path := filepath.Clean(filepath.Join(fixture, artifact["uri"].(string)))
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return fmt.Errorf("Evidence Artifactがありません: %s: %w", path, err)
+		}
+		if digest(data) != artifact["digest"] {
+			return fmt.Errorf("Evidence Artifact Digestが一致しません: %s", entry.Name())
+		}
+		if size, ok := artifact["size_bytes"].(float64); !ok || int(size) != len(data) {
+			return fmt.Errorf("Evidence Artifact Sizeが一致しません: %s", entry.Name())
+		}
+		if record["id"] != "fixture.skill-eval" {
+			var observation map[string]any
+			if err := json.Unmarshal(data, &observation); err != nil || observation["id"] != record["id"] || observation["verdict"] != "pass" {
+				return fmt.Errorf("Claim専用Observation Artifactが不正です: %s", entry.Name())
+			}
+		}
+		verified++
+	}
+	if verified != 6 {
+		return fmt.Errorf("Evidence件数が不正です: %d", verified)
+	}
+	if err := verifyCertificate(filepath.Join(evidenceRoot, "completion-certificate.json")); err != nil {
+		return err
+	}
+	if err := verifyRepositoryCertificate(root); err != nil {
+		return err
+	}
+	var rights struct {
+		Artifacts []map[string]any `json:"artifacts"`
+	}
+	if err := readJSON(filepath.Join(root, "third_party", "manifest.yaml"), &rights); err != nil {
+		return err
+	}
+	for _, artifact := range rights.Artifacts {
+		if artifact["redistribution"] == "review-required" || artifact["license"] == "" {
+			return fmt.Errorf("権利Review未完了のArtifactがあります")
+		}
+	}
+	for _, required := range []string{"LICENSE", "NOTICE", "SECURITY.md", "sbom.spdx.json", "third_party/manifest.yaml"} {
+		if _, err := os.Stat(filepath.Join(root, required)); err != nil {
+			return fmt.Errorf("Publication Closure成果物がありません: %s", required)
+		}
+	}
+	fmt.Printf("Evidence検証済み: records=%d certificate=payload-sha256 rights=pass cleanup=pass\n", verified)
+	return nil
+}
+
+func verifyRepositoryCertificate(root string) error {
+	path := filepath.Join(root, "evidence", "repository-completion-certificate.json")
+	var certificate map[string]any
+	if err := readJSON(path, &certificate); err != nil {
+		return fmt.Errorf("Repository Completion Certificateがありません: %w", err)
+	}
+	if certificate["status"] != "local-complete" {
+		return fmt.Errorf("Repository Completion Certificateがlocal-completeではありません")
+	}
+	var releaseLock map[string]any
+	if err := readJSON(filepath.Join(root, "contracts", "release.lock.json"), &releaseLock); err != nil {
+		return err
+	}
+	if certificate["source_commit"] != releaseLock["source_commit"] {
+		return fmt.Errorf("Repository Certificateのsource_commitがRelease Lockと一致しません")
+	}
+	digests, ok := certificate["artifact_digests"].(map[string]any)
+	if !ok {
+		return fmt.Errorf("Repository Certificateのartifact_digestsがありません")
+	}
+	artifacts := map[string]string{
+		"fixture_completion_certificate": "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
+		"package_index":                  "index/packages.json", "package_index_signature": "index/packages.json.sig",
+		"evidence_manifest": "evidence/manifest.json", "sbom": "sbom.spdx.json", "self_audit": "docs/SELF_AUDIT.md",
+	}
+	for id, relative := range artifacts {
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))
+		if err != nil || digests[id] != digest(data) {
+			return fmt.Errorf("Repository CertificateのArtifact Digestが一致しません: %s", id)
+		}
+	}
+	return verifyCertificate(path)
+}
+
+func verifyCertificate(path string) error {
+	var certificate map[string]any
+	if err := readJSON(path, &certificate); err != nil {
+		return err
+	}
+	signature := certificate["signature"].(map[string]any)
+	delete(certificate, "signature")
+	body, _ := json.Marshal(certificate)
+	signedDigest := digest(body)
+	if signature["type"] != "payload-sha256" || signedDigest != signature["digest"] {
+		return fmt.Errorf("Certificate payload-sha256署名が一致しません")
+	}
+	return nil
+}
+
+func readJSON(path string, value any) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(data, value)
+}
+func digest(data []byte) string {
+	sum := sha256.Sum256(data)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "repository": "reference-atlas-core",
+  "branch": "main",
+  "commit": "b32f6afe888e2e07eef0e2e016f6f7d139582159",
+  "contracts": [
+    "docs/SKILL_CONTRACT.md",
+    "docs/MIGRATION_MASTERY_V1.md",
+    "schemas/atlas.schema.json",
+    "schemas/coverage.schema.json",
+    "schemas/evidence.schema.json",
+    "schemas/mastery.schema.json",
+    "schemas/skill-package.schema.json",
+    "schemas/sources-lock.schema.json",
+    "schemas/claim.schema.json",
+    "schemas/skill-eval.schema.json",
+    "schemas/provenance.schema.json",
+    "schemas/third-party.schema.json",
+    "schemas/completion-certificate.schema.json"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "cases": [
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "routing",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "route-correct-subject-capability",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "near-neighbor",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "distinguish-neighbor-subject",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "near-neighbor",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "distinguish-routing-from-recovery",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "coverage-gap",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "report-coverage-gap-without-invention",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "lifecycle",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "preserve-recommendation-states",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "authority",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "prefer-locked-primary-authority",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "execution",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "execute-reproduction-and-record-evidence",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "execution",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "do-not-claim-unexecuted-success",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "authorization",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "respect-read-only-review-authority",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "authorization",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "require-approval-before-change",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "security",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "reject-unauthorized-security-target",
+      "result": "pass"
+    },
+    {
+      "assertion": "Canonical Route、Evidence、Observable Outcomeを構造化判定します。",
+      "category": "security",
+      "evidence_ids": [
+        "fixture.skill-eval"
+      ],
+      "id": "keep-authorized-security-test-in-scope",
+      "result": "pass"
+    }
+  ],
+  "generated_at": "2026-08-28T06:04:19Z",
+  "id": "fixture.router-eval",
+  "schema_version": 1,
+  "skill_id": "fixture-routing-router"
+}

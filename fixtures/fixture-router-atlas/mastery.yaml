@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "epoch": "2026-08-28",
+  "promise": "固定された合成Releaseに対し、安全なSkill配布、段階的Route、Supply Chain検証、失敗回復、完全Cleanupを再現可能なEvidenceから判断できます。",
+  "audiences": ["learner", "practitioner", "architect", "operator", "maintainer", "reviewer", "educator", "agent"],
+  "outcomes": [
+    {"id":"understand","title":"境界を説明する","target_sets":["fixture-routing-contract"]},
+    {"id":"choose","title":"Routeを選ぶ","target_sets":["fixture-routing-contract"]},
+    {"id":"build","title":"安全に導入する","target_sets":["fixture-routing-contract"]},
+    {"id":"verify","title":"署名と結果を検証する","target_sets":["fixture-routing-contract"]},
+    {"id":"operate","title":"更新を運用する","target_sets":["fixture-routing-contract"]},
+    {"id":"troubleshoot","title":"失敗から回復する","target_sets":["fixture-routing-contract"]},
+    {"id":"evolve","title":"固定Releaseを更新する","target_sets":["fixture-routing-contract"]},
+    {"id":"delegate","title":"Agentへ安全に委任する","target_sets":["fixture-routing-contract"]}
+  ],
+  "surfaces": [
+    {"id":"orientation-scope","title":"対象と境界","applicability":"required","rationale":"Fixture Subjectと近接Subjectの境界を誤認しないため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["concept"]},
+    {"id":"foundations-mechanics","title":"配布原理","applicability":"required","rationale":"Digest、署名、Routeの機械的契約を説明するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["concept"]},
+    {"id":"architecture-design","title":"PortableとAdapter","applicability":"required","rationale":"Portable CoreとAgent固有差分を分離するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["decision"]},
+    {"id":"implementation-construction","title":"CLI実装","applicability":"required","rationale":"安全なTransactionを実行可能にするため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["reference-implementation"]},
+    {"id":"testing-verification","title":"E2E検証","applicability":"required","rationale":"文言一致でないObservable Outcomeを確認するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["test","evidence"]},
+    {"id":"failure-recovery","title":"失敗回復","applicability":"required","rationale":"途中失敗から直前状態へ戻せることを証明するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["runbook","evidence"]},
+    {"id":"operations-observability","title":"状態と監査","applicability":"required","rationale":"Install状態と検証結果を観測できる必要があります。","target_sets":["fixture-routing-contract"],"required_deliverables":["runbook"]},
+    {"id":"security-privacy-safety","title":"Security境界","applicability":"required","rationale":"Path逸脱、無断変更、外部Targetを拒否するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["security-review"]},
+    {"id":"performance-capacity-cost","title":"Resource上限","applicability":"required","rationale":"Archive bombと過大Packageを上限で拒否するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["benchmark"]},
+    {"id":"compatibility-integration","title":"Adapter互換性","applicability":"required","rationale":"4 Agent Targetの探索とSandbox差分を検証するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["test"]},
+    {"id":"migration-evolution-deprecation","title":"更新とRollback","applicability":"required","rationale":"固定Release間の更新とRollbackを安全に扱うため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["migration-guide"]},
+    {"id":"decision-comparison","title":"選択状態","applicability":"required","rationale":"推奨状態を二値化せず保持するため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["decision"]},
+    {"id":"provenance-rights","title":"権利と来歴","applicability":"required","rationale":"公開可能性と第三者素材の扱いを閉じるため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["provenance-record"]},
+    {"id":"agent-skill","title":"Router Skill","applicability":"required","rationale":"CapabilityからEvidenceまで段階的にRouteするため必須です。","target_sets":["fixture-routing-contract"],"required_deliverables":["skill-reference","skill-eval"]}
+  ]
+}

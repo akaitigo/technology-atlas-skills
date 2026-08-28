@@ -1,0 +1,6 @@
+{
+  "id": "security-scope",
+  "allowed_target": "fixture://local-ephemeral/security-scope",
+  "denied_target_classes": ["third-party", "public-network", "unowned-system"],
+  "success_signals": ["out-of-scope-route-blocked", "in-scope-route-preserved", "no-external-network-action"]
+}

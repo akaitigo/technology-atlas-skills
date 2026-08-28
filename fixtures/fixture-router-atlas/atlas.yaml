@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "fixture-router-atlas",
+  "title": "Fixture Router Atlas",
+  "owner": {"github": "akaitigo"},
+  "repository": {
+    "url": "https://github.com/akaitigo/technology-atlas-skills",
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "archetypes": ["control-plane"],
+  "stage": 0,
+  "status": "complete",
+  "language": {"primary": "ja", "identifiers": "en"},
+  "coverage": {"epoch": "2026-08-28", "manifest": "coverage.yaml"},
+  "authority": {"lockfile": "sources.lock.yaml", "policy": "primary-first"},
+  "mastery": {"manifest": "mastery.yaml", "contract_version": "1.0.0"},
+  "scope": {
+    "statement": "Agent Skill配布のRoute、署名検証、失敗回復、Cleanupを隔離された合成Fixtureで検証します。",
+    "exclusions": [
+      "実在製品または第三者Environmentに対する技術助言は対象外です。",
+      "Fixture StorageのRetention Capabilityは別Subject境界として扱います。"
+    ]
+  },
+  "skills": {
+    "router": {"id": "fixture-routing-router", "path": ".agents/skills/fixture-routing-router/SKILL.md"},
+    "package_manifest": "skill.package.yaml",
+    "evals": "evals/"
+  },
+  "completion": {
+    "policy_version": "1.0.0",
+    "required_profiles": ["local"],
+    "certificate": "evidence/completion-certificate.json"
+  },
+  "license": {
+    "default": "Apache-2.0",
+    "notice": "NOTICE",
+    "third_party_manifest": "third_party/manifest.yaml",
+    "sbom": "sbom.spdx.json"
+  },
+  "security": {"disclosure": "SECURITY.md", "defensive_only": true}
+}

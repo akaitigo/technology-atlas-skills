@@ -1,0 +1,120 @@
+package skills
+
+import "time"
+
+const StateSchemaVersion = 1
+
+type PackageIndex struct {
+	SchemaVersion int            `json:"schema_version"`
+	Sequence      int            `json:"sequence"`
+	GeneratedAt   string         `json:"generated_at"`
+	ExpiresAt     string         `json:"expires_at"`
+	Packages      []PackageEntry `json:"packages"`
+}
+
+type PackageEntry struct {
+	Subject       string                          `json:"subject"`
+	AtlasID       string                          `json:"atlas_id"`
+	AtlasRelease  string                          `json:"atlas_release"`
+	Version       string                          `json:"version"`
+	RouterID      string                          `json:"router_id"`
+	Adapters      []string                        `json:"adapters"`
+	Compatibility map[string]AdapterCompatibility `json:"compatibility"`
+	Source        string                          `json:"source"`
+	Binding       ReleaseBinding                  `json:"release_binding"`
+	Artifact      ArtifactEntry                   `json:"artifact"`
+}
+
+type AdapterCompatibility struct {
+	SupportLevel   string `json:"support_level"`
+	Runtime        string `json:"runtime"`
+	EvidenceDigest string `json:"evidence_digest"`
+	ContractDigest string `json:"contract_digest"`
+}
+
+type ReleaseBinding struct {
+	CertificateDigest   string            `json:"certificate_digest"`
+	AuthorityLockDigest string            `json:"authority_lock_digest"`
+	EvidenceSetDigest   string            `json:"evidence_set_digest"`
+	SkillEvalDigest     string            `json:"skill_eval_digest"`
+	RouteIndexDigests   map[string]string `json:"route_index_digests"`
+}
+
+type ArtifactEntry struct {
+	Path      string `json:"path"`
+	Digest    string `json:"digest"`
+	Signature string `json:"signature"`
+	KeyID     string `json:"key_id"`
+	SizeBytes int64  `json:"size_bytes"`
+}
+
+type TrustStore struct {
+	SchemaVersion int          `json:"schema_version"`
+	Keys          []TrustedKey `json:"keys"`
+}
+
+type TrustedKey struct {
+	ID        string `json:"id"`
+	Algorithm string `json:"algorithm"`
+	PublicKey string `json:"public_key"`
+	Purpose   string `json:"purpose"`
+	NotBefore string `json:"not_before"`
+	NotAfter  string `json:"not_after"`
+	Revoked   bool   `json:"revoked"`
+}
+
+type DetachedSignature struct {
+	KeyID     string `json:"key_id"`
+	Algorithm string `json:"algorithm"`
+	Signature string `json:"signature"`
+}
+
+type SkillPackageManifest struct {
+	SchemaVersion int      `json:"schema_version"`
+	AtlasID       string   `json:"atlas_id"`
+	AtlasRelease  string   `json:"atlas_release"`
+	Router        Router   `json:"router"`
+	GeneratedFrom []string `json:"generated_from"`
+	Adapters      []string `json:"adapters"`
+	Evals         Evals    `json:"evals"`
+}
+
+type Router struct {
+	ID          string `json:"id"`
+	Path        string `json:"path"`
+	Description string `json:"description"`
+}
+
+type Evals struct {
+	Path            string  `json:"path"`
+	MinimumPassRate float64 `json:"minimum_pass_rate"`
+}
+
+type State struct {
+	SchemaVersion        int                      `json:"schema_version"`
+	HighestIndexSequence int                      `json:"highest_index_sequence"`
+	Installs             map[string]InstallRecord `json:"installs"`
+}
+
+type InstallRecord struct {
+	Subject              string   `json:"subject"`
+	Target               string   `json:"target"`
+	Version              string   `json:"version"`
+	AtlasID              string   `json:"atlas_id"`
+	AtlasRelease         string   `json:"atlas_release"`
+	TargetDirectory      string   `json:"target_directory"`
+	ArtifactDigest       string   `json:"artifact_digest"`
+	ReleaseBindingDigest string   `json:"release_binding_digest"`
+	TreeDigest           string   `json:"tree_digest"`
+	InstalledAt          string   `json:"installed_at"`
+	PreviousVersions     []string `json:"previous_versions,omitempty"`
+	DisplacedBackup      string   `json:"displaced_backup,omitempty"`
+}
+
+func newState() State {
+	return State{SchemaVersion: StateSchemaVersion, Installs: map[string]InstallRecord{}}
+}
+
+func nowUTC() string { return time.Now().UTC().Format(time.RFC3339) }
+
+func installKey(target, subject string) string { return target + ":" + subject }

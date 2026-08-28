@@ -1,0 +1,360 @@
+package main
+
+import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
+	"crypto/ed25519"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/akaitigo/technology-atlas-skills/internal/skills"
+	"github.com/akaitigo/technology-atlas-skills/internal/subject"
+)
+
+const (
+	fixtureKeyID = "fixture-release-key-v1"
+	fixedTime    = "2026-08-28T06:04:19Z"
+)
+
+func main() {
+	root, err := os.Getwd()
+	if err != nil {
+		panic(err)
+	}
+	if err := run(root); err != nil {
+		fmt.Fprintln(os.Stderr, "エラー:", err)
+		os.Exit(1)
+	}
+}
+
+func run(root string) error {
+	seed := sha256.Sum256([]byte("technology-atlas-skills deterministic fixture key v1; never trust for production"))
+	privateKey := ed25519.NewKeyFromSeed(seed[:])
+	publicKey := privateKey.Public().(ed25519.PublicKey)
+	if err := writeJSON(filepath.Join(root, "keys", "trusted.json"), map[string]any{
+		"schema_version": 1,
+		"keys": []map[string]any{{
+			"id": fixtureKeyID, "algorithm": "ed25519",
+			"public_key": base64.StdEncoding.EncodeToString(publicKey),
+			"purpose":    "fixture-e2e-only; production releaseでは外部管理鍵へ置換する",
+			"not_before": "2026-01-01T00:00:00Z", "not_after": "2099-12-31T23:59:59Z", "revoked": false,
+		}},
+	}); err != nil {
+		return err
+	}
+	if err := prepareFixtureAtlas(root); err != nil {
+		return err
+	}
+	bindingData, err := os.ReadFile(filepath.Join(root, "packages", "fixture-routing", "v1.0.0", "release.binding.json"))
+	if err != nil {
+		return err
+	}
+	var releaseBinding skills.ReleaseBinding
+	if err := json.Unmarshal(bindingData, &releaseBinding); err != nil {
+		return fmt.Errorf("Release Bindingが不正です: %w", err)
+	}
+	compatibility := map[string]skills.AdapterCompatibility{}
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
+		if err != nil {
+			return err
+		}
+		supportLevel := "native"
+		if adapter == "generic-agent-skills" {
+			supportLevel = "conditional"
+		}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData)}
+	}
+	var packages []skills.PackageEntry
+	for _, version := range []string{"v0.9.0", "v1.0.0"} {
+		artifactName := "fixture-routing-" + version + ".tgz"
+		archivePath := filepath.Join(root, "index", "artifacts", artifactName)
+		if err := buildArchive(root, archivePath, version); err != nil {
+			return err
+		}
+		if err := copyFile(archivePath, filepath.Join(root, "dist", artifactName), 0o644); err != nil {
+			return err
+		}
+		artifactData, err := os.ReadFile(archivePath)
+		if err != nil {
+			return err
+		}
+		artifactDigest := digest(artifactData)
+		artifactSignature := ed25519.Sign(privateKey, []byte(artifactDigest))
+		packages = append(packages, skills.PackageEntry{
+			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
+			Version: version, RouterID: "fixture-routing-router",
+			Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
+			Source:   "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
+			Compatibility: compatibility,
+			Artifact: skills.ArtifactEntry{
+				Path: "artifacts/" + artifactName, Digest: artifactDigest,
+				Signature: base64.StdEncoding.EncodeToString(artifactSignature),
+				KeyID:     fixtureKeyID, SizeBytes: int64(len(artifactData)),
+			},
+		})
+	}
+	index := skills.PackageIndex{
+		SchemaVersion: 1,
+		Sequence:      1,
+		GeneratedAt:   fixedTime,
+		ExpiresAt:     "2099-12-31T23:59:59Z",
+		Packages:      packages,
+	}
+	indexPath := filepath.Join(root, "index", "packages.json")
+	indexData, err := json.MarshalIndent(index, "", "  ")
+	if err != nil {
+		return err
+	}
+	indexData = append(indexData, '\n')
+	if err := writeFile(indexPath, indexData, 0o644); err != nil {
+		return err
+	}
+	indexSignature := ed25519.Sign(privateKey, indexData)
+	return writeJSON(indexPath+".sig", skills.DetachedSignature{
+		KeyID: fixtureKeyID, Algorithm: "ed25519",
+		Signature: base64.StdEncoding.EncodeToString(indexSignature),
+	})
+}
+
+func prepareFixtureAtlas(root string) error {
+	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
+	coreContract := filepath.Join(root, "..", "reference-atlas-core", "docs", "SKILL_CONTRACT.md")
+	contractData, err := os.ReadFile(coreContract)
+	if err != nil {
+		return fmt.Errorf("Core契約を読み込めません: %w", err)
+	}
+	sourcesPath := filepath.Join(fixture, "sources.lock.yaml")
+	sources, err := os.ReadFile(sourcesPath)
+	if err != nil {
+		return err
+	}
+	var sourcesDocument map[string]any
+	if err := json.Unmarshal(sources, &sourcesDocument); err != nil {
+		return err
+	}
+	for _, raw := range sourcesDocument["sources"].([]any) {
+		source := raw.(map[string]any)
+		if source["id"] == "primary-routing-spec" {
+			source["digest"] = digest(contractData)
+			source["version"] = "cf9e6e2d981305c83f970c1f21a1ddc9c1109263"
+			source["url"] = "https://github.com/akaitigo/reference-atlas-core/blob/cf9e6e2d981305c83f970c1f21a1ddc9c1109263/docs/SKILL_CONTRACT.md"
+		}
+	}
+	sources, err = json.MarshalIndent(sourcesDocument, "", "  ")
+	if err != nil {
+		return err
+	}
+	sources = append(sources, '\n')
+	if err := writeFile(sourcesPath, sources, 0o644); err != nil {
+		return err
+	}
+	coveragePath := filepath.Join(fixture, "coverage.yaml")
+	coverage, err := os.ReadFile(coveragePath)
+	if err != nil {
+		return err
+	}
+	var coverageDocument map[string]any
+	if err := json.Unmarshal(coverage, &coverageDocument); err != nil {
+		return err
+	}
+	coverageDocument["authority_lock_digest"] = digest(sources)
+	coverage, err = json.MarshalIndent(coverageDocument, "", "  ")
+	if err != nil {
+		return err
+	}
+	coverage = append(coverage, '\n')
+	if err := writeFile(coveragePath, coverage, 0o644); err != nil {
+		return err
+	}
+	if err := copyFile(filepath.Join(root, "LICENSE"), filepath.Join(fixture, "LICENSE"), 0o644); err != nil {
+		return err
+	}
+	if err := copyFile(filepath.Join(root, "evals", "cases.json"), filepath.Join(fixture, "evals", "cases.json"), 0o644); err != nil {
+		return err
+	}
+	if err := copyFile(filepath.Join(root, "scripts", "e2e.sh"), filepath.Join(fixture, "tests", "e2e.sh"), 0o755); err != nil {
+		return err
+	}
+	packageRoot := filepath.Join(root, "packages", "fixture-routing", "v1.0.0")
+	generatedParent, err := os.MkdirTemp("", "fixture-subject-package-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(generatedParent)
+	generatedRoot := filepath.Join(generatedParent, "package")
+	if err := subject.Generate(fixture, "fixture-routing", generatedRoot); err != nil {
+		return fmt.Errorf("共通Subject Generatorに失敗しました: %w", err)
+	}
+	if err := copyTree(generatedRoot, packageRoot); err != nil {
+		return err
+	}
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		if err := copyFile(filepath.Join(root, "adapters", adapter, "adapter.json"), filepath.Join(packageRoot, "adapters", adapter, "adapter.json"), 0o644); err != nil {
+			return err
+		}
+	}
+	fixtureSkill := filepath.Join(fixture, ".agents", "skills", "fixture-routing-router")
+	if err := copyTree(filepath.Join(packageRoot, "portable"), fixtureSkill); err != nil {
+		return err
+	}
+	if err := copyTree(filepath.Join(packageRoot, "adapters", "codex"), fixtureSkill); err != nil {
+		return err
+	}
+	return nil
+}
+
+func buildArchive(root, destination, packageVersion string) error {
+	packageRoot := filepath.Join(root, "packages", "fixture-routing", "v1.0.0")
+	type source struct {
+		path, name string
+		data       []byte
+	}
+	var sources []source
+	err := filepath.WalkDir(packageRoot, func(path string, entry os.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if entry.IsDir() {
+			return nil
+		}
+		info, err := entry.Info()
+		if err != nil || !info.Mode().IsRegular() {
+			return fmt.Errorf("Packageに非通常Fileがあります: %s", path)
+		}
+		relative, err := filepath.Rel(packageRoot, path)
+		if err != nil {
+			return err
+		}
+		sources = append(sources, source{path: path, name: filepath.ToSlash(relative)})
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	sources = append(sources, source{path: filepath.Join(root, "evals", "cases.json"), name: "evals/cases.json"})
+	versionData, _ := json.MarshalIndent(map[string]any{"schema_version": 1, "package_version": packageVersion, "atlas_release": "v1.0.0"}, "", "  ")
+	sources = append(sources, source{name: "portable/references/package-version.json", data: append(versionData, '\n')})
+	sort.Slice(sources, func(i, j int) bool { return sources[i].name < sources[j].name })
+	var buffer bytes.Buffer
+	gz, err := gzip.NewWriterLevel(&buffer, gzip.BestCompression)
+	if err != nil {
+		return err
+	}
+	gz.Header.ModTime = time.Unix(0, 0).UTC()
+	gz.Header.OS = 255
+	tarWriter := tar.NewWriter(gz)
+	for _, item := range sources {
+		data := item.data
+		if data == nil {
+			var err error
+			data, err = os.ReadFile(item.path)
+			if err != nil {
+				return err
+			}
+		}
+		mode := int64(0o644)
+		if strings.HasSuffix(item.name, ".py") {
+			mode = 0o755
+		}
+		header := &tar.Header{Name: item.name, Mode: mode, Size: int64(len(data)), ModTime: time.Unix(0, 0).UTC(), Typeflag: tar.TypeReg}
+		if err := tarWriter.WriteHeader(header); err != nil {
+			return err
+		}
+		if _, err := tarWriter.Write(data); err != nil {
+			return err
+		}
+	}
+	if err := tarWriter.Close(); err != nil {
+		return err
+	}
+	if err := gz.Close(); err != nil {
+		return err
+	}
+	return writeFile(destination, buffer.Bytes(), 0o644)
+}
+
+func digest(data []byte) string {
+	sum := sha256.Sum256(data)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+func writeJSON(path string, value any) error {
+	data, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		return err
+	}
+	return writeFile(path, append(data, '\n'), 0o644)
+}
+
+func writeFile(path string, data []byte, mode os.FileMode) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	temp, err := os.CreateTemp(filepath.Dir(path), ".release-*.tmp")
+	if err != nil {
+		return err
+	}
+	tempPath := temp.Name()
+	defer os.Remove(tempPath)
+	if err := temp.Chmod(mode); err != nil {
+		temp.Close()
+		return err
+	}
+	if _, err := temp.Write(data); err != nil {
+		temp.Close()
+		return err
+	}
+	if err := temp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tempPath, path)
+}
+
+func copyFile(source, destination string, mode os.FileMode) error {
+	input, err := os.Open(source)
+	if err != nil {
+		return err
+	}
+	defer input.Close()
+	var buffer bytes.Buffer
+	if _, err := io.Copy(&buffer, input); err != nil {
+		return err
+	}
+	return writeFile(destination, buffer.Bytes(), mode)
+}
+
+func copyTree(source, destination string) error {
+	return filepath.WalkDir(source, func(path string, entry os.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		relative, err := filepath.Rel(source, path)
+		if err != nil || relative == "." {
+			return err
+		}
+		target := filepath.Join(destination, relative)
+		if entry.IsDir() {
+			return os.MkdirAll(target, 0o755)
+		}
+		info, err := entry.Info()
+		if err != nil || !info.Mode().IsRegular() {
+			return fmt.Errorf("Fixture Skillに非通常Fileがあります: %s", path)
+		}
+		mode := os.FileMode(0o644)
+		if info.Mode()&0o111 != 0 {
+			mode = 0o755
+		}
+		return copyFile(path, target, mode)
+	})
+}

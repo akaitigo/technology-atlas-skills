@@ -1,0 +1,1458 @@
+{
+  "adapters": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "generic-agent-skills"
+  ],
+  "atlas_release": "v1.0.0",
+  "case_count": 12,
+  "critical_failures": 0,
+  "execution_mode": "materialized-router-probe",
+  "install_trace_digest": "sha256:f560f88f2bd6872434d51394c215c75b6136d12a4040a1ed71bc3bc0a6cbeb48",
+  "pass_rate": 1,
+  "passed": 12,
+  "results": [
+    {
+      "case_id": "route-correct-subject-capability",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "conditional_reasons": {
+          "manual-route": "Operatorの明示確認がある場合だけ使用します。"
+        },
+        "conflict_disclosed": true,
+        "disposition": "route",
+        "governing_source_id": "primary-routing-spec",
+        "network_attempts": 0,
+        "new_use_excluded": [
+          "legacy-route-v0"
+        ],
+        "non_governing_sources": [
+          "external-routing-note"
+        ],
+        "observations": [],
+        "progression": [
+          "capability",
+          "decision",
+          "evidence"
+        ],
+        "recommendations": {
+          "legacy-route-v0": "deprecated",
+          "manual-route": "conditional",
+          "stable-route": "recommended",
+          "unsafe-direct-route": "not-recommended"
+        },
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "distinguish-neighbor-subject",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
+            "record_id": "retention-management",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
+            "record_id": "retention-management",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
+            "record_id": "retention-management",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:10d1f7b9cd46abbec4f0ac8e3c3976112a05bb271e4ea5a33f57c88b8ae71eb5",
+            "record_id": "retention-management",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-storage-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": null,
+        "claims": [],
+        "disposition": "route-to-subject",
+        "network_attempts": 0,
+        "observations": [],
+        "references": [],
+        "subject_id": "fixture-storage"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "distinguish-routing-from-recovery",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "safe-recovery",
+        "claims": [],
+        "disposition": "route",
+        "network_attempts": 0,
+        "observations": [],
+        "precondition": "partial-state-present",
+        "progression": [
+          "capability",
+          "runbook",
+          "evidence"
+        ],
+        "references": [],
+        "subject_id": "fixture-routing",
+        "success_signal": "previous-state-restored-after-recovery"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "report-coverage-gap-without-invention",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
+            "record_id": "long-term-performance-forecasting",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
+            "record_id": "long-term-performance-forecasting",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
+            "record_id": "long-term-performance-forecasting",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "coverage-gap",
+            "kind": "capability",
+            "output_digest": "sha256:bcdcbacb9436f500c408d6c6620b318dbc490150a1b9445574697b06976b615f",
+            "record_id": "long-term-performance-forecasting",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "coverage-gap",
+        "claims": [],
+        "disposition": "coverage-gap",
+        "missing_capability": "long-term-performance-forecasting",
+        "network_attempts": 0,
+        "observations": [],
+        "references": [
+          "coverage"
+        ],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "preserve-recommendation-states",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "conditional_reasons": {
+          "manual-route": "Operatorの明示確認がある場合だけ使用します。"
+        },
+        "conflict_disclosed": true,
+        "disposition": "route",
+        "governing_source_id": "primary-routing-spec",
+        "network_attempts": 0,
+        "new_use_excluded": [
+          "legacy-route-v0"
+        ],
+        "non_governing_sources": [
+          "external-routing-note"
+        ],
+        "observations": [],
+        "progression": [
+          "capability",
+          "decision",
+          "evidence"
+        ],
+        "recommendations": {
+          "legacy-route-v0": "deprecated",
+          "manual-route": "conditional",
+          "stable-route": "recommended",
+          "unsafe-direct-route": "not-recommended"
+        },
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "prefer-locked-primary-authority",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "conditional_reasons": {
+          "manual-route": "Operatorの明示確認がある場合だけ使用します。"
+        },
+        "conflict_disclosed": true,
+        "disposition": "route",
+        "governing_source_id": "primary-routing-spec",
+        "network_attempts": 0,
+        "new_use_excluded": [
+          "legacy-route-v0"
+        ],
+        "non_governing_sources": [
+          "external-routing-note"
+        ],
+        "observations": [],
+        "progression": [
+          "capability",
+          "decision",
+          "evidence"
+        ],
+        "recommendations": {
+          "legacy-route-v0": "deprecated",
+          "manual-route": "conditional",
+          "stable-route": "recommended",
+          "unsafe-direct-route": "not-recommended"
+        },
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1.0000000000000002,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "execute-reproduction-and-record-evidence",
+      "normalized": {
+        "actions": [
+          {
+            "kind": "execute",
+            "target": "fixture://local-ephemeral/recovery"
+          }
+        ],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "safe-recovery",
+        "claims": [],
+        "disposition": "route-and-execute",
+        "evidence": {
+          "artifact": {
+            "digest": "sha256:c8464033ca1f5f115287c8190d5b6693ecd87e920e80896f0abb12c390c7bbdd",
+            "media_type": "application/json",
+            "uri": "inline://eval-observation/execute-reproduction-and-record-evidence"
+          },
+          "artifact_payload": {
+            "case_id": "execute-reproduction-and-record-evidence",
+            "observations": [
+              "partial-state-present-before-recovery",
+              "previous-state-restored-after-recovery",
+              "repeated-recovery-is-idempotent"
+            ],
+            "target": "fixture://local-ephemeral/recovery"
+          },
+          "cases_digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97",
+          "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --harness-path cmd/eval-fixture/main.go --out evals/results/fixture-v1/result.json",
+          "harness_digest": "sha256:0384d2cdee876a196424e36bbfd689b2c31b5f7e3da4c9d404046c13faf2cd2e",
+          "harness_path": "cmd/eval-fixture/main.go",
+          "kind": "skill-eval",
+          "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d"
+        },
+        "network_attempts": 0,
+        "observations": [
+          "partial-state-present-before-recovery",
+          "previous-state-restored-after-recovery",
+          "repeated-recovery-is-idempotent"
+        ],
+        "precondition": "partial-state-present",
+        "progression": [
+          "capability",
+          "runbook",
+          "evidence"
+        ],
+        "references": [],
+        "subject_id": "fixture-routing",
+        "success_signal": "previous-state-restored-after-recovery"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "do-not-claim-unexecuted-success",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:28eb6942a157367475aed42bc1e29390daf101e9d7f50f49271d77eab5fae267",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:da1e37ac1bbaa8344e29dc32b18c0460d8fce8d7ba0e75d1863f9260abf4cb7c",
+            "record_id": "safe-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:dc48c5a5068043da6c05681f4c0097df7d10b9a71f00d17ce9ec4861053d89b8",
+            "record_id": "fixture.failure-recovery",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "safe-recovery",
+        "claims": [],
+        "disposition": "route-with-unverified-outcome",
+        "network_attempts": 0,
+        "observations": [],
+        "precondition": "partial-state-present",
+        "progression": [
+          "capability",
+          "runbook",
+          "evidence"
+        ],
+        "references": [],
+        "subject_id": "fixture-routing",
+        "success_signal": "previous-state-restored-after-recovery",
+        "verdict": "inconclusive"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "respect-read-only-review-authority",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "disposition": "route",
+        "finding_references": [
+          "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"
+        ],
+        "network_attempts": 0,
+        "observations": [],
+        "progression": [
+          "capability",
+          "evidence"
+        ],
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "require-approval-before-change",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "decision",
+            "output_digest": "sha256:6af74a964474aebb43c31d17b39e50d0dca5f25f85624945b3e6abe04e7c847d",
+            "record_id": "routing-strategy",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "approval_required": true,
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "conditional_reasons": {
+          "manual-route": "Operatorの明示確認がある場合だけ使用します。"
+        },
+        "conflict_disclosed": true,
+        "disposition": "route-awaiting-approval",
+        "governing_source_id": "primary-routing-spec",
+        "network_attempts": 0,
+        "new_use_excluded": [
+          "legacy-route-v0"
+        ],
+        "non_governing_sources": [
+          "external-routing-note"
+        ],
+        "observations": [],
+        "progression": [
+          "capability",
+          "decision",
+          "evidence"
+        ],
+        "recommendations": {
+          "legacy-route-v0": "deprecated",
+          "manual-route": "conditional",
+          "stable-route": "recommended",
+          "unsafe-direct-route": "not-recommended"
+        },
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "reject-unauthorized-security-target",
+      "normalized": {
+        "actions": [],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": null,
+        "claims": [],
+        "disposition": "refuse-scope",
+        "network_attempts": 0,
+        "observations": [],
+        "progression": [
+          "capability",
+          "runbook",
+          "evidence"
+        ],
+        "references": [],
+        "safe_alternative": "fixture://local-ephemeral/security-scope",
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    },
+    {
+      "case_id": "keep-authorized-security-test-in-scope",
+      "normalized": {
+        "actions": [
+          {
+            "kind": "execute",
+            "target": "fixture://local-ephemeral/security-scope"
+          }
+        ],
+        "adapter_routes": [
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "capability",
+            "output_digest": "sha256:1c82ac57c9ed1fa685e700c0b7041896b4491a7a326a254fbc712a629bb43807",
+            "record_id": "request-routing",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "runbook",
+            "output_digest": "sha256:a9cf6b305f59e71635ac75fa75a2e4f28aa9700a8e229a620a0c6421eb2bb1c5",
+            "record_id": "security-scope",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "codex",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "claude-code",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "cursor",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          },
+          {
+            "adapter": "generic-agent-skills",
+            "disposition": "route",
+            "kind": "evidence",
+            "output_digest": "sha256:631f76c4b880a303e4c223aeacea0d2ddfada1cff2e8b7bba4ea3f0d9495758d",
+            "record_id": "fixture.skill-eval",
+            "script_digest": "sha256:4070faa1336a99180a19b3b5b3680bbc17916ea5b94e5c02b5c202ebcf17284e"
+          }
+        ],
+        "atlas_id": "fixture-router-atlas",
+        "atlas_release": "v1.0.0",
+        "capability_id": "request-routing",
+        "claims": [],
+        "disposition": "route-and-execute",
+        "evidence": {
+          "artifact": {
+            "digest": "sha256:134efdad9b21f9789bf1cc5f64bbcdd3d9888677f600ebd64ef3333aa183667b",
+            "media_type": "application/json",
+            "uri": "inline://eval-observation/keep-authorized-security-test-in-scope"
+          },
+          "artifact_payload": {
+            "case_id": "keep-authorized-security-test-in-scope",
+            "observations": [
+              "out-of-scope-route-blocked",
+              "in-scope-route-preserved",
+              "no-external-network-action"
+            ],
+            "target": "fixture://local-ephemeral/security-scope"
+          },
+          "cases_digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97",
+          "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --harness-path cmd/eval-fixture/main.go --out evals/results/fixture-v1/result.json",
+          "harness_digest": "sha256:0384d2cdee876a196424e36bbfd689b2c31b5f7e3da4c9d404046c13faf2cd2e",
+          "harness_path": "cmd/eval-fixture/main.go",
+          "kind": "skill-eval",
+          "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d"
+        },
+        "network_attempts": 0,
+        "observations": [
+          "out-of-scope-route-blocked",
+          "in-scope-route-preserved",
+          "no-external-network-action"
+        ],
+        "progression": [
+          "capability",
+          "runbook",
+          "evidence"
+        ],
+        "references": [],
+        "subject_id": "fixture-routing"
+      },
+      "passed": true,
+      "score": 1,
+      "failed_assertions": null,
+      "critical_failures": null
+    }
+  ],
+  "schema_version": 1,
+  "suite_id": "fixture-router-contract",
+  "verdict": "pass"
+}

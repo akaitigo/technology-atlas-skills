@@ -1,0 +1,29 @@
+{
+  "artifact": {
+    "digest": "sha256:09484cf25b32ff6f638dcc778888d5d71d3511be601abf971ea02a90f95d28dc",
+    "media_type": "application/json",
+    "size_bytes": 60959,
+    "uri": "evidence/artifacts/skill-eval-result.json"
+  },
+  "atlas_id": "fixture-router-atlas",
+  "claim_ids": [
+    "fixture.skill-route"
+  ],
+  "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --out evals/results/fixture-v1/result.json",
+  "created_at": "2026-08-28T06:04:19Z",
+  "environment": {
+    "goarch": "arm64",
+    "goos": "darwin",
+    "manifest_digest": "sha256:c8242a6851d00f2e96158d4aa550031485c49e06989df4af76854020f6bcac4e",
+    "profile": "local"
+  },
+  "harness_digest": "sha256:62b343ae466b939d49f028b2a8e83d7e6c12ad69aa326a51f986ce62e62351d7",
+  "harness_path": "evals/harness-manifest.json",
+  "id": "fixture.skill-eval",
+  "kind": "skill-eval",
+  "producer": "technology-atlas-skills",
+  "retention": "git",
+  "schema_version": 1,
+  "source_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+  "verdict": "pass"
+}

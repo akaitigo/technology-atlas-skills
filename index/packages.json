@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "sequence": 1,
+  "generated_at": "2026-08-28T06:04:19Z",
+  "expires_at": "2099-12-31T23:59:59Z",
+  "packages": [
+    {
+      "subject": "fixture-routing",
+      "atlas_id": "fixture-router-atlas",
+      "atlas_release": "v1.0.0",
+      "version": "v0.9.0",
+      "router_id": "fixture-routing-router",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "compatibility": {
+        "claude-code": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0"
+        },
+        "codex": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6"
+        },
+        "cursor": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f"
+        },
+        "generic-agent-skills": {
+          "support_level": "conditional",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92"
+        }
+      },
+      "source": "fixture-router-atlas@v1.0.0",
+      "release_binding": {
+        "certificate_digest": "sha256:dde8b7930dc1a9c01101b5cd7bbd5cdec9661039549d2b80f83da7190cbd9cfc",
+        "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+        "evidence_set_digest": "sha256:a2a655263a7c9098410202d39ed19200286a088f08a43e3e098f5785d5d64996",
+        "skill_eval_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+        "route_index_digests": {
+          "capability": "sha256:008df0c2f421b040b4417020d95c171c68e874460ae239a5519a5aa22e18ab11",
+          "decision": "sha256:71b173c8e384a77c006c12d7079ad3d08870a132485e7eebc377863ad0c6e73d",
+          "evidence": "sha256:3f025c8febe0fba10eb2867af92ed5a1186d830f185f3c6798a912e5e6c030cf",
+          "lab": "sha256:5fc4d079e33d8f5f103bce467eae34a39fe20a837fa5662cf8b4c5508f03fdab",
+          "runbook": "sha256:18b5fc4a5915447306bd7b5b0250689e199d5f08940d8162d8e32d2d10e275d6"
+        }
+      },
+      "artifact": {
+        "path": "artifacts/fixture-routing-v0.9.0.tgz",
+        "digest": "sha256:d74c85624c39d4e988c0970770f83c6a039aa852d0861c3886cc655edcefc923",
+        "signature": "8iY4uWFcrL1PTUz7vYDciZ25c4MiiYPgXJxz7chR7C74sN7kCFoBMhb9meTT+Qsw2XEkABt8NerlX38D8YcvCg==",
+        "key_id": "fixture-release-key-v1",
+        "size_bytes": 13570
+      }
+    },
+    {
+      "subject": "fixture-routing",
+      "atlas_id": "fixture-router-atlas",
+      "atlas_release": "v1.0.0",
+      "version": "v1.0.0",
+      "router_id": "fixture-routing-router",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "compatibility": {
+        "claude-code": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0"
+        },
+        "codex": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6"
+        },
+        "cursor": {
+          "support_level": "native",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f"
+        },
+        "generic-agent-skills": {
+          "support_level": "conditional",
+          "runtime": "deterministic-materialized-router-v1",
+          "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+          "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92"
+        }
+      },
+      "source": "fixture-router-atlas@v1.0.0",
+      "release_binding": {
+        "certificate_digest": "sha256:dde8b7930dc1a9c01101b5cd7bbd5cdec9661039549d2b80f83da7190cbd9cfc",
+        "authority_lock_digest": "sha256:032a4f6bd3af3c8b3c33a4546491aa407056469dcd029434501ae422078b7c2d",
+        "evidence_set_digest": "sha256:a2a655263a7c9098410202d39ed19200286a088f08a43e3e098f5785d5d64996",
+        "skill_eval_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+        "route_index_digests": {
+          "capability": "sha256:008df0c2f421b040b4417020d95c171c68e874460ae239a5519a5aa22e18ab11",
+          "decision": "sha256:71b173c8e384a77c006c12d7079ad3d08870a132485e7eebc377863ad0c6e73d",
+          "evidence": "sha256:3f025c8febe0fba10eb2867af92ed5a1186d830f185f3c6798a912e5e6c030cf",
+          "lab": "sha256:5fc4d079e33d8f5f103bce467eae34a39fe20a837fa5662cf8b4c5508f03fdab",
+          "runbook": "sha256:18b5fc4a5915447306bd7b5b0250689e199d5f08940d8162d8e32d2d10e275d6"
+        }
+      },
+      "artifact": {
+        "path": "artifacts/fixture-routing-v1.0.0.tgz",
+        "digest": "sha256:194067f66c312f4a5314e4214576c56c4042f57adc7ac52aeac054625de2ea9e",
+        "signature": "2qw2tk2qqetFoA3U8B79HKTS1UJajhiDZ531FS/MCAbuk2T7GHx21Dp8nXqKZy0D5bqn66RguqOOuhTxB0EUCQ==",
+        "key_id": "fixture-release-key-v1",
+        "size_bytes": 13566
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "certificate": "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
+  "evidence_ids": [
+    "fixture.cleanup",
+    "fixture.compatibility",
+    "fixture.failure-recovery",
+    "fixture.rights",
+    "fixture.skill-eval",
+    "fixture.supply-chain"
+  ],
+  "fixture": "fixtures/fixture-router-atlas",
+  "schema_version": 1
+}

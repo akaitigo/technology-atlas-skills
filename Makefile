@@ -1,0 +1,33 @@
+.PHONY: build test fixture e2e subject-validate core-audit skill-validate certificate verify clean
+
+build:
+	mkdir -p bin
+	GOCACHE="$(CURDIR)/.cache/go-build" go build -trimpath -o bin/atlas ./cmd/atlas
+
+test:
+	GOCACHE="$(CURDIR)/.cache/go-build" go test ./...
+
+fixture: build
+	./scripts/release-fixture.sh
+
+e2e: fixture
+	./scripts/e2e.sh
+
+core-audit:
+	./scripts/core-audit.sh
+
+skill-validate:
+	./scripts/validate-skills.sh
+
+certificate:
+	./scripts/repository-certificate.sh
+
+subject-validate: build
+	./scripts/validate-subject-generation.sh
+
+verify: test e2e subject-validate skill-validate core-audit
+	./scripts/verify-evidence.sh
+
+clean:
+	go clean
+	rm -rf bin .tmp

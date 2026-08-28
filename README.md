@@ -1,0 +1,48 @@
+# Technology Atlas Skills
+
+固定されたSubject Atlas Releaseを、知識を複製せずAgent Skillへ段階的にRouteする配布基盤です。利用者向け文書とCLIメッセージは日本語、機械識別子は英語を正本とします。
+
+本Repositoryは`reference-atlas-core`の`docs/SKILL_CONTRACT.md`、Mastery Contract v1、Schemaを正本とし、Core commitは`contracts/core.lock.json`に固定します。
+
+## Quick start
+
+```console
+make build
+./bin/atlas skills list --index index/packages.json --trust-store keys/trusted.json
+./bin/atlas skills install --target codex --yes --index index/packages.json --trust-store keys/trusted.json fixture-routing
+./bin/atlas skills verify --target codex fixture-routing
+./bin/atlas skills rollback --target codex --yes fixture-routing v1.0.0
+./bin/atlas skills uninstall --target codex --yes fixture-routing
+```
+
+`install`、`update`、`rollback`、`uninstall`は変更予定、Source、Version、Target Directory、Conflictを表示し、対話承認または明示的な`--yes`なしでは変更しません。未管理の既存Skillと利用者変更済みSkillは、`--yes`でも置換・削除しません。
+
+任意の完成Subject Atlasから、既存出力先を上書きせず共通Router Packageを生成・検証できます。
+
+```console
+./bin/atlas skills generate \
+  --atlas /path/to/fixed-subject-atlas \
+  --subject subject-id \
+  --out /new/path/subject-id-v1
+./bin/atlas skills validate \
+  --atlas /path/to/fixed-subject-atlas \
+  --package /new/path/subject-id-v1
+```
+
+生成物はCapability、Lab、Decision、Runbook、Evidenceの識別子、固定`atlas://` URI、SHA-256だけを持ち、Atlas本文を複製しません。詳細は`docs/SUBJECT_SKILL_CONTRACT.md`を参照してください。
+
+## Repository boundaries
+
+- `packages/`はPortable RouterとAdapter差分だけを持ち、Atlasの技術知識を複製しません。
+- `index/packages.json`は固定Release ArtifactのDigestと署名をIndexします。
+- `evals/`は文言一致でなくRoute、Evidence、Observable Outcomeを評価します。
+- `evidence/`はE2E、Security、Supply Chain、Rights、Failure Recovery、Cleanupの再現可能な記録を持ちます。
+- `contracts/core.lock.json`は正本CoreのCommitと契約集合を固定し、GitHub公開可否とローカル完成判定を分離します。
+
+## Verification
+
+```console
+make verify
+```
+
+Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。

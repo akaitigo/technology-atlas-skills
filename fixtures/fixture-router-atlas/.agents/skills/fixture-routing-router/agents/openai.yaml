@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fixture Router Atlas Router"
+  short_description: "固定Fixture Router Atlas Releaseへ根拠付きで段階Route"
+  default_prompt: "$fixture-routing-router を使い、固定Atlas Releaseの根拠へRouteしてください。"
+policy:
+  allow_implicit_invocation: true

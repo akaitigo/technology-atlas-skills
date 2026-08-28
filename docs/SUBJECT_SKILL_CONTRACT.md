@@ -1,0 +1,54 @@
+# Subject Router Skill共通契約
+
+## 正本と境界
+
+正本は`contracts/core.lock.json`が固定する`reference-atlas-core` v1のSkill Contract、Mastery、Schemaです。本配布基盤はAtlasの技術知識を複製せず、完成済みの一つのSubject Atlas Releaseにつき一つのRouter Skillを生成します。利用者向け説明は日本語、Atlas、Subject、Router、Capabilityなどの機械識別子は英語kebab-caseです。
+
+## 生成入力
+
+`atlas skills generate`は次を必須とします。
+
+- `atlas.yaml`の`status`が`complete`である。
+- `language.primary=ja`、`language.identifiers=en`である。
+- `atlas.yaml`と`skill.package.yaml`のAtlas ID、Router ID、Router Pathが一致する。
+- Atlas ReleaseがSemVerで固定される。
+- `generated_from`に`coverage.yaml`、`mastery.yaml`、`sources.lock.yaml`があり、全Pathの実体がAtlas内に存在する。
+- Adapterは`codex`、`claude-code`、`cursor`、`generic-agent-skills`の宣言済みSubsetである。
+- 既存の出力Pathは存在しない。空Directoryを含め、暗黙上書きはしない。
+
+## 生成出力
+
+```text
+<package>/
+├── skill.package.yaml
+├── release.binding.json
+├── portable/
+│   ├── SKILL.md
+│   ├── LICENSE / NOTICE
+│   ├── references/
+│   │   ├── capability-index.json
+│   │   ├── lab-index.json
+│   │   ├── decision-index.json
+│   │   ├── runbook-index.json
+│   │   └── evidence-index.json
+│   └── scripts/route.py
+└── adapters/<adapter>/
+```
+
+各Reference RecordはID、固定`atlas://<atlas-id>/<release>/<path>`、元RecordのSHA-256、Record間Route IDだけを持ちます。解説本文、Manual、一般知識は含めません。空Categoryも空Indexとして明示し、存在しない機能を生成しません。`release.binding.json`はCompletion Certificate、Authority Lock、Evidence Set、Skill Eval、5 Route IndexのDigestを束縛し、同じ内容をPortable Referenceへ含めます。
+
+`portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
+
+## 検証
+
+`atlas skills validate`は次を読取専用で横断検査します。
+
+- Source AtlasとPackageの固定Release／Router一致
+- 通常Fileだけで構成され、Symlinkがないこと
+- Portable `SKILL.md`と5つの段階Route Index
+- 全Route URIのAtlas ID／Release固定と期待SHA-256
+- Completion CertificateとRelease Binding、5 Route Index Digestの一致
+- 宣言した全Adapter Overlayの存在
+- 配布Artifact単体の`LICENSE`と`NOTICE`
+
+Fixture Gateは同じ共通Generatorで`fixture-router-atlas@v1.0.0`から一時Packageを作成し、再検証、標準Skill validator、Coverage Gap、既存出力の非上書きを実行します。一時出力だけを試験終了時に破棄し、Repository Evidence、ユーザーデータ、Docker Resourceには触れません。

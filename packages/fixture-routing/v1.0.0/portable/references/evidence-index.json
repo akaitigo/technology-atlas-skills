@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "subject_id": "fixture-routing",
+  "kind": "evidence",
+  "records": [
+    {
+      "id": "fixture.cleanup",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.cleanup.evidence.json",
+      "digest": "sha256:d4250e80f190f000701c0a3caf83ee497ff3f9fdfddd8c563e02c2103afa265b",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    },
+    {
+      "id": "fixture.compatibility",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.compatibility.evidence.json",
+      "digest": "sha256:8ffdaacf44a84dde2a739b3a3ac8f59c7379601b34f1c1926135c01017741bd6",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    },
+    {
+      "id": "fixture.failure-recovery",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.failure-recovery.evidence.json",
+      "digest": "sha256:7ff854d7764bee4e7f4b8c6c4bdeb599612a2631fe7a5420796107d5d5fac35a",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    },
+    {
+      "id": "fixture.rights",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.rights.evidence.json",
+      "digest": "sha256:ab92116b685c8ae087119dafd682dc60deb709060037b30f1875a1ce1bc1740b",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    },
+    {
+      "id": "fixture.skill-eval",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.skill-eval.evidence.json",
+      "digest": "sha256:e05f5510692b1be69d3c0c00f556bb83e4f3d9d66dc9da03954ddfeeb305ecd1",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    },
+    {
+      "id": "fixture.supply-chain",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/evidence/fixture.supply-chain.evidence.json",
+      "digest": "sha256:d1dadf7ceea8b41cad46d4fa18e6f85d34b250c26b593933b7c6ecf10cdd8463",
+      "routes": {
+        "atlas_id": "fixture-router-atlas"
+      }
+    }
+  ]
+}

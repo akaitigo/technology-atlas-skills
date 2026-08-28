@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "subject_id": "fixture-routing",
+  "kind": "runbook",
+  "records": [
+    {
+      "id": "safe-recovery",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/safe-recovery.json",
+      "digest": "sha256:b3fa5194ef869ad8b798b71591d795261a1a06b16ca2ce14844accc7cd17172c"
+    },
+    {
+      "id": "security-scope",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/operations/runbooks/security-scope.json",
+      "digest": "sha256:c27f14bf696433a05a5aff1101add7c06d21cbe182f926ac6b411d5415d70ba5"
+    }
+  ]
+}

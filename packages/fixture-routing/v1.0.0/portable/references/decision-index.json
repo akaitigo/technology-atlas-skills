@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "subject_id": "fixture-routing",
+  "kind": "decision",
+  "records": [
+    {
+      "id": "routing-strategy",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/decisions/routing-strategy.json",
+      "digest": "sha256:eb3117868d44751bc45c8a7f4e01909ae34f07f48393d104e0f470ff39be6167",
+      "routes": {
+        "governing_source_id": "primary-routing-spec"
+      }
+    }
+  ]
+}

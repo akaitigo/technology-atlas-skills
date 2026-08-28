@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "capability_ids": ["request-routing", "safe-recovery", "coverage-gap"]
+}

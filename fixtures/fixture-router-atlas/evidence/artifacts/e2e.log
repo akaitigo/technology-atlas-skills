@@ -1,0 +1,342 @@
+mkdir -p bin
+GOCACHE="<repository-root>/.cache/go-build" go build -trimpath -o bin/atlas ./cmd/atlas
+Eval完了: cases=12 pass=12 pass_rate=1.00 critical_failures=0 verdict=pass artifact=evals/results/fixture-v1/result.json
+Fixture Release生成済み: fixture-router-atlas@v1.0.0
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/codex/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/codex/skills/fixture-routing-router
+検証済み: fixture-routing v1.0.0 tree=sha256:3acda6efa841ecc767d65d72d5d0a61aacff3a0f8858eb17022dd1d13cd1159f artifact=sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/codex/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/codex/skills/fixture-routing-router
+検証済み: fixture-routing v0.9.0 tree=sha256:4c9e3dee3cd2bc57d96c81da0af7b7407c384b2c259944784596a6899c8e1eb0 artifact=sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+変更予定: update
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/codex/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/codex/skills/fixture-routing-router
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/codex/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/codex/skills/fixture-routing-router
+{"atlas_id": "fixture-router-atlas", "atlas_release": "v1.0.0", "disposition": "route", "record": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "id": "request-routing", "routes": {"decision_id": "routing-strategy", "evidence_id": "fixture.skill-eval", "lab_uri": "labs/request-routing.json"}, "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"}, "verified": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "path": "fixtures/fixture-router-atlas/atlas/capabilities/request-routing.json"}}
+変更予定: uninstall
+Subject: fixture-routing
+Version: v0.9.0
+Target: codex
+Target Directory: <ephemeral-root>/codex/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+adapter-pass:codex
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: claude-code
+Target Directory: <ephemeral-root>/claude-code/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/claude-code/skills/fixture-routing-router
+検証済み: fixture-routing v1.0.0 tree=sha256:2de7834834bee10b5c977074c7c37c962f96357efe636dfddc363d836ea53b34 artifact=sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: claude-code
+Target Directory: <ephemeral-root>/claude-code/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/claude-code/skills/fixture-routing-router
+検証済み: fixture-routing v0.9.0 tree=sha256:1910f8f5bed3740f9ff65088c6a9cc374039c9fe40a0434dd935fb1a89bae8bd artifact=sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+変更予定: update
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: claude-code
+Target Directory: <ephemeral-root>/claude-code/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/claude-code/skills/fixture-routing-router
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: claude-code
+Target Directory: <ephemeral-root>/claude-code/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/claude-code/skills/fixture-routing-router
+{"atlas_id": "fixture-router-atlas", "atlas_release": "v1.0.0", "disposition": "route", "record": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "id": "request-routing", "routes": {"decision_id": "routing-strategy", "evidence_id": "fixture.skill-eval", "lab_uri": "labs/request-routing.json"}, "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"}, "verified": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "path": "fixtures/fixture-router-atlas/atlas/capabilities/request-routing.json"}}
+変更予定: uninstall
+Subject: fixture-routing
+Version: v0.9.0
+Target: claude-code
+Target Directory: <ephemeral-root>/claude-code/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+adapter-pass:claude-code
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: cursor
+Target Directory: <ephemeral-root>/cursor/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/cursor/skills/fixture-routing-router
+検証済み: fixture-routing v1.0.0 tree=sha256:4517cf8ffb658160164dd459fce899883f1966e49d1b471abd1a8e1d0bfd6e93 artifact=sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: cursor
+Target Directory: <ephemeral-root>/cursor/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/cursor/skills/fixture-routing-router
+検証済み: fixture-routing v0.9.0 tree=sha256:07d6dbdf9073a780c3614cbb9ebdb7e2ca8b0c47c796b8694f220642a6627524 artifact=sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+変更予定: update
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: cursor
+Target Directory: <ephemeral-root>/cursor/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/cursor/skills/fixture-routing-router
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: cursor
+Target Directory: <ephemeral-root>/cursor/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/cursor/skills/fixture-routing-router
+{"atlas_id": "fixture-router-atlas", "atlas_release": "v1.0.0", "disposition": "route", "record": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "id": "request-routing", "routes": {"decision_id": "routing-strategy", "evidence_id": "fixture.skill-eval", "lab_uri": "labs/request-routing.json"}, "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"}, "verified": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "path": "fixtures/fixture-router-atlas/atlas/capabilities/request-routing.json"}}
+変更予定: uninstall
+Subject: fixture-routing
+Version: v0.9.0
+Target: cursor
+Target Directory: <ephemeral-root>/cursor/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+adapter-pass:cursor
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+検証済み: fixture-routing v1.0.0 tree=sha256:8c246fbb2be021961fe8eed05a5bdc318ab2cf8e77490147064b3ef6fed3b22b artifact=sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+検証済み: fixture-routing v0.9.0 tree=sha256:a8bc38aff991eab93ee766b13169888b84e9f3076ee00022194b9dec92276022 artifact=sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+変更予定: update
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+変更予定: rollback
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v0.9.0
+Atlas Release: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:d32187d26d1701178fa475e0122fd944a3d3df53e55c153a0a34c7c9236132e7
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v0.9.0 -> <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+{"atlas_id": "fixture-router-atlas", "atlas_release": "v1.0.0", "disposition": "route", "record": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "id": "request-routing", "routes": {"decision_id": "routing-strategy", "evidence_id": "fixture.skill-eval", "lab_uri": "labs/request-routing.json"}, "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"}, "verified": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "path": "fixtures/fixture-router-atlas/atlas/capabilities/request-routing.json"}}
+変更予定: uninstall
+Subject: fixture-routing
+Version: v0.9.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/generic-agent-skills/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+adapter-pass:generic-agent-skills
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/all/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/all/skills/fixture-routing-router
+変更予定: uninstall
+Subject: fixture-routing
+Version: v1.0.0
+Target: generic-agent-skills
+Target Directory: <ephemeral-root>/all/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+install-all-pass
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/conflict/skills/fixture-routing-router
+Conflict: unmanaged-existing-skill
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+エラー: Conflictを検出したため変更しません。既存Skillを手動移動するか別の--skill-rootを指定してください
+conflict-preserved
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/approval/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+実行しますか? [y/N]: エラー: 承認されなかったため変更していません
+approval-denial-preserved
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/tamper/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/tamper/skills/fixture-routing-router
+エラー: Offline CacheのArtifact検証に失敗しました: %!w(<nil>)
+エラー: fixture-routingのCache Artifact署名またはDigestを検証できません: Artifact sizeが一致しません: expected=11044 actual=18
+変更予定: install
+Subject: fixture-routing
+Source: fixture-router-atlas@v1.0.0
+Version: v1.0.0
+Atlas Release: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/tamper/skills/fixture-routing-router
+Conflict: none
+Artifact Digest: sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+Signature Key: fixture-release-key-v1
+承認: --yes
+完了: fixture-routing v1.0.0 -> <ephemeral-root>/tamper/skills/fixture-routing-router
+検証済み: fixture-routing v1.0.0 tree=sha256:3acda6efa841ecc767d65d72d5d0a61aacff3a0f8858eb17022dd1d13cd1159f artifact=sha256:39bb4deb60c6ee93c767d4a343366487d220eee7165b1e0c4e2abcf5722c35ae
+変更予定: uninstall
+Subject: fixture-routing
+Version: v1.0.0
+Target: codex
+Target Directory: <ephemeral-root>/tamper/skills/fixture-routing-router
+Conflict: none
+Cleanup: install tree, cache, transaction residue
+承認: --yes
+Uninstall完了: fixture-routing。管理対象Artifactと一時ResourceをCleanupしました
+tampered-cache-rejected
+?   	github.com/akaitigo/technology-atlas-skills/cmd/atlas	[no test files]
+?   	github.com/akaitigo/technology-atlas-skills/cmd/eval-fixture	[no test files]
+?   	github.com/akaitigo/technology-atlas-skills/cmd/generate-evidence	[no test files]
+?   	github.com/akaitigo/technology-atlas-skills/cmd/release-fixture	[no test files]
+?   	github.com/akaitigo/technology-atlas-skills/cmd/verify-evidence	[no test files]
+ok  	github.com/akaitigo/technology-atlas-skills/internal/skills	0.329s
+ok  	github.com/akaitigo/technology-atlas-skills/internal/subject	0.374s
+failure-rollback-pass
+cleanup-pass
+rights-pass
+{"atlas_id": "fixture-router-atlas", "atlas_release": "v1.0.0", "disposition": "route", "record": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "id": "request-routing", "routes": {"decision_id": "routing-strategy", "evidence_id": "fixture.skill-eval", "lab_uri": "labs/request-routing.json"}, "uri": "atlas://fixture-router-atlas/v1.0.0/atlas/capabilities/request-routing.json"}, "verified": {"digest": "sha256:b910cfabd8f9dac710fe61f00332e28ccb423938c67807c8bcfe7f93a0b8659c", "path": "fixtures/fixture-router-atlas/atlas/capabilities/request-routing.json"}}

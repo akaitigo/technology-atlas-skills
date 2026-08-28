@@ -1,0 +1,6 @@
+{
+  "id": "coverage-gap",
+  "release": "v1.0.0",
+  "purpose_ja": "固定CoverageにないCapabilityを既存機能として捏造せずGapで返します。",
+  "coverage_uri": "coverage.yaml"
+}

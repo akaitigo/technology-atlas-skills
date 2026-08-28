@@ -1,0 +1,13 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "evidence_ids": [
+    "fixture.cleanup",
+    "fixture.compatibility",
+    "fixture.failure-recovery",
+    "fixture.rights",
+    "fixture.skill-eval",
+    "fixture.supply-chain"
+  ],
+  "schema_version": 1
+}

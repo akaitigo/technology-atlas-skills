@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:71f14b4f4e8d7868c04b8193b413e5250f3eb8c5bab8da4489e5cb5dadb50015",
+      "generated_by": "scripts/e2e.sh",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/e2e.log",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:09484cf25b32ff6f638dcc778888d5d71d3511be601abf971ea02a90f95d28dc",
+      "generated_by": "cmd/eval-fixture",
+      "kind": "skill-eval",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/skill-eval-result.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:18cf616f66814fdebe0c8b629d4338e4fcb907790f4ffdb26ed30561db63c38b",
+      "generated_by": "cmd/generate-evidence",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/supply-chain.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:fdf1778472587dd21433859ddb8a08a67d651f31d8e78a56b22f16d2b721a9de",
+      "generated_by": "cmd/generate-evidence",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/failure-recovery.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:c1d7d25b0aaf22bc9fcdfb8ca19a6b2c97f338e0e203a73c0c59b560bd2053fb",
+      "generated_by": "cmd/generate-evidence",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/compatibility.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:aa3b9ef1d3e9b316f9ffce1c2f5272c5b3b8f51dd18146b4f2ab95de075bcce9",
+      "generated_by": "cmd/generate-evidence",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/rights.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:150b684b1593f63a164fc65d3e7d8ed9cc536ce7cae6dfa5cdee5527b73814db",
+      "generated_by": "cmd/generate-evidence",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/artifacts/cleanup.json",
+      "source_ids": [
+        "primary-routing-spec"
+      ]
+    },
+    {
+      "digest": "sha256:84fa3801b00c57ab9783c7a57469fe96bb1f230d45dbc29162e1465c96e411af",
+      "generated_by": "technology-atlas-skills-release-fixture",
+      "kind": "sbom",
+      "license": "CC0-1.0",
+      "path": "sbom.spdx.json",
+      "source_ids": []
+    }
+  ],
+  "atlas_id": "fixture-router-atlas",
+  "generated_at": "2026-08-28T06:04:19Z",
+  "schema_version": 1
+}

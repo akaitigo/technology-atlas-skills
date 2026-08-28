@@ -1,0 +1,30 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "epoch": "2026-08-28",
+  "generated_at": "2026-08-28T06:04:19Z",
+  "schema_version": 1,
+  "sources": [
+    {
+      "digest": "sha256:09e40afc1d4908564df549450b87a30b49946d3185ad8f2276b1c2cd2e2e03d4",
+      "id": "primary-routing-spec",
+      "kind": "specification",
+      "license": "Apache-2.0",
+      "redistribution": "metadata-only",
+      "retrieved_at": "2026-08-28",
+      "title": "Reference Atlas Core Agent Skill Contract",
+      "url": "https://github.com/akaitigo/reference-atlas-core/blob/cf9e6e2d981305c83f970c1f21a1ddc9c1109263/docs/SKILL_CONTRACT.md",
+      "version": "cf9e6e2d981305c83f970c1f21a1ddc9c1109263"
+    },
+    {
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "id": "external-routing-note",
+      "kind": "research",
+      "license": null,
+      "redistribution": "link-only",
+      "retrieved_at": "2026-08-28",
+      "title": "Synthetic conflicting secondary routing note",
+      "url": "https://example.invalid/fixture-routing-note",
+      "version": "fixture-v1"
+    }
+  ]
+}

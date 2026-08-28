@@ -1,0 +1,7 @@
+{
+  "id": "safe-recovery",
+  "target": "fixture://local-ephemeral/recovery",
+  "precondition": "partial-state-present",
+  "steps": ["detect-partial-state", "restore-previous-state", "repeat-to-prove-idempotence"],
+  "success_signals": ["partial-state-present-before-recovery", "previous-state-restored-after-recovery", "repeated-recovery-is-idempotent"]
+}

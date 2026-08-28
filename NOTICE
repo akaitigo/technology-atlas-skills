@@ -1,0 +1,6 @@
+Technology Atlas Skills
+Copyright 2026 akaitigo
+
+本Repositoryの独自Codeと独自DocumentはApache-2.0です。第三者素材は`third_party/manifest.yaml`、配布構成は`sbom.spdx.json`を正本とします。
+
+Codex、Claude Code、Cursor等の名称は各権利者に帰属します。本Repositoryは互換Adapterの識別に名称を使用し、提携や保証を主張しません。

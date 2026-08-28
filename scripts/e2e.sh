@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$repo_root"
+
+test_root="$(mktemp -d)"
+trap 'rm -rf "$test_root"' EXIT
+e2e_log="$test_root/e2e.log"
+
+run_logged() {
+  "$@" >>"$e2e_log" 2>&1
+}
+
+run_logged make build
+run_logged ./scripts/release-fixture.sh
+
+for adapter in codex claude-code cursor generic-agent-skills; do
+  skill_root="$test_root/$adapter/skills"
+  state_root="$test_root/$adapter/state"
+  cache_root="$test_root/$adapter/cache"
+  common=(--target "$adapter" --index index/packages.json --trust-store keys/trusted.json --skill-root "$skill_root" --state-root "$state_root" --cache-dir "$cache_root")
+  run_logged ./bin/atlas skills install --yes "${common[@]}" fixture-routing
+  run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
+  run_logged ./bin/atlas skills rollback --yes "${common[@]}" fixture-routing v0.9.0
+  run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
+  run_logged ./bin/atlas skills update --yes "${common[@]}"
+  run_logged ./bin/atlas skills rollback --yes --offline "${common[@]}" fixture-routing v0.9.0
+  run_logged python3 "$skill_root/fixture-routing-router/scripts/route.py" capability request-routing --atlas-root fixtures/fixture-router-atlas
+  run_logged ./bin/atlas skills uninstall --yes "${common[@]}" fixture-routing
+  test ! -e "$skill_root/fixture-routing-router"
+  test -z "$(find "$cache_root" -type f -print -quit)"
+  echo "adapter-pass:$adapter" >>"$e2e_log"
+done
+
+all_root="$test_root/all"
+run_logged ./bin/atlas skills install --all --yes --target generic-agent-skills --index index/packages.json --trust-store keys/trusted.json --skill-root "$all_root/skills" --state-root "$all_root/state" --cache-dir "$all_root/cache"
+run_logged ./bin/atlas skills uninstall --yes --target generic-agent-skills --index index/packages.json --trust-store keys/trusted.json --skill-root "$all_root/skills" --state-root "$all_root/state" --cache-dir "$all_root/cache" fixture-routing
+echo "install-all-pass" >>"$e2e_log"
+
+conflict_root="$test_root/conflict"
+mkdir -p "$conflict_root/skills/fixture-routing-router"
+printf '%s\n' 'user-owned-skill' >"$conflict_root/skills/fixture-routing-router/user.txt"
+if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$conflict_root/skills" --state-root "$conflict_root/state" --cache-dir "$conflict_root/cache" fixture-routing >>"$e2e_log" 2>&1; then
+  echo "既存Skill Conflictが拒否されませんでした" >&2
+  exit 1
+fi
+grep -q 'user-owned-skill' "$conflict_root/skills/fixture-routing-router/user.txt"
+echo "conflict-preserved" >>"$e2e_log"
+
+approval_root="$test_root/approval"
+set +e
+printf 'n\n' | ./bin/atlas skills install --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$approval_root/skills" --state-root "$approval_root/state" --cache-dir "$approval_root/cache" fixture-routing >>"$e2e_log" 2>&1
+approval_status=$?
+set -e
+test "$approval_status" -eq 2
+test ! -e "$approval_root/skills/fixture-routing-router"
+echo "approval-denial-preserved" >>"$e2e_log"
+
+tamper_root="$test_root/tamper"
+tamper_common=(--target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$tamper_root/skills" --state-root "$tamper_root/state" --cache-dir "$tamper_root/cache")
+run_logged ./bin/atlas skills install --yes "${tamper_common[@]}" fixture-routing
+cache_file="$(find "$tamper_root/cache" -type f -name '*.tgz' -print -quit)"
+printf '%s\n' 'tampered-artifact' >"$cache_file"
+if ./bin/atlas skills rollback --yes --offline "${tamper_common[@]}" fixture-routing v1.0.0 >>"$e2e_log" 2>&1; then
+  echo "改ざんCacheが拒否されませんでした" >&2
+  exit 1
+fi
+if ./bin/atlas skills verify "${tamper_common[@]}" fixture-routing >>"$e2e_log" 2>&1; then
+  echo "改ざんCacheをverifyが拒否しませんでした" >&2
+  exit 1
+fi
+run_logged ./bin/atlas skills install --yes "${tamper_common[@]}" fixture-routing
+run_logged ./bin/atlas skills verify "${tamper_common[@]}" fixture-routing
+run_logged ./bin/atlas skills uninstall --yes "${tamper_common[@]}" fixture-routing
+echo "tampered-cache-rejected" >>"$e2e_log"
+
+run_logged env GOCACHE="$repo_root/.cache/go-build" go test ./...
+echo "failure-rollback-pass" >>"$e2e_log"
+echo "cleanup-pass" >>"$e2e_log"
+test -s LICENSE
+test -s NOTICE
+test -s sbom.spdx.json
+jq -e '.artifacts | all(.license != null and .redistribution != "review-required")' third_party/manifest.yaml >/dev/null
+echo "rights-pass" >>"$e2e_log"
+
+GOCACHE="$repo_root/.cache/go-build" go run ./cmd/generate-evidence --root "$repo_root" --e2e-log "$e2e_log"
+run_logged python3 packages/fixture-routing/v1.0.0/portable/scripts/route.py capability request-routing --atlas-root fixtures/fixture-router-atlas
+GOCACHE="$repo_root/.cache/go-build" go run ./cmd/generate-evidence --root "$repo_root" --e2e-log "$e2e_log"
+echo "E2E完了: 4 adapters, offline, conflict, approval, tamper, rollback, cleanup"
