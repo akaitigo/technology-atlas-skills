@@ -53,3 +53,7 @@ make publication-audit
 Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
 
 Core Definitive Gate v2確定前の意味境界と旧v1 Package／Certificateの検証・Migrationは[`docs/DEFINITIVE_GATE_V2_MIGRATION.md`](docs/DEFINITIVE_GATE_V2_MIGRATION.md)を参照してください。v2確定前に`subject-definitive`を生成または受理しません。
+
+Coverage不足はRouting対象外やScope外にして回避せず、[非後退Baseline Gate](docs/NON_REGRESSION_BASELINE.md)が既存case、Outcome／Surface、Failure Fixture、Required Profileを保持します。
+
+SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。

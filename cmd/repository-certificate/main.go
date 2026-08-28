@@ -37,6 +37,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"evidence_manifest":              "evidence/manifest.json",
 		"sbom":                           "sbom.spdx.json",
 		"self_audit":                     "docs/SELF_AUDIT.md",
+		"non_regression_baseline":        "contracts/non-regression-baseline.v1.json",
+		"replacement_mappings":           "migrations/non-regression-replacements.json",
+		"editorial_policy":               "docs/EDITORIAL_POLICY.md",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -51,12 +54,15 @@ func run(root, sourceCommit, issuedAt string) error {
 		"source_commit": sourceCommit, "core_commit": coreLock["commit"], "issued_at": issuedAt,
 		"completion_semantics": map[string]any{
 			"subject_release": "bounded/epoch-complete", "subject_definitive": "not-asserted",
-			"warning_code": "legacy-v1-not-subject-definitive", "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
+			"core_v2_definitive_gate": "pending", "warning_code": "legacy-v1-not-subject-definitive",
+			"coverage_policy": "coverage-gap-must-remain-visible", "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
 		},
 		"gates": map[string]any{
 			"core_audit": "pass", "subject_generation": "pass", "agent_skill_validation": "pass",
 			"adapter_e2e": "pass", "semantic_eval": "12/12", "supply_chain": "pass",
 			"rights": "pass", "failure_recovery": "pass", "uninstall_cleanup": "pass", "dco": "pass",
+			"non_regression_baseline": "pass",
+			"neutral_language":        "pass",
 		},
 		"artifact_digests": digests,
 		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},

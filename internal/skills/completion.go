@@ -18,6 +18,7 @@ const (
 	definitiveHandlingWarn        = "warn-and-preserve-bounded-route"
 	legacyCompletionWarning       = "legacy-v1-not-subject-definitive"
 	coverageExceptionsWarning     = "coverage-exceptions-not-definitive"
+	coverageGapVisibleWarning     = "coverage-gap-must-remain-visible"
 	definitiveMigrationGuide      = "references/definitive-gate-migration.md"
 	definitiveMigrationTarget     = "core-v2-subject-definitive"
 	completionOverlayMarker       = "<!-- atlas-completion-semantics-v2-preparation -->"
@@ -35,7 +36,7 @@ func NewBoundedEpochCompletion(corePolicyVersion, coverageEpoch string, exceptio
 		}
 		return ordered[i].TargetID < ordered[j].TargetID
 	})
-	warnings := []string{legacyCompletionWarning}
+	warnings := []string{legacyCompletionWarning, coverageGapVisibleWarning}
 	if len(ordered) > 0 {
 		warnings = append(warnings, coverageExceptionsWarning)
 	}
@@ -50,7 +51,7 @@ func NewBoundedEpochCompletion(corePolicyVersion, coverageEpoch string, exceptio
 
 func legacyIndexCompletion() CompletionSemantics {
 	profile := NewBoundedEpochCompletion("", "", nil)
-	profile.WarningCodes = []string{"legacy-index-without-completion-semantics", legacyCompletionWarning}
+	profile.WarningCodes = []string{"legacy-index-without-completion-semantics", legacyCompletionWarning, coverageGapVisibleWarning}
 	return profile
 }
 
@@ -80,6 +81,9 @@ func (profile CompletionSemantics) Validate(requireVersionedBasis bool) error {
 	if !containsCompletionValue(profile.WarningCodes, legacyCompletionWarning) {
 		return fmt.Errorf("非Definitive Releaseに必須警告がありません")
 	}
+	if !containsCompletionValue(profile.WarningCodes, coverageGapVisibleWarning) {
+		return fmt.Errorf("Coverage不足を可視状態で保つ必須警告がありません")
+	}
 	if len(profile.CoverageExceptions) > 0 && !containsCompletionValue(profile.WarningCodes, coverageExceptionsWarning) {
 		return fmt.Errorf("Coverage例外警告がありません")
 	}
@@ -108,9 +112,12 @@ func completionWarningLines(profile CompletionSemantics) []string {
 		"Subject Definitive: " + profile.SubjectDefinitive,
 	}
 	for _, code := range profile.WarningCodes {
-		message := "固定Epochに対する証明であり、Subjectの決定版完成を証明しません。"
+		message := "固定Epochに対する証明であり、Subject全体のsubject-definitiveを証明しません。"
 		if code == coverageExceptionsWarning {
 			message = "excluded/infeasibleを含むCoverage例外はSubject DefinitiveとしてRouteできません。"
+		}
+		if code == coverageGapVisibleWarning {
+			message = "Coverage不足をRouting対象外やScope外にせず、coverage-gapと未達caseを可視状態で保ちます。"
 		}
 		if code == "legacy-index-without-completion-semantics" {
 			message = "旧IndexにはCompletion意味論がないため保守的に非Definitiveとして扱います。"
@@ -177,7 +184,9 @@ func materializeCompletionOverlay(staging string, profile CompletionSemantics) e
 %s
 ## Completion境界
 
-このReleaseは固定Coverage Epochに対する **%s** です。`+"`subject-definitive: %s`"+`のため、「Subjectの決定版完成」と表現またはRouteしてはいけません。
+このReleaseは固定Coverage Epochに対する **%s** です。`+"`subject-definitive: %s`"+`のため、Subject全体の`+"`subject-definitive`"+`と表現またはRouteしてはいけません。
+
+Coverage不足をRouting対象外・Scope外として隠すことも禁止します。`+"`coverage-gap`"+`と未達Eval caseは削除せず、非Definitiveの根拠として保持してください。
 
 - Core Policy: `+"`%s`"+`
 - Coverage Epoch: `+"`%s`"+`

@@ -53,7 +53,8 @@
         "core_policy_version": "1.0.0",
         "coverage_epoch": "2026-08-28",
         "warning_codes": [
-          "legacy-v1-not-subject-definitive"
+          "legacy-v1-not-subject-definitive",
+          "coverage-gap-must-remain-visible"
         ],
         "migration": {
           "status": "required",
@@ -132,7 +133,8 @@
         "core_policy_version": "1.0.0",
         "coverage_epoch": "2026-08-28",
         "warning_codes": [
-          "legacy-v1-not-subject-definitive"
+          "legacy-v1-not-subject-definitive",
+          "coverage-gap-must-remain-visible"
         ],
         "migration": {
           "status": "required",

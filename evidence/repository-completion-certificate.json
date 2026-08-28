@@ -1,13 +1,18 @@
 {
   "artifact_digests": {
+    "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "package_index": "sha256:9ba8c4266c2ec1461ac0752de882f15be1bdd581383eaad1f27e27f6019f0ec1",
-    "package_index_signature": "sha256:78e039b7dea910894b95e2ebd2f97c80b5e4b4756cb653ebb479573b7c83ac02",
+    "non_regression_baseline": "sha256:f46230aa337828a911f0ad60699eae143381af04b7a196fa192adea8dbb956ed",
+    "package_index": "sha256:16f3c3b2978541dc685bc74b20747b98fdc0c6af72a3805ec1095c42b13e664a",
+    "package_index_signature": "sha256:c860708c9485981e1ec50718a425f185096db2cb918f4c5a998cc81b7dc5a683",
+    "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:d2f7dd8201740ddde9da90a0d98e41acb32a25a733aee78fde3e6a7b7e3815ef"
+    "self_audit": "sha256:30be85e7dfa703199f9e317070f06f9a9dc190a1fe55621b480f531d8ac82f4f"
   },
   "completion_semantics": {
+    "core_v2_definitive_gate": "pending",
+    "coverage_policy": "coverage-gap-must-remain-visible",
     "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
     "subject_definitive": "not-asserted",
     "subject_release": "bounded/epoch-complete",
@@ -20,6 +25,8 @@
     "core_audit": "pass",
     "dco": "pass",
     "failure_recovery": "pass",
+    "neutral_language": "pass",
+    "non_regression_baseline": "pass",
     "rights": "pass",
     "semantic_eval": "12/12",
     "subject_generation": "pass",
@@ -34,7 +41,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:e193ce6a60babf74bf0c6af0313099b16330ee643a45ba6bf06ff35b7f76f975",
+    "digest": "sha256:2ab650d504b9780a1cca8409d72a8be7fd7f61e5b0ad97eb6371a055c54b2448",
     "type": "payload-sha256"
   },
   "source_commit": "9873dc470836ec77d61918e9894169754e17362d",

@@ -1,0 +1,245 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestNonRegressionGateRejectsWeakening(t *testing.T) {
+	repository := repositoryRoot(t)
+	tests := []struct {
+		name    string
+		path    string
+		mutate  func(map[string]any)
+		message string
+	}{
+		{
+			name: "coverage-scope-out", path: "fixtures/fixture-router-atlas/coverage.yaml", message: "Coverage不足をRouting対象外",
+			mutate: func(document map[string]any) {
+				document["targets"].([]any)[0].(map[string]any)["state"] = "excluded"
+			},
+		},
+		{
+			name: "eval-deletion", path: "evals/cases.json", message: "削除は禁止",
+			mutate: func(document map[string]any) {
+				document["cases"] = document["cases"].([]any)[1:]
+			},
+		},
+		{
+			name: "eval-skip", path: "evals/cases.json", message: "skip/disabled/optional化は禁止",
+			mutate: func(document map[string]any) {
+				document["cases"].([]any)[0].(map[string]any)["status"] = "skipped"
+			},
+		},
+		{
+			name: "eval-content-rewrite", path: "evals/cases.json", message: "内容変更には新IDと置換契約",
+			mutate: func(document map[string]any) {
+				document["cases"].([]any)[0].(map[string]any)["prompt_ja"] = "判定内容を書き換えたcase"
+			},
+		},
+		{
+			name: "threshold-relaxation", path: "evals/cases.json", message: "閾値の緩和は禁止",
+			mutate: func(document map[string]any) {
+				document["scoring"].(map[string]any)["suite_minimum_pass_rate"] = 0.5
+			},
+		},
+		{
+			name: "surface-optional", path: "fixtures/fixture-router-atlas/mastery.yaml", message: "optional化",
+			mutate: func(document map[string]any) {
+				document["surfaces"].([]any)[0].(map[string]any)["applicability"] = "optional"
+			},
+		},
+		{
+			name: "outcome-scope-out", path: "fixtures/fixture-router-atlas/mastery.yaml", message: "required Target Set外",
+			mutate: func(document map[string]any) {
+				document["outcomes"].([]any)[0].(map[string]any)["target_sets"] = []any{}
+			},
+		},
+		{
+			name: "bounded-as-definitive", path: "index/packages.json", message: "v1 bounded成果をdefinitive",
+			mutate: func(document map[string]any) {
+				document["packages"].([]any)[0].(map[string]any)["completion"].(map[string]any)["subject_definitive"] = "verified"
+			},
+		},
+	}
+	for _, current := range tests {
+		t.Run(current.name, func(t *testing.T) {
+			root := copyInputs(t, repository)
+			mutateJSON(t, filepath.Join(root, current.path), current.mutate)
+			err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+			if err == nil || !strings.Contains(err.Error(), current.message) {
+				t.Fatalf("weakening was not rejected with %q: %v", current.message, err)
+			}
+		})
+	}
+}
+
+func TestReplacementRequiresMappingEvalEvidenceAndReason(t *testing.T) {
+	repository := repositoryRoot(t)
+	root := copyInputs(t, repository)
+	masteryPath := filepath.Join(root, "fixtures/fixture-router-atlas/mastery.yaml")
+	mutateJSON(t, masteryPath, func(document map[string]any) {
+		document["outcomes"].([]any)[0].(map[string]any)["id"] = "understand-v2"
+	})
+
+	err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+	if err == nil || !strings.Contains(err.Error(), "旧ID Mapping") {
+		t.Fatalf("mappingなしの置換が拒否されませんでした: %v", err)
+	}
+
+	reason := "Core v2の同等以上の実行Evalを伴うOutcome置換です。"
+	evidencePath := "evidence/migrations/understand-v2.json"
+	writeJSONFile(t, filepath.Join(root, evidencePath), map[string]any{
+		"kind": "outcome", "old_id": "understand", "new_id": "understand-v2", "reason": reason,
+		"verdict": "pass", "executed_eval_cases": []string{"route-correct-subject-capability"},
+	})
+	writeJSONFile(t, filepath.Join(root, "migrations/non-regression-replacements.json"), map[string]any{
+		"schema_version": 1,
+		"replacements": []map[string]any{{
+			"kind": "outcome", "old_id": "understand", "new_id": "understand-v2", "reason": reason,
+			"migration_evidence": evidencePath, "eval_case_ids": []string{"route-correct-subject-capability"},
+		}},
+	})
+	if err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json"); err != nil {
+		t.Fatalf("完全な置換契約が拒否されました: %v", err)
+	}
+}
+
+func TestNonRegressionGateRejectsCaseAggregationAndRequiredEvidenceRemoval(t *testing.T) {
+	repository := repositoryRoot(t)
+
+	t.Run("case-aggregation", func(t *testing.T) {
+		root := copyInputs(t, repository)
+		mutateJSON(t, filepath.Join(root, "evals/cases.json"), func(document map[string]any) {
+			document["cases"] = document["cases"].([]any)[1:]
+		})
+		reason := "二つの旧caseを一つへ集約する不正な置換を再現します。"
+		writeJSONFile(t, filepath.Join(root, "evidence/migrations/aggregated.json"), map[string]any{
+			"kind": "eval-case", "old_id": "route-correct-subject-capability", "new_id": "distinguish-neighbor-subject", "reason": reason,
+			"verdict": "pass", "executed_eval_cases": []string{"distinguish-neighbor-subject"},
+		})
+		writeJSONFile(t, filepath.Join(root, "migrations/non-regression-replacements.json"), map[string]any{
+			"schema_version": 1,
+			"replacements": []map[string]any{{
+				"kind": "eval-case", "old_id": "route-correct-subject-capability", "new_id": "distinguish-neighbor-subject", "reason": reason,
+				"migration_evidence": "evidence/migrations/aggregated.json", "eval_case_ids": []string{"distinguish-neighbor-subject"},
+			}},
+		})
+		err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+		if err == nil || !strings.Contains(err.Error(), "case集約は禁止") {
+			t.Fatalf("case aggregation was not rejected: %v", err)
+		}
+	})
+
+	t.Run("required-profile-evidence-removal", func(t *testing.T) {
+		root := copyInputs(t, repository)
+		mutateJSON(t, filepath.Join(root, "fixtures/fixture-router-atlas/evidence/completion-certificate.json"), func(document map[string]any) {
+			profile := document["required_profiles"].([]any)[0].(map[string]any)
+			profile["evidence_ids"] = profile["evidence_ids"].([]any)[1:]
+		})
+		err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+		if err == nil || !strings.Contains(err.Error(), "Required Profile") && !strings.Contains(err.Error(), "required profile") {
+			t.Fatalf("required profile weakening was not rejected: %v", err)
+		}
+	})
+
+	t.Run("failure-fixture-marker-removal", func(t *testing.T) {
+		root := copyInputs(t, repository)
+		path := filepath.Join(root, "fixtures/fixture-router-atlas/evidence/artifacts/e2e.log")
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		data = []byte(strings.ReplaceAll(string(data), "failure-rollback-pass", "failure-marker-removed"))
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		err = verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+		if err == nil || !strings.Contains(err.Error(), "実行marker") {
+			t.Fatalf("failure fixture removal was not rejected: %v", err)
+		}
+	})
+}
+
+func copyInputs(t *testing.T, repository string) string {
+	t.Helper()
+	root := t.TempDir()
+	paths := []string{
+		"contracts/non-regression-baseline.v1.json",
+		"migrations/non-regression-replacements.json",
+		"evals/cases.json",
+		"evals/results/fixture-v1/result.json",
+		"index/packages.json",
+		"fixtures/fixture-router-atlas/mastery.yaml",
+		"fixtures/fixture-router-atlas/coverage.yaml",
+		"fixtures/fixture-router-atlas/evidence/completion-certificate.json",
+		"fixtures/fixture-router-atlas/evidence/artifacts/e2e.log",
+		"fixtures/fixture-router-atlas/claims/fixture.failure-recovery.claim.json",
+		"fixtures/fixture-router-atlas/evidence/fixture.failure-recovery.evidence.json",
+		"fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+		"packages/fixture-routing/v1.0.0/portable/references/capability-index.json",
+	}
+	for _, path := range paths {
+		data, err := os.ReadFile(filepath.Join(repository, path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		destination := filepath.Join(root, path)
+		if err := os.MkdirAll(filepath.Dir(destination), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(destination, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return root
+}
+
+func mutateJSON(t *testing.T, path string, mutate func(map[string]any)) {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var document map[string]any
+	if err := json.Unmarshal(data, &document); err != nil {
+		t.Fatal(err)
+	}
+	mutate(document)
+	writeJSONFile(t, path, document)
+}
+
+func writeJSONFile(t *testing.T, path string, value any) {
+	t.Helper()
+	data, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, append(data, '\n'), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func repositoryRoot(t *testing.T) string {
+	t.Helper()
+	current, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for {
+		if _, err := os.Stat(filepath.Join(current, "go.mod")); err == nil {
+			return current
+		}
+		parent := filepath.Dir(current)
+		if parent == current {
+			t.Fatal("repository root not found")
+		}
+		current = parent
+	}
+}

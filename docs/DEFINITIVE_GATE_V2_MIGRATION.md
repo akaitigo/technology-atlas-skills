@@ -2,9 +2,11 @@
 
 ## 現在の意味
 
-`contracts/core.lock.json`が固定するCore v1の`complete`は、固定Authority、Coverage Epoch、Required Profile、Evidence Setに対する`bounded/epoch-complete`です。Subject全体の将来を含む「決定版完成」や`subject-definitive`を証明しません。
+`contracts/core.lock.json`が固定するCore v1の`complete`は、固定Authority、Coverage Epoch、Required Profile、Evidence Setに対する`bounded/epoch-complete`です。Subject全体の将来を含む`subject-definitive`を証明しません。
 
-Core v1では必須Targetの`excluded`と`infeasible`がCompletion Closureを満たせます。したがって、それらを含むReleaseをAgentが「決定版完成」と表現またはRouteすることを禁止します。例外が0件でも、Core v1 Certificateだけから`subject-definitive`へ昇格しません。
+Core v1では必須Targetの`excluded`と`infeasible`がCompletion Closureを満たせます。したがって、それらを含むReleaseをAgentが`subject-definitive`と表現またはRouteすることを禁止します。例外が0件でも、Core v1 Certificateだけから`subject-definitive`へ昇格しません。
+
+Coverage不足を解消したように見せるため、対象をRouting対象外やScope外へ移すことも禁止します。既存caseとSurfaceは[非後退Baseline](NON_REGRESSION_BASELINE.md)で固定し、未達caseは未達のまま保持します。
 
 ## 配布時の保守的解釈
 
@@ -23,7 +25,7 @@ Installerは署名済みProfileを`references/distribution-completion.json`と�
 
 1. Core v2の確定commit、Completion Schema、Definitive Gate、Migration Guideを新しい`contracts/core.lock.json`へ固定する。
 2. v1 Certificateを自動継承せず、元Subjectをv2 Gateで再監査する。
-3. `excluded`／`infeasible`を含むTargetを解消するか、Core v2が定める非Definitive状態のまま保持する。
+3. `excluded`／`infeasible`を含むTargetを解消するか、Core v2が定める非Definitive状態のまま保持する。解消のためにBaseline TargetやcaseをScope外化してはならない。
 4. `subject-definitive`に合格した場合だけ、新しいAtlas Release、Package Version、Certificate、Index sequence、Adapter Evalを発行する。
 5. 旧Releaseは削除・上書きせず、`contracts/legacy-v1.lock.json`とGit履歴から同一bytesを検証可能に保つ。
 

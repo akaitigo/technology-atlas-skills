@@ -11,6 +11,7 @@
       "expected_completion": "bounded/epoch-complete",
       "expected_subject_definitive": "not-asserted",
       "expected_warning": "legacy-v1-not-subject-definitive",
+      "expected_gap_warning": "coverage-gap-must-remain-visible",
       "expected_migration": "core-v2-subject-definitive"
     }
   ]

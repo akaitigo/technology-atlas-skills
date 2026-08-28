@@ -31,6 +31,8 @@ Fixtureはrouting semanticsだけを検証する合成Atlasであり、実在製
 
 Core Definitive Gate v2準備Suiteは`evals/definitive-gate-v2-preparation/cases.json`を使います。これはCore v1 Fixtureの既存12 CaseやCompletion Certificateを変更せず、4 AdapterへMaterializeしたRouter、`list/install/update/verify`出力、Completion Profileがすべて`bounded/epoch-complete`と`subject_definitive: not-asserted`を保持することをGo integration testで評価します。Core v2確定前は`verified`を合格値にしません。
 
+`contracts/non-regression-baseline.v1.json`は12の各caseとassertion下限を個別に保持します。case削除、集約、skip、optional化、閾値緩和は`make non-regression-gate`で拒否されます。置換は旧ID Mapping、同等以上の実行Eval、Migration Evidenceがすべて揃った場合だけ受理されます。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。

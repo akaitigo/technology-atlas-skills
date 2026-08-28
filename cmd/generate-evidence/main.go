@@ -221,6 +221,9 @@ func stableE2ELog(text string) string {
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/release-fixture") {
 			line = "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t[no test files]"
 		}
+		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate") {
+			continue
+		}
 		// Core v1 Evidence remains an immutable observation of the v1 gate. The
 		// distributor's later completion warnings are evaluated separately and
 		// must not be back-ported into that historical Subject Certificate.

@@ -1,0 +1,32 @@
+# 非後退Baseline Gate
+
+`contracts/non-regression-baseline.v1.json`はCore Definitive Gate v2移行前に存在するSkill、実行Eval case、Mastery Outcome／Surface、Coverage Target、Failure Fixture、Required Profileを固定します。`make verify`はこのBaselineを現在の成果物と実行結果へ照合します。
+
+## 禁止する回避
+
+- Coverage不足を`excluded`、`infeasible`、`optional`、`out-of-scope`等へ変更し、Routing対象外またはScope外として閉じること。
+- Baseline IDの削除、Evalのskip／disabled／optional化、複数caseの一caseへの集約。
+- `case_pass_score`、`suite_minimum_pass_rate`、critical policy、dimension weightの緩和。
+- Required Surface、deliverable、Completion-required Target Set、Required Profile Evidenceの削減。
+- Core v2適合前のv1 bounded成果を`subject-definitive`として案内すること。
+
+満たせないcaseは削除せず、実行結果をfailのまま残します。これはGate全体が未完了であることを表し、Scope縮小でpassへ変換してはいけません。
+
+## 置換契約
+
+ID置換が必要な場合は`migrations/non-regression-replacements.json`へ一対一の旧ID Mappingを追加します。各Mappingには次の全項目が必要です。
+
+1. `kind`、`old_id`、`new_id`
+2. 具体的な`reason`
+3. Baselineと同数以上で、実行Resultがpassの`eval_case_ids`
+4. 同じID、理由、実行caseを記録し`verdict: pass`となる`migration_evidence`
+
+複数の旧IDを一つの新IDへ集約するMappingは拒否されます。Migration Evidenceは追跡対象の相対Pathとし、旧成果物そのものを上書きしません。
+
+## 実行
+
+```console
+make non-regression-gate
+```
+
+このGateはCore v2 Definitive Gateの代替ではありません。Core状態が`pending-v2-final`の間、Completionは`bounded/epoch-complete`かつ`subject-definitive: not-asserted`に固定されます。

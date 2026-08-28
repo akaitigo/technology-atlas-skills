@@ -19,7 +19,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 `native`はVendorがAgent Skillsを発見・利用する機構を持つこと、`conditional`はBundle形式だけが共通でClient実装の確認が必要なことを表します。Runtime、Version、Remote実行形態までの互換性はAdapter EvalのEvidenceで別途証明します。
 
-`warn-and-preserve-bounded-route`は、固定Epoch内のCapability Routeを維持しつつ、Core v1 `complete`を`subject-definitive`へ昇格しない共通Adapter動作です。署名済みCompletion Profileを全Adapterへ同一にMaterializeし、`excluded`／`infeasible`を含むReleaseを「決定版完成」と表現させません。Core v2確定後の移行境界は[Core Definitive Gate v2 移行準備](DEFINITIVE_GATE_V2_MIGRATION.md)を正本とします。
+`warn-and-preserve-bounded-route`は、固定Epoch内のCapability Routeを維持しつつ、Core v1 `complete`を`subject-definitive`へ昇格しない共通Adapter動作です。署名済みCompletion Profileを全Adapterへ同一にMaterializeし、`excluded`／`infeasible`を含むReleaseを`subject-definitive`と表現させません。Core v2確定後の移行境界は[Core Definitive Gate v2 移行準備](DEFINITIVE_GATE_V2_MIGRATION.md)を正本とします。
 
 ## Portable Core不変条件
 

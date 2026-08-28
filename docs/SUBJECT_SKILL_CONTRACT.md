@@ -38,7 +38,7 @@
 
 各Reference RecordはID、固定`atlas://<atlas-id>/<release>/<path>`、元RecordのSHA-256、Record間Route IDだけを持ちます。解説本文、Manual、一般知識は含めません。空Categoryも空Indexとして明示し、存在しない機能を生成しません。`release.binding.json`はCompletion Certificate、Authority Lock、Evidence Set、Skill Eval、5 Route IndexのDigestを束縛し、同じ内容をPortable Referenceへ含めます。
 
-InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`としてMaterializeし、Routerへ「決定版完成」と表現しない境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
+InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
 
 `portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
 

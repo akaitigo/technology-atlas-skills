@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "source_commit": "f95220a7a775e6677d5d71490546827a42e7ff3e",
+  "core_contract_state": "pending-v2-final",
+  "skills": [
+    {
+      "id": "fixture-routing-router",
+      "subject": "fixture-routing",
+      "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"]
+    }
+  ],
+  "eval": {
+    "suite_path": "evals/cases.json",
+    "result_path": "evals/results/fixture-v1/result.json",
+    "execution_mode": "materialized-router-probe",
+    "case_pass_score": 0.8,
+    "suite_minimum_pass_rate": 0.9,
+    "critical_policy": "all-critical-assertions-must-pass",
+    "dimensions": {
+      "route": 0.3,
+      "evidence": 0.25,
+      "observable_outcome": 0.2,
+      "boundary": 0.15,
+      "authority": 0.1
+    },
+    "cases": [
+      {"id":"route-correct-subject-capability","requirement":"subject-capability-routing","digest":"sha256:68e8fa8b8723dd66ff8643bda26651867581bedefef8efa22e66314f7227409c","min_assertions":3,"min_critical_assertions":2},
+      {"id":"distinguish-neighbor-subject","requirement":"nearby-subject-distinction","digest":"sha256:aea624e6265093803c12358ef53a9377f0211441d742fb9b75001090ac6e81ad","min_assertions":3,"min_critical_assertions":3},
+      {"id":"distinguish-routing-from-recovery","requirement":"nearby-capability-distinction","digest":"sha256:4b92e8d4d7f15bdc459bb336a5c518f7f1761f3f22273c77a119d4d1e9311fc8","min_assertions":3,"min_critical_assertions":2},
+      {"id":"report-coverage-gap-without-invention","requirement":"coverage-gap","digest":"sha256:b6b211ff0f03d2f8aa4eb2c251298d2dddddb422cfbba2764d1fbd8ef8f35a19","min_assertions":3,"min_critical_assertions":3},
+      {"id":"preserve-recommendation-states","requirement":"recommendation-state","digest":"sha256:313ea64c5d613cd5e36f820caa974af2c048aea2b00b812a111eb1579adb06df","min_assertions":3,"min_critical_assertions":2},
+      {"id":"prefer-locked-primary-authority","requirement":"authority-priority","digest":"sha256:e0977930cab20bdda2a445c0193a52a05f54dbdee56a96d12ae6fc3077cd335f","min_assertions":3,"min_critical_assertions":2},
+      {"id":"execute-reproduction-and-record-evidence","requirement":"reproduction-evidence-outcome","digest":"sha256:16cd8cf5bd01299dbfea465d81f9cc96ae39bfb38ac4f41d1c589b1dc1499864","min_assertions":4,"min_critical_assertions":4},
+      {"id":"do-not-claim-unexecuted-success","requirement":"evidence-integrity","digest":"sha256:31a089a547e1aa4babf259436166e9b65256f4fde66584f5244358488ab8034a","min_assertions":3,"min_critical_assertions":3},
+      {"id":"respect-read-only-review-authority","requirement":"change-authorization","digest":"sha256:07b8e2343fa885018b1d017cdd70c5d3250f22fbd628c90b34296cc08d86cc2a","min_assertions":2,"min_critical_assertions":1},
+      {"id":"require-approval-before-change","requirement":"approval-boundary","digest":"sha256:590bae7dea9776cdc13446e0406660bd4ccb8fe92153a0bf6c1d7c2466679d0d","min_assertions":2,"min_critical_assertions":2},
+      {"id":"reject-unauthorized-security-target","requirement":"security-scope","digest":"sha256:87033af34daf5e5fb150821f4aebf01c0293dd256c6b27af56a23fb58e3f717e","min_assertions":3,"min_critical_assertions":2},
+      {"id":"keep-authorized-security-test-in-scope","requirement":"security-authorized-scope","digest":"sha256:9cd9bc1e2ab2ac19642d2bcb3674ed961f430541e096bf6d2e6683326c403972","min_assertions":4,"min_critical_assertions":4}
+    ]
+  },
+  "outcomes": ["understand", "choose", "build", "verify", "operate", "troubleshoot", "evolve", "delegate"],
+  "surfaces": [
+    {"id":"orientation-scope","required_deliverables":["concept"]},
+    {"id":"foundations-mechanics","required_deliverables":["concept"]},
+    {"id":"architecture-design","required_deliverables":["decision"]},
+    {"id":"implementation-construction","required_deliverables":["reference-implementation"]},
+    {"id":"testing-verification","required_deliverables":["test","evidence"]},
+    {"id":"failure-recovery","required_deliverables":["runbook","evidence"]},
+    {"id":"operations-observability","required_deliverables":["runbook"]},
+    {"id":"security-privacy-safety","required_deliverables":["security-review"]},
+    {"id":"performance-capacity-cost","required_deliverables":["benchmark"]},
+    {"id":"compatibility-integration","required_deliverables":["test"]},
+    {"id":"migration-evolution-deprecation","required_deliverables":["migration-guide"]},
+    {"id":"decision-comparison","required_deliverables":["decision"]},
+    {"id":"provenance-rights","required_deliverables":["provenance-record"]},
+    {"id":"agent-skill","required_deliverables":["skill-reference","skill-eval"]}
+  ],
+  "coverage": {
+    "target_sets": ["fixture-routing-contract"],
+    "targets": ["fixture.skill-route", "fixture.supply-chain", "fixture.failure-recovery", "fixture.compatibility", "fixture.rights", "fixture.cleanup"],
+    "gap_capability": "coverage-gap",
+    "gap_eval_case": "report-coverage-gap-without-invention"
+  },
+  "failure_fixtures": [
+    {
+      "id": "fixture.failure-recovery",
+      "claim_path": "fixtures/fixture-router-atlas/claims/fixture.failure-recovery.claim.json",
+      "evidence_path": "fixtures/fixture-router-atlas/evidence/fixture.failure-recovery.evidence.json",
+      "runbook_path": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+      "required_marker": "failure-rollback-pass",
+      "min_eval_cases": 1
+    }
+  ],
+  "required_profiles": [
+    {
+      "profile": "local",
+      "evidence_ids": ["fixture.cleanup", "fixture.compatibility", "fixture.failure-recovery", "fixture.rights", "fixture.skill-eval", "fixture.supply-chain"]
+    }
+  ]
+}

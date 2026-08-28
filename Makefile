@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit skill-validate legacy-v1-audit certificate publication-audit verify clean
+.PHONY: build test fixture e2e subject-validate core-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
 
 build:
 	mkdir -p bin
@@ -22,6 +22,13 @@ skill-validate:
 legacy-v1-audit:
 	./scripts/verify-legacy-v1.sh
 
+non-regression-gate:
+	GOCACHE="$(CURDIR)/.cache/go-build" go run ./cmd/non-regression-gate --root "$(CURDIR)"
+
+language-audit:
+	./scripts/neutral-language-audit.sh
+	./scripts/test-neutral-language-audit.sh
+
 certificate:
 	./scripts/repository-certificate.sh
 
@@ -31,7 +38,7 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit legacy-v1-audit
+verify: test e2e subject-validate skill-validate core-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

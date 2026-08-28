@@ -1,0 +1,582 @@
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+type baseline struct {
+	SchemaVersion     int    `json:"schema_version"`
+	SourceCommit      string `json:"source_commit"`
+	CoreContractState string `json:"core_contract_state"`
+	Skills            []struct {
+		ID       string   `json:"id"`
+		Subject  string   `json:"subject"`
+		Adapters []string `json:"adapters"`
+	} `json:"skills"`
+	Eval struct {
+		SuitePath            string             `json:"suite_path"`
+		ResultPath           string             `json:"result_path"`
+		ExecutionMode        string             `json:"execution_mode"`
+		CasePassScore        float64            `json:"case_pass_score"`
+		SuiteMinimumPassRate float64            `json:"suite_minimum_pass_rate"`
+		CriticalPolicy       string             `json:"critical_policy"`
+		Dimensions           map[string]float64 `json:"dimensions"`
+		Cases                []baselineCase     `json:"cases"`
+	} `json:"eval"`
+	Outcomes []string `json:"outcomes"`
+	Surfaces []struct {
+		ID                   string   `json:"id"`
+		RequiredDeliverables []string `json:"required_deliverables"`
+	} `json:"surfaces"`
+	Coverage struct {
+		TargetSets    []string `json:"target_sets"`
+		Targets       []string `json:"targets"`
+		GapCapability string   `json:"gap_capability"`
+		GapEvalCase   string   `json:"gap_eval_case"`
+	} `json:"coverage"`
+	FailureFixtures []struct {
+		ID             string `json:"id"`
+		ClaimPath      string `json:"claim_path"`
+		EvidencePath   string `json:"evidence_path"`
+		RunbookPath    string `json:"runbook_path"`
+		RequiredMarker string `json:"required_marker"`
+		MinEvalCases   int    `json:"min_eval_cases"`
+	} `json:"failure_fixtures"`
+	RequiredProfiles []struct {
+		Profile     string   `json:"profile"`
+		EvidenceIDs []string `json:"evidence_ids"`
+	} `json:"required_profiles"`
+}
+
+type baselineCase struct {
+	ID                    string `json:"id"`
+	Requirement           string `json:"requirement"`
+	Digest                string `json:"digest"`
+	MinAssertions         int    `json:"min_assertions"`
+	MinCriticalAssertions int    `json:"min_critical_assertions"`
+}
+
+type replacementFile struct {
+	SchemaVersion int           `json:"schema_version"`
+	Replacements  []replacement `json:"replacements"`
+}
+
+type replacement struct {
+	Kind              string   `json:"kind"`
+	OldID             string   `json:"old_id"`
+	NewID             string   `json:"new_id"`
+	Reason            string   `json:"reason"`
+	MigrationEvidence string   `json:"migration_evidence"`
+	EvalCaseIDs       []string `json:"eval_case_ids"`
+}
+
+type evalSuite struct {
+	Scoring struct {
+		CasePassScore        float64            `json:"case_pass_score"`
+		SuiteMinimumPassRate float64            `json:"suite_minimum_pass_rate"`
+		CriticalPolicy       string             `json:"critical_policy"`
+		Dimensions           map[string]float64 `json:"dimensions"`
+	} `json:"scoring"`
+	Cases []struct {
+		ID          string           `json:"id"`
+		Requirement string           `json:"requirement"`
+		Status      string           `json:"status,omitempty"`
+		Disabled    bool             `json:"disabled,omitempty"`
+		Optional    bool             `json:"optional,omitempty"`
+		Skip        bool             `json:"skip,omitempty"`
+		Assertions  []map[string]any `json:"assertions"`
+	} `json:"cases"`
+}
+
+type evalResult struct {
+	ExecutionMode string `json:"execution_mode"`
+	CaseCount     int    `json:"case_count"`
+	Verdict       string `json:"verdict"`
+	Results       []struct {
+		CaseID           string   `json:"case_id"`
+		Passed           bool     `json:"passed"`
+		CriticalFailures []string `json:"critical_failures"`
+	} `json:"results"`
+}
+
+type caseMetrics struct {
+	Requirement string
+	Assertions  int
+	Critical    int
+}
+
+func main() {
+	root := flag.String("root", ".", "repository root")
+	baselinePath := flag.String("baseline", "contracts/non-regression-baseline.v1.json", "non-regression baseline")
+	replacementsPath := flag.String("replacements", "migrations/non-regression-replacements.json", "approved replacement mappings")
+	flag.Parse()
+	if err := verify(*root, *baselinePath, *replacementsPath); err != nil {
+		fmt.Fprintln(os.Stderr, "非後退Gate拒否:", err)
+		os.Exit(1)
+	}
+	fmt.Println("非後退Gate合格: Skill/Eval/Outcome/Surface/Failure/Profileを保持、Coverage不足のscope外化なし")
+}
+
+func verify(root, baselinePath, replacementsPath string) error {
+	var base baseline
+	if err := readJSON(resolve(root, baselinePath), &base); err != nil {
+		return fmt.Errorf("baseline: %w", err)
+	}
+	var mappings replacementFile
+	if err := readJSON(resolve(root, replacementsPath), &mappings); err != nil {
+		return fmt.Errorf("replacement mapping: %w", err)
+	}
+	if base.SchemaVersion != 1 || mappings.SchemaVersion != 1 || base.CoreContractState != "pending-v2-final" || len(base.SourceCommit) != 40 {
+		return fmt.Errorf("baselineまたはCore v2 pending状態が不正です")
+	}
+	lookup, err := replacementLookup(mappings.Replacements)
+	if err != nil {
+		return err
+	}
+	var suite evalSuite
+	if err := readJSON(resolve(root, base.Eval.SuitePath), &suite); err != nil {
+		return err
+	}
+	var result evalResult
+	if err := readJSON(resolve(root, base.Eval.ResultPath), &result); err != nil {
+		return err
+	}
+	caseByID, resultByID, err := verifyEvalBaseline(root, base, suite, result, lookup)
+	if err != nil {
+		return err
+	}
+	if err := verifySkills(root, base, caseByID, resultByID, lookup); err != nil {
+		return err
+	}
+	if err := verifyMastery(root, base, caseByID, resultByID, lookup); err != nil {
+		return err
+	}
+	if err := verifyCoverage(root, base, caseByID, resultByID, lookup); err != nil {
+		return err
+	}
+	if err := verifyFailuresAndProfiles(root, base, caseByID, resultByID, lookup); err != nil {
+		return err
+	}
+	return verifyBoundedCompletion(root)
+}
+
+func verifyEvalBaseline(root string, base baseline, suite evalSuite, result evalResult, lookup map[string]replacement) (map[string]caseMetrics, map[string]bool, error) {
+	if suite.Scoring.CasePassScore < base.Eval.CasePassScore || suite.Scoring.SuiteMinimumPassRate < base.Eval.SuiteMinimumPassRate {
+		return nil, nil, fmt.Errorf("Eval判定閾値の緩和は禁止です")
+	}
+	if suite.Scoring.CriticalPolicy != base.Eval.CriticalPolicy {
+		return nil, nil, fmt.Errorf("critical assertion policyの変更は禁止です")
+	}
+	for dimension, minimum := range base.Eval.Dimensions {
+		if suite.Scoring.Dimensions[dimension] < minimum {
+			return nil, nil, fmt.Errorf("Eval dimension=%sの重み緩和は禁止です", dimension)
+		}
+	}
+	cases := map[string]caseMetrics{}
+	for _, current := range suite.Cases {
+		if current.ID == "" || cases[current.ID].Assertions != 0 {
+			return nil, nil, fmt.Errorf("Eval case IDが空または重複です: %s", current.ID)
+		}
+		status := strings.ToLower(current.Status)
+		if current.Disabled || current.Optional || current.Skip || status == "skip" || status == "skipped" || status == "disabled" || status == "optional" {
+			return nil, nil, fmt.Errorf("Eval case=%sのskip/disabled/optional化は禁止です", current.ID)
+		}
+		critical := 0
+		for _, assertion := range current.Assertions {
+			if value, _ := assertion["critical"].(bool); value {
+				critical++
+			}
+		}
+		cases[current.ID] = caseMetrics{Requirement: current.Requirement, Assertions: len(current.Assertions), Critical: critical}
+	}
+	var rawSuite struct {
+		Cases []map[string]any `json:"cases"`
+	}
+	if err := readJSON(resolve(root, base.Eval.SuitePath), &rawSuite); err != nil {
+		return nil, nil, err
+	}
+	caseDigests := map[string]string{}
+	for _, current := range rawSuite.Cases {
+		data, err := json.Marshal(current)
+		if err != nil {
+			return nil, nil, err
+		}
+		caseDigests[stringValue(current["id"])] = digestBytes(data)
+	}
+	passed := map[string]bool{}
+	for _, current := range result.Results {
+		if _, exists := passed[current.CaseID]; exists {
+			return nil, nil, fmt.Errorf("Eval Result caseが集約または重複しています: %s", current.CaseID)
+		}
+		passed[current.CaseID] = current.Passed && len(current.CriticalFailures) == 0
+	}
+	if result.ExecutionMode != base.Eval.ExecutionMode || result.Verdict != "pass" || result.CaseCount != len(result.Results) || len(result.Results) < len(base.Eval.Cases) {
+		return nil, nil, fmt.Errorf("同等以上の実行Eval Resultがありません")
+	}
+	resolved := map[string]caseMetrics{}
+	used := map[string]string{}
+	baselineIDs := map[string]bool{}
+	for _, expected := range base.Eval.Cases {
+		baselineIDs[expected.ID] = true
+	}
+	for _, expected := range base.Eval.Cases {
+		id, err := resolveID(root, "eval-case", expected.ID, cases, lookup, 1, cases, passed)
+		if err != nil {
+			return nil, nil, err
+		}
+		if id != expected.ID && baselineIDs[id] {
+			return nil, nil, fmt.Errorf("Eval case集約は禁止です: %s -> %s", expected.ID, id)
+		}
+		if prior := used[id]; prior != "" && prior != expected.ID {
+			return nil, nil, fmt.Errorf("Eval case集約は禁止です: %s,%s -> %s", prior, expected.ID, id)
+		}
+		used[id] = expected.ID
+		current := cases[id]
+		if current.Requirement != expected.Requirement || current.Assertions < expected.MinAssertions || current.Critical < expected.MinCriticalAssertions || !passed[id] {
+			return nil, nil, fmt.Errorf("Eval case=%sがbaseline未満または未達です", id)
+		}
+		if id == expected.ID && caseDigests[id] != expected.Digest {
+			return nil, nil, fmt.Errorf("Eval case=%sの内容変更には新IDと置換契約が必要です", id)
+		}
+		resolved[id] = caseMetrics{current.Requirement, current.Assertions, current.Critical}
+	}
+	return resolved, passed, nil
+}
+
+func verifySkills(root string, base baseline, cases map[string]caseMetrics, passed map[string]bool, lookup map[string]replacement) error {
+	var index struct {
+		Packages []struct {
+			Subject  string   `json:"subject"`
+			RouterID string   `json:"router_id"`
+			Adapters []string `json:"adapters"`
+		} `json:"packages"`
+	}
+	if err := readJSON(filepath.Join(root, "index", "packages.json"), &index); err != nil {
+		return err
+	}
+	current := map[string]struct {
+		Subject  string
+		Adapters []string
+	}{}
+	for _, item := range index.Packages {
+		current[item.RouterID] = struct {
+			Subject  string
+			Adapters []string
+		}{item.Subject, item.Adapters}
+	}
+	for _, expected := range base.Skills {
+		id, err := resolveID(root, "skill", expected.ID, current, lookup, len(expected.Adapters), cases, passed)
+		if err != nil {
+			return err
+		}
+		item := current[id]
+		if item.Subject != expected.Subject || !containsAll(item.Adapters, expected.Adapters) {
+			return fmt.Errorf("Skill=%sのSubjectまたはAdapterが非後退baseline未満です", id)
+		}
+	}
+	return nil
+}
+
+func verifyMastery(root string, base baseline, cases map[string]caseMetrics, passed map[string]bool, lookup map[string]replacement) error {
+	var mastery struct {
+		Outcomes []struct {
+			ID         string   `json:"id"`
+			TargetSets []string `json:"target_sets"`
+		} `json:"outcomes"`
+		Surfaces []struct {
+			ID                   string   `json:"id"`
+			Applicability        string   `json:"applicability"`
+			RequiredDeliverables []string `json:"required_deliverables"`
+			TargetSets           []string `json:"target_sets"`
+		} `json:"surfaces"`
+	}
+	if err := readJSON(filepath.Join(root, "fixtures", "fixture-router-atlas", "mastery.yaml"), &mastery); err != nil {
+		return err
+	}
+	outcomes := map[string][]string{}
+	for _, item := range mastery.Outcomes {
+		outcomes[item.ID] = item.TargetSets
+	}
+	for _, oldID := range base.Outcomes {
+		id, err := resolveID(root, "outcome", oldID, outcomes, lookup, 1, cases, passed)
+		if err != nil {
+			return err
+		}
+		if !containsAll(outcomes[id], base.Coverage.TargetSets) {
+			return fmt.Errorf("Outcome=%sをrequired Target Set外へ移せません", id)
+		}
+	}
+	surfaces := map[string]struct {
+		Applicability string
+		Deliverables  []string
+		TargetSets    []string
+	}{}
+	for _, item := range mastery.Surfaces {
+		surfaces[item.ID] = struct {
+			Applicability string
+			Deliverables  []string
+			TargetSets    []string
+		}{item.Applicability, item.RequiredDeliverables, item.TargetSets}
+	}
+	for _, expected := range base.Surfaces {
+		id, err := resolveID(root, "surface", expected.ID, surfaces, lookup, 1, cases, passed)
+		if err != nil {
+			return err
+		}
+		current := surfaces[id]
+		if current.Applicability != "required" || !containsAll(current.Deliverables, expected.RequiredDeliverables) || !containsAll(current.TargetSets, base.Coverage.TargetSets) {
+			return fmt.Errorf("Surface=%sのoptional化またはdeliverable削減は禁止です", id)
+		}
+	}
+	return nil
+}
+
+func verifyCoverage(root string, base baseline, cases map[string]caseMetrics, passed map[string]bool, lookup map[string]replacement) error {
+	var coverage struct {
+		TargetSets []struct {
+			ID                 string `json:"id"`
+			CompletionRequired bool   `json:"completion_required"`
+		} `json:"target_sets"`
+		Targets []struct {
+			ID          string `json:"id"`
+			Requirement string `json:"requirement"`
+			State       string `json:"state"`
+			TargetSet   string `json:"target_set"`
+		} `json:"targets"`
+	}
+	if err := readJSON(filepath.Join(root, "fixtures", "fixture-router-atlas", "coverage.yaml"), &coverage); err != nil {
+		return err
+	}
+	sets := map[string]bool{}
+	for _, item := range coverage.TargetSets {
+		sets[item.ID] = item.CompletionRequired
+	}
+	for _, id := range base.Coverage.TargetSets {
+		if !sets[id] {
+			return fmt.Errorf("Target Set=%sのcompletion_required解除は禁止です", id)
+		}
+	}
+	targets := map[string]struct {
+		Requirement string
+		State       string
+		TargetSet   string
+	}{}
+	for _, item := range coverage.Targets {
+		state := strings.ToLower(item.State)
+		if item.Requirement != "required" || state == "excluded" || state == "infeasible" || state == "skipped" || state == "disabled" || state == "optional" || state == "out-of-scope" || state == "scope-out" {
+			return fmt.Errorf("Coverage不足をRouting対象外またはScope外にして回避できません: %s/%s/%s", item.ID, item.Requirement, item.State)
+		}
+		targets[item.ID] = struct {
+			Requirement string
+			State       string
+			TargetSet   string
+		}{item.Requirement, item.State, item.TargetSet}
+	}
+	for _, oldID := range base.Coverage.Targets {
+		id, err := resolveID(root, "coverage-target", oldID, targets, lookup, 1, cases, passed)
+		if err != nil {
+			return err
+		}
+		if !sets[targets[id].TargetSet] {
+			return fmt.Errorf("Coverage Target=%sがrequired Target Set外です", id)
+		}
+	}
+	var capabilityIndex struct {
+		Records []struct {
+			ID string `json:"id"`
+		} `json:"records"`
+	}
+	if err := readJSON(filepath.Join(root, "packages", "fixture-routing", "v1.0.0", "portable", "references", "capability-index.json"), &capabilityIndex); err != nil {
+		return err
+	}
+	capabilities := map[string]bool{}
+	for _, item := range capabilityIndex.Records {
+		capabilities[item.ID] = true
+	}
+	if !capabilities[base.Coverage.GapCapability] || cases[base.Coverage.GapEvalCase].Requirement == "" || !passed[base.Coverage.GapEvalCase] {
+		return fmt.Errorf("Coverage不足caseとcoverage-gap Routeを残す必要があります")
+	}
+	return nil
+}
+
+func verifyFailuresAndProfiles(root string, base baseline, cases map[string]caseMetrics, passed map[string]bool, lookup map[string]replacement) error {
+	logData, err := os.ReadFile(filepath.Join(root, "fixtures", "fixture-router-atlas", "evidence", "artifacts", "e2e.log"))
+	if err != nil {
+		return err
+	}
+	for _, fixture := range base.FailureFixtures {
+		for kind, path := range map[string]string{"claim": fixture.ClaimPath, "evidence": fixture.EvidencePath, "runbook": fixture.RunbookPath} {
+			var document map[string]any
+			if err := readJSON(resolve(root, path), &document); err != nil {
+				return fmt.Errorf("failure fixture=%s %s: %w", fixture.ID, kind, err)
+			}
+			if kind != "runbook" && stringValue(document["id"]) != fixture.ID {
+				return fmt.Errorf("failure fixture=%sの%s IDが一致しません", fixture.ID, kind)
+			}
+			if kind == "evidence" && stringValue(document["verdict"]) != "pass" {
+				return fmt.Errorf("failure fixture=%s Evidenceがpassではありません", fixture.ID)
+			}
+		}
+		if !hasLine(string(logData), fixture.RequiredMarker) {
+			return fmt.Errorf("failure fixture=%sの実行markerがありません", fixture.ID)
+		}
+	}
+	var certificate struct {
+		RequiredProfiles []struct {
+			Profile     string   `json:"profile"`
+			Result      string   `json:"result"`
+			EvidenceIDs []string `json:"evidence_ids"`
+		} `json:"required_profiles"`
+	}
+	if err := readJSON(filepath.Join(root, "fixtures", "fixture-router-atlas", "evidence", "completion-certificate.json"), &certificate); err != nil {
+		return err
+	}
+	profiles := map[string]struct {
+		Result      string
+		EvidenceIDs []string
+	}{}
+	for _, item := range certificate.RequiredProfiles {
+		profiles[item.Profile] = struct {
+			Result      string
+			EvidenceIDs []string
+		}{item.Result, item.EvidenceIDs}
+	}
+	for _, expected := range base.RequiredProfiles {
+		current, ok := profiles[expected.Profile]
+		if !ok || current.Result != "pass" || !containsAll(current.EvidenceIDs, expected.EvidenceIDs) {
+			return fmt.Errorf("required profile=%sの削除・optional化・Evidence削減は禁止です", expected.Profile)
+		}
+	}
+	return nil
+}
+
+func verifyBoundedCompletion(root string) error {
+	var index struct {
+		Packages []struct {
+			Completion struct {
+				Scope             string   `json:"scope"`
+				Status            string   `json:"status"`
+				SubjectDefinitive string   `json:"subject_definitive"`
+				WarningCodes      []string `json:"warning_codes"`
+			} `json:"completion"`
+		} `json:"packages"`
+	}
+	if err := readJSON(filepath.Join(root, "index", "packages.json"), &index); err != nil {
+		return err
+	}
+	for _, item := range index.Packages {
+		profile := item.Completion
+		if profile.Scope != "bounded" || profile.Status != "epoch-complete" || profile.SubjectDefinitive != "not-asserted" || !containsAll(profile.WarningCodes, []string{"legacy-v1-not-subject-definitive", "coverage-gap-must-remain-visible"}) {
+			return fmt.Errorf("Core v2適合前のv1 bounded成果をdefinitiveとして案内できません")
+		}
+	}
+	return nil
+}
+
+func replacementLookup(items []replacement) (map[string]replacement, error) {
+	lookup := map[string]replacement{}
+	newIDs := map[string]string{}
+	for _, item := range items {
+		key := item.Kind + "\x00" + item.OldID
+		if item.Kind == "" || item.OldID == "" || item.NewID == "" || lookup[key].OldID != "" {
+			return nil, fmt.Errorf("旧ID Mappingが不正または重複しています")
+		}
+		newKey := item.Kind + "\x00" + item.NewID
+		if prior := newIDs[newKey]; prior != "" && prior != item.OldID {
+			return nil, fmt.Errorf("case集約を伴う旧ID Mappingは禁止です: %s,%s -> %s", prior, item.OldID, item.NewID)
+		}
+		newIDs[newKey] = item.OldID
+		lookup[key] = item
+	}
+	return lookup, nil
+}
+
+func resolveID[T any](root, kind, oldID string, current map[string]T, lookup map[string]replacement, minEvalCases int, cases map[string]caseMetrics, passed map[string]bool) (string, error) {
+	if _, ok := current[oldID]; ok {
+		return oldID, nil
+	}
+	mapping, ok := lookup[kind+"\x00"+oldID]
+	if !ok {
+		return "", fmt.Errorf("%s=%sの削除は禁止です。置換には旧ID Mappingが必要です", kind, oldID)
+	}
+	if _, ok := current[mapping.NewID]; !ok {
+		return "", fmt.Errorf("%s=%sの置換先が存在しません: %s", kind, oldID, mapping.NewID)
+	}
+	if len(strings.TrimSpace(mapping.Reason)) < 20 || len(mapping.EvalCaseIDs) < minEvalCases {
+		return "", fmt.Errorf("%s=%sの置換には理由と同等以上の実行Evalが必要です", kind, oldID)
+	}
+	for _, caseID := range mapping.EvalCaseIDs {
+		if cases[caseID].Requirement == "" || !passed[caseID] {
+			return "", fmt.Errorf("%s=%sの置換Evalが未実行または不合格です: %s", kind, oldID, caseID)
+		}
+	}
+	var evidence struct {
+		Kind              string   `json:"kind"`
+		OldID             string   `json:"old_id"`
+		NewID             string   `json:"new_id"`
+		Reason            string   `json:"reason"`
+		Verdict           string   `json:"verdict"`
+		ExecutedEvalCases []string `json:"executed_eval_cases"`
+	}
+	if mapping.MigrationEvidence == "" || filepath.IsAbs(mapping.MigrationEvidence) || strings.Contains(filepath.Clean(mapping.MigrationEvidence), "..") || readJSON(resolve(root, mapping.MigrationEvidence), &evidence) != nil || evidence.Kind != kind || evidence.OldID != oldID || evidence.NewID != mapping.NewID || evidence.Reason != mapping.Reason || evidence.Verdict != "pass" || !containsAll(evidence.ExecutedEvalCases, mapping.EvalCaseIDs) {
+		return "", fmt.Errorf("%s=%sの置換には整合するMigration Evidenceが必要です", kind, oldID)
+	}
+	return mapping.NewID, nil
+}
+
+func readJSON(path string, target any) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(data, target); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}
+
+func resolve(root, path string) string {
+	if filepath.IsAbs(path) {
+		return path
+	}
+	return filepath.Join(root, filepath.FromSlash(path))
+}
+
+func containsAll(current, required []string) bool {
+	set := map[string]bool{}
+	for _, value := range current {
+		set[value] = true
+	}
+	for _, value := range required {
+		if !set[value] {
+			return false
+		}
+	}
+	return true
+}
+
+func hasLine(text, expected string) bool {
+	for _, line := range strings.Split(text, "\n") {
+		if strings.TrimSpace(line) == expected {
+			return true
+		}
+	}
+	return false
+}
+
+func stringValue(value any) string {
+	text, _ := value.(string)
+	return text
+}
+
+func digestBytes(data []byte) string {
+	sum := sha256.Sum256(data)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}

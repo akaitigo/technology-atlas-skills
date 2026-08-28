@@ -237,6 +237,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			ExpectedCompletion        string   `json:"expected_completion"`
 			ExpectedSubjectDefinitive string   `json:"expected_subject_definitive"`
 			ExpectedWarning           string   `json:"expected_warning"`
+			ExpectedGapWarning        string   `json:"expected_gap_warning"`
 			ExpectedMigration         string   `json:"expected_migration"`
 		} `json:"cases"`
 	}
@@ -263,12 +264,12 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if err := manager.Install(current.Subject, current.Version, "eval-install"); err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(output.String(), "警告["+current.ExpectedWarning+"]") || !strings.Contains(output.String(), current.ExpectedMigration) {
+			if !strings.Contains(output.String(), "警告["+current.ExpectedWarning+"]") || !strings.Contains(output.String(), "警告["+current.ExpectedGapWarning+"]") || !strings.Contains(output.String(), current.ExpectedMigration) {
 				t.Fatalf("installが警告とMigrationを表示しません: %s", output.String())
 			}
 			skillRoot := filepath.Join(root, "skills", "fixture-routing-router")
 			skillData, err := os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
-			if err != nil || !strings.Contains(string(skillData), "表現またはRouteしてはいけません") {
+			if err != nil || !strings.Contains(string(skillData), "表現またはRouteしてはいけません") || !strings.Contains(string(skillData), "Coverage不足をRouting対象外・Scope外として隠すことも禁止") {
 				t.Fatalf("Routerが非Definitive境界を持ちません: %v", err)
 			}
 			var profile CompletionSemantics
@@ -288,14 +289,14 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if err := manager.Update(); err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(output.String(), current.ExpectedWarning) {
+			if !strings.Contains(output.String(), current.ExpectedWarning) || !strings.Contains(output.String(), current.ExpectedGapWarning) {
 				t.Fatalf("updateがCompletion警告を表示しません: %s", output.String())
 			}
 			output.Reset()
 			if err := manager.Verify(current.Subject); err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(output.String(), current.ExpectedWarning) {
+			if !strings.Contains(output.String(), current.ExpectedWarning) || !strings.Contains(output.String(), current.ExpectedGapWarning) {
 				t.Fatalf("verifyがCompletion警告を表示しません: %s", output.String())
 			}
 		})

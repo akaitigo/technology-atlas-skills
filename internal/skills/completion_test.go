@@ -23,7 +23,7 @@ func TestCoverageExceptionsRemainNonDefinitive(t *testing.T) {
 	if err := profile.Validate(true); err != nil {
 		t.Fatal(err)
 	}
-	if profile.SubjectDefinitive != subjectDefinitiveNotAsserted || !containsCompletionValue(profile.WarningCodes, coverageExceptionsWarning) {
+	if profile.SubjectDefinitive != subjectDefinitiveNotAsserted || !containsCompletionValue(profile.WarningCodes, coverageExceptionsWarning) || !containsCompletionValue(profile.WarningCodes, coverageGapVisibleWarning) {
 		t.Fatalf("Coverage例外が非Definitive警告へ変換されませんでした: %+v", profile)
 	}
 }

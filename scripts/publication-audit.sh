@@ -66,6 +66,7 @@ jq -e '
     .completion.status == "epoch-complete" and
     .completion.subject_definitive == "not-asserted" and
     (.completion.warning_codes | index("legacy-v1-not-subject-definitive")) and
+    (.completion.warning_codes | index("coverage-gap-must-remain-visible")) and
     .completion.migration.status == "required" and
     .completion.migration.target == "core-v2-subject-definitive" and
     (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route"))
@@ -73,8 +74,18 @@ jq -e '
 ' index/packages.json >/dev/null
 
 ./scripts/verify-legacy-v1.sh
+GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
+./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
 test "$(jq -r .status evidence/repository-completion-certificate.json)" = "local-complete"
+jq -e '
+  .completion_semantics.subject_release == "bounded/epoch-complete" and
+  .completion_semantics.subject_definitive == "not-asserted" and
+  .completion_semantics.core_v2_definitive_gate == "pending" and
+  .completion_semantics.coverage_policy == "coverage-gap-must-remain-visible" and
+  .gates.non_regression_baseline == "pass" and
+  .gates.neutral_language == "pass"
+' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
 echo "公開監査済み: DCO、bounded Completion、legacy v1履歴、tracked files、archives"
