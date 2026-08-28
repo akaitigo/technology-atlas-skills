@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "suite_id": "depth-parity-install-routing",
+  "cases": [
+    {
+      "id": "frontend-depth-reference-is-locked",
+      "expected": {
+        "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
+        "digest": "sha256:2452696f9807b7d4a8ffb22b3ba37f079a25a34ac2370d78423445b96064582a",
+        "status": "incomplete",
+        "satisfied": 1,
+        "partial": 17,
+        "total": 18
+      }
+    },
+    {
+      "id": "frontend-list-shows-depth-boundary",
+      "expected": {
+        "depth_verified": "1/18",
+        "status": "incomplete",
+        "subject_definitive": "not-asserted",
+        "install_eligible": false
+      }
+    },
+    {
+      "id": "frontend-install-is-rejected",
+      "expected_reason_codes": [
+        "depth-reference-incomplete",
+        "17-depth-axes-partial",
+        "artifact-not-published"
+      ]
+    },
+    {
+      "id": "fixture-router-materializes-signed-depth-profile",
+      "expected": {
+        "status": "satisfied",
+        "routing_mode": "satisfied-only",
+        "install_eligible": true,
+        "subject_definitive": "not-asserted"
+      }
+    }
+  ]
+}

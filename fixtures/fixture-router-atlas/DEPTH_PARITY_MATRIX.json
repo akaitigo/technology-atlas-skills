@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "satisfied",
+  "total_axes": 10,
+  "satisfied_axes": [
+    "capability-route-index",
+    "lab-route-index",
+    "decision-route-index",
+    "runbook-route-index",
+    "evidence-route-index",
+    "skill-eval-12-cases",
+    "adapter-codex",
+    "adapter-claude-code",
+    "adapter-cursor",
+    "adapter-generic-agent-skills"
+  ],
+  "partial_axes": [],
+  "missing_axes": [],
+  "routing_mode": "satisfied-only",
+  "install_eligible": true,
+  "subject_definitive": "not-asserted",
+  "reason_codes": [
+    "fixture-depth-parity-satisfied",
+    "core-v2-subject-definitive-pending"
+  ],
+  "reference": {
+    "repository": "akaitigo/technology-atlas-skills",
+    "commit": "f95220a7a775e6677d5d71490546827a42e7ff3e",
+    "path": "evals/cases.json",
+    "digest": "sha256:89d36e295f4883ef67c2b362173afbfd27d22441f9d678cb2f30b63df1aebc97"
+  }
+}

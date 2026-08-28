@@ -10,12 +10,12 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 ## 概要
 
-| Adapter ID | Support | Completion handling | 推奨Project Path | 推奨User Path | 自動選択 | 明示呼出し | UI Metadata | Sandbox / Permission |
-|---|---|---|---|---|---|---|---|---|
-| `codex` | native | `warn-and-preserve-bounded-route` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `$skill-id` | `agents/openai.yaml` | Host管理。Skillは権限を付与しない |
-| `claude-code` | native | `warn-and-preserve-bounded-route` | `.claude/skills/<skill-id>` | `~/.claude/skills/<skill-id>` | yes | `/skill-id` | Claude Code固有frontmatter | Permission rules。`allowed-tools`も上位Policyを迂回しない |
-| `cursor` | native | `warn-and-preserve-bounded-route` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `/skill-id` | Cursor固有frontmatter | Tool toggle、CLI Permission、Guardrailに従う |
-| `generic-agent-skills` | conditional | `warn-and-preserve-bounded-route` | `.agents/skills/<skill-id>` | Client rootの明示が必須 | client-dependent | client-dependent | Agent Skills標準frontmatterのみ | Client定義。未知Capabilityはdeny扱い |
+| Adapter ID | Support | Completion handling | Depth handling | Project Path | User Path | 自動選択 | 明示呼出し | UI Metadata | Sandbox / Permission |
+|---|---|---|---|---|---|---|---|---|---|
+| `codex` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `$skill-id` | `agents/openai.yaml` | Host管理。Skillは権限を付与しない |
+| `claude-code` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.claude/skills/<skill-id>` | `~/.claude/skills/<skill-id>` | yes | `/skill-id` | Claude Code固有frontmatter | Permission rules。`allowed-tools`も上位Policyを迂回しない |
+| `cursor` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `/skill-id` | Cursor固有frontmatter | Tool toggle、CLI Permission、Guardrailに従う |
+| `generic-agent-skills` | conditional | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | Client rootの明示が必須 | client-dependent | client-dependent | Agent Skills標準frontmatterのみ | Client定義。未知Capabilityはdeny扱い |
 
 `native`はVendorがAgent Skillsを発見・利用する機構を持つこと、`conditional`はBundle形式だけが共通でClient実装の確認が必要なことを表します。Runtime、Version、Remote実行形態までの互換性はAdapter EvalのEvidenceで別途証明します。
 
@@ -94,6 +94,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | conflict | native Pathとcompatibility Pathの既存Skillを表示し、無承認で変更しない |
 | cleanup | Uninstall後に管理対象だけが消え、既存Skill、Backup、共有Cacheを壊さない |
 | completion semantics | `bounded/epoch-complete`と`subject-definitive`を分離し、v1 Releaseでは警告とMigrationを返す |
+| depth parity | signed MatrixをMaterializeし、partial／missing軸を実証済みとしてRouteせず、incomplete Subjectを導入しない |
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

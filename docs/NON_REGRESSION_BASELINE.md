@@ -2,6 +2,8 @@
 
 `contracts/non-regression-baseline.v1.json`はCore Definitive Gate v2移行前に存在するSkill、実行Eval case、Mastery Outcome／Surface、Coverage Target、Failure Fixture、Required Profileを固定します。`make verify`はこのBaselineを現在の成果物と実行結果へ照合します。
 
+同BaselineはFrontend BehaviorのDepth正本commit、18軸、1 satisfied／17 partial、導入非対象、およびDepth Parity Eval 4 caseも固定します。軸やcaseの削除、partialの可視性喪失、`subject-definitive`または導入対象への根拠なしの変更はGateで拒否します。
+
 ## 禁止する回避
 
 - Coverage不足を`excluded`、`infeasible`、`optional`、`out-of-scope`等へ変更し、Routing対象外またはScope外として閉じること。

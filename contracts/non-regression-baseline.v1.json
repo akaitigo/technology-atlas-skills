@@ -2,6 +2,44 @@
   "schema_version": 1,
   "source_commit": "f95220a7a775e6677d5d71490546827a42e7ff3e",
   "core_contract_state": "pending-v2-final",
+  "depth_parity": {
+    "reference_path": "contracts/depth-parity-references.json",
+    "eval_suite_path": "evals/depth-parity/cases.json",
+    "required_case_ids": [
+      "frontend-depth-reference-is-locked",
+      "frontend-list-shows-depth-boundary",
+      "frontend-install-is-rejected",
+      "fixture-router-materializes-signed-depth-profile"
+    ],
+    "subjects": [
+      {
+        "subject": "frontend-behavior",
+        "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": ["non-regression-gate"],
+        "partial_axes": [
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-performance",
+          "scenario-compatibility",
+          "artifact-trace",
+          "integrated-reference-system",
+          "skill-eval",
+          "rights-provenance"
+        ]
+      }
+    ]
+  },
   "skills": [
     {
       "id": "fixture-routing-router",

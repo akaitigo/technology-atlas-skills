@@ -14,6 +14,7 @@
 - `atlas.yaml`と`skill.package.yaml`のAtlas ID、Router ID、Router Pathが一致する。
 - Atlas ReleaseがSemVerで固定される。
 - `generated_from`に`coverage.yaml`、`mastery.yaml`、`sources.lock.yaml`があり、全Pathの実体がAtlas内に存在する。
+- `DEPTH_PARITY_MATRIX.json`が全軸`satisfied`、`routing_mode=satisfied-only`、`install_eligible=true`である。partial／missing軸があるSubjectは生成・導入対象にしないが、候補一覧とEvalから削除しない。
 - Adapterは`codex`、`claude-code`、`cursor`、`generic-agent-skills`の宣言済みSubsetである。
 - 既存の出力Pathは存在しない。空Directoryを含め、暗黙上書きはしない。
 
@@ -38,7 +39,7 @@
 
 各Reference RecordはID、固定`atlas://<atlas-id>/<release>/<path>`、元RecordのSHA-256、Record間Route IDだけを持ちます。解説本文、Manual、一般知識は含めません。空Categoryも空Indexとして明示し、存在しない機能を生成しません。`release.binding.json`はCompletion Certificate、Authority Lock、Evidence Set、Skill Eval、5 Route IndexのDigestを束縛し、同じ内容をPortable Referenceへ含めます。
 
-InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
+InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`、Depth Parity Profileを`references/depth-parity.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界とsatisfied軸だけをRouteする境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
 
 `portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
 
@@ -53,5 +54,6 @@ InstallerはArtifact検証後、IndexのCompletion Profileを`references/distrib
 - Completion CertificateとRelease Binding、5 Route Index Digestの一致
 - 宣言した全Adapter Overlayの存在
 - 配布Artifact単体の`LICENSE`と`NOTICE`
+- Source AtlasのDepth Parity MatrixとPackage Indexの導入対象判定
 
 Fixture Gateは同じ共通Generatorで`fixture-router-atlas@v1.0.0`から一時Packageを作成し、再検証、標準Skill validator、Coverage Gap、既存出力の非上書きを実行します。一時出力だけを試験終了時に破棄し、Repository Evidence、ユーザーデータ、Docker Resourceには触れません。

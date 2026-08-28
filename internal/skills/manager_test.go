@@ -269,8 +269,13 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			skillRoot := filepath.Join(root, "skills", "fixture-routing-router")
 			skillData, err := os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
-			if err != nil || !strings.Contains(string(skillData), "表現またはRouteしてはいけません") || !strings.Contains(string(skillData), "Coverage不足をRouting対象外・Scope外として隠すことも禁止") {
+			if err != nil || !strings.Contains(string(skillData), "表現またはRouteしてはいけません") || !strings.Contains(string(skillData), "Coverage不足をRouting対象外・Scope外として隠すことも禁止") || !strings.Contains(string(skillData), "partialまたはmissingの軸を実証済みとして案内せず") {
 				t.Fatalf("Routerが非Definitive境界を持ちません: %v", err)
+			}
+			var depth DepthParity
+			depthData, err := os.ReadFile(filepath.Join(skillRoot, "references", "depth-parity.json"))
+			if err != nil || json.Unmarshal(depthData, &depth) != nil || depth.Validate() != nil || !depth.InstallEligible {
+				t.Fatalf("Materialize済みDepth Parityが不正です: %+v %v", depth, err)
 			}
 			var profile CompletionSemantics
 			profileData, err := os.ReadFile(filepath.Join(skillRoot, "references", "distribution-completion.json"))
@@ -298,6 +303,45 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			if !strings.Contains(output.String(), current.ExpectedWarning) || !strings.Contains(output.String(), current.ExpectedGapWarning) {
 				t.Fatalf("verifyがCompletion警告を表示しません: %s", output.String())
+			}
+		})
+	}
+}
+
+func TestFrontendDepthParityEval(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	data, err := os.ReadFile(filepath.Join(repositoryRoot, "evals", "depth-parity", "cases.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var suite struct {
+		Cases []json.RawMessage `json:"cases"`
+	}
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 4 {
+		t.Fatalf("Depth Parity Evalが不正です: %v", err)
+	}
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: adapter,
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			listed := output.String()
+			for _, expected := range []string{"frontend-behavior", "1/18", "incomplete", "not-asserted", "false", "17-depth-axes-partial"} {
+				if !strings.Contains(listed, expected) {
+					t.Fatalf("listに%sがありません: %s", expected, listed)
+				}
+			}
+			output.Reset()
+			err := manager.Install("frontend-behavior", "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "導入対象外") || !strings.Contains(err.Error(), "1/18") || !strings.Contains(err.Error(), "17-depth-axes-partial") {
+				t.Fatalf("incomplete Subjectが正しく拒否されません: %v", err)
+			}
+			if _, err := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(err) {
+				t.Fatal("導入対象外SubjectがFilesystemを変更しました")
 			}
 		})
 	}

@@ -111,7 +111,7 @@ func (manager *Manager) List() error {
 		}
 		return entries[i].Subject < entries[j].Subject
 	})
-	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
+	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
 	for _, entry := range entries {
 		if !adapterSupported(entry, manager.Target) {
 			continue
@@ -121,9 +121,24 @@ func (manager *Manager) List() error {
 			installed = record.Version
 		}
 		conflict := manager.listConflict(entry, state)
-		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
+		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
+	}
+	for _, subject := range index.Subjects {
+		if !stringSliceContains(subject.Adapters, manager.Target) {
+			continue
+		}
+		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%t\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
 	}
 	return nil
+}
+
+func stringSliceContains(values []string, expected string) bool {
+	for _, value := range values {
+		if value == expected {
+			return true
+		}
+	}
+	return false
 }
 
 func (manager *Manager) listConflict(entry PackageEntry, state State) string {
@@ -153,6 +168,11 @@ func selectPackage(index PackageIndex, subject, version, target string) (Package
 		}
 	}
 	if len(candidates) == 0 {
+		for _, candidate := range index.Subjects {
+			if candidate.Subject == subject && stringSliceContains(candidate.Adapters, target) {
+				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, strings.Join(candidate.DepthParity.ReasonCodes, ","))
+			}
+		}
 		return PackageEntry{}, fmt.Errorf("対応Packageがありません: subject=%s version=%s target=%s", subject, version, target)
 	}
 	sort.Slice(candidates, func(i, j int) bool { return versionLess(candidates[i].Version, candidates[j].Version) })
@@ -207,6 +227,9 @@ func (manager *Manager) installUnlocked(subject, version, action string) error {
 	entry, err := selectPackage(index, subject, version, manager.Target)
 	if err != nil {
 		return err
+	}
+	if !entry.DepthParity.InstallEligible {
+		return fmt.Errorf("Depth Parity判定により導入対象外です: subject=%s status=%s reasons=%s", entry.Subject, entry.DepthParity.Status, strings.Join(entry.DepthParity.ReasonCodes, ","))
 	}
 	return manager.installEntry(entry, index.Sequence, store, state, action)
 }
@@ -305,7 +328,7 @@ func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, stor
 		return err
 	}
 	defer os.RemoveAll(staging)
-	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion); err != nil {
+	if err := materializePackage(workRoot, staging, manager.Target, entry.Completion, entry.DepthParity); err != nil {
 		return err
 	}
 	newDigest, err := treeDigest(staging)
@@ -353,10 +376,17 @@ func (manager *Manager) printPlan(action string, entry PackageEntry, targetDirec
 	fmt.Fprintf(manager.Out, "変更予定: %s\nSubject: %s\nSource: %s\nVersion: %s\nAtlas Release: %s\nTarget: %s\nTarget Directory: %s\nConflict: %s\nArtifact Digest: %s\nSignature Key: %s\n",
 		action, entry.Subject, entry.Source, entry.Version, entry.AtlasRelease, manager.Target, targetDirectory, conflict, entry.Artifact.Digest, entry.Artifact.KeyID)
 	manager.printCompletion(entry.Completion)
+	manager.printDepth(entry.DepthParity)
 }
 
 func (manager *Manager) printCompletion(profile CompletionSemantics) {
 	for _, line := range completionWarningLines(profile) {
+		fmt.Fprintln(manager.Out, line)
+	}
+}
+
+func (manager *Manager) printDepth(profile DepthParity) {
+	for _, line := range depthWarningLines(profile) {
 		fmt.Fprintln(manager.Out, line)
 	}
 }
@@ -497,6 +527,7 @@ func (manager *Manager) verifyUnlocked(subject string) error {
 		}
 		fmt.Fprintf(manager.Out, "検証済み: %s %s tree=%s artifact=%s\n", record.Subject, record.Version, digest, record.ArtifactDigest)
 		manager.printCompletion(entry.Completion)
+		manager.printDepth(entry.DepthParity)
 		verified++
 	}
 	if verified == 0 {

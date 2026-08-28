@@ -10,7 +10,7 @@ Coverage不足を解消したように見せるため、対象をRouting対象�
 
 ## 配布時の保守的解釈
 
-Package Index schema v2は各Packageに次を署名対象として持ちます。
+Package Index schema v3は各PackageにCompletion意味論とDepth Parityを署名対象として持ち、Artifact未発行の候補Subjectも`subjects`に残します。
 
 - `scope: bounded`
 - `status: epoch-complete`
@@ -18,6 +18,7 @@ Package Index schema v2は各Packageに次を署名対象として持ちます�
 - `core_policy_version`と`coverage_epoch`
 - `excluded`／`infeasible`のTarget IDと状態
 - 安定した警告Codeと、Materializeされる`references/definitive-gate-migration.md`へのMigration経路
+- Depth正本commit／digest、全軸状態、`routing_mode=satisfied-only`、導入可否
 
 Installerは署名済みProfileを`references/distribution-completion.json`としてMaterializeし、Routerの`SKILL.md`へ配布境界を追記します。これは元PackageやCompletion Certificateの意味を変更する処理ではなく、現在の配布判断を別Layerで明示するものです。
 
@@ -25,8 +26,9 @@ Installerは署名済みProfileを`references/distribution-completion.json`と�
 
 1. Core v2の確定commit、Completion Schema、Definitive Gate、Migration Guideを新しい`contracts/core.lock.json`へ固定する。
 2. v1 Certificateを自動継承せず、元Subjectをv2 Gateで再監査する。
-3. `excluded`／`infeasible`を含むTargetを解消するか、Core v2が定める非Definitive状態のまま保持する。解消のためにBaseline TargetやcaseをScope外化してはならない。
-4. `subject-definitive`に合格した場合だけ、新しいAtlas Release、Package Version、Certificate、Index sequence、Adapter Evalを発行する。
-5. 旧Releaseは削除・上書きせず、`contracts/legacy-v1.lock.json`とGit履歴から同一bytesを検証可能に保つ。
+3. 各SubjectのDepth Parity Matrixを再評価し、partial／missing軸を残したまま導入対象へ昇格しない。
+4. `excluded`／`infeasible`を含むTargetを解消するか、Core v2が定める非Definitive状態のまま保持する。解消のためにBaseline TargetやcaseをScope外化してはならない。
+5. `subject-definitive`に合格した場合だけ、新しいAtlas Release、Package Version、Certificate、Index sequence、Adapter Evalを発行する。
+6. 旧Releaseは削除・上書きせず、`contracts/legacy-v1.lock.json`とGit履歴から同一bytesを検証可能に保つ。
 
 Core v2確定前は`subject_definitive: verified`を生成・受理しません。現在のコードはこの状態を明示的に拒否し、確定SchemaへのMapping実装を要求します。

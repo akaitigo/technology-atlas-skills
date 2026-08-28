@@ -224,6 +224,14 @@ func stableE2ELog(text string) string {
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate") {
 			continue
 		}
+		// Depth Parity is a distributor v3 gate. Keep its CLI observations in the
+		// repository Eval, not in the immutable Core v1 Subject evidence chain.
+		if strings.HasPrefix(line, "SUBJECT\tVERSION\t") || strings.HasPrefix(line, "fixture-routing\t") || strings.HasPrefix(line, "frontend-behavior\t") ||
+			strings.HasPrefix(line, "エラー: 導入対象外です: subject=frontend-behavior") || line == "depth-parity-install-rejected" ||
+			strings.HasPrefix(line, "Depth Parity: ") || strings.HasPrefix(line, "Depth Routing: ") || strings.HasPrefix(line, "Depth Install Eligible: ") ||
+			strings.HasPrefix(line, "Depth理由[") || strings.HasPrefix(line, "未実証(partial): ") || strings.HasPrefix(line, "未実証(missing): ") {
+			continue
+		}
 		// Core v1 Evidence remains an immutable observation of the v1 gate. The
 		// distributor's later completion warnings are evaluated separately and
 		// must not be back-ported into that historical Subject Certificate.

@@ -58,6 +58,19 @@ type packageManifest struct {
 type sourceModel struct {
 	Atlas   atlasManifest
 	Package packageManifest
+	Depth   depthParityMatrix
+}
+
+type depthParityMatrix struct {
+	SchemaVersion     int      `json:"schema_version" yaml:"schema_version"`
+	Status            string   `json:"status" yaml:"status"`
+	TotalAxes         int      `json:"total_axes" yaml:"total_axes"`
+	SatisfiedAxes     []string `json:"satisfied_axes" yaml:"satisfied_axes"`
+	PartialAxes       []string `json:"partial_axes" yaml:"partial_axes"`
+	MissingAxes       []string `json:"missing_axes" yaml:"missing_axes"`
+	RoutingMode       string   `json:"routing_mode" yaml:"routing_mode"`
+	InstallEligible   bool     `json:"install_eligible" yaml:"install_eligible"`
+	SubjectDefinitive string   `json:"subject_definitive" yaml:"subject_definitive"`
 }
 
 type routeRecord struct {
@@ -321,6 +334,12 @@ func loadAndValidateSource(atlasRoot string) (sourceModel, error) {
 	}
 	if err := readYAML(filepath.Join(atlasRoot, filepath.FromSlash(manifestPath)), &model.Package); err != nil {
 		return model, err
+	}
+	if err := readYAML(filepath.Join(atlasRoot, "DEPTH_PARITY_MATRIX.json"), &model.Depth); err != nil {
+		return model, fmt.Errorf("Depth Parity Matrixがありません: %w", err)
+	}
+	if model.Depth.SchemaVersion != 1 || model.Depth.Status != "satisfied" || !model.Depth.InstallEligible || model.Depth.RoutingMode != "satisfied-only" || model.Depth.SubjectDefinitive != "not-asserted" || model.Depth.TotalAxes < 1 || len(model.Depth.SatisfiedAxes) != model.Depth.TotalAxes || len(model.Depth.PartialAxes) > 0 || len(model.Depth.MissingAxes) > 0 {
+		return model, fmt.Errorf("Depth Parity Matrixが導入対象判定を満たしません: status=%s satisfied=%d/%d", model.Depth.Status, len(model.Depth.SatisfiedAxes), model.Depth.TotalAxes)
 	}
 	if model.Atlas.Status != "complete" {
 		return model, fmt.Errorf("配布対象Atlasはcompleteである必要があります: %s", model.Atlas.Status)

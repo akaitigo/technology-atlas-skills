@@ -1,14 +1,17 @@
 {
   "artifact_digests": {
+    "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
+    "depth_parity_policy": "sha256:bd9f4dca473e731c76c134bb432e12c6e770b9c3911adde84cf74b4d840ea958",
+    "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "non_regression_baseline": "sha256:f46230aa337828a911f0ad60699eae143381af04b7a196fa192adea8dbb956ed",
-    "package_index": "sha256:16f3c3b2978541dc685bc74b20747b98fdc0c6af72a3805ec1095c42b13e664a",
-    "package_index_signature": "sha256:c860708c9485981e1ec50718a425f185096db2cb918f4c5a998cc81b7dc5a683",
+    "non_regression_baseline": "sha256:a8852ae87a1aee5fdda63df6d21ffc6e76df1899e4ef2f8062cbae5a19b5ebe3",
+    "package_index": "sha256:10401b0eae71cc6f4cf8f34982d22ae41fdf576937964ea84526daa316974db7",
+    "package_index_signature": "sha256:aa689af864061c0088300b7b22fd1bdff911dbe8dad979537793779598157485",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:30be85e7dfa703199f9e317070f06f9a9dc190a1fe55621b480f531d8ac82f4f"
+    "self_audit": "sha256:675106a2e8112270ac53bec488bf473aa4713e8d7f51a4931f3d0be7f019a869"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -24,6 +27,7 @@
     "agent_skill_validation": "pass",
     "core_audit": "pass",
     "dco": "pass",
+    "depth_parity": "pass",
     "failure_recovery": "pass",
     "neutral_language": "pass",
     "non_regression_baseline": "pass",
@@ -41,7 +45,7 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:2ab650d504b9780a1cca8409d72a8be7fd7f61e5b0ad97eb6371a055c54b2448",
+    "digest": "sha256:8f437310af588b08522384196fbed3814cf80983aaea525159ce74322b4cbfd2",
     "type": "payload-sha256"
   },
   "source_commit": "9873dc470836ec77d61918e9894169754e17362d",

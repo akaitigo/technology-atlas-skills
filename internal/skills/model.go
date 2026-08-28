@@ -9,7 +9,16 @@ type PackageIndex struct {
 	Sequence      int            `json:"sequence"`
 	GeneratedAt   string         `json:"generated_at"`
 	ExpiresAt     string         `json:"expires_at"`
+	Subjects      []SubjectEntry `json:"subjects"`
 	Packages      []PackageEntry `json:"packages"`
+}
+
+type SubjectEntry struct {
+	Subject     string      `json:"subject"`
+	AtlasID     string      `json:"atlas_id"`
+	Source      string      `json:"source"`
+	Adapters    []string    `json:"adapters"`
+	DepthParity DepthParity `json:"depth_parity"`
 }
 
 type PackageEntry struct {
@@ -21,9 +30,31 @@ type PackageEntry struct {
 	Adapters      []string                        `json:"adapters"`
 	Compatibility map[string]AdapterCompatibility `json:"compatibility"`
 	Completion    CompletionSemantics             `json:"completion"`
+	DepthParity   DepthParity                     `json:"depth_parity"`
 	Source        string                          `json:"source"`
 	Binding       ReleaseBinding                  `json:"release_binding"`
 	Artifact      ArtifactEntry                   `json:"artifact"`
+}
+
+type DepthParity struct {
+	SchemaVersion     int            `json:"schema_version"`
+	Status            string         `json:"status"`
+	TotalAxes         int            `json:"total_axes"`
+	SatisfiedAxes     []string       `json:"satisfied_axes"`
+	PartialAxes       []string       `json:"partial_axes"`
+	MissingAxes       []string       `json:"missing_axes"`
+	RoutingMode       string         `json:"routing_mode"`
+	InstallEligible   bool           `json:"install_eligible"`
+	SubjectDefinitive string         `json:"subject_definitive"`
+	ReasonCodes       []string       `json:"reason_codes"`
+	Reference         DepthReference `json:"reference"`
+}
+
+type DepthReference struct {
+	Repository string `json:"repository"`
+	Commit     string `json:"commit"`
+	Path       string `json:"path"`
+	Digest     string `json:"digest"`
 }
 
 type AdapterCompatibility struct {

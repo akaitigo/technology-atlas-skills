@@ -15,7 +15,20 @@ type baseline struct {
 	SchemaVersion     int    `json:"schema_version"`
 	SourceCommit      string `json:"source_commit"`
 	CoreContractState string `json:"core_contract_state"`
-	Skills            []struct {
+	DepthParity       struct {
+		ReferencePath   string   `json:"reference_path"`
+		EvalSuitePath   string   `json:"eval_suite_path"`
+		RequiredCaseIDs []string `json:"required_case_ids"`
+		Subjects        []struct {
+			Subject       string   `json:"subject"`
+			Commit        string   `json:"commit"`
+			Status        string   `json:"status"`
+			TotalAxes     int      `json:"total_axes"`
+			SatisfiedAxes []string `json:"satisfied_axes"`
+			PartialAxes   []string `json:"partial_axes"`
+		} `json:"subjects"`
+	} `json:"depth_parity"`
+	Skills []struct {
 		ID       string   `json:"id"`
 		Subject  string   `json:"subject"`
 		Adapters []string `json:"adapters"`
@@ -164,7 +177,74 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyFailuresAndProfiles(root, base, caseByID, resultByID, lookup); err != nil {
 		return err
 	}
+	if err := verifyDepthParityBaseline(root, base); err != nil {
+		return err
+	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyDepthParityBaseline(root string, base baseline) error {
+	var references struct {
+		References []struct {
+			Subject           string   `json:"subject"`
+			Commit            string   `json:"commit"`
+			Status            string   `json:"status"`
+			TotalAxes         int      `json:"total_axes"`
+			SatisfiedAxes     []string `json:"satisfied_axes"`
+			PartialAxes       []string `json:"partial_axes"`
+			InstallEligible   bool     `json:"install_eligible"`
+			SubjectDefinitive string   `json:"subject_definitive"`
+		} `json:"references"`
+	}
+	if err := readJSON(resolve(root, base.DepthParity.ReferencePath), &references); err != nil {
+		return err
+	}
+	current := map[string]struct {
+		Commit, Status     string
+		Total              int
+		Satisfied, Partial []string
+		InstallEligible    bool
+		SubjectDefinitive  string
+	}{}
+	for _, item := range references.References {
+		current[item.Subject] = struct {
+			Commit, Status     string
+			Total              int
+			Satisfied, Partial []string
+			InstallEligible    bool
+			SubjectDefinitive  string
+		}{item.Commit, item.Status, item.TotalAxes, item.SatisfiedAxes, item.PartialAxes, item.InstallEligible, item.SubjectDefinitive}
+	}
+	for _, expected := range base.DepthParity.Subjects {
+		item, ok := current[expected.Subject]
+		if !ok || item.Commit != expected.Commit || item.Status != expected.Status || item.Total != expected.TotalAxes || !containsAll(item.Satisfied, expected.SatisfiedAxes) || !containsAll(item.Partial, expected.PartialAxes) || item.InstallEligible || item.SubjectDefinitive != "not-asserted" {
+			return fmt.Errorf("Depth Parity Subject=%sが非後退baseline未満です", expected.Subject)
+		}
+	}
+	var suite struct {
+		Cases []struct {
+			ID       string `json:"id"`
+			Disabled bool   `json:"disabled,omitempty"`
+			Optional bool   `json:"optional,omitempty"`
+			Skip     bool   `json:"skip,omitempty"`
+		} `json:"cases"`
+	}
+	if err := readJSON(resolve(root, base.DepthParity.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	cases := map[string]bool{}
+	for _, item := range suite.Cases {
+		if item.Disabled || item.Optional || item.Skip {
+			return fmt.Errorf("Depth Parity Eval case=%sのskip/disabled/optional化は禁止です", item.ID)
+		}
+		cases[item.ID] = true
+	}
+	for _, id := range base.DepthParity.RequiredCaseIDs {
+		if !cases[id] {
+			return fmt.Errorf("Depth Parity Eval case=%sを削除できません", id)
+		}
+	}
+	return nil
 }
 
 func verifyEvalBaseline(root string, base baseline, suite evalSuite, result evalResult, lookup map[string]replacement) (map[string]caseMetrics, map[string]bool, error) {

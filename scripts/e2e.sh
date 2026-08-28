@@ -15,6 +15,17 @@ run_logged() {
 run_logged make build
 run_logged ./scripts/release-fixture.sh
 
+depth_root="$test_root/depth"
+run_logged ./bin/atlas skills list --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache"
+grep -q $'frontend-behavior\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\t1/18\tincomplete\tfalse' "$e2e_log"
+if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" frontend-behavior >>"$e2e_log" 2>&1; then
+  echo "incomplete Depth Subjectが導入されました" >&2
+  exit 1
+fi
+grep -q 'Depth Parity=1/18' "$e2e_log"
+test ! -e "$depth_root/skills"
+echo "depth-parity-install-rejected" >>"$e2e_log"
+
 for adapter in codex claude-code cursor generic-agent-skills; do
   skill_root="$test_root/$adapter/skills"
   state_root="$test_root/$adapter/state"

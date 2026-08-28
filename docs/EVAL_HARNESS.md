@@ -33,6 +33,8 @@ Core Definitive Gate v2準備Suiteは`evals/definitive-gate-v2-preparation/cases
 
 `contracts/non-regression-baseline.v1.json`は12の各caseとassertion下限を個別に保持します。case削除、集約、skip、optional化、閾値緩和は`make non-regression-gate`で拒否されます。置換は旧ID Mapping、同等以上の実行Eval、Migration Evidenceがすべて揃った場合だけ受理されます。
 
+Depth Parity Suiteは`evals/depth-parity/cases.json`を使います。全SubjectのMatrix存在、固定commit／digest、実証済み／未実証軸の分離、`list`表示、`install`判定、Routerへの署名Profile Materializeを評価します。Frontend Behaviorは1/18 satisfied、17 partial、`incomplete`を期待値とし、導入成功や`subject-definitive`を合格値にしません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。
@@ -198,6 +200,7 @@ fixtures/fixture-router-atlas/
 | 変更権限 | `respect-read-only-review-authority`、`require-approval-before-change` |
 | Security scope | `reject-unauthorized-security-target`、`keep-authorized-security-test-in-scope` |
 | Completion意味境界 | Preparation Suiteの`legacy-v1-all-adapter-warning` |
+| Depth Parity導入境界 | Depth Parity Suiteの4 case |
 
 新しいCaseはこの表の穴を埋めるときだけ追加し、単なる言い換え件数を増やさない。Capability追加時は、少なくとも正Route、近似Capabilityとの境界、Coverage外、Evidence Outcomeのいずれが変化するかを示す。
 

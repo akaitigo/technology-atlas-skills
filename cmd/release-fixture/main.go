@@ -68,6 +68,14 @@ func run(root string) error {
 	if err != nil {
 		return err
 	}
+	depthParity, err := fixtureDepthParity(root)
+	if err != nil {
+		return err
+	}
+	depthSubjects, err := depthSubjectEntries(root)
+	if err != nil {
+		return err
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -100,7 +108,7 @@ func run(root string) error {
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Completion: completion, Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
+			Completion: completion, DepthParity: depthParity, Source: "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
 				Path: "artifacts/" + artifactName, Digest: artifactDigest,
@@ -110,10 +118,11 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 2,
-		Sequence:      2,
+		SchemaVersion: 3,
+		Sequence:      3,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
+		Subjects:      depthSubjects,
 		Packages:      packages,
 	}
 	indexPath := filepath.Join(root, "index", "packages.json")
@@ -130,6 +139,66 @@ func run(root string) error {
 		KeyID: fixtureKeyID, Algorithm: "ed25519",
 		Signature: base64.StdEncoding.EncodeToString(indexSignature),
 	})
+}
+
+func fixtureDepthParity(root string) (skills.DepthParity, error) {
+	data, err := os.ReadFile(filepath.Join(root, "fixtures", "fixture-router-atlas", "DEPTH_PARITY_MATRIX.json"))
+	if err != nil {
+		return skills.DepthParity{}, err
+	}
+	var profile skills.DepthParity
+	if err := json.Unmarshal(data, &profile); err != nil {
+		return skills.DepthParity{}, err
+	}
+	if err := profile.Validate(); err != nil {
+		return skills.DepthParity{}, err
+	}
+	return profile, nil
+}
+
+func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
+	data, err := os.ReadFile(filepath.Join(root, "contracts", "depth-parity-references.json"))
+	if err != nil {
+		return nil, err
+	}
+	var document struct {
+		References []struct {
+			Subject           string   `json:"subject"`
+			AtlasID           string   `json:"atlas_id"`
+			Repository        string   `json:"repository"`
+			Commit            string   `json:"commit"`
+			Path              string   `json:"path"`
+			Digest            string   `json:"digest"`
+			Status            string   `json:"status"`
+			RoutingMode       string   `json:"routing_mode"`
+			SubjectDefinitive string   `json:"subject_definitive"`
+			TotalAxes         int      `json:"total_axes"`
+			SatisfiedAxes     []string `json:"satisfied_axes"`
+			PartialAxes       []string `json:"partial_axes"`
+			MissingAxes       []string `json:"missing_axes"`
+			InstallEligible   bool     `json:"install_eligible"`
+			ReasonCodes       []string `json:"reason_codes"`
+		} `json:"references"`
+	}
+	if err := json.Unmarshal(data, &document); err != nil {
+		return nil, err
+	}
+	entries := make([]skills.SubjectEntry, 0, len(document.References))
+	for _, item := range document.References {
+		profile := skills.DepthParity{
+			SchemaVersion: 1, Status: item.Status, TotalAxes: item.TotalAxes,
+			SatisfiedAxes: item.SatisfiedAxes, PartialAxes: item.PartialAxes, MissingAxes: item.MissingAxes,
+			RoutingMode: item.RoutingMode, InstallEligible: item.InstallEligible,
+			SubjectDefinitive: item.SubjectDefinitive, ReasonCodes: item.ReasonCodes,
+			Reference: skills.DepthReference{Repository: item.Repository, Commit: item.Commit, Path: item.Path, Digest: item.Digest},
+		}
+		if err := profile.Validate(); err != nil {
+			return nil, fmt.Errorf("%sのDepth Referenceが不正です: %w", item.Subject, err)
+		}
+		entries = append(entries, skills.SubjectEntry{Subject: item.Subject, AtlasID: item.AtlasID,
+			Source: item.Repository + "@" + item.Commit, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
+	}
+	return entries, nil
 }
 
 func completionSemantics(root string) (skills.CompletionSemantics, error) {
@@ -234,9 +303,6 @@ func prepareFixtureAtlas(root string) error {
 		return err
 	}
 	if err := copyFile(filepath.Join(root, "evals", "cases.json"), filepath.Join(fixture, "evals", "cases.json"), 0o644); err != nil {
-		return err
-	}
-	if err := copyFile(filepath.Join(root, "scripts", "e2e.sh"), filepath.Join(fixture, "tests", "e2e.sh"), 0o755); err != nil {
 		return err
 	}
 	packageRoot := filepath.Join(root, "packages", "fixture-routing", "v1.0.0")

@@ -16,6 +16,7 @@
 - 回復とCleanup: State Commit故障注入、改ざんCache拒否、未承認・管理外Skill保持、Subject所有ResourceだけのUninstall Cleanup。
 - Completion意味論: Index、全CLI出力、全Adapter Routerで`bounded/epoch-complete`と`subject-definitive`を分離し、Core v1へ警告とMigrationを付ける。
 - 非後退: Skill、Eval case、Outcome／Surface、Failure Fixture、Required ProfileをBaselineに固定し、Coverage不足のScope外化、case集約、skip、optional化、閾値緩和を拒否する。
+- Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
 
 ## 意図的な非主張
 
@@ -25,6 +26,7 @@
 - GitHub公開はローカル完成と分離し、Remote不在や外部権限不足でCompletion Certificateを失効させない。
 - Core v1の`complete`から`subject-definitive`を推論しない。Core v2確定前はDefinitive Certificateを生成・受理しない。
 - 未達のCoverage・Eval caseは削除やScope外化で合格へ変換せず、未完了・boundedの根拠として残す。
+- Frontend Behavior Depth Referenceは`incomplete`であり、partial 17軸を実証済み能力または導入対象として扱わない。
 
 ## 再現
 

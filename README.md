@@ -21,7 +21,7 @@ make build
 
 `install`、`update`、`rollback`、`uninstall`は変更予定、Source、Version、Target Directory、Conflictを表示し、対話承認または明示的な`--yes`なしでは変更しません。未管理の既存Skillと利用者変更済みSkillは、`--yes`でも置換・削除しません。
 
-任意の固定Epoch完成Subject Atlasから、既存出力先を上書きせず共通Router Packageを生成・検証できます。Core v1の`complete`は`bounded/epoch-complete`として表示し、`subject-definitive`とは扱いません。
+任意の固定Epoch完成Subject Atlasから、既存出力先を上書きせず共通Router Packageを生成・検証できます。Core v1の`complete`は`bounded/epoch-complete`として表示し、`subject-definitive`とは扱いません。生成・導入には`satisfied`の`DEPTH_PARITY_MATRIX.json`が必要で、partial／missing軸は未実証として保持されます。
 
 ```console
 ./bin/atlas skills generate \
@@ -42,6 +42,7 @@ make build
 - `evals/`は文言一致でなくRoute、Evidence、Observable Outcomeを評価します。
 - `evidence/`はE2E、Security、Supply Chain、Rights、Failure Recovery、Cleanupの再現可能な記録を持ちます。
 - `contracts/core.lock.json`は正本CoreのCommitと契約集合を固定し、GitHub公開可否とローカル完成判定を分離します。
+- `contracts/depth-parity-references.json`は各SubjectのDepth正本commit、Digest、実証済み／未実証軸、導入判定を固定します。
 
 ## Verification
 
@@ -55,5 +56,7 @@ Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で�
 Core Definitive Gate v2確定前の意味境界と旧v1 Package／Certificateの検証・Migrationは[`docs/DEFINITIVE_GATE_V2_MIGRATION.md`](docs/DEFINITIVE_GATE_V2_MIGRATION.md)を参照してください。v2確定前に`subject-definitive`を生成または受理しません。
 
 Coverage不足はRouting対象外やScope外にして回避せず、[非後退Baseline Gate](docs/NON_REGRESSION_BASELINE.md)が既存case、Outcome／Surface、Failure Fixture、Required Profileを保持します。
+
+Frontend Behaviorの固定Depth Referenceは18軸中1 satisfied／17 partialで`incomplete`です。`list`では可視ですが、`subject-definitive`としてRouteせず、導入対象にもなりません。判定契約は[Depth Parity配布判定](docs/DEPTH_PARITY.md)を参照してください。
 
 SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。

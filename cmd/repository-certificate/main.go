@@ -40,6 +40,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"non_regression_baseline":        "contracts/non-regression-baseline.v1.json",
 		"replacement_mappings":           "migrations/non-regression-replacements.json",
 		"editorial_policy":               "docs/EDITORIAL_POLICY.md",
+		"depth_parity_references":        "contracts/depth-parity-references.json",
+		"depth_parity_eval":              "evals/depth-parity/cases.json",
+		"depth_parity_policy":            "docs/DEPTH_PARITY.md",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -63,6 +66,7 @@ func run(root, sourceCommit, issuedAt string) error {
 			"rights": "pass", "failure_recovery": "pass", "uninstall_cleanup": "pass", "dco": "pass",
 			"non_regression_baseline": "pass",
 			"neutral_language":        "pass",
+			"depth_parity":            "pass",
 		},
 		"artifact_digests": digests,
 		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},

@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 2 and .sequence >= 2 and
+  .schema_version == 3 and .sequence >= 3 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -69,11 +69,25 @@ jq -e '
     (.completion.warning_codes | index("coverage-gap-must-remain-visible")) and
     .completion.migration.status == "required" and
     .completion.migration.target == "core-v2-subject-definitive" and
-    (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route"))
+    (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route")) and
+    .depth_parity.status == "satisfied" and
+    .depth_parity.install_eligible == true and
+    .depth_parity.routing_mode == "satisfied-only" and
+    .depth_parity.subject_definitive == "not-asserted"
+  )) and
+  (.subjects | any(
+    .subject == "frontend-behavior" and
+    .depth_parity.status == "incomplete" and
+    .depth_parity.total_axes == 18 and
+    (.depth_parity.satisfied_axes | length) == 1 and
+    (.depth_parity.partial_axes | length) == 17 and
+    .depth_parity.install_eligible == false and
+    .depth_parity.subject_definitive == "not-asserted"
   ))
 ' index/packages.json >/dev/null
 
 ./scripts/verify-legacy-v1.sh
+./scripts/depth-parity-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
@@ -84,8 +98,9 @@ jq -e '
   .completion_semantics.core_v2_definitive_gate == "pending" and
   .completion_semantics.coverage_policy == "coverage-gap-must-remain-visible" and
   .gates.non_regression_baseline == "pass" and
-  .gates.neutral_language == "pass"
+  .gates.neutral_language == "pass" and
+  .gates.depth_parity == "pass"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、bounded Completion、legacy v1履歴、tracked files、archives"
+echo "公開監査済み: DCO、bounded Completion、Depth Parity、legacy v1履歴、tracked files、archives"
