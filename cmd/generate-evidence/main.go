@@ -15,6 +15,7 @@ import (
 )
 
 const createdAt = "2026-08-28T06:04:19Z"
+const evidenceGoVersion = "go1.26.0"
 
 var volatileDigest = regexp.MustCompile(`sha256:[0-9a-f]{64}`)
 var volatileSize = regexp.MustCompile(`\b(expected|actual)=[0-9]+\b`)
@@ -35,6 +36,9 @@ func main() {
 }
 
 func run(root, e2eLog string) error {
+	if runtime.Version() != evidenceGoVersion {
+		return fmt.Errorf("再現可能なEvidence生成には%sが必要です: actual=%s", evidenceGoVersion, runtime.Version())
+	}
 	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
 	evidenceRoot := filepath.Join(fixture, "evidence")
 	artifactRoot := filepath.Join(evidenceRoot, "artifacts")
@@ -70,8 +74,8 @@ func run(root, e2eLog string) error {
 		return err
 	}
 	environment := map[string]any{
-		"go_version": runtime.Version(), "goos": runtime.GOOS, "goarch": runtime.GOARCH,
-		"network_policy": "fixture-disabled", "profile": "local",
+		"go_version": evidenceGoVersion, "runtime_profile": "portable-go-cli-v1",
+		"platform_scope": "os-independent-fixture-claims", "network_policy": "fixture-disabled", "profile": "local",
 	}
 	environmentData, _ := json.MarshalIndent(environment, "", "  ")
 	environmentData = append(environmentData, '\n')
@@ -149,7 +153,10 @@ func run(root, e2eLog string) error {
 			"schema_version": 1, "id": item.id, "atlas_id": "fixture-router-atlas",
 			"claim_ids": []string{item.claim}, "kind": item.kind,
 			"producer": "technology-atlas-skills", "command": item.command, "created_at": createdAt,
-			"environment":   map[string]any{"profile": "local", "manifest_digest": environmentDigest, "goos": runtime.GOOS, "goarch": runtime.GOARCH},
+			"environment": map[string]any{
+				"profile": "local", "manifest_digest": environmentDigest,
+				"runtime_profile": "portable-go-cli-v1",
+			},
 			"source_digest": sourceDigest, "harness_digest": item.harnessDigest, "harness_path": item.harnessPath,
 			"artifact": map[string]any{"uri": item.artifactURI, "digest": digest(artifactData), "media_type": item.media, "size_bytes": len(artifactData)},
 			"verdict":  "pass", "retention": "git",

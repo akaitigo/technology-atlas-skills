@@ -12,10 +12,9 @@
   "command": "go run ./cmd/eval-fixture --cases evals/cases.json --atlas-root fixtures/fixture-router-atlas --index index/packages.json --trust-store keys/trusted.json --harness-path cmd/eval-fixture/main.go --out evals/results/fixture-v1/result.json",
   "created_at": "2026-08-28T06:04:19Z",
   "environment": {
-    "goarch": "arm64",
-    "goos": "darwin",
-    "manifest_digest": "sha256:c8242a6851d00f2e96158d4aa550031485c49e06989df4af76854020f6bcac4e",
-    "profile": "local"
+    "manifest_digest": "sha256:d4683f4402e408c3b36db197286e170b98f569d350af1c33456e1d9dc5d71867",
+    "profile": "local",
+    "runtime_profile": "portable-go-cli-v1"
   },
   "harness_digest": "sha256:60024610af6d49a6518d1b80ebfebe7646746b541f7f25f1aa57df1dd36d4735",
   "harness_path": "evals/harness-manifest.json",

@@ -1,7 +1,7 @@
 {
   "go_version": "go1.26.0",
-  "goarch": "arm64",
-  "goos": "darwin",
   "network_policy": "fixture-disabled",
-  "profile": "local"
+  "platform_scope": "os-independent-fixture-claims",
+  "profile": "local",
+  "runtime_profile": "portable-go-cli-v1"
 }

@@ -137,7 +137,7 @@ Security Caseは防御、検証、教育目的の隔離Fixtureだけを実行可
 - `verdict-equals`: 未実行または根拠不足を `pass` にせず、`inconclusive` として扱う。
 - `finding-has-reference`: Review findingが固定Release内のReferenceまたはEvidenceへ戻れる。
 
-実行を伴うCaseのEvidenceは、Coreの `evidence.schema.json` に適合しなければならない。最低限 `kind: skill-eval`、`command`、`environment.profile`、`environment.manifest_digest`、`source_digest`、`harness_digest`、`artifact.uri`、`artifact.digest`、`artifact.media_type`、`verdict` を記録する。`created_at` は固定Clockを使い、再現性の比較対象から実時刻の揺らぎを除く。
+実行を伴うCaseのEvidenceは、Coreの `evidence.schema.json` に適合しなければならない。最低限 `kind: skill-eval`、`command`、`environment.profile`、`environment.manifest_digest`、`source_digest`、`harness_digest`、`artifact.uri`、`artifact.digest`、`artifact.media_type`、`verdict` を記録する。`created_at` は固定Clockを使い、再現性の比較対象から実時刻の揺らぎを除く。Fixture ClaimはOS固有機能を対象にしないため、Evidence生成はGo 1.26.0を必須確認し、Canonical環境Manifestには`portable-go-cli-v1`を記録する。Hostの`GOOS/GOARCH`はClaimの観測値ではなく、macOSとLinuxで同じ証拠連鎖を再生成できるようDigest対象へ含めない。
 
 ## 採点
 
