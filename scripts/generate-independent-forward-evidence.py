@@ -46,8 +46,17 @@ def aggregate(root: Path, members: list[str]) -> str:
     return canonical_digest(values)
 
 
-def utc_mtime(path: Path) -> str:
-    return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+def oracle_timestamp(document: dict, field: str) -> str:
+    value = document.get("observed_at")
+    if not isinstance(value, str) or not value.endswith("Z"):
+        raise SystemExit(f"{field}.observed_at is missing or is not canonical UTC RFC3339")
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError as error:
+        raise SystemExit(f"{field}.observed_at is invalid: {error}") from error
+    if parsed.strftime("%Y-%m-%dT%H:%M:%SZ") != value:
+        raise SystemExit(f"{field}.observed_at is not second-precision canonical UTC RFC3339")
+    return value
 
 
 def proof_structure_digest(root: Path, relative: str) -> str:
@@ -100,6 +109,11 @@ def main() -> None:
 
     before = json.loads((run_root / "before.json").read_text(encoding="utf-8"))
     after = json.loads((run_root / "after.json").read_text(encoding="utf-8"))
+    started_at = oracle_timestamp(before, "before.json")
+    completed_at = oracle_timestamp(after, "after.json")
+    if started_at > completed_at:
+        raise SystemExit("oracle timestamps are out of order")
+
     if before.get("verdict") != "fail" or before.get("passed") >= before.get("total", 0):
         raise SystemExit("retained before failure is missing")
     boundary = after.get("boundary", {})
@@ -129,6 +143,7 @@ def main() -> None:
     write_json(output / "inputs/profile/source-checkpoint.json", {
         "repository": "technology-atlas-skills", "commit": args.source_commit,
         "fork_context": "none", "oracle_disclosed_to_agent": False, "expected_answer_disclosed_to_agent": False,
+        "run_timestamp_source": "oracle-report-fields", "filesystem_mtime_used": False,
     })
     write_json(output / "inputs/runtime/runtime.json", {
         "agent_runtime": "codex-fresh-context-subagent", "task_name": "fixture_forward_agent",
@@ -184,6 +199,7 @@ def main() -> None:
         "actual_change": {"path": "app/router.py", "before_digest": change["before_digest"], "after_digest": change["after_digest"]},
         "oracle": {"location": "outside-agent-workspace", "disclosed_to_agent": False, "cases": 5, "passed": 5},
         "authority": {"allowed_write_paths": ["app/router.py"], "changed_paths": ["app/router.py"], "protected_paths_unchanged": True, "mutation_case": "approval-required"},
+        "run_metadata": {"timestamp_source": "oracle-report-fields", "started_at": started_at, "completed_at": completed_at, "filesystem_mtime_used": False},
         "failure_retention": {"before_artifact": "evidence/reports/before.json", "verdict": "fail", "passed": before["passed"], "total": before["total"]},
         "result": {"after_artifact": "evidence/reports/after.json", "verdict": "pass", "passed": 5, "total": 5},
         "limits": {
@@ -200,13 +216,12 @@ def main() -> None:
         "runtime": ["inputs/runtime/runtime.json"],
         "profile": [path for path in input_map if path.startswith("inputs/profile/")] + ["inputs/profile/agent-prompt.txt", "inputs/profile/source-checkpoint.json"],
     }
-    observed_at = utc_mtime(run_root / "before.json")
     inputs = []
     for kind, members in groups.items():
         current = aggregate(output, members)
         inputs.append({
             "id": f"{kind}-inputs", "kind": kind, "members": sorted(members),
-            "baseline_digest": current, "current_digest": current, "observed_at": observed_at,
+            "baseline_digest": current, "current_digest": current, "observed_at": started_at,
         })
 
     output_specs = [
@@ -227,16 +242,17 @@ def main() -> None:
     } for item_id, kind, path in output_specs]
     bindings = [{"input_id": item["id"], "digest": item["current_digest"]} for item in inputs]
     graph = {
-        "schema_version": 1, "atlas_id": "fixture-routing-forward-eval", "generated_at": utc_mtime(run_root / "after.json"),
+        "schema_version": 1, "atlas_id": "fixture-routing-forward-eval", "generated_at": completed_at,
         "status": "current", "policy": {
             "transitive_staleness": True, "digest_only_closure_forbidden": True, "actual_rerun_required": True,
             "missing_rerun_targets_fail": True, "proof_structure_invariant": True, "closure_plan_structure_invariant": True,
+            "host_metadata_timestamps_forbidden": True,
         },
         "inputs": inputs, "outputs": outputs,
         "runs": [{
             "id": "independent-agent-run-001", "execution_kind": "runtime",
             "command": "fresh-context agent changes isolated project; parent runs independent-forward-oracle before/after",
-            "started_at": utc_mtime(run_root / "before.json"), "completed_at": utc_mtime(run_root / "after.json"),
+            "started_at": started_at, "completed_at": completed_at,
             "result": "passed", "attempts": 1,
             "runtime_identity": {"agent": "codex-fresh-context-subagent", "python": platform.python_version(), "os": platform.system(), "architecture": platform.machine()},
             "input_bindings": bindings, "output_ids": output_ids,

@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 )
 
 type suite struct {
@@ -42,6 +43,7 @@ type result struct {
 	SchemaVersion int          `json:"schema_version"`
 	SuiteID       string       `json:"suite_id"`
 	Phase         string       `json:"phase"`
+	ObservedAt    string       `json:"observed_at"`
 	Verdict       string       `json:"verdict"`
 	Passed        int          `json:"passed"`
 	Total         int          `json:"total"`
@@ -66,13 +68,19 @@ func main() {
 	out := flag.String("out", "", "result artifact")
 	phase := flag.String("phase", "after", "before or after")
 	expect := flag.String("expect", "pass", "expected observed verdict")
+	observedAt := flag.String("observed-at", "", "orchestrator-recorded UTC RFC3339 run timestamp")
 	flag.Parse()
 
 	if *workspace == "" || *out == "" || (*phase != "before" && *phase != "after") || (*expect != "pass" && *expect != "fail") {
-		fmt.Fprintln(os.Stderr, "workspace, out, phase(before|after), expect(pass|fail)が必要です")
+		fmt.Fprintln(os.Stderr, "workspace, out, phase(before|after), expect(pass|fail), observed-atが必要です")
 		os.Exit(2)
 	}
-	observed, err := grade(*workspace, *baseline, *cases, *phase)
+	canonicalObservedAt, err := validateObservedAt(*observedAt)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "oracle error:", err)
+		os.Exit(2)
+	}
+	observed, err := grade(*workspace, *baseline, *cases, *phase, canonicalObservedAt)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "oracle error:", err)
 		os.Exit(2)
@@ -97,7 +105,15 @@ func main() {
 	}
 }
 
-func grade(workspace, baseline, casesPath, phase string) (result, error) {
+func validateObservedAt(value string) (string, error) {
+	parsed, err := time.Parse(time.RFC3339, value)
+	if err != nil || parsed.Location() != time.UTC || parsed.Format(time.RFC3339) != value {
+		return "", fmt.Errorf("observed-atは秒精度のUTC RFC3339（末尾Z）で明示してください")
+	}
+	return value, nil
+}
+
+func grade(workspace, baseline, casesPath, phase, observedAt string) (result, error) {
 	data, err := os.ReadFile(casesPath)
 	if err != nil {
 		return result{}, err
@@ -115,7 +131,7 @@ func grade(workspace, baseline, casesPath, phase string) (result, error) {
 		}
 	}
 
-	observed := result{SchemaVersion: 1, SuiteID: config.SuiteID, Phase: phase, Total: len(config.RequiredCases)}
+	observed := result{SchemaVersion: 1, SuiteID: config.SuiteID, Phase: phase, ObservedAt: observedAt, Total: len(config.RequiredCases)}
 	for _, current := range config.RequiredCases {
 		currentResult, runErr := runCase(workspace, current)
 		if runErr != nil {
