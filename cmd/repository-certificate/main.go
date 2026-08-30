@@ -134,9 +134,10 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 		Subjects []struct {
 			Subject        string `json:"subject"`
 			DefinitiveEval struct {
-				IndependentForwardEval string `json:"independent_forward_eval"`
-				RoutingGaps            int    `json:"routing_gaps"`
-				PartialCoverageCells   int    `json:"partial_coverage_cells"`
+				IndependentForwardEval string   `json:"independent_forward_eval"`
+				RoutingGaps            int      `json:"routing_gaps"`
+				RoutingGapIDs          []string `json:"routing_gap_ids"`
+				PartialCoverageCells   int      `json:"partial_coverage_cells"`
 			} `json:"definitive_eval"`
 			EvidenceDependency dependencyProfile `json:"evidence_dependency"`
 		} `json:"subjects"`
@@ -187,7 +188,7 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 	}
 	for _, entry := range index.Subjects {
 		if entry.Subject == "frontend-behavior" {
-			frontend = entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 2 && entry.DefinitiveEval.PartialCoverageCells == 112
+			frontend = entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 2 && sameStringSet(entry.DefinitiveEval.RoutingGapIDs, []string{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"}) && entry.DefinitiveEval.PartialCoverageCells == 112
 		}
 	}
 	if !fixtureV1 || !fixtureLegacy || !frontend {
@@ -202,7 +203,9 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 		"independent_forward_eval": map[string]any{
 			"fixture_routing": "pass-isolated-fixture", "scope": "repository-isolated-fixture-only",
 			"completion_effect": "none", "distribution_effect": "none",
-			"frontend_behavior": "not-run", "frontend_routing_gaps": 2, "frontend_partial_coverage_cells": 112,
+			"frontend_behavior": "not-run", "frontend_routing_gaps": 2,
+			"frontend_routing_gap_ids":        []string{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"},
+			"frontend_partial_coverage_cells": 112,
 		},
 	}, nil
 }
@@ -218,4 +221,20 @@ func readJSON(path string, value any) error {
 func digest(data []byte) string {
 	sum := sha256.Sum256(data)
 	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+func sameStringSet(actual, expected []string) bool {
+	if len(actual) != len(expected) {
+		return false
+	}
+	seen := make(map[string]bool, len(actual))
+	for _, value := range actual {
+		seen[value] = true
+	}
+	for _, value := range expected {
+		if !seen[value] {
+			return false
+		}
+	}
+	return true
 }

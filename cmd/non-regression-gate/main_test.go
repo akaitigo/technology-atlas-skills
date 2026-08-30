@@ -77,6 +77,12 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 			},
 		},
 		{
+			name: "routing-gap-id-hidden", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
+			mutate: func(document map[string]any) {
+				document["subjects"].([]any)[0].(map[string]any)["routing_gap_ids"] = []any{"skill.operate.foundations-mechanics"}
+			},
+		},
+		{
 			name: "forward-eval-fabricated", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
 			mutate: func(document map[string]any) {
 				document["subjects"].([]any)[0].(map[string]any)["independent_forward_eval"] = "pass"

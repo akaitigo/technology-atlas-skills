@@ -252,6 +252,7 @@ func stableE2ELog(text string) string {
 		// Definitive Evalはdistributor v5の契約であり、固定Core v1 Subject
 		// Evidenceへ新しい意味をback-portしない。
 		if strings.HasPrefix(line, "Definitive Eval contract: ") || strings.HasPrefix(line, "Definitive Routing: ") ||
+			strings.HasPrefix(line, "Definitive Gap IDs: ") ||
 			strings.HasPrefix(line, "Bounded Router replay: ") ||
 			strings.HasPrefix(line, "Skill completion: ") || strings.HasPrefix(line, "Coverage completion: ") ||
 			strings.HasPrefix(line, "Independent Agent Forward Eval: ") || strings.HasPrefix(line, "配布判定: ") {

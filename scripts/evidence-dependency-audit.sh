@@ -18,7 +18,7 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 8 and .sequence == 9 and
+  .schema_version == 9 and .sequence == 10 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and

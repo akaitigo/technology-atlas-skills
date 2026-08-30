@@ -37,7 +37,7 @@ Depth Parity Suiteは`evals/depth-parity/cases.json`を使います。全Subject
 
 Authority Review Suiteは`evals/authority-review/cases.json`を使います。FE commit `6c2cfa41f0390ef23637fbfc8dd614a040f52618`、80 packet／80 pending human／human decision 0、比較・deep-link・machine proposalだけの許可、Decision／reviewer設定／昇格／自動relockの拒否、将来Routerへの署名Profile Materializeを評価します。
 
-Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います。FE commit `8a9e34a89a55cc53702032783c06ede7246a286f`の8 Outcome × 14 Surface、112/112 contract assertion、110 route／2 gap、112 partial、5 fail-closed、mutation authorization、source digest binding、独立Agent Forward Eval `not-run`を個別に評価します。112/112をSkill完成、Coverage完成、導入成功へ変換することは合格条件ではありません。
+Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います。FE commit `8a9e34a89a55cc53702032783c06ede7246a286f`の8 Outcome × 14 Surface、112/112 contract assertion、110 route／2 gap、2件の固定gap ID、112 partial、5 fail-closed、mutation authorization、source digest binding、独立Agent Forward Eval `not-run`を個別に評価します。112/112をSkill完成、Coverage完成、導入成功へ変換することは合格条件ではありません。
 
 `make forward-eval-replay-audit`は同commitを隔離snapshotへ展開し、固定lockに対応するローカル依存が利用可能な場合にSource Router Harnessを実再実行します。結果は`evidence/forward-eval/frontend-behavior-router-contract-replay.json`へ入力17件、出力2件、Runtime identity、境界と非完成効果を固定しています。これは再現可能なbounded replayであり、独立Agent Forward Evalや実Project変更品質の代替には使用しません。
 

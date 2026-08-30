@@ -25,6 +25,11 @@ var requiredDefinitiveBindings = []string{
 	"target", "variant", "authority", "runtime-evidence",
 }
 
+var requiredFrontendRoutingGapIDs = []string{
+	"skill.operate.foundations-mechanics",
+	"skill.troubleshoot.foundations-mechanics",
+}
+
 var requiredFailClosedConditions = []string{
 	"ambiguous-no-match",
 	"unknown-no-match",
@@ -100,11 +105,11 @@ func (profile DefinitiveEval) Validate() error {
 	}
 	switch profile.Status {
 	case "not-assessed":
-		if profile.ContractPassed != 0 || profile.RoutedCells != 0 || profile.RoutingGaps != 112 || profile.PartialCoverageCells != 0 || profile.BoundaryPassed != 0 || len(profile.References) != 0 {
+		if profile.ContractPassed != 0 || profile.RoutedCells != 0 || profile.RoutingGaps != 112 || len(profile.RoutingGapIDs) != 0 || profile.PartialCoverageCells != 0 || profile.BoundaryPassed != 0 || len(profile.References) != 0 {
 			return fmt.Errorf("未評価Definitive Evalが実行結果を主張しています")
 		}
 	case "incomplete-mastery-routing-gaps":
-		if profile.SemanticScope != "deterministic-router-contract-not-independent-agent-forward-eval" || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || profile.PartialCoverageCells != 112 || profile.BoundaryPassed != 5 || len(profile.References) < 5 {
+		if profile.SemanticScope != "deterministic-router-contract-not-independent-agent-forward-eval" || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || !sameStringSet(profile.RoutingGapIDs, requiredFrontendRoutingGapIDs) || profile.PartialCoverageCells != 112 || profile.BoundaryPassed != 5 || len(profile.References) < 5 {
 			return fmt.Errorf("FE Definitive Evalの112/112、110/2、partial 112境界が不正です")
 		}
 	default:
@@ -163,6 +168,13 @@ func definitiveRoutingLabel(profile *DefinitiveEval) string {
 	return fmt.Sprintf("%d/%d", profile.RoutedCells, profile.RoutingGaps)
 }
 
+func definitiveGapIDsLabel(profile *DefinitiveEval) string {
+	if profile == nil || len(profile.RoutingGapIDs) == 0 {
+		return "-"
+	}
+	return strings.Join(profile.RoutingGapIDs, ",")
+}
+
 func definitiveForwardLabel(profile *DefinitiveEval) string {
 	if profile == nil {
 		return "legacy-unknown"
@@ -191,6 +203,7 @@ func definitiveEvalWarningLines(profile *DefinitiveEval) []string {
 	return []string{
 		fmt.Sprintf("Definitive Eval contract: %d/%d (契約適合のみ)", profile.ContractPassed, profile.MatrixCells),
 		fmt.Sprintf("Definitive Routing: routed=%d gap=%d partial=%d", profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells),
+		fmt.Sprintf("Definitive Gap IDs: %s", definitiveGapIDsLabel(profile)),
 		fmt.Sprintf("Bounded Router replay: %s (Completion effect: none)", definitiveReplayLabel(profile)),
 		"Skill completion: not-asserted",
 		"Coverage completion: not-asserted",
@@ -238,6 +251,7 @@ func materializeDefinitiveEvalOverlay(staging string, profile *DefinitiveEval) e
 8 Outcome × 14 Surfaceのmatrix contractは、固定Target、Variant、Authority、Runtime EvidenceへのRoute構造だけを検証します。`+"`%d / %d`"+`のcontract passをSkill完成、Coverage完成、配布可否として扱いません。
 
 - Route / gap / partial: `+"`%d / %d / %d`"+`
+- Routing gap IDs: `+"`%s`"+`
 - Mutation: 明示された変更Scopeへの承認がある場合だけ実行する
 - Source: path、digest、固定Releaseが一致しない場合はfail closedとする
 - Fail closed: ambiguous、unknown、unauthorized mutation、human Authority decision、stale source relock
@@ -245,6 +259,6 @@ func materializeDefinitiveEvalOverlay(staging string, profile *DefinitiveEval) e
 - Bounded Router replay: `+"`%s`"+`（Completion／配布効果なし）
 - Skill completion / Coverage completion: `+"`%s / %s`"+`
 - 詳細: `+"`references/definitive-eval.json`"+`
-`, definitiveEvalOverlayMarker, profile.ContractPassed, profile.MatrixCells, profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells, profile.IndependentForwardEval, definitiveReplayLabel(profile), profile.SkillCompletion, profile.CoverageCompletion)
+`, definitiveEvalOverlayMarker, profile.ContractPassed, profile.MatrixCells, profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells, definitiveGapIDsLabel(profile), profile.IndependentForwardEval, definitiveReplayLabel(profile), profile.SkillCompletion, profile.CoverageCompletion)
 	return os.WriteFile(skillPath, append(skillData, []byte(overlay)...), 0o644)
 }

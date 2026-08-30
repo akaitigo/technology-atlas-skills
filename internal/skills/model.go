@@ -86,6 +86,7 @@ type DefinitiveEval struct {
 	ContractPassed          int                      `json:"contract_passed"`
 	RoutedCells             int                      `json:"routed_cells"`
 	RoutingGaps             int                      `json:"routing_gaps"`
+	RoutingGapIDs           []string                 `json:"routing_gap_ids,omitempty"`
 	PartialCoverageCells    int                      `json:"partial_coverage_cells"`
 	BoundaryCases           int                      `json:"boundary_cases"`
 	BoundaryPassed          int                      `json:"boundary_passed"`

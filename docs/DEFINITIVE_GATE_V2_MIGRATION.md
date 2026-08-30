@@ -10,7 +10,7 @@ Coverage不足を解消したように見せるため、対象をRouting対象�
 
 ## 配布時の保守的解釈
 
-Package Index schema v8は各PackageにCompletion意味論、Depth Parity、Definitive Eval、Evidence Dependency Profileを署名対象として持ち、Artifact未発行の候補Subjectも`subjects`に残します。Authority Review対象Subjectはread-only Review Profileも署名対象にします。Definitive Evalはbounded replayと独立Agent Forward Evalを分離し、matrix contract pass、bounded replay pass、隔離Fixture Forward Eval passをCompletionや配布可否へ変換しません。
+Package Index schema v9は各PackageにCompletion意味論、Depth Parity、Definitive Eval、Evidence Dependency Profileを署名対象として持ち、Artifact未発行の候補Subjectも`subjects`に残します。Authority Review対象Subjectはread-only Review Profileも署名対象にします。Definitive Evalはrouting gap ID、bounded replay、独立Agent Forward Evalを分離し、matrix contract pass、bounded replay pass、隔離Fixture Forward Eval passをCompletionや配布可否へ変換しません。
 
 - `scope: bounded`
 - `status: epoch-complete`

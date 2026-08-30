@@ -10,10 +10,10 @@ import (
 func TestEvidenceDependencyBindingSeparatesContractFromSubjectState(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "packages.json")
 	profile := map[string]any{"status": "missing-graph-fail-closed", "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5", "contract_state": "main-final", "completion_answer": "fail-closed", "recommendation_answer": "fail-closed"}
-	document := map[string]any{"schema_version": 8, "sequence": 9, "packages": []any{
+	document := map[string]any{"schema_version": 9, "sequence": 10, "packages": []any{
 		map[string]any{"version": "v0.9.0", "definitive_eval": map[string]any{"independent_forward_eval": "not-run"}, "evidence_dependency": profile},
 		map[string]any{"version": "v1.0.0", "definitive_eval": map[string]any{"independent_forward_eval": "pass-isolated-fixture", "independent_forward_proof": map[string]any{"scope": "repository-isolated-fixture-only", "completion_effect": "none", "distribution_effect": "none"}}, "evidence_dependency": profile},
-	}, "subjects": []any{map[string]any{"subject": "frontend-behavior", "definitive_eval": map[string]any{"independent_forward_eval": "not-run", "routing_gaps": 2, "partial_coverage_cells": 112}, "evidence_dependency": profile}}}
+	}, "subjects": []any{map[string]any{"subject": "frontend-behavior", "definitive_eval": map[string]any{"independent_forward_eval": "not-run", "routing_gaps": 2, "routing_gap_ids": []any{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"}, "partial_coverage_cells": 112}, "evidence_dependency": profile}}}
 	data, _ := json.Marshal(document)
 	if err := os.WriteFile(path, data, 0o644); err != nil {
 		t.Fatal(err)

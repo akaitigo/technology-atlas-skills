@@ -23,7 +23,7 @@ graphが`stale`、required rerun targetがmissing、実行Proofがない、現�
 
 ## 配布先
 
-Package Index schema v8は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`と`references/evidence-dependency-rerun.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
+Package Index schema v9は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`と`references/evidence-dependency-rerun.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
 
 独立Agent Fixture Evalは専用bundleのCore Evidence Dependency Graphが`current`であることを要求します。ただしbundle単位のcurrentはSubject全体のgraphを代替せず、Fixture PackageのCompletion／推奨回答はSubject graphがmissingの間fail closedを維持します。
 

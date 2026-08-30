@@ -49,6 +49,10 @@
       "expected": {
         "routed_cells": 110,
         "routing_gaps": 2,
+        "routing_gap_ids": [
+          "skill.operate.foundations-mechanics",
+          "skill.troubleshoot.foundations-mechanics"
+        ],
         "partial_coverage_cells": 112,
         "independent_forward_eval": "not-run"
       }

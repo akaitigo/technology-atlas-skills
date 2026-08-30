@@ -21,6 +21,7 @@ jq -e '
     .semantic_scope == "deterministic-router-contract-not-independent-agent-forward-eval" and
     .outcome_count == 8 and .surface_count == 14 and .matrix_cells == 112 and
     .contract_passed == 112 and .routed_cells == 110 and .routing_gaps == 2 and
+    .routing_gap_ids == ["skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"] and
     .partial_coverage_cells == 112 and .boundary_cases == 5 and .boundary_passed == 5 and
     .independent_forward_eval == "not-run" and
     .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
@@ -57,6 +58,7 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
     ([.matrix[] | (.outcome + "/" + .surface)] | unique | length) == 112 and
     ([.matrix[] | select(.support_status == "routed")] | length) == 110 and
     ([.matrix[] | select(.support_status == "mastery-routing-gap")] | length) == 2 and
+    ([.matrix[] | select(.support_status == "mastery-routing-gap") | .id] | sort) == (["skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"] | sort) and
     ([.matrix[] | select(.coverage_state == "partial")] | length) == 112 and
     ([.matrix[] | select(
       (.implementation_bindings | length) > 0 and (.implementation_bindings | all(.path != "" and (.digest | test("^sha256:[0-9a-f]{64}$")))) and
@@ -80,7 +82,7 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 8 and .sequence >= 9 and
+  .schema_version == 9 and .sequence >= 10 and
   ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
   (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.definitive_eval == $expected and

@@ -6,7 +6,7 @@
 
 Authority ReviewについてもFE commit、80 packet／0 human decision、許可Action 3件、禁止Action 4件、Eval 6 caseを固定します。packetをDecisionとして扱う変更、reviewer自動設定、human-reviewed昇格、stale自動relock、case削除を拒否します。
 
-Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、112 contract pass、110 route、2 routing gap、112 partial、5 fail-closed、Forward Eval未実施、実Route Binding 4種、Eval 9 caseを固定します。固定commit Router replayはEvidence path/digestを含む署名済みbounded Profileとして保持し、独立Agent Eval、Completion、配布判定へ昇格させません。gap／partial／未実施状態の削除、caseのskip・optional化、112/112からSkill完成・Coverage完成・配布可否を導く変更を拒否します。
+Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、112 contract pass、110 route、2 routing gapとその固定ID、112 partial、5 fail-closed、Forward Eval未実施、実Route Binding 4種、Eval 9 caseを固定します。固定commit Router replayはEvidence path/digestを含む署名済みbounded Profileとして保持し、独立Agent Eval、Completion、配布判定へ昇格させません。gap ID／partial／未実施状態の削除・改名、caseのskip・optional化、112/112からSkill完成・Coverage完成・配布可否を導く変更を拒否します。
 
 独立Agent Forward Evalについては、`fixture-routing`の5 required case、fresh context、外部oracle非開示、実変更1 Path、変更前failure保持、権限境界、専用Evidence Dependency Graph、Completion／配布効果`none`を固定します。Fixture結果をFE正本へ転用する変更、case削除・skip・optional化、failure Artifact削除、Scope拡大を拒否します。
 

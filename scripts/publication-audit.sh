@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 8 and .sequence >= 9 and
+  .schema_version == 9 and .sequence >= 10 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -110,6 +110,7 @@ jq -e '
     and .definitive_eval.contract_passed == 112
     and .definitive_eval.routed_cells == 110
     and .definitive_eval.routing_gaps == 2
+    and .definitive_eval.routing_gap_ids == ["skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"]
     and .definitive_eval.partial_coverage_cells == 112
     and .definitive_eval.independent_forward_eval == "not-run"
     and .definitive_eval.reproducible_replay.status == "pass-bounded-replay"
@@ -151,7 +152,7 @@ jq -e '
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
   and .evidence_dependency.package_index_schema == 8
-  and .evidence_dependency.package_index_sequence == 9
+  and .evidence_dependency.package_index_sequence == 10
   and .evidence_dependency.profiles_total == 3
   and .evidence_dependency.current_gate_passed == 0
   and .evidence_dependency.missing_graph_fail_closed == 3
@@ -163,6 +164,7 @@ jq -e '
   and .evidence_dependency.independent_forward_eval.distribution_effect == "none"
   and .evidence_dependency.independent_forward_eval.frontend_behavior == "not-run"
   and .evidence_dependency.independent_forward_eval.frontend_routing_gaps == 2
+  and .evidence_dependency.independent_forward_eval.frontend_routing_gap_ids == ["skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"]
   and .evidence_dependency.independent_forward_eval.frontend_partial_coverage_cells == 112
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
