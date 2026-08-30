@@ -31,7 +31,7 @@ fi
 
 jq -e --slurpfile lock "$lock" '
   . as $index |
-  $index.schema_version == 6 and $index.sequence >= 6 and
+  $index.schema_version == 7 and $index.sequence >= 8 and
   ($index.packages | length > 0) and
   ($index.packages | all(
     .depth_parity.schema_version == 1 and

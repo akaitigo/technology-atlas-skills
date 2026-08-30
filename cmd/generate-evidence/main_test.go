@@ -14,6 +14,7 @@ func TestStableE2ELogRemovesHostSpecificMakeChatter(t *testing.T) {
 		"Subject Definitive: not-asserted",
 		"警告[legacy-v1-not-subject-definitive]: historical warning",
 		"Migration: required -> core-v2-subject-definitive",
+		"Bounded Router replay: pass-bounded-replay (Completion effect: none)",
 		"adapter-pass:codex",
 		"",
 	}, "\n")

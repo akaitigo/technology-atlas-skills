@@ -93,6 +93,7 @@
     "partial_coverage_cells": 112,
     "boundary_cases": 5,
     "independent_forward_eval": "not-run",
+    "bounded_replay_adapter_handling": "separate-from-independent-forward-eval-and-completion",
     "reproducible_replay": {
       "evidence_path": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
       "status": "pass-bounded-replay",

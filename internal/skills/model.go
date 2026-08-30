@@ -90,6 +90,7 @@ type DefinitiveEval struct {
 	BoundaryCases          int              `json:"boundary_cases"`
 	BoundaryPassed         int              `json:"boundary_passed"`
 	IndependentForwardEval string           `json:"independent_forward_eval"`
+	ReproducibleReplay     *ForwardReplay   `json:"reproducible_replay,omitempty"`
 	SkillCompletion        string           `json:"skill_completion"`
 	CoverageCompletion     string           `json:"coverage_completion"`
 	DistributionDecision   string           `json:"distribution_decision"`
@@ -101,6 +102,20 @@ type DefinitiveEval struct {
 	SurfaceIDs             []string         `json:"surface_ids"`
 	ReasonCodes            []string         `json:"reason_codes"`
 	References             []DepthReference `json:"references,omitempty"`
+}
+
+type ForwardReplay struct {
+	Status                      string         `json:"status"`
+	EvaluationClass             string         `json:"evaluation_class"`
+	Evidence                    *ArtifactProof `json:"evidence,omitempty"`
+	IndependentAgentForwardEval string         `json:"independent_agent_forward_eval"`
+	CompletionEffect            string         `json:"completion_effect"`
+	DistributionEffect          string         `json:"distribution_effect"`
+}
+
+type ArtifactProof struct {
+	Path   string `json:"path"`
+	Digest string `json:"digest"`
 }
 
 type AuthorityReview struct {
@@ -150,6 +165,7 @@ type AdapterCompatibility struct {
 	ContractDigest             string `json:"contract_digest"`
 	DefinitiveHandling         string `json:"definitive_handling"`
 	EvidenceDependencyHandling string `json:"evidence_dependency_handling,omitempty"`
+	BoundedReplayHandling      string `json:"bounded_replay_handling,omitempty"`
 }
 
 type CompletionSemantics struct {

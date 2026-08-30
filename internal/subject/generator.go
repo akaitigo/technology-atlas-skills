@@ -476,6 +476,7 @@ license: Apache-2.0
 - Mutationは利用者が明示的に承認した変更Scopeだけで実行する。
 - ambiguous、unknown、unauthorized mutation、human Authority decision、stale source relockはfail closedとする。
 - routing gap、partial coverage、独立Agent Forward Eval未実施を削除または完成扱いしない。
+- bounded Router replayは再現Evidenceとして分離し、独立Agent Forward Eval、Completion、配布判定へ昇格しない。
 
 <!-- atlas-evidence-dependency-contract-v1 -->
 ## Evidence Dependency共通契約

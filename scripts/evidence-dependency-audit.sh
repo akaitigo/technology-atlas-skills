@@ -18,7 +18,7 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 6 and .sequence == 7 and
+  .schema_version == 7 and .sequence == 8 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
@@ -31,6 +31,16 @@ jq -e '
     .evidence_dependency.rerun_route.authorization == "host-and-user-approval-required" and
     .evidence_dependency.rerun_route.commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"
   ))
+' "$index" >/dev/null
+
+jq -e '
+  (.subjects[] | select(.subject == "frontend-behavior") |
+    (.evidence_dependency.rerun_route.commands | index("./scripts/forward-eval-replay-audit.sh")) != null and
+    .definitive_eval.reproducible_replay.status == "pass-bounded-replay" and
+    .definitive_eval.reproducible_replay.independent_agent_forward_eval == "not-run" and
+    .definitive_eval.reproducible_replay.completion_effect == "none" and
+    .definitive_eval.reproducible_replay.distribution_effect == "none"
+  )
 ' "$index" >/dev/null
 
 jq -e '.packages | all(.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun"))' "$index" >/dev/null

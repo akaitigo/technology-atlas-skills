@@ -41,21 +41,22 @@ type baseline struct {
 		ForbiddenActions []string `json:"forbidden_actions"`
 	} `json:"authority_review"`
 	DefinitiveEval struct {
-		ReferencePath          string   `json:"reference_path"`
-		EvalSuitePath          string   `json:"eval_suite_path"`
-		RequiredCaseIDs        []string `json:"required_case_ids"`
-		Subject                string   `json:"subject"`
-		Commit                 string   `json:"commit"`
-		OutcomeCount           int      `json:"outcome_count"`
-		SurfaceCount           int      `json:"surface_count"`
-		MatrixCells            int      `json:"matrix_cells"`
-		ContractPassed         int      `json:"contract_passed"`
-		RoutedCells            int      `json:"routed_cells"`
-		RoutingGaps            int      `json:"routing_gaps"`
-		PartialCoverageCells   int      `json:"partial_coverage_cells"`
-		BoundaryCases          int      `json:"boundary_cases"`
-		IndependentForwardEval string   `json:"independent_forward_eval"`
-		ReproducibleReplay     struct {
+		ReferencePath                string   `json:"reference_path"`
+		EvalSuitePath                string   `json:"eval_suite_path"`
+		RequiredCaseIDs              []string `json:"required_case_ids"`
+		Subject                      string   `json:"subject"`
+		Commit                       string   `json:"commit"`
+		OutcomeCount                 int      `json:"outcome_count"`
+		SurfaceCount                 int      `json:"surface_count"`
+		MatrixCells                  int      `json:"matrix_cells"`
+		ContractPassed               int      `json:"contract_passed"`
+		RoutedCells                  int      `json:"routed_cells"`
+		RoutingGaps                  int      `json:"routing_gaps"`
+		PartialCoverageCells         int      `json:"partial_coverage_cells"`
+		BoundaryCases                int      `json:"boundary_cases"`
+		IndependentForwardEval       string   `json:"independent_forward_eval"`
+		BoundedReplayAdapterHandling string   `json:"bounded_replay_adapter_handling"`
+		ReproducibleReplay           struct {
 			EvidencePath       string `json:"evidence_path"`
 			Status             string `json:"status"`
 			CompletionEffect   string `json:"completion_effect"`
@@ -281,6 +282,7 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 		Packages []struct {
 			Compatibility map[string]struct {
 				EvidenceDependencyHandling string `json:"evidence_dependency_handling"`
+				BoundedReplayHandling      string `json:"bounded_replay_handling"`
 			} `json:"compatibility"`
 		} `json:"packages"`
 	}
@@ -291,6 +293,9 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 		for adapter, compatibility := range item.Compatibility {
 			if compatibility.EvidenceDependencyHandling != base.EvidenceDependency.AdapterHandling {
 				return fmt.Errorf("%s AdapterのEvidence Dependency処理が非後退baseline未満です", adapter)
+			}
+			if compatibility.BoundedReplayHandling != base.DefinitiveEval.BoundedReplayAdapterHandling {
+				return fmt.Errorf("%s Adapterのbounded replay処理が非後退baseline未満です", adapter)
 			}
 		}
 	}
@@ -317,7 +322,7 @@ func sameStrings(left, right []string) bool {
 }
 
 func verifyDefinitiveEvalBaseline(root string, base baseline) error {
-	if len(base.DefinitiveEval.RequiredCaseIDs) != 9 || base.DefinitiveEval.ReproducibleReplay.EvidencePath != "evidence/forward-eval/frontend-behavior-router-contract-replay.json" || base.DefinitiveEval.ReproducibleReplay.Status != "pass-bounded-replay" || base.DefinitiveEval.ReproducibleReplay.CompletionEffect != "none" || base.DefinitiveEval.ReproducibleReplay.DistributionEffect != "none" {
+	if len(base.DefinitiveEval.RequiredCaseIDs) != 9 || base.DefinitiveEval.BoundedReplayAdapterHandling != "separate-from-independent-forward-eval-and-completion" || base.DefinitiveEval.ReproducibleReplay.EvidencePath != "evidence/forward-eval/frontend-behavior-router-contract-replay.json" || base.DefinitiveEval.ReproducibleReplay.Status != "pass-bounded-replay" || base.DefinitiveEval.ReproducibleReplay.CompletionEffect != "none" || base.DefinitiveEval.ReproducibleReplay.DistributionEffect != "none" {
 		return fmt.Errorf("Definitive Eval再現Evidenceの非後退baselineが不足しています")
 	}
 	var replay struct {
@@ -351,25 +356,35 @@ func verifyDefinitiveEvalBaseline(root string, base baseline) error {
 	}
 	var document struct {
 		Subjects []struct {
-			Subject                string   `json:"subject"`
-			Status                 string   `json:"status"`
-			OutcomeCount           int      `json:"outcome_count"`
-			SurfaceCount           int      `json:"surface_count"`
-			MatrixCells            int      `json:"matrix_cells"`
-			ContractPassed         int      `json:"contract_passed"`
-			RoutedCells            int      `json:"routed_cells"`
-			RoutingGaps            int      `json:"routing_gaps"`
-			PartialCoverageCells   int      `json:"partial_coverage_cells"`
-			BoundaryCases          int      `json:"boundary_cases"`
-			IndependentForwardEval string   `json:"independent_forward_eval"`
-			SkillCompletion        string   `json:"skill_completion"`
-			CoverageCompletion     string   `json:"coverage_completion"`
-			DistributionDecision   string   `json:"distribution_decision"`
-			MutationAuthorization  string   `json:"mutation_authorization"`
-			SourceDigestBinding    string   `json:"source_digest_binding"`
-			RequiredRouteBindings  []string `json:"required_route_bindings"`
-			FailClosedConditions   []string `json:"fail_closed_conditions"`
-			References             []struct {
+			Subject                string `json:"subject"`
+			Status                 string `json:"status"`
+			OutcomeCount           int    `json:"outcome_count"`
+			SurfaceCount           int    `json:"surface_count"`
+			MatrixCells            int    `json:"matrix_cells"`
+			ContractPassed         int    `json:"contract_passed"`
+			RoutedCells            int    `json:"routed_cells"`
+			RoutingGaps            int    `json:"routing_gaps"`
+			PartialCoverageCells   int    `json:"partial_coverage_cells"`
+			BoundaryCases          int    `json:"boundary_cases"`
+			IndependentForwardEval string `json:"independent_forward_eval"`
+			ReproducibleReplay     struct {
+				Status                      string `json:"status"`
+				IndependentAgentForwardEval string `json:"independent_agent_forward_eval"`
+				CompletionEffect            string `json:"completion_effect"`
+				DistributionEffect          string `json:"distribution_effect"`
+				Evidence                    *struct {
+					Path   string `json:"path"`
+					Digest string `json:"digest"`
+				} `json:"evidence"`
+			} `json:"reproducible_replay"`
+			SkillCompletion       string   `json:"skill_completion"`
+			CoverageCompletion    string   `json:"coverage_completion"`
+			DistributionDecision  string   `json:"distribution_decision"`
+			MutationAuthorization string   `json:"mutation_authorization"`
+			SourceDigestBinding   string   `json:"source_digest_binding"`
+			RequiredRouteBindings []string `json:"required_route_bindings"`
+			FailClosedConditions  []string `json:"fail_closed_conditions"`
+			References            []struct {
 				Commit string `json:"commit"`
 			} `json:"references"`
 		} `json:"subjects"`
@@ -383,8 +398,12 @@ func verifyDefinitiveEvalBaseline(root string, base baseline) error {
 			continue
 		}
 		matched = true
-		if current.Status != "incomplete-mastery-routing-gaps" || current.OutcomeCount != base.DefinitiveEval.OutcomeCount || current.SurfaceCount != base.DefinitiveEval.SurfaceCount || current.MatrixCells != base.DefinitiveEval.MatrixCells || current.ContractPassed != base.DefinitiveEval.ContractPassed || current.RoutedCells != base.DefinitiveEval.RoutedCells || current.RoutingGaps != base.DefinitiveEval.RoutingGaps || current.PartialCoverageCells != base.DefinitiveEval.PartialCoverageCells || current.BoundaryCases != base.DefinitiveEval.BoundaryCases || current.IndependentForwardEval != base.DefinitiveEval.IndependentForwardEval || current.SkillCompletion != "not-asserted" || current.CoverageCompletion != "not-asserted" || current.DistributionDecision != "not-derived-from-contract-pass" || current.MutationAuthorization != "explicit-authorization-required-for-mutation" || current.SourceDigestBinding != "required" || !sameSet(current.RequiredRouteBindings, base.DefinitiveEval.RequiredRouteBindings) || !sameSet(current.FailClosedConditions, base.DefinitiveEval.FailClosedConditions) {
+		if current.Status != "incomplete-mastery-routing-gaps" || current.OutcomeCount != base.DefinitiveEval.OutcomeCount || current.SurfaceCount != base.DefinitiveEval.SurfaceCount || current.MatrixCells != base.DefinitiveEval.MatrixCells || current.ContractPassed != base.DefinitiveEval.ContractPassed || current.RoutedCells != base.DefinitiveEval.RoutedCells || current.RoutingGaps != base.DefinitiveEval.RoutingGaps || current.PartialCoverageCells != base.DefinitiveEval.PartialCoverageCells || current.BoundaryCases != base.DefinitiveEval.BoundaryCases || current.IndependentForwardEval != base.DefinitiveEval.IndependentForwardEval || current.ReproducibleReplay.Status != base.DefinitiveEval.ReproducibleReplay.Status || current.ReproducibleReplay.IndependentAgentForwardEval != "not-run" || current.ReproducibleReplay.CompletionEffect != "none" || current.ReproducibleReplay.DistributionEffect != "none" || current.ReproducibleReplay.Evidence == nil || current.ReproducibleReplay.Evidence.Path != base.DefinitiveEval.ReproducibleReplay.EvidencePath || current.SkillCompletion != "not-asserted" || current.CoverageCompletion != "not-asserted" || current.DistributionDecision != "not-derived-from-contract-pass" || current.MutationAuthorization != "explicit-authorization-required-for-mutation" || current.SourceDigestBinding != "required" || !sameSet(current.RequiredRouteBindings, base.DefinitiveEval.RequiredRouteBindings) || !sameSet(current.FailClosedConditions, base.DefinitiveEval.FailClosedConditions) {
 			return fmt.Errorf("Definitive Evalのmatrix、gap、partial、Forward Evalまたは非完成境界が非後退baseline未満です")
+		}
+		replayData, err := os.ReadFile(resolve(root, current.ReproducibleReplay.Evidence.Path))
+		if err != nil || current.ReproducibleReplay.Evidence.Digest != digestBytes(replayData) {
+			return fmt.Errorf("Definitive Evalのbounded replay Evidence digestが一致しません")
 		}
 		for _, reference := range current.References {
 			if reference.Commit != base.DefinitiveEval.Commit {

@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 6 and .sequence >= 6 and
+  .schema_version == 7 and .sequence >= 8 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -71,12 +71,14 @@ jq -e '
     .completion.migration.target == "core-v2-subject-definitive" and
     (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route")) and
     (.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun")) and
+    (.compatibility | to_entries | all(.value.bounded_replay_handling == "separate-from-independent-forward-eval-and-completion")) and
     .depth_parity.status == "satisfied" and
     .depth_parity.install_eligible == true and
     .depth_parity.routing_mode == "satisfied-only" and
     .depth_parity.subject_definitive == "not-asserted"
     and .definitive_eval.matrix_cells == 112
     and .definitive_eval.independent_forward_eval == "not-run"
+    and .definitive_eval.reproducible_replay.status == "not-run"
     and .definitive_eval.skill_completion == "not-asserted"
     and .definitive_eval.coverage_completion == "not-asserted"
     and .definitive_eval.distribution_decision == "not-derived-from-contract-pass"
@@ -105,6 +107,10 @@ jq -e '
     and .definitive_eval.routing_gaps == 2
     and .definitive_eval.partial_coverage_cells == 112
     and .definitive_eval.independent_forward_eval == "not-run"
+    and .definitive_eval.reproducible_replay.status == "pass-bounded-replay"
+    and .definitive_eval.reproducible_replay.independent_agent_forward_eval == "not-run"
+    and .definitive_eval.reproducible_replay.completion_effect == "none"
+    and .definitive_eval.reproducible_replay.distribution_effect == "none"
     and .definitive_eval.skill_completion == "not-asserted"
     and .definitive_eval.coverage_completion == "not-asserted"
     and .evidence_dependency.status == "missing-graph-fail-closed"
@@ -137,8 +143,8 @@ jq -e '
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 6
-  and .evidence_dependency.package_index_sequence == 7
+  and .evidence_dependency.package_index_schema == 7
+  and .evidence_dependency.package_index_sequence == 8
   and .evidence_dependency.profiles_total == 3
   and .evidence_dependency.current_gate_passed == 0
   and .evidence_dependency.missing_graph_fail_closed == 3

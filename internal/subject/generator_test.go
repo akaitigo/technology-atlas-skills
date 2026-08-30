@@ -35,6 +35,9 @@ func TestGenerateFixtureAndValidate(t *testing.T) {
 			t.Fatalf("未実証cellが完成扱いされています: %+v", cell)
 		}
 	}
+	if contract.ReproducibleReplay["status"] != "not-run" || contract.ReproducibleReplay["independent_agent_forward_eval"] != "not-run" || contract.ReproducibleReplay["completion_effect"] != "none" || contract.ReproducibleReplay["distribution_effect"] != "none" {
+		t.Fatalf("bounded replayと独立Forward Evalの境界がありません: %+v", contract.ReproducibleReplay)
+	}
 	dependencyData, err := os.ReadFile(filepath.Join(out, "portable", "references", "evidence-dependency-contract.json"))
 	if err != nil {
 		t.Fatal(err)

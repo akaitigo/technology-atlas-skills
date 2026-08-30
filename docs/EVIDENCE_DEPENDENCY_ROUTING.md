@@ -23,7 +23,9 @@ graphが`stale`、required rerun targetがmissing、実行Proofがない、現�
 
 ## 配布先
 
-Package Index schema v6は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`と`references/evidence-dependency-rerun.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
+Package Index schema v7は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`と`references/evidence-dependency-rerun.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
+
+FE Subjectのrerun routeはSkills側のbounded replay監査を先に実行します。ただしこの成功はCore Subject graphの代替ではなく、最終Core gateがmissingの間はCompletion／推奨回答をfail closedのまま維持します。
 
 `install --all`はArtifactがあるSubjectだけを導入しますが、Artifact未発行Subjectを黙って除外しません。Depth、routing gap、Forward Eval、Evidence Dependency、Completion／推奨回答、rerun resourceを`導入対象外保持`として表示します。
 

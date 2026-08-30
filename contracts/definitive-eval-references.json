@@ -17,6 +17,17 @@
       "boundary_cases": 5,
       "boundary_passed": 5,
       "independent_forward_eval": "not-run",
+      "reproducible_replay": {
+        "status": "pass-bounded-replay",
+        "evaluation_class": "isolated-fixed-commit-router-contract-replay",
+        "evidence": {
+          "path": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+          "digest": "sha256:9af1df6f1db6d9525666d9feff20b7aa4c7edaa2675befac98c79e3077b30500"
+        },
+        "independent_agent_forward_eval": "not-run",
+        "completion_effect": "none",
+        "distribution_effect": "none"
+      },
       "skill_completion": "not-asserted",
       "coverage_completion": "not-asserted",
       "distribution_decision": "not-derived-from-contract-pass",

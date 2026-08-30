@@ -287,7 +287,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			var definitive DefinitiveEval
 			definitiveData, err := os.ReadFile(filepath.Join(skillRoot, "references", "definitive-eval.json"))
-			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "not-run" {
+			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "not-run" || definitive.ReproducibleReplay == nil || definitive.ReproducibleReplay.Status != "not-run" {
 				t.Fatalf("Materialize済みDefinitive Evalが不正です: %+v %v", definitive, err)
 			}
 			skillData, err = os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
@@ -334,7 +334,7 @@ func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
 	if err := manager.InstallAll(); err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"導入対象外保持: subject=frontend-behavior", "depth=1/18", "routing=110/2", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
+	for _, expected := range []string{"導入対象外保持: subject=frontend-behavior", "depth=1/18", "routing=110/2", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
 		if !strings.Contains(output.String(), expected) {
 			t.Fatalf("install --allがGap %qを表示しません: %s", expected, output.String())
 		}
@@ -350,7 +350,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 8 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 9 {
 		t.Fatalf("Definitive Routing Evalが不正です: %v", err)
 	}
 	index, err := LoadVerifiedIndex(filepath.Join(repositoryRoot, "index", "packages.json"), filepath.Join(repositoryRoot, "keys", "trusted.json"))
@@ -363,7 +363,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 			profile = subject.DefinitiveEval
 		}
 	}
-	if profile == nil || profile.Validate() != nil || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || profile.PartialCoverageCells != 112 || profile.IndependentForwardEval != "not-run" || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" {
+	if profile == nil || profile.Validate() != nil || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || profile.PartialCoverageCells != 112 || profile.IndependentForwardEval != "not-run" || profile.ReproducibleReplay == nil || profile.ReproducibleReplay.Status != "pass-bounded-replay" || profile.ReproducibleReplay.Evidence == nil || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" {
 		t.Fatalf("FE Definitive Eval境界がIndexにありません: %+v", profile)
 	}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
@@ -375,14 +375,14 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 			if err := manager.List(); err != nil {
 				t.Fatal(err)
 			}
-			for _, expected := range []string{"112/112-contract-only", "110/2", "not-run", "not-asserted/not-asserted"} {
+			for _, expected := range []string{"112/112-contract-only", "110/2", "pass-bounded-replay", "not-run", "not-asserted/not-asserted"} {
 				if !strings.Contains(output.String(), expected) {
 					t.Fatalf("listにDefinitive Eval境界%sがありません: %s", expected, output.String())
 				}
 			}
 			output.Reset()
 			err := manager.Install("frontend-behavior", "", "eval-install")
-			if err == nil || !strings.Contains(err.Error(), "112/112-contract-only") || !strings.Contains(err.Error(), "routing=110/2") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "completion=not-asserted/not-asserted") {
+			if err == nil || !strings.Contains(err.Error(), "112/112-contract-only") || !strings.Contains(err.Error(), "routing=110/2") || !strings.Contains(err.Error(), "bounded_replay=pass-bounded-replay") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "completion=not-asserted/not-asserted") {
 				t.Fatalf("112/112が配布対象外境界を越えました: %v", err)
 			}
 		})

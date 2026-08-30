@@ -49,7 +49,7 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 6 and .sequence >= 6 and
+  .schema_version == 7 and .sequence >= 8 and
   ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
   (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.authority_review == $expected and

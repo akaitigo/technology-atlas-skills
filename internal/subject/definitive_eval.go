@@ -44,6 +44,7 @@ type definitiveEvalContract struct {
 	MutationAuthorization  string               `json:"mutation_authorization"`
 	SourceDigestBinding    string               `json:"source_digest_binding"`
 	IndependentForwardEval string               `json:"independent_forward_eval"`
+	ReproducibleReplay     map[string]string    `json:"reproducible_replay"`
 	ContractPassMeaning    string               `json:"contract_pass_meaning"`
 	SkillCompletion        string               `json:"skill_completion"`
 	CoverageCompletion     string               `json:"coverage_completion"`
@@ -66,6 +67,10 @@ func newDefinitiveEvalContract() definitiveEvalContract {
 		FailClosedConditions:  append([]string(nil), definitiveFailClosed...),
 		MutationAuthorization: "explicit-authorization-required-for-mutation", SourceDigestBinding: "required",
 		IndependentForwardEval: "not-run", ContractPassMeaning: "contract-conformance-only",
+		ReproducibleReplay: map[string]string{
+			"status": "not-run", "independent_agent_forward_eval": "not-run",
+			"completion_effect": "none", "distribution_effect": "none",
+		},
 		SkillCompletion: "not-asserted", CoverageCompletion: "not-asserted", DistributionDecision: "not-derived-from-contract-pass",
 	}
 }

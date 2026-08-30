@@ -80,19 +80,27 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 6 and .sequence >= 6 and
+  .schema_version == 7 and .sequence >= 8 and
   ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
   (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.definitive_eval == $expected and
+  $subject.definitive_eval.reproducible_replay.status == "pass-bounded-replay" and
+  $subject.definitive_eval.reproducible_replay.evidence.path == "evidence/forward-eval/frontend-behavior-router-contract-replay.json" and
+  $subject.definitive_eval.reproducible_replay.independent_agent_forward_eval == "not-run" and
+  $subject.definitive_eval.reproducible_replay.completion_effect == "none" and
+  $subject.definitive_eval.reproducible_replay.distribution_effect == "none" and
   $subject.source == "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f" and
   $subject.depth_parity.install_eligible == false and
   (.packages | all(
     .definitive_eval.matrix_cells == 112 and
     .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.reproducible_replay.status == "not-run" and
     .definitive_eval.skill_completion == "not-asserted" and
     .definitive_eval.coverage_completion == "not-asserted" and
     .definitive_eval.distribution_decision == "not-derived-from-contract-pass"
   ))
 ' "$index" >/dev/null
+
+jq -e '.packages | all(.compatibility | to_entries | all(.value.bounded_replay_handling == "separate-from-independent-forward-eval-and-completion"))' "$index" >/dev/null
 
 echo "Definitive Eval監査済み: contract=112/112 route=110 gap=2 partial=112 forward-eval=not-run completion=not-asserted"

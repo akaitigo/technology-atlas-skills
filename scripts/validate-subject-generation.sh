@@ -32,6 +32,7 @@ jq -e '
   .mutation_authorization == "explicit-authorization-required-for-mutation" and
   .source_digest_binding == "required" and
   .independent_forward_eval == "not-run" and
+  .reproducible_replay == {"status":"not-run","independent_agent_forward_eval":"not-run","completion_effect":"none","distribution_effect":"none"} and
   .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
   .distribution_decision == "not-derived-from-contract-pass"
 ' "$package_root/portable/references/definitive-eval-contract.json" >/dev/null

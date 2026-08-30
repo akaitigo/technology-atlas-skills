@@ -6,7 +6,7 @@
 
 Authority ReviewについてもFE commit、80 packet／0 human decision、許可Action 3件、禁止Action 4件、Eval 6 caseを固定します。packetをDecisionとして扱う変更、reviewer自動設定、human-reviewed昇格、stale自動relock、case削除を拒否します。
 
-Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、112 contract pass、110 route、2 routing gap、112 partial、5 fail-closed、Forward Eval未実施、実Route Binding 4種、Eval 9 caseを固定します。固定commit Router replayはbounded Evidenceとして保持し、独立Agent Eval、Completion、配布判定へ昇格させません。gap／partial／未実施状態の削除、caseのskip・optional化、112/112からSkill完成・Coverage完成・配布可否を導く変更を拒否します。
+Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、112 contract pass、110 route、2 routing gap、112 partial、5 fail-closed、Forward Eval未実施、実Route Binding 4種、Eval 9 caseを固定します。固定commit Router replayはEvidence path/digestを含む署名済みbounded Profileとして保持し、独立Agent Eval、Completion、配布判定へ昇格させません。gap／partial／未実施状態の削除、caseのskip・optional化、112/112からSkill完成・Coverage完成・配布可否を導く変更を拒否します。
 
 Evidence DependencyについてはCore正式main、4 input kind、2 structure、4禁止操作、Completion／推奨回答fail-closed、全Adapter machine reference、Subject固有rerun resource、`install --all`の未発行Subject Gap表示を9 caseで固定します。rerun resourceの権限境界、Gap表示、caseの削除・集約・optional化を拒否します。
 

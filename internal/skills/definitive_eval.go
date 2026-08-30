@@ -43,6 +43,10 @@ func NewUnassessedDefinitiveEval() DefinitiveEval {
 		ContractPassed: 0, RoutedCells: 0, RoutingGaps: 112,
 		PartialCoverageCells: 0, BoundaryCases: 5, BoundaryPassed: 0,
 		IndependentForwardEval: "not-run", SkillCompletion: "not-asserted", CoverageCompletion: "not-asserted",
+		ReproducibleReplay: &ForwardReplay{
+			Status: "not-run", EvaluationClass: "none", IndependentAgentForwardEval: "not-run",
+			CompletionEffect: "none", DistributionEffect: "none",
+		},
 		DistributionDecision:  "not-derived-from-contract-pass",
 		MutationAuthorization: "explicit-authorization-required-for-mutation", SourceDigestBinding: "required",
 		RequiredRouteBindings: append([]string(nil), requiredDefinitiveBindings...),
@@ -67,6 +71,11 @@ func (profile DefinitiveEval) Validate() error {
 	}
 	if profile.IndependentForwardEval != "not-run" || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" || profile.DistributionDecision != "not-derived-from-contract-pass" {
 		return fmt.Errorf("Definitive EvalをSkill完成、Coverage完成、配布判定へ昇格できません")
+	}
+	if profile.ReproducibleReplay != nil {
+		if err := profile.ReproducibleReplay.Validate(profile.IndependentForwardEval); err != nil {
+			return err
+		}
 	}
 	if profile.MutationAuthorization != "explicit-authorization-required-for-mutation" || profile.SourceDigestBinding != "required" {
 		return fmt.Errorf("Definitive Evalのmutation authorizationまたはsource digest bindingが不正です")
@@ -99,6 +108,25 @@ func (profile DefinitiveEval) Validate() error {
 	return nil
 }
 
+func (replay ForwardReplay) Validate(independentForwardEval string) error {
+	if replay.IndependentAgentForwardEval != independentForwardEval || replay.CompletionEffect != "none" || replay.DistributionEffect != "none" {
+		return fmt.Errorf("bounded replayを独立Forward Eval、Completionまたは配布判定へ昇格できません")
+	}
+	switch replay.Status {
+	case "not-run":
+		if replay.EvaluationClass != "none" || replay.Evidence != nil {
+			return fmt.Errorf("未実施bounded replayがEvidenceを主張しています")
+		}
+	case "pass-bounded-replay":
+		if replay.EvaluationClass != "isolated-fixed-commit-router-contract-replay" || replay.Evidence == nil || !safePackageRelative(replay.Evidence.Path) || !sha256Pattern.MatchString(replay.Evidence.Digest) {
+			return fmt.Errorf("bounded replayの実行Evidence bindingが不正です")
+		}
+	default:
+		return fmt.Errorf("bounded replay statusが不正です: %s", replay.Status)
+	}
+	return nil
+}
+
 func definitiveContractLabel(profile *DefinitiveEval) string {
 	if profile == nil {
 		return "-"
@@ -120,6 +148,13 @@ func definitiveForwardLabel(profile *DefinitiveEval) string {
 	return profile.IndependentForwardEval
 }
 
+func definitiveReplayLabel(profile *DefinitiveEval) string {
+	if profile == nil || profile.ReproducibleReplay == nil {
+		return "legacy-unrecorded"
+	}
+	return profile.ReproducibleReplay.Status
+}
+
 func definitiveCompletionLabel(profile *DefinitiveEval) string {
 	if profile == nil {
 		return "not-asserted/not-asserted"
@@ -134,6 +169,7 @@ func definitiveEvalWarningLines(profile *DefinitiveEval) []string {
 	return []string{
 		fmt.Sprintf("Definitive Eval contract: %d/%d (契約適合のみ)", profile.ContractPassed, profile.MatrixCells),
 		fmt.Sprintf("Definitive Routing: routed=%d gap=%d partial=%d", profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells),
+		fmt.Sprintf("Bounded Router replay: %s (Completion effect: none)", definitiveReplayLabel(profile)),
 		"Skill completion: not-asserted",
 		"Coverage completion: not-asserted",
 		"Independent Agent Forward Eval: not-run",
@@ -184,8 +220,9 @@ func materializeDefinitiveEvalOverlay(staging string, profile *DefinitiveEval) e
 - Source: path、digest、固定Releaseが一致しない場合はfail closedとする
 - Fail closed: ambiguous、unknown、unauthorized mutation、human Authority decision、stale source relock
 - Independent Agent Forward Eval: `+"`%s`"+`
+- Bounded Router replay: `+"`%s`"+`（Completion／配布効果なし）
 - Skill completion / Coverage completion: `+"`%s / %s`"+`
 - 詳細: `+"`references/definitive-eval.json`"+`
-`, definitiveEvalOverlayMarker, profile.ContractPassed, profile.MatrixCells, profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells, profile.IndependentForwardEval, profile.SkillCompletion, profile.CoverageCompletion)
+`, definitiveEvalOverlayMarker, profile.ContractPassed, profile.MatrixCells, profile.RoutedCells, profile.RoutingGaps, profile.PartialCoverageCells, profile.IndependentForwardEval, definitiveReplayLabel(profile), profile.SkillCompletion, profile.CoverageCompletion)
 	return os.WriteFile(skillPath, append(skillData, []byte(overlay)...), 0o644)
 }

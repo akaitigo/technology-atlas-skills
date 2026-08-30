@@ -33,6 +33,20 @@ func TestDefinitiveEvalRejectsHiddenGapOrForwardEvalClaim(t *testing.T) {
 	}
 }
 
+func TestDefinitiveEvalRejectsBoundedReplayPromotionOrMissingProof(t *testing.T) {
+	profile := NewUnassessedDefinitiveEval()
+	profile.ReproducibleReplay.CompletionEffect = "complete"
+	if err := profile.Validate(); err == nil {
+		t.Fatal("bounded replayがCompletionへ昇格されました")
+	}
+	profile = NewUnassessedDefinitiveEval()
+	profile.ReproducibleReplay.Status = "pass-bounded-replay"
+	profile.ReproducibleReplay.EvaluationClass = "isolated-fixed-commit-router-contract-replay"
+	if err := profile.Validate(); err == nil {
+		t.Fatal("Evidenceなしのbounded replay passが受理されました")
+	}
+}
+
 func TestDefinitiveEvalRejectsMissingFailClosedOrBinding(t *testing.T) {
 	profile := NewUnassessedDefinitiveEval()
 	profile.FailClosedConditions = profile.FailClosedConditions[:4]

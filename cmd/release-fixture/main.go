@@ -92,7 +92,7 @@ func run(root string) error {
 		if adapter == "generic-agent-skills" {
 			supportLevel = "conditional"
 		}
-		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun"}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun", BoundedReplayHandling: "separate-from-independent-forward-eval-and-completion"}
 	}
 	var packages []skills.PackageEntry
 	for _, version := range []string{"v0.9.0", "v1.0.0"} {
@@ -126,8 +126,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 6,
-		Sequence:      7,
+		SchemaVersion: 7,
+		Sequence:      8,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -159,6 +159,9 @@ func attachEvidenceDependency(entries []skills.SubjectEntry) {
 		entry := &entries[position]
 		procedure := "references/evidence-dependency-rerun.json"
 		commands := []string{"make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		if entry.Subject == "frontend-behavior" {
+			commands = []string{"./scripts/forward-eval-replay-audit.sh", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		}
 		entry.EvidenceDependency = evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands))
 	}
 }

@@ -45,6 +45,8 @@ SubjectがAuthority Review Profileを持つ場合、Installerは`references/auth
 
 全Subject Skill templateは`references/definitive-eval-contract.json`に8 Outcome × 14 Surfaceの112 cellを保持します。未評価cellは`unassessed`であり、実Target、Variant、Authority、Runtime Evidenceのdigest bindingがそろうまで実証済みにしません。Installerは署名済み`definitive_eval`を`references/definitive-eval.json`へMaterializeします。contract passはSkill完成、Coverage完成、配布可否へ昇格せず、routing gap、partial、独立Agent Forward Eval未実施を残します。
 
+`definitive_eval.reproducible_replay`は固定commit Harnessのbounded再実行を独立欄で保持します。`pass-bounded-replay`でも`independent_agent_forward_eval`は`not-run`のままで、Completion／配布効果は`none`です。Evidence pathとdigestが欠けるpass、またはbounded replayからCompletionを導くProfileは受理しません。
+
 全Subject Skill templateは`references/evidence-dependency-contract.json`も保持します。正本はCore main commit `072d7ca77981f51754e824d70c6d4ecd55ea67e5`です。Source、Harness、Runtime、Profile変更後はSubject固有の実再実行手順へRouteし、Core `atlas audit <subject-atlas-directory> --gate evidence-dependency`を実行します。stale、missing rerun target、実行Proof不足ではCompletion回答と推奨回答をfail closedにします。digestのみの更新、required Evidence setの縮小、Scenario Proof/Closure Plan構造の縮小は禁止します。
 
 `portable/SKILL.md`はProgressive Disclosure、Coverage Gap、読取Taskでの非変更、Hostの権限・承認・Sandbox維持を規定します。Codex固有の`agents/openai.yaml`はAdapterだけに置き、Portable Coreへ混入させません。
