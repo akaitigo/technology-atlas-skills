@@ -1,0 +1,37 @@
+{
+  "actual_cli_processes": true,
+  "adapter_passed": 4,
+  "adapters": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "generic-agent-skills"
+  ],
+  "cleanup_passed": true,
+  "completion_effect": "none",
+  "distribution_complete": false,
+  "fixture_key_scope": "fixture-e2e-only-not-production-release",
+  "github_release_fetch": "not-run",
+  "id": "signed-offline-lifecycle-001",
+  "observed_at": "2026-08-30T20:48:09Z",
+  "offline_tamper_rejected": true,
+  "operations": [
+    "install-v1.0.0",
+    "verify-v1.0.0",
+    "rollback-v0.9.0",
+    "verify-v0.9.0",
+    "update-v1.0.0",
+    "offline-rollback-v0.9.0",
+    "offline-tamper-rejected",
+    "uninstall",
+    "subject-cache-cleanup",
+    "transaction-residue-cleanup"
+  ],
+  "real_subject_package_distribution": "not-run",
+  "schema_version": 1,
+  "scope": "signed-fixture-artifact-real-cli-distribution-boundary",
+  "source_commit": "937f6031cd147ee11024d44351ceaaf16e0066ef",
+  "status": "pass",
+  "subject_definitive": "not-asserted",
+  "vendor_agent_runtime": "not-run"
+}

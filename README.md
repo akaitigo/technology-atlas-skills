@@ -41,6 +41,7 @@ make build
 - `index/packages.json`は固定Release ArtifactのDigestと署名をIndexします。
 - `evals/`は文言一致でなくRoute、Evidence、Observable Outcomeを評価します。
 - `evidence/`はE2E、Security、Supply Chain、Rights、Failure Recovery、Cleanupの再現可能な記録を持ちます。
+- `evidence/distribution-boundary/`は固定public commitの署名Index／archiveをrepository外の隔離rootへ実CLIで配布したtransaction証跡を持ちます。Fixture鍵とFixture Subjectを使うため、Production Releaseや実Subject配布の完了証明ではありません。
 - `contracts/core.lock.json`は正本CoreのCommitと契約集合を固定し、GitHub公開可否とローカル完成判定を分離します。
 - `contracts/depth-parity-references.json`は各SubjectのDepth正本commit、Digest、実証済み／未実証軸、導入判定を固定します。
 - `contracts/subject-distribution-denominator.v1.json`はOwner Decision内の既知Subject Router候補7件を固定し、世界全体のSubject分母や完成は主張しません。
@@ -57,6 +58,8 @@ Workspace admissionの正本は`repo.yaml`です。`make repo-admission-audit`�
 `make verify-public-ci`はprivate control-planeとengineering-platformを取得しない公開runner向けです。署名付きowner attestationから記録済みplatform exact commit、entrypoint／admission／contract source digest、`repo.yaml` digest、fleet／workspace／push／repo-validate／summary report digestを照合します。この入口はlive owner decision、live `repoctl`、有効なpush権限を再検証したとは主張せず、synthetic approval、private／platform checkout、GitHub Secretによる権限代替を禁止します。署名、各digest、`repo.yaml`、操作集合、push checkpoint、checkout非再導入はnegative fixtureでも拒否します。ローカルの`make verify`と`make repo-admission-audit`はlive `repoctl`必須のままです。
 
 Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
+
+`make distribution-boundary-audit`は固定commit `937f6031cd147ee11024d44351ceaaf16e0066ef`の署名Indexとtracked archiveについて、4 Adapterの実CLI install／verify／rollback／update／offline rollback／uninstall証跡とCore Evidence Dependency Graphを検証します。GitHub Release fetch、Vendor Agent runtime、実Subject package lifecycleは`not-run`としてClosure Planに残ります。
 
 Core Definitive Gate v2はCore main `072d7ca77981f51754e824d70c6d4ecd55ea67e5`へ固定しています。旧v1 Package／Certificateは`bounded-complete`履歴としてbyte検証し、v2へ自動昇格しません。移行条件は[`docs/DEFINITIVE_GATE_V2_MIGRATION.md`](docs/DEFINITIVE_GATE_V2_MIGRATION.md)を参照してください。
 

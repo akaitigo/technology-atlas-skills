@@ -64,6 +64,7 @@ jq -e '
 ' "$index" >/dev/null
 
 fixture_graph="$repo_root/fixtures/fixture-router-atlas/evidence/dependency-graph.json"
+distribution_graph="$repo_root/evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json"
 fixture_graph_digest="sha256:$(shasum -a 256 "$fixture_graph" | awk '{print $1}')"
 jq -e --arg digest "$fixture_graph_digest" '
   (.packages[] | select(.version == "v1.0.0") |
@@ -109,4 +110,7 @@ if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   (cd "$snapshot_root" && GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$repo_root/fixtures/fixture-router-atlas" --gate evidence-dependency)
 fi
 
-printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、Argocd/RabbitMQ stale=2、missing=6、全回答fail-closed、実再実行Route、機械可読Evalを保持"
+python3 "$repo_root/scripts/verify-distribution-boundary-evidence.py" --root "$repo_root" --bundle "$repo_root/evidence/distribution-boundary/signed-offline-lifecycle" --mode tracked
+
+test -s "$distribution_graph"
+printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、Distribution transaction graph current、Argocd/RabbitMQ stale=2、missing=6、全回答fail-closed、実再実行Route、機械可読Evalを保持"

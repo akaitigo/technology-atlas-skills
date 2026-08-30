@@ -175,6 +175,34 @@ type baseline struct {
 		ArgocdStatus          string   `json:"argocd_status"`
 		RabbitMQStatus        string   `json:"rabbitmq_status"`
 	} `json:"evidence_dependency"`
+	DistributionBoundary struct {
+		ContractPath         string   `json:"contract_path"`
+		ContractDigest       string   `json:"contract_digest"`
+		EvalSuitePath        string   `json:"eval_suite_path"`
+		EvalSuiteDigest      string   `json:"eval_suite_digest"`
+		GeneratorPath        string   `json:"generator_path"`
+		GeneratorDigest      string   `json:"generator_digest"`
+		VerifierPath         string   `json:"verifier_path"`
+		VerifierDigest       string   `json:"verifier_digest"`
+		NegativeAuditPath    string   `json:"negative_audit_path"`
+		NegativeAuditDigest  string   `json:"negative_audit_digest"`
+		SummaryPath          string   `json:"summary_path"`
+		SummaryDigest        string   `json:"summary_digest"`
+		GraphPath            string   `json:"graph_path"`
+		GraphDigest          string   `json:"graph_digest"`
+		ClosurePlanPath      string   `json:"closure_plan_path"`
+		ClosurePlanDigest    string   `json:"closure_plan_digest"`
+		SourceCommit         string   `json:"source_commit"`
+		RequiredCaseIDs      []string `json:"required_case_ids"`
+		Adapters             []string `json:"adapters"`
+		OperationBoundary    string   `json:"operation_boundary"`
+		GitHubReleaseFetch   string   `json:"github_release_fetch"`
+		VendorRuntime        string   `json:"vendor_agent_runtime"`
+		SubjectDistribution  string   `json:"real_subject_package_distribution"`
+		SubjectDefinitive    string   `json:"subject_definitive"`
+		DistributionComplete bool     `json:"distribution_complete"`
+		CompletionEffect     string   `json:"completion_effect"`
+	} `json:"distribution_boundary"`
 	RepositoryAdmission struct {
 		RepoContractPath           string   `json:"repo_contract_path"`
 		EvidencePath               string   `json:"evidence_path"`
@@ -381,10 +409,98 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyIndependentForwardEvalBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifyDistributionBoundaryBaseline(root, base); err != nil {
+		return err
+	}
 	if err := verifyRepositoryAdmissionBaseline(root, base); err != nil {
 		return err
 	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyDistributionBoundaryBaseline(root string, base baseline) error {
+	contract := base.DistributionBoundary
+	expectedCases := []string{
+		"fixed-public-commit-and-signed-index", "four-adapter-real-cli-lifecycle",
+		"offline-cache-signature-and-digest", "rollback-preserves-last-verified-tree",
+		"uninstall-removes-only-managed-resources", "evidence-dependency-binds-source-harness-runtime-profile",
+		"fixture-operation-proof-does-not-promote-distribution-or-subject",
+	}
+	expectedAdapters := []string{"codex", "claude-code", "cursor", "generic-agent-skills"}
+	if len(contract.SourceCommit) != 40 || !sameStrings(contract.RequiredCaseIDs, expectedCases) || !sameStrings(contract.Adapters, expectedAdapters) || contract.OperationBoundary != "verified" || contract.GitHubReleaseFetch != "not-run" || contract.VendorRuntime != "not-run" || contract.SubjectDistribution != "not-run" || contract.SubjectDefinitive != "not-asserted" || contract.DistributionComplete || contract.CompletionEffect != "none" {
+		return fmt.Errorf("Distribution boundary非後退baselineが不足しています")
+	}
+	bindings := []struct{ path, expected string }{
+		{contract.ContractPath, contract.ContractDigest}, {contract.EvalSuitePath, contract.EvalSuiteDigest},
+		{contract.GeneratorPath, contract.GeneratorDigest}, {contract.VerifierPath, contract.VerifierDigest},
+		{contract.NegativeAuditPath, contract.NegativeAuditDigest}, {contract.SummaryPath, contract.SummaryDigest},
+		{contract.GraphPath, contract.GraphDigest}, {contract.ClosurePlanPath, contract.ClosurePlanDigest},
+	}
+	for _, binding := range bindings {
+		if !safeRelative(binding.path) || len(binding.expected) != 71 || !strings.HasPrefix(binding.expected, "sha256:") {
+			return fmt.Errorf("Distribution boundary bindingが不正です: %s", binding.path)
+		}
+		data, err := os.ReadFile(resolve(root, binding.path))
+		if err != nil || digestBytes(data) != binding.expected {
+			return fmt.Errorf("Distribution boundary Artifactがdriftしています: %s", binding.path)
+		}
+	}
+	var suite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	caseIDs := make([]string, 0, len(suite.Cases))
+	for _, item := range suite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Distribution boundary Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		caseIDs = append(caseIDs, item.ID)
+	}
+	if !sameStrings(caseIDs, expectedCases) {
+		return fmt.Errorf("Distribution boundary Eval caseが削除または集約されています")
+	}
+	var summary struct {
+		Status                string   `json:"status"`
+		SourceCommit          string   `json:"source_commit"`
+		Adapters              []string `json:"adapters"`
+		AdapterPassed         int      `json:"adapter_passed"`
+		ActualCLIProcesses    bool     `json:"actual_cli_processes"`
+		OfflineTamperRejected bool     `json:"offline_tamper_rejected"`
+		CleanupPassed         bool     `json:"cleanup_passed"`
+		GitHubReleaseFetch    string   `json:"github_release_fetch"`
+		VendorRuntime         string   `json:"vendor_agent_runtime"`
+		SubjectDistribution   string   `json:"real_subject_package_distribution"`
+		SubjectDefinitive     string   `json:"subject_definitive"`
+		DistributionComplete  bool     `json:"distribution_complete"`
+		CompletionEffect      string   `json:"completion_effect"`
+	}
+	if err := readJSON(resolve(root, contract.SummaryPath), &summary); err != nil {
+		return err
+	}
+	if summary.Status != "pass" || summary.SourceCommit != contract.SourceCommit || !sameStrings(summary.Adapters, expectedAdapters) || summary.AdapterPassed != 4 || !summary.ActualCLIProcesses || !summary.OfflineTamperRejected || !summary.CleanupPassed || summary.GitHubReleaseFetch != "not-run" || summary.VendorRuntime != "not-run" || summary.SubjectDistribution != "not-run" || summary.SubjectDefinitive != "not-asserted" || summary.DistributionComplete || summary.CompletionEffect != "none" {
+		return fmt.Errorf("Distribution boundary Evidenceが昇格または縮小されています")
+	}
+	var closure struct {
+		Baseline struct {
+			DistributionGapZero bool   `json:"distribution_gap_zero"`
+			SubjectDefinitive   string `json:"subject_definitive"`
+		} `json:"baseline"`
+		Rows []struct{ ID, Status string } `json:"rows"`
+	}
+	if err := readJSON(resolve(root, contract.ClosurePlanPath), &closure); err != nil {
+		return err
+	}
+	if closure.Baseline.DistributionGapZero || closure.Baseline.SubjectDefinitive != "not-asserted" || len(closure.Rows) != 3 {
+		return fmt.Errorf("Distribution Closure Planの未達Gapが縮小されています")
+	}
+	for _, row := range closure.Rows {
+		if row.Status != "not-run" {
+			return fmt.Errorf("Distribution Closure Planの未達Gapが昇格されています: %s", row.ID)
+		}
+	}
+	return nil
 }
 
 func verifySubjectSourceCheckpointBaseline(root string, base baseline) error {

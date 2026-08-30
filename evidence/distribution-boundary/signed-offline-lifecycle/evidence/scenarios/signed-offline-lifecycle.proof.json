@@ -1,0 +1,26 @@
+{
+  "behavior_scope": "distribution-transaction-lifecycle",
+  "failure_retained": "offline-tamper-rejected",
+  "id": "signed-offline-lifecycle-proof",
+  "result": "pass",
+  "source_bindings": [
+    {
+      "path": "evidence/reports/codex.json",
+      "variant_id": "codex"
+    },
+    {
+      "path": "evidence/reports/claude-code.json",
+      "variant_id": "claude-code"
+    },
+    {
+      "path": "evidence/reports/cursor.json",
+      "variant_id": "cursor"
+    },
+    {
+      "path": "evidence/reports/generic-agent-skills.json",
+      "variant_id": "generic-agent-skills"
+    }
+  ],
+  "target_id": "fixture-routing-signed-archive",
+  "target_set": "four-adapter-repository-external-roots"
+}

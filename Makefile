@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit subject-source-checkpoint-audit subject-source-checkpoint-public-ci-audit subject-source-checkpoint-negative-audit repo-admission-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify verify-public-ci clean
+.PHONY: build test fixture e2e subject-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit distribution-boundary-audit distribution-boundary-public-ci-audit distribution-boundary-negative-audit subject-source-checkpoint-audit subject-source-checkpoint-public-ci-audit subject-source-checkpoint-negative-audit repo-admission-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify verify-public-ci clean
 
 build:
 	mkdir -p bin
@@ -42,6 +42,15 @@ forward-eval-replay-audit:
 
 independent-forward-eval-audit:
 	./scripts/independent-forward-eval-audit.sh
+
+distribution-boundary-audit:
+	ATLAS_DISTRIBUTION_EVIDENCE_MODE=live ./scripts/distribution-boundary-audit.sh
+
+distribution-boundary-public-ci-audit:
+	ATLAS_DISTRIBUTION_EVIDENCE_MODE=tracked ./scripts/distribution-boundary-audit.sh
+
+distribution-boundary-negative-audit:
+	python3 ./scripts/test-distribution-boundary-evidence.py
 
 subject-source-checkpoint-audit:
 	python3 ./scripts/verify-subject-source-checkpoint.py --root "$(CURDIR)" --mode live --source-root "$(CURDIR)/../argocd-reference-atlas"
@@ -88,10 +97,10 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit subject-source-checkpoint-audit subject-source-checkpoint-negative-audit repo-admission-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit distribution-boundary-audit distribution-boundary-negative-audit subject-source-checkpoint-audit subject-source-checkpoint-negative-audit repo-admission-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
-verify-public-ci: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit subject-source-checkpoint-public-ci-audit subject-source-checkpoint-negative-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify-public-ci: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit distribution-boundary-public-ci-audit distribution-boundary-negative-audit subject-source-checkpoint-public-ci-audit subject-source-checkpoint-negative-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

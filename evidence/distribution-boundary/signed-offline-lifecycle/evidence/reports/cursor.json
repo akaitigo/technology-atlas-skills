@@ -1,0 +1,91 @@
+{
+  "adapter": "cursor",
+  "cleanup": {
+    "managed_tree_removed": true,
+    "shared_state_lock_file": "retained-non-subject-resource",
+    "state_record_removed": true,
+    "subject_cache_removed": true,
+    "subject_transaction_residue_removed": true
+  },
+  "execution": "real-atlas-cli-process",
+  "operations": [
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "install-v1.0.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "verify-v1.0.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "rollback-v0.9.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "verify-v0.9.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "update-v1.0.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "verify-updated-v1.0.0",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "offline-rollback-v0.9.0",
+      "offline": true
+    },
+    {
+      "exit": 1,
+      "expected_exit": 1,
+      "id": "offline-tamper-rejected",
+      "offline": true
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "verify-after-rejected-tamper",
+      "offline": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "uninstall",
+      "offline": false
+    }
+  ],
+  "root_scope": "repository-external-isolated-temporary-directory",
+  "schema_version": 1,
+  "tampered_cache": {
+    "installed_tree_retained": true,
+    "network_fallback": "forbidden-by-offline-flag",
+    "rejected": true
+  },
+  "tree_digests": {
+    "v0.9.0": "sha256:12ecea7e3dbd2b8d53828e5b412116b2c674c2c85bbbe0e617fa9d423efd5b28",
+    "v1.0.0": "sha256:a0696812f2cf8a61f7cc15d6e20f16e01ba40c81459a8124006bc356e6e7d2db"
+  },
+  "verdict": "pass",
+  "versions": {
+    "installed": "v1.0.0",
+    "offline_rollback": "v0.9.0",
+    "rollback": "v0.9.0",
+    "updated": "v1.0.0"
+  }
+}

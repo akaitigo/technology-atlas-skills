@@ -181,6 +181,11 @@ jq -e '
 ./scripts/definitive-eval-audit.sh
 ./scripts/forward-eval-replay-audit.sh
 ./scripts/independent-forward-eval-audit.sh
+case "${ATLAS_ADMISSION_MODE:-local-live}" in
+  local-live) ATLAS_DISTRIBUTION_EVIDENCE_MODE=live ./scripts/distribution-boundary-audit.sh ;;
+  public-attestation) ATLAS_DISTRIBUTION_EVIDENCE_MODE=tracked ./scripts/distribution-boundary-audit.sh ;;
+esac
+python3 ./scripts/test-distribution-boundary-evidence.py
 python3 ./scripts/test-subject-source-checkpoint-boundary.py
 case "${ATLAS_ADMISSION_MODE:-local-live}" in
   local-live)
@@ -216,6 +221,7 @@ jq -e '
   and .gates.definitive_eval == "pass-contract-only-not-completion"
   and .gates.forward_eval_replay == "pass-bounded-not-independent"
   and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
+  and .gates.distribution_boundary == "pass-real-cli-fixture-scope-gaps-retained"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .gates.repository_admission == "pass-no-completion-effect"
   and .gates.subject_source_checkpoint == "pass-bounded-checkpoint-gap-retained"
@@ -233,6 +239,21 @@ jq -e '
   and (.repository_admission_public_ci.push_authority_requirements | sort) == (["platform-cryptographic-signature","platform-dco","platform-ci","control-plane-cryptographic-signature","control-plane-dco","control-plane-ci"] | sort)
   and .repository_admission_public_ci.source_authority_checkpoints.platform == {"ci_run_id":33326031701,"commit":"340e5caf08f5e12530fa63fc1ef06e3f29bbf453","cryptographic_signature":"verified","dco":"present","main_ci":"success"}
   and .repository_admission_public_ci.source_authority_checkpoints.control_plane == {"ci_run_id":33326036927,"commit":"0a95fec141255dd50203f01207dc9ca721fc4d0c","cryptographic_signature":"verified","dco":"present","main_ci":"success"}
+  and .distribution_boundary.status == "pass"
+  and .distribution_boundary.scope == "signed-fixture-artifact-real-cli-distribution-boundary"
+  and .distribution_boundary.source_commit == "937f6031cd147ee11024d44351ceaaf16e0066ef"
+  and .distribution_boundary.adapters == ["codex","claude-code","cursor","generic-agent-skills"]
+  and .distribution_boundary.adapter_passed == 4
+  and .distribution_boundary.actual_cli_processes == true
+  and .distribution_boundary.offline_tamper_rejected == true
+  and .distribution_boundary.cleanup_passed == true
+  and .distribution_boundary.github_release_fetch == "not-run"
+  and .distribution_boundary.vendor_agent_runtime == "not-run"
+  and .distribution_boundary.real_subject_package_distribution == "not-run"
+  and .distribution_boundary.fixture_key_scope == "fixture-e2e-only-not-production-release"
+  and .distribution_boundary.subject_definitive == "not-asserted"
+  and .distribution_boundary.distribution_complete == false
+  and .distribution_boundary.completion_effect == "none"
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"

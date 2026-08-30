@@ -22,6 +22,7 @@
 - Independent Forward provenance: 隔離Fixtureのexternal oracleがbefore／after run時刻を秒精度UTCで明示記録し、Evidence Graphのobserved／generated／started／completed時刻をそのreportへ束縛する。filesystem mtime変更後の再materializeが同一bytesになる決定性testを保持する。
 - Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
 - Fixture Subject Graph: `fixture-router-atlas` v1.0の実E2E/Core runを26 output、4 input kind、6 Scenario Proof、Closure Planへ束縛し、署名Indexではcurrent 1／stale 2／missing 6を保持する。ArgocdとRabbitMQのstale、旧v0.9、FE、未束縛Subject 4件のmissing状態、全Completion／推奨fail-closedを維持する。
+- Distribution transaction: 固定public commit `937f603...`の署名Index／archiveをrepository外rootへ配置し、4 Adapterの実CLI install／verify／rollback／update／offline rollback／uninstallをAdapter別Evidenceへ束縛する。改ざんCacheを拒否して直前Treeを保持し、管理Tree、Subject Cache、Subject transaction残渣をCleanupする。Fixture鍵、GitHub Release未取得、Vendor runtime未実施、実Subject package未配布をClosure Planに残し、配布完了やSubject完成へ昇格しない。
 - Repository admission: `repo.yaml`と承認済みrollout decision commit／digest、engineering-platform exact commitをrepoctlの実行結果へ結ぶ。sibling checkoutのbranch状態に依存せず、ローカルGit objectから一時git snapshotを作り、fleet-writeの既存Repository拒否、workspace-write／push（remote identity一致）許可、contract validationと専用Evidence Dependency Graphを実再検証する。Platform `340e5caf...`／Control Plane `0a95fec...`の全Gate済み暗号署名・DCO・main CI runをsource checkpointへ固定し、対象worktreeのclean条件はpush直前のlive admissionへ残す。一時snapshotは追跡成果物へ含めず、admission passをSubject Completionや新規public publication許可へ昇格しない。
 - Public CI authority boundary: engineering-platform／private control-planeをcheckoutせず、ローカルowner decision結果、platform exact commit／source digest、`repo.yaml` digest、local-live report digestの署名attestationだけを検証する。attestationはpublic validator、workflow、trusted signer set自身のpath／digest、固定操作集合、source authority checkpointも固定し、signer追加、validator緩和、workflow bypass、push操作削除を拒否する。live owner decisionとlive `repoctl repo validate`はローカル必須Gateとして保持し、synthetic approval、private／platform checkout、GitHub Secretを代替にしない。
 - DCO range: Pull Requestはbase..head、pushはbefore..shaだけを監査し、zero-beforeは`origin/main`とのmerge-base、初回で参照がなければhead単独へfail closedに限定する。`workflow_dispatch`はfetch済み`origin/main`とのmerge-baseを使い、feature／main同一HEADを検証し、default ref欠如とmerge-baseなしを拒否する。過去履歴のDCO欠如を新規rangeへ誤帰属せず、境界不正とrange内欠如をself-testで拒否する。
@@ -29,6 +30,7 @@
 ## 意図的な非主張
 
 - Fixture鍵は合成E2E専用でありProduction Trust Rootではない。実公開時は外部管理鍵と別Indexを使う。
+- `signed-offline-lifecycle-001`のpassは実CLI operation boundaryの証拠であり、GitHub Release fetch、Production署名鍵、Vendor Agent runtime、実Subject package lifecycleの代替ではない。
 - Adapter Evalは`deterministic-materialized-router-v1`であり、Vendor LLM、Cloud Session、Enterprise Registryを起動した認証済みRuntime Testではない。
 - 電源断をまたぐDurable Journal Recoveryは完成Claimに含めない。証明対象は通常Error PathとState Commit故障注入である。
 - GitHub公開はローカル完成と分離し、Remote不在や外部権限不足でCompletion Certificateを失効させない。

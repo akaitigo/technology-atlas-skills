@@ -123,3 +123,7 @@ Cache File名はSubject、Version、完全なArtifact Digestから作ります�
 - Core Claim/Evidence/Skill Eval/Provenance/Certificate Gateを通す
 
 Evidenceは`source_digest`をAuthority Lock、`harness_path`と`harness_digest`を実Harness、`artifact.uri`とDigest/SizeをRepository内Artifactへ束縛します。
+
+加えて`signed-offline-lifecycle-001`は、既にpublic branchへ到達した署名commitのIndex／archiveを固定し、repository外の一時rootで4 AdapterのCLI processを実行します。Install、Verify、online Rollback、Update、Offline Rollback、改ざんCache拒否後のTree保持、Uninstall、Subject Cache／Transaction残渣CleanupをAdapter別reportへ記録し、Source／Harness／Runtime／Profileの4 input kindとCore Evidence Dependency Graphへ束縛します。
+
+この証跡の鍵は`fixture-e2e-only`で、GitHub Release取得、Vendor Agent実行、実Subject Package配布は未実施です。したがってoperation boundaryの実装確認だけを閉じ、Production distribution、Subject completion、`subject-definitive`には効果を持ちません。残件は同bundleのClosure Planで`not-run`のまま保持します。

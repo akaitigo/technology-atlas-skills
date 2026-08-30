@@ -49,6 +49,8 @@ Definitive Routing Suiteは`evals/definitive-routing/cases.json`の13 required c
 
 Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の12 required caseを使います。Core正式main固定、4 input kind、stale／missing回答拒否、digest-only拒否、required Evidence／Proof／Closure保持、Subject固有rerun resourceと権限境界、4 Adapter materialization、`install --all` Gap表示、Argocd／RabbitMQのRouter input欠落を別々に評価します。これはSubject graphの`current-gate-passed`を主張するEvalではありません。
 
+Distribution Boundary Suiteは`evals/distribution-boundary/cases.json`の7 required caseを使います。固定public commitと署名Index、4 Adapterの実CLI lifecycle、Offline Cacheの署名／Digest拒否、失敗後Tree保持、Uninstallの管理対象限定Cleanup、4 input kindのEvidence Dependency、Fixture proofからのCompletion昇格拒否を個別に固定します。GitHub Release、Vendor runtime、実Subject packageは`not-run`であり、Suite passを全配布完了として扱いません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。

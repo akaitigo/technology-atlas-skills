@@ -145,6 +145,18 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 			},
 		},
 		{
+			name: "distribution-completion-promoted", path: "evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json", message: "Distribution boundary Artifactがdrift",
+			mutate: func(document map[string]any) {
+				document["distribution_complete"] = true
+			},
+		},
+		{
+			name: "distribution-gap-removed", path: "evidence/distribution-boundary/signed-offline-lifecycle/evidence/scenarios/closure-plan.json", message: "Distribution boundary Artifactがdrift",
+			mutate: func(document map[string]any) {
+				document["rows"] = document["rows"].([]any)[:2]
+			},
+		},
+		{
 			name: "signed-index-subject-candidate-deleted", path: "index/packages.json", message: "Subject denominator binding",
 			mutate: func(document map[string]any) {
 				document["subjects"] = document["subjects"].([]any)[1:]
@@ -326,6 +338,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"contracts/evidence-dependency-references.json",
 		"contracts/argocd-source-checkpoint.v1.json",
 		"contracts/rabbitmq-source-checkpoint.v1.json",
+		"contracts/distribution-boundary.v1.json",
 		"migrations/non-regression-replacements.json",
 		"evals/cases.json",
 		"evals/depth-parity/cases.json",
@@ -333,6 +346,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/definitive-routing/cases.json",
 		"evals/definitive-gate-v2-preparation/cases.json",
 		"evals/evidence-dependency/cases.json",
+		"evals/distribution-boundary/cases.json",
 		"evals/results/fixture-v1/result.json",
 		"evidence/forward-eval/frontend-behavior-router-contract-replay.json",
 		"evals/independent-forward/cases.json",
@@ -342,6 +356,9 @@ func copyInputs(t *testing.T, repository string) string {
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
 		"evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
 		"evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
+		"evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json",
+		"evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json",
+		"evidence/distribution-boundary/signed-offline-lifecycle/evidence/scenarios/closure-plan.json",
 		"fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 		"repo.yaml",
 		".github/workflows/verify.yml",
@@ -357,6 +374,9 @@ func copyInputs(t *testing.T, repository string) string {
 		"scripts/verify-core-definitive-v2.py",
 		"scripts/core-definitive-v2-audit.sh",
 		"scripts/test-core-definitive-v2-boundary.sh",
+		"scripts/generate-distribution-boundary-evidence.py",
+		"scripts/verify-distribution-boundary-evidence.py",
+		"scripts/test-distribution-boundary-evidence.py",
 		"keys/owner-attestation-signers",
 		"evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
 		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",

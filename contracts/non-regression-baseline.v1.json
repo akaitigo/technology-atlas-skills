@@ -353,6 +353,47 @@
     "argocd_status": "stale-fail-closed",
     "rabbitmq_status": "stale-fail-closed"
   },
+  "distribution_boundary": {
+    "contract_path": "contracts/distribution-boundary.v1.json",
+    "contract_digest": "sha256:d144337c03078d94f5c956f2de9dc475f350e3902dde55845655f3f7e1852d7c",
+    "eval_suite_path": "evals/distribution-boundary/cases.json",
+    "eval_suite_digest": "sha256:089a66cfde2bfdce06008a8a3a428f8c95ed9dc3973d351da9efb508e17d1d42",
+    "generator_path": "scripts/generate-distribution-boundary-evidence.py",
+    "generator_digest": "sha256:06715e67710df18a3013db10aaaf685169799cc5ba613770e20937e060c99dd0",
+    "verifier_path": "scripts/verify-distribution-boundary-evidence.py",
+    "verifier_digest": "sha256:a785fa955e66142c91c5fbc7f1568d2eb13fcd856f07818b21c5415834dad80a",
+    "negative_audit_path": "scripts/test-distribution-boundary-evidence.py",
+    "negative_audit_digest": "sha256:299d33be3102bbe2294665ec0d4bba297853f267f3554a474b2756c89941b0b9",
+    "summary_path": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json",
+    "summary_digest": "sha256:fc530c32f87b8fb27e5812dfa15ee733614ae059d7b4cefe1624a5be3ad4b818",
+    "graph_path": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json",
+    "graph_digest": "sha256:9c433c5629f461fa42eab7ce4f8e451c083741b6049e1e2320bcf2384cebeb1e",
+    "closure_plan_path": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/scenarios/closure-plan.json",
+    "closure_plan_digest": "sha256:d3e80440b2e8a25f86b2e3ac01b27c9a862d2d187bd5fb83c859e37991f50a86",
+    "source_commit": "937f6031cd147ee11024d44351ceaaf16e0066ef",
+    "required_case_ids": [
+      "fixed-public-commit-and-signed-index",
+      "four-adapter-real-cli-lifecycle",
+      "offline-cache-signature-and-digest",
+      "rollback-preserves-last-verified-tree",
+      "uninstall-removes-only-managed-resources",
+      "evidence-dependency-binds-source-harness-runtime-profile",
+      "fixture-operation-proof-does-not-promote-distribution-or-subject"
+    ],
+    "adapters": [
+      "codex",
+      "claude-code",
+      "cursor",
+      "generic-agent-skills"
+    ],
+    "operation_boundary": "verified",
+    "github_release_fetch": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "subject_definitive": "not-asserted",
+    "distribution_complete": false,
+    "completion_effect": "none"
+  },
   "repository_admission": {
     "repo_contract_path": "repo.yaml",
     "evidence_path": "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",

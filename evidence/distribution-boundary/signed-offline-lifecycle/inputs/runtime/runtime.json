@@ -1,0 +1,9 @@
+{
+  "architecture": "arm64",
+  "atlas_binary_digest": "sha256:c89847372a560efd18d3325298ab8a3a4c57113019971ba0dfc622cde6ceb0cd",
+  "network_policy": "offline-flag-for-offline-steps",
+  "observed_at": "2026-08-30T20:48:09Z",
+  "os": "Darwin",
+  "python": "3.9.6",
+  "workspace": "repository-external-isolated-temporary-directory"
+}

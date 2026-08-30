@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "generic-agent-skills",
+  "display_name": "Generic Agent Skills",
+  "support_level": "conditional",
+  "discovery": {
+    "preferred_project_path": ".agents/skills/{skill_id}",
+    "project_paths": [
+      ".agents/skills/{skill_id}"
+    ],
+    "preferred_user_path": null,
+    "user_paths": [],
+    "requires_explicit_root": true,
+    "notes_ja": [
+      "Agent Skills SpecificationはBundle形式を定義するがClientの探索Directoryは規定しない。",
+      "Project Scopeの配布既定は.agents/skillsとし、Clientが探索しない場合は明示rootを要求する。",
+      "User ScopeはClient固有rootが指定されない限りInstallしない。"
+    ]
+  },
+  "ui_metadata": {
+    "format": "agent-skills-frontmatter",
+    "supported": true,
+    "fields": [
+      "name",
+      "description",
+      "license",
+      "compatibility",
+      "metadata",
+      "allowed-tools"
+    ],
+    "portable": true
+  },
+  "invocation": {
+    "automatic": "client-dependent",
+    "explicit": "client-dependent",
+    "explicit_syntax": null,
+    "implicit_policy_field": null,
+    "default_implicit": null
+  },
+  "tool_mapping": {
+    "read": ["client-read-capability"],
+    "search": ["client-search-capability"],
+    "execute": ["client-execution-capability"],
+    "external_resource": ["client-external-resource-capability"],
+    "user_approval": ["client-approval-capability"]
+  },
+  "sandbox": {
+    "model": "client-defined",
+    "skill_can_grant_permissions": "never",
+    "preapproved_tool_field": "allowed-tools-experimental",
+    "notes_ja": [
+      "allowed-toolsはSpecification上ExperimentalでClient間の意味と対応状況が一致しない。",
+      "未知ClientではTool、Shell、Network、MCP、Filesystem、承認機構を未対応として扱う。",
+      "実行Capabilityが確認できない場合もRouterはReferenceへの読取りRouteだけを返せる。"
+    ]
+  },
+  "resource_support": {
+    "skill_md": "supported",
+    "references": "client-dependent",
+    "scripts": "client-dependent",
+    "assets": "client-dependent",
+    "mcp": "client-dependent"
+  },
+  "portable_exclusions": [
+    "client discovery paths",
+    "explicit invocation syntax",
+    "client tool names",
+    "permission semantics",
+    "MCP availability",
+    "shell availability"
+  ],
+  "verification": {
+    "required_checks": [
+      "explicit-root-required",
+      "skill-md-format",
+      "relative-reference-resolution",
+      "client-discovery",
+      "automatic-routing-or-declared-unsupported",
+      "explicit-routing-or-declared-unsupported",
+      "tool-mapping-or-read-only-degradation",
+      "sandbox-denial",
+      "resource-loading-or-declared-unsupported"
+    ]
+  }
+}

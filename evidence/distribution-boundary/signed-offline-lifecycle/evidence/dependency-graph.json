@@ -1,0 +1,250 @@
+{
+  "atlas_id": "technology-atlas-skills-distribution-boundary",
+  "generated_at": "2026-08-30T20:48:09Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:dc7dfa8cc11073a7eca08e5fbd2f651948f20bd097985bc3d33e4140a6345043",
+      "current_digest": "sha256:dc7dfa8cc11073a7eca08e5fbd2f651948f20bd097985bc3d33e4140a6345043",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "inputs/source/index/artifacts/fixture-routing-v0.9.0.tgz",
+        "inputs/source/index/artifacts/fixture-routing-v1.0.0.tgz",
+        "inputs/source/index/packages.json",
+        "inputs/source/index/packages.json.sig",
+        "inputs/source/keys/trusted.json",
+        "inputs/source/source-checkpoint.json"
+      ],
+      "observed_at": "2026-08-30T20:48:09Z"
+    },
+    {
+      "baseline_digest": "sha256:c5ae99502d1a6d763d5bb1a2055a59fb726489f17d3e95e9516c012b0a12c553",
+      "current_digest": "sha256:c5ae99502d1a6d763d5bb1a2055a59fb726489f17d3e95e9516c012b0a12c553",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "inputs/harness/generator.py",
+        "inputs/harness/cli-source-manifest.json"
+      ],
+      "observed_at": "2026-08-30T20:48:09Z"
+    },
+    {
+      "baseline_digest": "sha256:1d5c792aad2eae4debcaa056255bebc5fbb2ffdce08b5facd74616e871cbe74f",
+      "current_digest": "sha256:1d5c792aad2eae4debcaa056255bebc5fbb2ffdce08b5facd74616e871cbe74f",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "inputs/runtime/runtime.json"
+      ],
+      "observed_at": "2026-08-30T20:48:09Z"
+    },
+    {
+      "baseline_digest": "sha256:9c68651565e95051314416b1dbb88ee7c331e87885d6a5a095c5f06e624d4f6b",
+      "current_digest": "sha256:9c68651565e95051314416b1dbb88ee7c331e87885d6a5a095c5f06e624d4f6b",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "inputs/profile/adapters/claude-code/adapter.json",
+        "inputs/profile/adapters/codex/adapter.json",
+        "inputs/profile/adapters/cursor/adapter.json",
+        "inputs/profile/adapters/generic-agent-skills/adapter.json",
+        "inputs/profile/contracts/distribution-boundary.v1.json",
+        "inputs/profile/docs/INSTALL_TRANSACTION.md"
+      ],
+      "observed_at": "2026-08-30T20:48:09Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:305c690ce3a113ad935a22e3b12e334b4a3a8bf502dbf44726710a451ad09a9c",
+      "id": "adapter-codex",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/codex.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:479400009f5b3dfbfb5e1ef51cd3f5193bf67d2e4d9d02b480ba689e8d8caf23",
+      "id": "adapter-claude-code",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/claude-code.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:fba649674afbac65f8dc1980511ea07dab2e57f3fc9d81d968c966280cb969ed",
+      "id": "adapter-cursor",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/cursor.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d3b7bbdb44999e5925488215277594f897d02e176797fe902c7d6c2f5ce420b5",
+      "id": "adapter-generic-agent-skills",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/generic-agent-skills.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:fc530c32f87b8fb27e5812dfa15ee733614ae059d7b4cefe1624a5be3ad4b818",
+      "id": "distribution-summary",
+      "kind": "skill-eval",
+      "path": "evidence/reports/summary.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:5719d5da717eef970c329fda051d1f4f461cad0c12e96c2faf812cc85e2633cc",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:eb99a7e13eeccf44a4738c7cc47f31db177e75db86b84eb79f266709889a78f9",
+      "id": "scenario-proof",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/signed-offline-lifecycle.proof.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d3e80440b2e8a25f86b2e3ac01b27c9a862d2d187bd5fb83c859e37991f50a86",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "signed-offline-lifecycle-run-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_rerun_required": true,
+    "closure_plan_structure_invariant": true,
+    "digest_only_closure_forbidden": true,
+    "missing_rerun_targets_fail": true,
+    "proof_structure_invariant": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/reports/codex.json",
+    "evidence/reports/claude-code.json",
+    "evidence/reports/cursor.json",
+    "evidence/reports/generic-agent-skills.json",
+    "evidence/reports/summary.json",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/signed-offline-lifecycle.proof.json",
+    "evidence/scenarios/closure-plan.json"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "python3 scripts/generate-distribution-boundary-evidence.py --fixed-source --real-cli --isolated-roots",
+      "completed_at": "2026-08-30T20:48:09Z",
+      "execution_kind": "runtime",
+      "id": "signed-offline-lifecycle-run-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:dc7dfa8cc11073a7eca08e5fbd2f651948f20bd097985bc3d33e4140a6345043",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:c5ae99502d1a6d763d5bb1a2055a59fb726489f17d3e95e9516c012b0a12c553",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:1d5c792aad2eae4debcaa056255bebc5fbb2ffdce08b5facd74616e871cbe74f",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:9c68651565e95051314416b1dbb88ee7c331e87885d6a5a095c5f06e624d4f6b",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "adapter-codex",
+        "adapter-claude-code",
+        "adapter-cursor",
+        "adapter-generic-agent-skills",
+        "distribution-summary",
+        "scenario-proof-index",
+        "scenario-proof",
+        "closure-plan"
+      ],
+      "result": "passed",
+      "runtime_identity": {
+        "architecture": "arm64",
+        "cli": "atlas-skills",
+        "os": "Darwin",
+        "python": "3.9.6"
+      },
+      "started_at": "2026-08-30T20:48:09Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current",
+  "structures": [
+    {
+      "baseline_digest": "sha256:5af6b33f17beab4c30e19befd490735231201c6ef35d9faf262ed63cad9e9633",
+      "id": "distribution-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:8bc77e9d71602eb4d6581bf71866de89a4871a15a87045c39ec591d02deb9721",
+      "id": "distribution-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

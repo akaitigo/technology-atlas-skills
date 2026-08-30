@@ -113,8 +113,13 @@ func verifyRepositoryCertificate(root string) error {
 	semantics, semanticsOK := certificate["completion_semantics"].(map[string]any)
 	gates, gatesOK := certificate["gates"].(map[string]any)
 	admission, admissionOK := certificate["repository_admission"].(map[string]any)
-	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || gates["subject_source_checkpoint"] != "pass-bounded-checkpoint-gap-retained" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "blocked-existing-repositories-denied" || admission["workspace_write"] != "allowed" || admission["push"] != "allowed" || admission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
+	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || gates["subject_source_checkpoint"] != "pass-bounded-checkpoint-gap-retained" || gates["distribution_boundary"] != "pass-real-cli-fixture-scope-gaps-retained" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "blocked-existing-repositories-denied" || admission["workspace_write"] != "allowed" || admission["push"] != "allowed" || admission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのadmission境界が不正です")
+	}
+	distribution, distributionOK := certificate["distribution_boundary"].(map[string]any)
+	distributionAdapters, distributionAdaptersOK := distribution["adapters"].([]any)
+	if !distributionOK || !distributionAdaptersOK || distribution["status"] != "pass" || distribution["scope"] != "signed-fixture-artifact-real-cli-distribution-boundary" || distribution["source_commit"] != "937f6031cd147ee11024d44351ceaaf16e0066ef" || !sameAnyStringSet(distributionAdapters, []string{"codex", "claude-code", "cursor", "generic-agent-skills"}) || distribution["adapter_passed"] != float64(4) || distribution["actual_cli_processes"] != true || distribution["offline_tamper_rejected"] != true || distribution["cleanup_passed"] != true || distribution["github_release_fetch"] != "not-run" || distribution["vendor_agent_runtime"] != "not-run" || distribution["real_subject_package_distribution"] != "not-run" || distribution["fixture_key_scope"] != "fixture-e2e-only-not-production-release" || distribution["subject_definitive"] != "not-asserted" || distribution["distribution_complete"] != false || distribution["completion_effect"] != "none" {
+		return fmt.Errorf("Repository CertificateのDistribution boundaryが不正です")
 	}
 	publicAdmission, publicAdmissionOK := certificate["repository_admission_public_ci"].(map[string]any)
 	publicBoundary, publicBoundaryOK := publicAdmission["public_ci_boundary"].(map[string]any)
@@ -192,6 +197,14 @@ func verifyRepositoryCertificate(root string) error {
 		"argocd_checkpoint_report":          "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
 		"rabbitmq_source_checkpoint":        "contracts/rabbitmq-source-checkpoint.v1.json",
 		"rabbitmq_checkpoint_report":        "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
+		"distribution_boundary_contract":    "contracts/distribution-boundary.v1.json",
+		"distribution_boundary_eval":        "evals/distribution-boundary/cases.json",
+		"distribution_boundary_generator":   "scripts/generate-distribution-boundary-evidence.py",
+		"distribution_boundary_verifier":    "scripts/verify-distribution-boundary-evidence.py",
+		"distribution_boundary_negative":    "scripts/test-distribution-boundary-evidence.py",
+		"distribution_boundary_summary":     "evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json",
+		"distribution_boundary_graph":       "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json",
+		"distribution_boundary_closure":     "evidence/distribution-boundary/signed-offline-lifecycle/evidence/scenarios/closure-plan.json",
 		"subject_checkpoint_verifier":       "scripts/verify-subject-source-checkpoint.py",
 		"subject_checkpoint_negative_audit": "scripts/test-subject-source-checkpoint-boundary.py",
 		"repository_admission_generator":    "scripts/generate-repo-admission-evidence.py",

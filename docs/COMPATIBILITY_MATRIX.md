@@ -82,6 +82,8 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 各Adapterは署名済みFixture Packageを隔離rootへ実Materializeし、共通Router scriptを実行して次をEvidence化します。これはPackage／Path／frontmatter／Resource／Sandbox境界の決定論的Adapter Conformanceであり、Vendor LLM binaryやCloud Sessionを起動した認証済みRuntime Testではありません。Package Indexはこの区別を`runtime=deterministic-materialized-router-v1`として署名対象にします。
 
+配布transactionについては別の`signed-offline-lifecycle-001`で、固定public commitの署名Index／archiveをrepository外rootへ実CLI processで導入し、4 Adapterすべてのupdate、verify、rollback、offline改ざん拒否、uninstall cleanupを記録します。この結果もFixture Subject／Fixture鍵のoperation proofであり、Vendor runtime互換や実Subjectの配布可否へ昇格しません。
+
 全Adapterは同一の署名済み`evidence_dependency` Profileを`references/evidence-dependency.json`へ、Subject固有の実再実行手順を`references/evidence-dependency-rerun.json`へMaterializeします。Vendor固有機能に依存せず、Core main commit、4 input kind、実再実行要求、Completion／推奨回答のfail-closed境界を参照できます。Compatibilityの`evidence_dependency_handling`も署名対象であり、Adapterがこの境界を省略する場合は受理しません。
 
 | Gate | Observable Outcome |

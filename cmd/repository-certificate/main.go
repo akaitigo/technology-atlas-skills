@@ -77,6 +77,14 @@ func run(root, sourceCommit, issuedAt string) error {
 		"argocd_checkpoint_report":          "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
 		"rabbitmq_source_checkpoint":        "contracts/rabbitmq-source-checkpoint.v1.json",
 		"rabbitmq_checkpoint_report":        "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
+		"distribution_boundary_contract":    "contracts/distribution-boundary.v1.json",
+		"distribution_boundary_eval":        "evals/distribution-boundary/cases.json",
+		"distribution_boundary_generator":   "scripts/generate-distribution-boundary-evidence.py",
+		"distribution_boundary_verifier":    "scripts/verify-distribution-boundary-evidence.py",
+		"distribution_boundary_negative":    "scripts/test-distribution-boundary-evidence.py",
+		"distribution_boundary_summary":     "evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json",
+		"distribution_boundary_graph":       "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json",
+		"distribution_boundary_closure":     "evidence/distribution-boundary/signed-offline-lifecycle/evidence/scenarios/closure-plan.json",
 		"subject_checkpoint_verifier":       "scripts/verify-subject-source-checkpoint.py",
 		"subject_checkpoint_negative_audit": "scripts/test-subject-source-checkpoint-boundary.py",
 		"repository_admission_generator":    "scripts/generate-repo-admission-evidence.py",
@@ -128,6 +136,14 @@ func run(root, sourceCommit, issuedAt string) error {
 			return fmt.Errorf("Repository admission public CI trust bindingが不正です: %s", id)
 		}
 	}
+	var distributionBoundary map[string]any
+	if err := readJSON(filepath.Join(root, "evidence/distribution-boundary/signed-offline-lifecycle/evidence/reports/summary.json"), &distributionBoundary); err != nil {
+		return err
+	}
+	adapters, adaptersOK := distributionBoundary["adapters"].([]any)
+	if distributionBoundary["status"] != "pass" || distributionBoundary["scope"] != "signed-fixture-artifact-real-cli-distribution-boundary" || distributionBoundary["source_commit"] != "937f6031cd147ee11024d44351ceaaf16e0066ef" || !adaptersOK || !sameAnyStringSet(adapters, []string{"codex", "claude-code", "cursor", "generic-agent-skills"}) || distributionBoundary["adapter_passed"] != float64(4) || distributionBoundary["actual_cli_processes"] != true || distributionBoundary["offline_tamper_rejected"] != true || distributionBoundary["cleanup_passed"] != true || distributionBoundary["github_release_fetch"] != "not-run" || distributionBoundary["vendor_agent_runtime"] != "not-run" || distributionBoundary["real_subject_package_distribution"] != "not-run" || distributionBoundary["fixture_key_scope"] != "fixture-e2e-only-not-production-release" || distributionBoundary["subject_definitive"] != "not-asserted" || distributionBoundary["distribution_complete"] != false || distributionBoundary["completion_effect"] != "none" {
+		return fmt.Errorf("Distribution boundary Evidenceが不正です")
+	}
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
 		"source_commit": sourceCommit, "core_commit": coreLock["commit"], "issued_at": issuedAt,
@@ -152,10 +168,12 @@ func run(root, sourceCommit, issuedAt string) error {
 			"subject_source_checkpoint": "pass-bounded-checkpoint-gap-retained",
 			"core_definitive_v2":        "pass-contract-locked-gap-retained",
 			"dco_range":                 "pass-new-commit-range",
+			"distribution_boundary":     "pass-real-cli-fixture-scope-gaps-retained",
 		},
 		"evidence_dependency":            evidenceDependency,
 		"repository_admission":           repositoryAdmission,
 		"repository_admission_public_ci": publicAttestation,
+		"distribution_boundary":          distributionBoundary,
 		"artifact_digests":               digests,
 		"publication":                    map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
 	}
