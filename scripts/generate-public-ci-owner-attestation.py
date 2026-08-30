@@ -25,22 +25,45 @@ def main() -> None:
     summary = json.loads((reports / "summary.json").read_text(encoding="utf-8"))
     profile = json.loads((bundle / "inputs/profile/rollout-binding.json").read_text(encoding="utf-8"))
     harness = json.loads((bundle / "inputs/harness/repoctl-binding.json").read_text(encoding="utf-8"))
-    subject_contract_path = root / "contracts/argocd-source-checkpoint.v1.json"
     subject_validator_path = root / "scripts/verify-subject-source-checkpoint.py"
-    subject_report_path = root / "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
-    subject_contract = json.loads(subject_contract_path.read_text(encoding="utf-8"))
-    subject_report = json.loads(subject_report_path.read_text(encoding="utf-8"))
     if summary["status"] != "pass" or summary["completion_effect"] != "none" or summary["distribution_gap_effect"] != "none":
         raise SystemExit("local admission summary is not a bounded pass")
-    if (
-        subject_contract["release_status"] != "not-published"
-        or subject_contract["install_eligible"] is not False
-        or subject_contract["completion_effect"] != "none"
-        or subject_contract["distribution_effect"] != "none"
-        or subject_report["status"] != "pass-bounded-checkpoint-gap-retained"
-        or subject_report["evidence_dependency"] != "stale-fail-closed"
-    ):
-        raise SystemExit("Subject checkpoint is not a bounded fail-closed record")
+    subject_checkpoints = []
+    for subject in ("argocd", "rabbitmq"):
+        contract_relative = f"contracts/{subject}-source-checkpoint.v1.json"
+        report_relative = f"evidence/subject-checkpoints/{subject}-source-checkpoint-audit.json"
+        contract_path = root / contract_relative
+        report_path = root / report_relative
+        contract = json.loads(contract_path.read_text(encoding="utf-8"))
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if (
+            contract["subject"] != subject
+            or contract["release_status"] != "not-published"
+            or contract["install_eligible"] is not False
+            or contract["completion_effect"] != "none"
+            or contract["distribution_effect"] != "none"
+            or report["status"] != "pass-bounded-checkpoint-gap-retained"
+            or report["evidence_dependency"] != "stale-fail-closed"
+            or report["independent_real_change_forward_eval"] != "not-run"
+        ):
+            raise SystemExit(f"{subject} checkpoint is not a bounded fail-closed record")
+        subject_checkpoints.append({
+            "subject": subject,
+            "commit": contract["commit"],
+            "status": contract["source_status"],
+            "release_status": contract["release_status"],
+            "evidence_dependency": contract["evidence_dependency"]["distribution_status"],
+            "contract": {"path": contract_relative, "digest": digest(contract_path.read_bytes())},
+            "validator": {
+                "path": "scripts/verify-subject-source-checkpoint.py",
+                "digest": digest(subject_validator_path.read_bytes()),
+            },
+            "report": {"path": report_relative, "digest": digest(report_path.read_bytes())},
+            "local_source_verification": "required-not-replaced",
+            "public_source_checkout": "not-requested",
+            "completion_effect": "none",
+            "distribution_effect": "none",
+        })
 
     report_bindings = {}
     for name in ("fleet-write.json", "workspace-write.json", "push.json", "repo-validate.json", "summary.json"):
@@ -83,29 +106,7 @@ def main() -> None:
                 "digest": digest((root / "keys/owner-attestation-signers").read_bytes()),
             },
         },
-        "subject_source_checkpoint": {
-            "subject": "argocd",
-            "commit": subject_contract["commit"],
-            "status": subject_contract["source_status"],
-            "release_status": subject_contract["release_status"],
-            "evidence_dependency": subject_contract["evidence_dependency"]["distribution_status"],
-            "contract": {
-                "path": "contracts/argocd-source-checkpoint.v1.json",
-                "digest": digest(subject_contract_path.read_bytes()),
-            },
-            "validator": {
-                "path": "scripts/verify-subject-source-checkpoint.py",
-                "digest": digest(subject_validator_path.read_bytes()),
-            },
-            "report": {
-                "path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
-                "digest": digest(subject_report_path.read_bytes()),
-            },
-            "local_source_verification": "required-not-replaced",
-            "public_source_checkout": "not-requested",
-            "completion_effect": "none",
-            "distribution_effect": "none",
-        },
+        "subject_source_checkpoints": subject_checkpoints,
         "public_ci_boundary": {
             "private_source_availability": "not-authorized-in-public-ci",
             "live_owner_decision_recheck": "local-gate-required-not-replaced",

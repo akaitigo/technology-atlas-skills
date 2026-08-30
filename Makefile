@@ -45,9 +45,11 @@ independent-forward-eval-audit:
 
 subject-source-checkpoint-audit:
 	python3 ./scripts/verify-subject-source-checkpoint.py --root "$(CURDIR)" --mode live --source-root "$(CURDIR)/../argocd-reference-atlas"
+	python3 ./scripts/verify-subject-source-checkpoint.py --root "$(CURDIR)" --contract contracts/rabbitmq-source-checkpoint.v1.json --report evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json --mode live --source-root "$(CURDIR)/../rabbitmq-reference-atlas"
 
 subject-source-checkpoint-public-ci-audit:
 	python3 ./scripts/verify-subject-source-checkpoint.py --root "$(CURDIR)" --mode tracked
+	python3 ./scripts/verify-subject-source-checkpoint.py --root "$(CURDIR)" --contract contracts/rabbitmq-source-checkpoint.v1.json --report evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json --mode tracked
 
 subject-source-checkpoint-negative-audit:
 	python3 ./scripts/test-subject-source-checkpoint-boundary.py

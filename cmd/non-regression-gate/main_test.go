@@ -132,6 +132,19 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 			},
 		},
 		{
+			name: "rabbitmq-checkpoint-forward-failures-erased", path: "contracts/rabbitmq-source-checkpoint.v1.json", message: "検証Artifactがdrift",
+			mutate: func(document map[string]any) {
+				document["forward_eval"].(map[string]any)["source_failed_case_ids"] = []any{}
+			},
+		},
+		{
+			name: "rabbitmq-routing-gap-aggregated", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
+			mutate: func(document map[string]any) {
+				rabbitmq := document["subjects"].([]any)[2].(map[string]any)
+				rabbitmq["routing_gap_ids"] = rabbitmq["routing_gap_ids"].([]any)[:1]
+			},
+		},
+		{
 			name: "signed-index-subject-candidate-deleted", path: "index/packages.json", message: "Subject denominator binding",
 			mutate: func(document map[string]any) {
 				document["subjects"] = document["subjects"].([]any)[1:]
@@ -312,6 +325,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"contracts/definitive-eval-references.json",
 		"contracts/evidence-dependency-references.json",
 		"contracts/argocd-source-checkpoint.v1.json",
+		"contracts/rabbitmq-source-checkpoint.v1.json",
 		"migrations/non-regression-replacements.json",
 		"evals/cases.json",
 		"evals/depth-parity/cases.json",
@@ -327,6 +341,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/after.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
 		"evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+		"evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
 		"fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 		"repo.yaml",
 		".github/workflows/verify.yml",

@@ -79,7 +79,7 @@
       "atlas_id": "rabbitmq-reference-atlas",
       "router_id": "rabbitmq-reference-router",
       "repository": "akaitigo/rabbitmq-reference-atlas",
-      "source_status": "release-unbound-fail-closed"
+      "source_status": "fixed-digest-bound"
     },
     {
       "subject": "zero-trust",

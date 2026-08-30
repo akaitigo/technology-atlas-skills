@@ -87,6 +87,51 @@
         "17-depth-axes-partial",
         "artifact-not-published"
       ]
+    },
+    {
+      "subject": "rabbitmq",
+      "atlas_id": "rabbitmq-reference-atlas",
+      "repository": "akaitigo/rabbitmq-reference-atlas",
+      "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "path": "rabbitmq-depth-parity.yaml",
+      "digest": "sha256:3d87ff7ce68e1c299e920e1feb698c449517076c9515c5a5e7cd501ed005fbcb",
+      "status": "incomplete",
+      "total_axes": 18,
+      "satisfied_axes": ["non-regression-gate"],
+      "partial_axes": [
+        "authority-body-digestion",
+        "surface-atomic-behavior-variant",
+        "real-runtime-lab",
+        "scenario-normal",
+        "scenario-boundary",
+        "scenario-refusal",
+        "scenario-failure",
+        "scenario-recovery",
+        "scenario-operations",
+        "scenario-security",
+        "scenario-compatibility",
+        "artifact-trace",
+        "skill-eval",
+        "rights-provenance"
+      ],
+      "missing_axes": [
+        "scenario-migration",
+        "scenario-performance",
+        "integrated-reference-system"
+      ],
+      "routing_mode": "satisfied-only",
+      "install_eligible": false,
+      "subject_definitive": "not-asserted",
+      "reason_codes": [
+        "depth-reference-incomplete",
+        "14-depth-axes-partial",
+        "3-depth-axes-missing",
+        "4225-source-gaps-retained",
+        "artifact-not-published",
+        "fixed-checkpoint-not-release",
+        "source-forward-eval-failed",
+        "evidence-graph-router-input-missing"
+      ]
     }
   ]
 }

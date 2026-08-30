@@ -124,7 +124,7 @@ def verify(root: Path, core_root: Path, lock_path: Path, index_path: Path) -> No
             fail(f"Core Definitive v2 Eval caseが無効化されています: {case.get('id')}")
 
     index = load_json(index_path)
-    if index.get("schema_version") != 12 or index.get("sequence", 0) < 14:
+    if index.get("schema_version") != 13 or index.get("sequence", 0) < 15:
         fail("Package IndexがCore Definitive v2 schemaではありません")
     profile = expected_profile(lock, digest(lock_data))
     entries = list(index.get("packages", [])) + list(index.get("subjects", []))

@@ -114,6 +114,28 @@
         "install_eligible": false,
         "completion_effect": "none"
       }
+    },
+    {
+      "id": "rabbitmq-fixed-checkpoint-depth-reference-is-locked",
+      "expected": {
+        "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+        "digest": "sha256:3d87ff7ce68e1c299e920e1feb698c449517076c9515c5a5e7cd501ed005fbcb",
+        "status": "incomplete",
+        "satisfied": 1,
+        "partial": 14,
+        "missing": 3,
+        "total": 18,
+        "total_gaps": 4225
+      }
+    },
+    {
+      "id": "rabbitmq-checkpoint-is-not-release-or-installable",
+      "expected": {
+        "source_status": "fixed-digest-bound",
+        "release_status": "not-published",
+        "install_eligible": false,
+        "completion_effect": "none"
+      }
     }
   ]
 }

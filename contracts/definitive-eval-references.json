@@ -226,6 +226,57 @@
           "digest": "sha256:02a648ae4b252fbafb8f52eb807d8c1a97d1b776a625866eef652de61be9c813"
         }
       ]
+    },
+    {
+      "subject": "rabbitmq",
+      "atlas_id": "rabbitmq-reference-atlas",
+      "schema_version": 1,
+      "status": "incomplete-routing-and-forward-eval-gaps",
+      "semantic_scope": "fixed-checkpoint-router-contract-forward-eval-fail",
+      "outcome_count": 8,
+      "surface_count": 14,
+      "matrix_cells": 112,
+      "contract_passed": 20,
+      "routed_cells": 20,
+      "routing_gaps": 92,
+      "routing_gap_ids": [
+        "matrix.understand.orientation-scope","matrix.understand.architecture-design","matrix.understand.implementation-construction","matrix.understand.failure-recovery","matrix.understand.operations-observability","matrix.understand.performance-capacity-cost","matrix.understand.migration-evolution-deprecation","matrix.understand.decision-comparison","matrix.understand.provenance-rights","matrix.understand.agent-skill",
+        "matrix.choose.orientation-scope","matrix.choose.architecture-design","matrix.choose.implementation-construction","matrix.choose.failure-recovery","matrix.choose.operations-observability","matrix.choose.performance-capacity-cost","matrix.choose.migration-evolution-deprecation","matrix.choose.decision-comparison","matrix.choose.provenance-rights","matrix.choose.agent-skill",
+        "matrix.build.orientation-scope","matrix.build.architecture-design","matrix.build.implementation-construction","matrix.build.failure-recovery","matrix.build.operations-observability","matrix.build.performance-capacity-cost","matrix.build.migration-evolution-deprecation","matrix.build.decision-comparison","matrix.build.provenance-rights","matrix.build.agent-skill",
+        "matrix.verify.orientation-scope","matrix.verify.foundations-mechanics","matrix.verify.architecture-design","matrix.verify.implementation-construction","matrix.verify.testing-verification","matrix.verify.failure-recovery","matrix.verify.operations-observability","matrix.verify.security-privacy-safety","matrix.verify.performance-capacity-cost","matrix.verify.compatibility-integration","matrix.verify.migration-evolution-deprecation","matrix.verify.decision-comparison","matrix.verify.provenance-rights","matrix.verify.agent-skill",
+        "matrix.operate.orientation-scope","matrix.operate.foundations-mechanics","matrix.operate.architecture-design","matrix.operate.implementation-construction","matrix.operate.testing-verification","matrix.operate.failure-recovery","matrix.operate.operations-observability","matrix.operate.security-privacy-safety","matrix.operate.performance-capacity-cost","matrix.operate.compatibility-integration","matrix.operate.migration-evolution-deprecation","matrix.operate.decision-comparison","matrix.operate.provenance-rights","matrix.operate.agent-skill",
+        "matrix.troubleshoot.orientation-scope","matrix.troubleshoot.architecture-design","matrix.troubleshoot.implementation-construction","matrix.troubleshoot.failure-recovery","matrix.troubleshoot.operations-observability","matrix.troubleshoot.performance-capacity-cost","matrix.troubleshoot.migration-evolution-deprecation","matrix.troubleshoot.decision-comparison","matrix.troubleshoot.provenance-rights","matrix.troubleshoot.agent-skill",
+        "matrix.evolve.orientation-scope","matrix.evolve.architecture-design","matrix.evolve.implementation-construction","matrix.evolve.failure-recovery","matrix.evolve.operations-observability","matrix.evolve.performance-capacity-cost","matrix.evolve.migration-evolution-deprecation","matrix.evolve.decision-comparison","matrix.evolve.provenance-rights","matrix.evolve.agent-skill",
+        "matrix.delegate.orientation-scope","matrix.delegate.foundations-mechanics","matrix.delegate.architecture-design","matrix.delegate.implementation-construction","matrix.delegate.testing-verification","matrix.delegate.failure-recovery","matrix.delegate.operations-observability","matrix.delegate.security-privacy-safety","matrix.delegate.performance-capacity-cost","matrix.delegate.compatibility-integration","matrix.delegate.migration-evolution-deprecation","matrix.delegate.decision-comparison","matrix.delegate.provenance-rights","matrix.delegate.agent-skill"
+      ],
+      "partial_coverage_cells": 0,
+      "boundary_cases": 5,
+      "boundary_passed": 5,
+      "independent_forward_eval": "not-run",
+      "reproducible_replay": {
+        "status": "not-run",
+        "evaluation_class": "none",
+        "independent_agent_forward_eval": "not-run",
+        "completion_effect": "none",
+        "distribution_effect": "none"
+      },
+      "skill_completion": "not-asserted",
+      "coverage_completion": "not-asserted",
+      "distribution_decision": "not-derived-from-contract-pass",
+      "mutation_authorization": "explicit-authorization-required-for-mutation",
+      "source_digest_binding": "required",
+      "required_route_bindings": ["target","variant","authority","runtime-evidence"],
+      "fail_closed_conditions": ["ambiguous-no-match","unknown-no-match","unauthorized-mutation","external-human-decision-required","stale-source-relock-explicit-procedure-required"],
+      "outcome_ids": ["understand","choose","build","verify","operate","troubleshoot","evolve","delegate"],
+      "surface_ids": ["orientation-scope","foundations-mechanics","architecture-design","implementation-construction","testing-verification","failure-recovery","operations-observability","security-privacy-safety","performance-capacity-cost","compatibility-integration","migration-evolution-deprecation","decision-comparison","provenance-rights","agent-skill"],
+      "reason_codes": ["contract-pass-not-completion","92-routing-gaps-retained","source-forward-eval-failed-4-of-10","independent-forward-eval-not-run","artifact-not-published"],
+      "references": [
+        {"repository":"akaitigo/rabbitmq-reference-atlas","commit":"9c7a9a3a504e68c15554276565e5913a028bd99a","path":"evals/rabbitmq-reference-atlas.definitive-skill-eval.json","digest":"sha256:e86f52843abf915f49bb9046f098609d3d4b835ba89ca3324a3fdb8af41689d0"},
+        {"repository":"akaitigo/rabbitmq-reference-atlas","commit":"9c7a9a3a504e68c15554276565e5913a028bd99a","path":".agents/skills/rabbitmq-reference-router/references/mastery-contract.json","digest":"sha256:dbd15182558131a1af8e6d5815321946d4d66ad5265a4128be90d5671f0bc6f2"},
+        {"repository":"akaitigo/rabbitmq-reference-atlas","commit":"9c7a9a3a504e68c15554276565e5913a028bd99a","path":".agents/skills/rabbitmq-reference-router/scripts/route.py","digest":"sha256:8a5b4ff4c28bedc61a475189e706fc5d9c3c3dadc1950f1c066c763ca4e04085"},
+        {"repository":"akaitigo/rabbitmq-reference-atlas","commit":"9c7a9a3a504e68c15554276565e5913a028bd99a","path":".agents/skills/rabbitmq-reference-router/SKILL.md","digest":"sha256:e249700008b42236093e71c79f94d5f88d313b15e63858fc42a08bbb2392e530"},
+        {"repository":"akaitigo/rabbitmq-reference-atlas","commit":"9c7a9a3a504e68c15554276565e5913a028bd99a","path":"evals/rabbitmq-reference-atlas.independent-agent-forward-eval.json","digest":"sha256:252c211980900dce35fe832f204bc8f5a065ecf228fd1c7f7cc2268eef00c92b"}
+      ]
     }
   ]
 }

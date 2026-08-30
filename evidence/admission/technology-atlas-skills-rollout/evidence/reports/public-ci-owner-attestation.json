@@ -1,5 +1,5 @@
 {
-  "attested_at": "2026-08-30T18:49:34Z",
+  "attested_at": "2026-08-30T20:14:26Z",
   "authorization_effect": "none",
   "completion_effect": "none",
   "decision_commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
@@ -38,7 +38,7 @@
       "path": "keys/owner-attestation-signers"
     },
     "validator": {
-      "digest": "sha256:b181f9147a66a010948e79d45e29b11335907f2dd184f5bc24a418962d8c4ebb",
+      "digest": "sha256:6d2aaff797af9cd66b4567c8fa280540b098446f5bc9686f29f81e966bfa50c8",
       "path": "scripts/verify-public-ci-attestation.py"
     },
     "workflow": {
@@ -88,27 +88,52 @@
       "main_ci": "success"
     }
   },
-  "subject_source_checkpoint": {
-    "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
-    "completion_effect": "none",
-    "contract": {
-      "digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
-      "path": "contracts/argocd-source-checkpoint.v1.json"
+  "subject_source_checkpoints": [
+    {
+      "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+      "completion_effect": "none",
+      "contract": {
+        "digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
+        "path": "contracts/argocd-source-checkpoint.v1.json"
+      },
+      "distribution_effect": "none",
+      "evidence_dependency": "stale-fail-closed",
+      "local_source_verification": "required-not-replaced",
+      "public_source_checkout": "not-requested",
+      "release_status": "not-published",
+      "report": {
+        "digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
+        "path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
+      },
+      "status": "fixed-checkpoint-bound-incomplete",
+      "subject": "argocd",
+      "validator": {
+        "digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+        "path": "scripts/verify-subject-source-checkpoint.py"
+      }
     },
-    "distribution_effect": "none",
-    "evidence_dependency": "stale-fail-closed",
-    "local_source_verification": "required-not-replaced",
-    "public_source_checkout": "not-requested",
-    "release_status": "not-published",
-    "report": {
-      "digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
-      "path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
-    },
-    "status": "fixed-checkpoint-bound-incomplete",
-    "subject": "argocd",
-    "validator": {
-      "digest": "sha256:fed7699aec58e6ae17dfac4bd571dcdf52cccaf60f1a4c69192a56acb6f603e7",
-      "path": "scripts/verify-subject-source-checkpoint.py"
+    {
+      "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "completion_effect": "none",
+      "contract": {
+        "digest": "sha256:225a67d8cea4c8ca68c89b62113a6acdf0a24c23d5d679da8a43b300f9cdc052",
+        "path": "contracts/rabbitmq-source-checkpoint.v1.json"
+      },
+      "distribution_effect": "none",
+      "evidence_dependency": "stale-fail-closed",
+      "local_source_verification": "required-not-replaced",
+      "public_source_checkout": "not-requested",
+      "release_status": "not-published",
+      "report": {
+        "digest": "sha256:3b6e37d17b7950711f456d40408679483dbee85694ec02e4b3e3296a96ec17dd",
+        "path": "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json"
+      },
+      "status": "fixed-checkpoint-bound-incomplete",
+      "subject": "rabbitmq",
+      "validator": {
+        "digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+        "path": "scripts/verify-subject-source-checkpoint.py"
+      }
     }
-  }
+  ]
 }

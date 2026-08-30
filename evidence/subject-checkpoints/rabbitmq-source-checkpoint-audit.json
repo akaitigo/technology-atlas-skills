@@ -1,0 +1,24 @@
+{
+  "atlas_id": "rabbitmq-reference-atlas",
+  "completion_effect": "none",
+  "contract": {
+    "digest": "sha256:225a67d8cea4c8ca68c89b62113a6acdf0a24c23d5d679da8a43b300f9cdc052",
+    "path": "contracts/rabbitmq-source-checkpoint.v1.json"
+  },
+  "definitive_routing": "20/92",
+  "depth_parity": "1/18-incomplete",
+  "distribution_effect": "none",
+  "evidence_dependency": "stale-fail-closed",
+  "id": "rabbitmq-source-checkpoint-audit-001",
+  "independent_real_change_forward_eval": "not-run",
+  "missing_required_graph_inputs": [
+    ".agents/skills/rabbitmq-reference-router/scripts/route.py"
+  ],
+  "observed_at": "2026-08-30T19:47:18Z",
+  "release_status": "not-published",
+  "schema_version": 1,
+  "source": "akaitigo/rabbitmq-reference-atlas@9c7a9a3a504e68c15554276565e5913a028bd99a",
+  "source_forward_eval": "fail-6/10",
+  "status": "pass-bounded-checkpoint-gap-retained",
+  "subject": "rabbitmq"
+}

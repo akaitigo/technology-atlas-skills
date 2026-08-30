@@ -69,6 +69,19 @@ grep -q 'partial=48' "$e2e_log"
 grep -q 'gap_ids=skill.build.failure-recovery' "$e2e_log"
 grep -q 'evidence_dependency=stale-fail-closed' "$e2e_log"
 test ! -e "$depth_root/skills"
+if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" rabbitmq >>"$e2e_log" 2>&1; then
+  echo "RabbitMQ固定checkpointが導入されました" >&2
+  exit 1
+fi
+grep -q 'source_status=fixed-digest-bound' "$e2e_log"
+grep -q 'reference_status=bound' "$e2e_log"
+grep -q 'Depth Parity=1/18' "$e2e_log"
+grep -q 'definitive_eval=20/112-contract-only' "$e2e_log"
+grep -q 'routing=20/92' "$e2e_log"
+grep -q 'gap_ids=matrix.understand.orientation-scope' "$e2e_log"
+grep -q 'forward_eval=not-run' "$e2e_log"
+grep -q 'evidence_dependency=stale-fail-closed' "$e2e_log"
+test ! -e "$depth_root/skills"
 echo "depth-parity-install-rejected" >>"$e2e_log"
 
 for adapter in codex claude-code cursor generic-agent-skills; do

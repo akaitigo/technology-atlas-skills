@@ -16,7 +16,9 @@ make_fixture() {
   cp "$repo_root/scripts/verify-public-ci-attestation.py" "$root/scripts/verify-public-ci-attestation.py"
   cp "$repo_root/scripts/verify-subject-source-checkpoint.py" "$root/scripts/verify-subject-source-checkpoint.py"
   cp "$repo_root/contracts/argocd-source-checkpoint.v1.json" "$root/contracts/argocd-source-checkpoint.v1.json"
+  cp "$repo_root/contracts/rabbitmq-source-checkpoint.v1.json" "$root/contracts/rabbitmq-source-checkpoint.v1.json"
   cp "$repo_root/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json" "$root/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
+  cp "$repo_root/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json" "$root/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json"
   cp -R "$source_bundle" "$root/evidence/admission/technology-atlas-skills-rollout"
   printf '%s\n' "$root"
 }
@@ -83,6 +85,10 @@ subject_checkout="$(make_fixture subject-checkout-reintroduced)"
 printf '\n# repository: akaitigo/argocd-reference-atlas\n' >>"$subject_checkout/.github/workflows/verify.yml"
 expect_reject subject-checkout-reintroduced "$subject_checkout"
 
+rabbitmq_checkout="$(make_fixture rabbitmq-checkout-reintroduced)"
+printf '\n# repository: akaitigo/rabbitmq-reference-atlas\n' >>"$rabbitmq_checkout/.github/workflows/verify.yml"
+expect_reject rabbitmq-checkout-reintroduced "$rabbitmq_checkout"
+
 subject_contract="$(make_fixture subject-contract-tamper)"
 jq '.release_status = "published"' "$subject_contract/contracts/argocd-source-checkpoint.v1.json" >"$subject_contract/contracts/argocd-source-checkpoint.v1.json.tmp"
 mv "$subject_contract/contracts/argocd-source-checkpoint.v1.json.tmp" "$subject_contract/contracts/argocd-source-checkpoint.v1.json"
@@ -92,6 +98,16 @@ subject_report="$(make_fixture subject-report-tamper)"
 jq '.evidence_dependency = "current-gate-passed"' "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json" >"$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json.tmp"
 mv "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json.tmp" "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
 expect_reject subject-report-tamper "$subject_report"
+
+rabbitmq_contract="$(make_fixture rabbitmq-contract-tamper)"
+jq '.forward_eval.source_failed_case_ids = []' "$rabbitmq_contract/contracts/rabbitmq-source-checkpoint.v1.json" >"$rabbitmq_contract/contracts/rabbitmq-source-checkpoint.v1.json.tmp"
+mv "$rabbitmq_contract/contracts/rabbitmq-source-checkpoint.v1.json.tmp" "$rabbitmq_contract/contracts/rabbitmq-source-checkpoint.v1.json"
+expect_reject rabbitmq-contract-tamper "$rabbitmq_contract"
+
+rabbitmq_report="$(make_fixture rabbitmq-report-tamper)"
+jq '.source_forward_eval = "pass-10/10"' "$rabbitmq_report/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json" >"$rabbitmq_report/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json.tmp"
+mv "$rabbitmq_report/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json.tmp" "$rabbitmq_report/evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json"
+expect_reject rabbitmq-report-tamper "$rabbitmq_report"
 
 subject_validator="$(make_fixture subject-validator-relaxed)"
 printf '\n# Subject checkpoint validation bypass attempt\n' >>"$subject_validator/scripts/verify-subject-source-checkpoint.py"
@@ -115,4 +131,4 @@ path.write_text(path.read_text().replace("run: make verify-public-ci", "run: mak
 PY
 expect_reject workflow-bypass "$workflow"
 
-echo "Public CI attestation negative fixture合格: signature/report/push/repo.yaml/platform/decision/operation set/authority checkpoint/Subject checkpoint/private checkout/signer set/validator/workflow driftを拒否"
+echo "Public CI attestation negative fixture合格: signature/report/push/repo.yaml/platform/decision/operation set/authority checkpoint/Argocd/RabbitMQ Subject checkpoint/private checkout/signer set/validator/workflow driftを拒否"

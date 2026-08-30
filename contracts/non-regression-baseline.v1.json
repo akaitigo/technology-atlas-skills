@@ -48,7 +48,9 @@
       "update-retains-all-unavailable-subject-gaps",
       "verify-unbound-subject-is-fail-closed",
       "argocd-fixed-checkpoint-depth-reference-is-locked",
-      "argocd-checkpoint-is-not-release-or-installable"
+      "argocd-checkpoint-is-not-release-or-installable",
+      "rabbitmq-fixed-checkpoint-depth-reference-is-locked",
+      "rabbitmq-checkpoint-is-not-release-or-installable"
     ],
     "global_subject_universe": "not-asserted",
     "excluded_non_subject_repositories": [
@@ -63,7 +65,7 @@
       {"subject":"frontend-behavior","atlas_id":"frontend-behavior-atlas","router_id":"fe-behavior-advisor","repository":"akaitigo/frontend-behavior-atlas","source_status":"fixed-digest-bound"},
       {"subject":"kotlin","atlas_id":"kotlin-reference-atlas","router_id":"kotlin-reference-router","repository":"akaitigo/kotlin-reference-atlas","source_status":"release-unbound-fail-closed"},
       {"subject":"postgresql","atlas_id":"postgresql-reference-atlas","router_id":"postgresql-atlas","repository":"akaitigo/postgresql-reference-atlas","source_status":"release-unbound-fail-closed"},
-      {"subject":"rabbitmq","atlas_id":"rabbitmq-reference-atlas","router_id":"rabbitmq-reference-router","repository":"akaitigo/rabbitmq-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"rabbitmq","atlas_id":"rabbitmq-reference-atlas","router_id":"rabbitmq-reference-router","repository":"akaitigo/rabbitmq-reference-atlas","source_status":"fixed-digest-bound"},
       {"subject":"zero-trust","atlas_id":"zero-trust-reference-atlas","router_id":"zero-trust-router","repository":"akaitigo/zero-trust-reference-atlas","source_status":"release-unbound-fail-closed"}
     ],
     "subjects": [
@@ -117,27 +119,79 @@
           "skill-eval",
           "rights-provenance"
         ]
+      },
+      {
+        "subject": "rabbitmq",
+        "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": ["non-regression-gate"],
+        "partial_axes": [
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-compatibility",
+          "artifact-trace",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "missing_axes": ["scenario-migration", "scenario-performance", "integrated-reference-system"]
       }
     ]
   },
-  "subject_source_checkpoint": {
-    "contract_path": "contracts/argocd-source-checkpoint.v1.json",
-    "contract_digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
-    "validator_path": "scripts/verify-subject-source-checkpoint.py",
-    "validator_digest": "sha256:fed7699aec58e6ae17dfac4bd571dcdf52cccaf60f1a4c69192a56acb6f603e7",
-    "negative_audit_path": "scripts/test-subject-source-checkpoint-boundary.py",
-    "negative_audit_digest": "sha256:916d071059be94c8d2f3437f86321677301f86a66c271e038594e0116f81a21e",
-    "report_path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
-    "report_digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
-    "subject": "argocd",
-    "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
-    "source_status": "fixed-checkpoint-bound-incomplete",
-    "release_status": "not-published",
-    "evidence_dependency": "stale-fail-closed",
-    "missing_required_input": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
-    "completion_effect": "none",
-    "distribution_effect": "none"
-  },
+  "subject_source_checkpoints": [
+    {
+      "contract_path": "contracts/argocd-source-checkpoint.v1.json",
+      "contract_digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
+      "validator_path": "scripts/verify-subject-source-checkpoint.py",
+      "validator_digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+      "negative_audit_path": "scripts/test-subject-source-checkpoint-boundary.py",
+      "negative_audit_digest": "sha256:189772979b4296748e8d1bbaac8138360c83390378e62e47bf1c072564a49d97",
+      "report_path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+      "report_digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
+      "subject": "argocd",
+      "repository": "akaitigo/argocd-reference-atlas",
+      "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+      "source_status": "fixed-checkpoint-bound-incomplete",
+      "release_status": "not-published",
+      "source_forward_eval": "pass-10-of-10-independent-routing-responses",
+      "source_failed_case_ids": [],
+      "report_source_forward_eval": "",
+      "evidence_dependency": "stale-fail-closed",
+      "missing_required_input": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+      "completion_effect": "none",
+      "distribution_effect": "none"
+    },
+    {
+      "contract_path": "contracts/rabbitmq-source-checkpoint.v1.json",
+      "contract_digest": "sha256:225a67d8cea4c8ca68c89b62113a6acdf0a24c23d5d679da8a43b300f9cdc052",
+      "validator_path": "scripts/verify-subject-source-checkpoint.py",
+      "validator_digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+      "negative_audit_path": "scripts/test-subject-source-checkpoint-boundary.py",
+      "negative_audit_digest": "sha256:189772979b4296748e8d1bbaac8138360c83390378e62e47bf1c072564a49d97",
+      "report_path": "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
+      "report_digest": "sha256:3b6e37d17b7950711f456d40408679483dbee85694ec02e4b3e3296a96ec17dd",
+      "subject": "rabbitmq",
+      "repository": "akaitigo/rabbitmq-reference-atlas",
+      "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "source_status": "fixed-checkpoint-bound-incomplete",
+      "release_status": "not-published",
+      "source_forward_eval": "fail-6-of-10-independent-routing-responses",
+      "source_failed_case_ids": ["forward.choose.queue-type", "forward.verify.stomp", "forward.operate.metrics", "forward.troubleshoot.partition"],
+      "report_source_forward_eval": "fail-6/10",
+      "evidence_dependency": "stale-fail-closed",
+      "missing_required_input": ".agents/skills/rabbitmq-reference-router/scripts/route.py",
+      "completion_effect": "none",
+      "distribution_effect": "none"
+    }
+  ],
   "authority_review": {
     "reference_path": "contracts/authority-review-references.json",
     "eval_suite_path": "evals/authority-review/cases.json",
@@ -180,7 +234,9 @@
       "every-subject-template-retains-unassessed-matrix",
       "pinned-router-replay-is-bounded-not-independent-forward-eval",
       "argocd-router-checkpoint-retains-routing-and-partial-gaps",
-      "argocd-stale-response-eval-is-not-real-change-forward-eval"
+      "argocd-stale-response-eval-is-not-real-change-forward-eval",
+      "rabbitmq-router-checkpoint-retains-all-92-routing-gaps",
+      "rabbitmq-source-forward-fail-is-not-distribution-forward-pass"
     ],
     "subject": "frontend-behavior",
     "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
@@ -222,6 +278,23 @@
       "independent_forward_eval": "not-run",
       "reproducible_replay": "not-run",
       "evidence_dependency": "stale-fail-closed"
+    },
+    "rabbitmq": {
+      "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "contract_passed": 20,
+      "routed_cells": 20,
+      "routing_gaps": 92,
+      "partial_coverage_cells": 0,
+      "independent_forward_eval": "not-run",
+      "reproducible_replay": "not-run",
+      "source_forward_eval": "fail-6-of-10-independent-routing-responses",
+      "source_failed_case_ids": [
+        "forward.choose.queue-type",
+        "forward.verify.stomp",
+        "forward.operate.metrics",
+        "forward.troubleshoot.partition"
+      ],
+      "evidence_dependency": "stale-fail-closed"
     }
   },
   "independent_forward_eval": {
@@ -260,7 +333,8 @@
       "all-adapters-materialize-machine-reference",
       "install-all-keeps-unavailable-subject-gap-visible",
       "current-fixture-subject-graph-is-signed-without-completion-promotion",
-      "argocd-graph-omits-current-router-input-and-stays-stale"
+      "argocd-graph-omits-current-router-input-and-stays-stale",
+      "rabbitmq-graph-omits-current-router-input-and-stays-stale"
     ],
     "input_kinds": ["source", "harness", "runtime", "profile"],
     "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
@@ -276,7 +350,8 @@
     "fixture_current_status": "current-gate-passed",
     "legacy_status": "missing-graph-fail-closed",
     "frontend_status": "missing-graph-fail-closed",
-    "argocd_status": "stale-fail-closed"
+    "argocd_status": "stale-fail-closed",
+    "rabbitmq_status": "stale-fail-closed"
   },
   "repository_admission": {
     "repo_contract_path": "repo.yaml",

@@ -120,6 +120,17 @@ func (profile DefinitiveEval) Validate() error {
 		if profile.SemanticScope != "fixed-checkpoint-router-contract-stale-forward-eval" || profile.ContractPassed != 112 || profile.RoutedCells != 111 || profile.RoutingGaps != 1 || !sameStringSet(profile.RoutingGapIDs, requiredArgocdRoutingGapIDs) || profile.PartialCoverageCells != 48 || profile.BoundaryPassed != 5 || len(profile.References) < 5 || !stringSliceContains(profile.ReasonCodes, "source-forward-eval-stale") || !stringSliceContains(profile.ReasonCodes, "independent-forward-eval-not-run") {
 			return fmt.Errorf("固定Argocd checkpointの112/112、111/1、partial 48、stale Forward境界が不正です")
 		}
+	case "incomplete-routing-and-forward-eval-gaps":
+		if profile.SemanticScope != "fixed-checkpoint-router-contract-forward-eval-fail" || profile.ContractPassed != 20 || profile.RoutedCells != 20 || profile.RoutingGaps != 92 || len(profile.RoutingGapIDs) != 92 || profile.PartialCoverageCells != 0 || profile.BoundaryPassed != 5 || len(profile.References) < 5 || !stringSliceContains(profile.ReasonCodes, "source-forward-eval-failed-4-of-10") || !stringSliceContains(profile.ReasonCodes, "independent-forward-eval-not-run") {
+			return fmt.Errorf("固定RabbitMQ checkpointの20/112、20/92、Forward failure保持境界が不正です")
+		}
+		seenGaps := map[string]bool{}
+		for _, id := range profile.RoutingGapIDs {
+			if seenGaps[id] || !strings.HasPrefix(id, "matrix.") {
+				return fmt.Errorf("固定RabbitMQ checkpointのrouting gap IDが重複または不正です: %s", id)
+			}
+			seenGaps[id] = true
+		}
 	default:
 		return fmt.Errorf("Definitive Eval statusが不正です: %s", profile.Status)
 	}

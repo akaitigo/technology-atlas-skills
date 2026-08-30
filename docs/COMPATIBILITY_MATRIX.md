@@ -102,7 +102,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | bounded replay | 固定commit Router replayのEvidence path/digestを署名し、独立Agent Forward EvalとCompletion／配布効果を分離する |
 | independent forward eval | 実変更、外部oracle、failure retention、許可Pathを署名し、隔離Fixture Scope外やCompletionへ外挿しない |
 
-Package Index schema v12では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定し、FEとArgocdのrouting gap ID、partial、既知Subject分母、stale／missing Evidence Dependency、未束縛Source／Depth Referenceのfail-closed状態、Core v2 final Profileも署名対象にします。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
+Package Index schema v13では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定し、FE・Argocd・RabbitMQのrouting gap ID、partialまたはSource Forward failure、既知Subject分母、stale／missing Evidence Dependency、未束縛Source／Depth Referenceのfail-closed状態、Core v2 final Profileも署名対象にします。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

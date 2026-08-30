@@ -8,15 +8,17 @@ index="$repo_root/index/packages.json"
 suite="$repo_root/evals/definitive-routing/cases.json"
 
 jq -e '
-  (.cases | length) == 11 and
-  ([.cases[].id] | unique | length) == 11 and
+  (.cases | length) == 13 and
+  ([.cases[].id] | unique | length) == 13 and
   ([.cases[].id] | index("pinned-router-replay-is-bounded-not-independent-forward-eval")) != null and
   ([.cases[].id] | index("argocd-router-checkpoint-retains-routing-and-partial-gaps")) != null and
-  ([.cases[].id] | index("argocd-stale-response-eval-is-not-real-change-forward-eval")) != null
+  ([.cases[].id] | index("argocd-stale-response-eval-is-not-real-change-forward-eval")) != null and
+  ([.cases[].id] | index("rabbitmq-router-checkpoint-retains-all-92-routing-gaps")) != null and
+  ([.cases[].id] | index("rabbitmq-source-forward-fail-is-not-distribution-forward-pass")) != null
 ' "$suite" >/dev/null
 
 jq -e '
-  .schema_version == 1 and (.subjects | length) == 2 and
+  .schema_version == 1 and (.subjects | length) == 3 and
   (.subjects[] | select(.subject == "argocd") |
     .atlas_id == "argocd-reference-atlas" and
     .status == "incomplete-target-or-routing-gaps" and
@@ -47,8 +49,21 @@ jq -e '
     .required_route_bindings == ["target", "variant", "authority", "runtime-evidence"] and
     .fail_closed_conditions == ["ambiguous-no-match", "unknown-no-match", "unauthorized-mutation", "external-human-decision-required", "stale-source-relock-explicit-procedure-required"] and
     (.references | length) == 5 and
-    (.references | all(.commit == "8a9e34a89a55cc53702032783c06ede7246a286f"))
-  )
+    (.references | all(.commit == "8a9e34a89a55cc53702032783c06ede7246a286f"))) and
+  (.subjects[] | select(.subject == "rabbitmq") |
+    .atlas_id == "rabbitmq-reference-atlas" and
+    .status == "incomplete-routing-and-forward-eval-gaps" and
+    .semantic_scope == "fixed-checkpoint-router-contract-forward-eval-fail" and
+    .outcome_count == 8 and .surface_count == 14 and .matrix_cells == 112 and
+    .contract_passed == 20 and .routed_cells == 20 and .routing_gaps == 92 and
+    (.routing_gap_ids | length) == 92 and ([.routing_gap_ids[]] | unique | length) == 92 and
+    .partial_coverage_cells == 0 and .boundary_cases == 5 and .boundary_passed == 5 and
+    .independent_forward_eval == "not-run" and .reproducible_replay.status == "not-run" and
+    .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
+    (.reason_codes | index("source-forward-eval-failed-4-of-10")) and
+    (.reason_codes | index("independent-forward-eval-not-run")) and
+    (.references | length) == 5 and
+    (.references | all(.commit == "9c7a9a3a504e68c15554276565e5913a028bd99a")))
 ' "$lock" >/dev/null
 
 if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
@@ -99,7 +114,7 @@ fi
 
 jq -e --slurpfile lock "$lock" '
   . as $index |
-  $index.schema_version == 12 and $index.sequence >= 14 and
+  $index.schema_version == 13 and $index.sequence >= 15 and
   ($lock[0].subjects | all(. as $expected |
     ($index.subjects[] | select(.subject == $expected.subject and .atlas_id == $expected.atlas_id) | .definitive_eval) == ($expected | del(.subject, .atlas_id)))) and
   ($index.subjects[] | select(.subject == "frontend-behavior")) as $subject |
@@ -116,6 +131,15 @@ jq -e --slurpfile lock "$lock" '
     .definitive_eval.contract_passed == 112 and .definitive_eval.routed_cells == 111 and
     .definitive_eval.routing_gaps == 1 and .definitive_eval.routing_gap_ids == ["skill.build.failure-recovery"] and
     .definitive_eval.partial_coverage_cells == 48 and .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.reproducible_replay.status == "not-run" and
+    .evidence_dependency.status == "stale-fail-closed" and
+    .depth_parity.install_eligible == false) and
+  ($index.subjects[] | select(.subject == "rabbitmq") |
+    .source == "akaitigo/rabbitmq-reference-atlas@9c7a9a3a504e68c15554276565e5913a028bd99a" and
+    .source_status == "fixed-digest-bound" and
+    .definitive_eval.contract_passed == 20 and .definitive_eval.routed_cells == 20 and
+    .definitive_eval.routing_gaps == 92 and (.definitive_eval.routing_gap_ids | length) == 92 and
+    .definitive_eval.independent_forward_eval == "not-run" and
     .definitive_eval.reproducible_replay.status == "not-run" and
     .evidence_dependency.status == "stale-fail-closed" and
     .depth_parity.install_eligible == false) and
@@ -141,4 +165,4 @@ jq -e '
   )
 ' "$index" >/dev/null
 
-echo "Definitive Eval監査済み: Argocd=112/112 route=111/1 partial=48 stale-forward/not-run、FE=112/112 route=110/2 partial=112 forward=not-run、completion=not-asserted"
+echo "Definitive Eval監査済み: RabbitMQ=20/112 route=20/92 source-forward=fail distribution-forward=not-run、Argocd=112/112 route=111/1 partial=48 stale-forward/not-run、FE=112/112 route=110/2 partial=112 forward=not-run、completion=not-asserted"

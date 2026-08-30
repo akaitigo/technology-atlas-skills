@@ -357,7 +357,7 @@ func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
 
 func TestUnboundSubjectInstallFailsBeforeFilesystemMutation(t *testing.T) {
 	repositoryRoot := findRepositoryRoot(t)
-	for _, subject := range []string{"flutter", "kotlin", "postgresql", "rabbitmq", "zero-trust"} {
+	for _, subject := range []string{"flutter", "kotlin", "postgresql", "zero-trust"} {
 		t.Run(subject, func(t *testing.T) {
 			root := t.TempDir()
 			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "codex",
@@ -431,6 +431,44 @@ func TestArgocdFixedCheckpointRemainsUnavailableAndStale(t *testing.T) {
 	}
 }
 
+func TestRabbitMQFixedCheckpointRetainsRoutingAndForwardFailures(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: adapter,
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			for _, expected := range []string{"rabbitmq", "1/18", "fixed-digest-bound", "20/112-contract-only", "20/92", "matrix.understand.orientation-scope", "matrix.delegate.agent-skill", "not-run", "stale-fail-closed", "fail-closed/fail-closed", "source-forward-eval-failed-4-of-10", "artifact-not-published"} {
+				if !strings.Contains(output.String(), expected) {
+					t.Fatalf("listにRabbitMQ固定checkpoint境界%qがありません: %s", expected, output.String())
+				}
+			}
+			output.Reset()
+			err := manager.Install("rabbitmq", "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "source_status=fixed-digest-bound") || !strings.Contains(err.Error(), "reference_status=bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "definitive_eval=20/112-contract-only") || !strings.Contains(err.Error(), "routing=20/92") || !strings.Contains(err.Error(), "gap_ids=matrix.understand.orientation-scope") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "evidence_dependency=stale-fail-closed") || !strings.Contains(err.Error(), "answers=fail-closed/fail-closed") {
+				t.Fatalf("RabbitMQ固定checkpointが完全なfail-closed境界で拒否されませんでした: %v", err)
+			}
+			if _, statErr := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(statErr) {
+				t.Fatal("RabbitMQ固定checkpointがFilesystemを変更しました")
+			}
+			if err := manager.Update(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), "導入対象外保持: subject=rabbitmq") || !strings.Contains(output.String(), "routing=20/92") || !strings.Contains(output.String(), "evidence_dependency=stale-fail-closed") {
+				t.Fatalf("updateがRabbitMQ routing/Forward/stale境界を保持しません: %s", output.String())
+			}
+			err = manager.Verify("rabbitmq")
+			if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "fixed-digest-bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=20/92") || !strings.Contains(err.Error(), "stale-fail-closed") {
+				t.Fatalf("verifyがRabbitMQ固定checkpointのGap境界を返しません: %v", err)
+			}
+		})
+	}
+}
+
 func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	repositoryRoot := findRepositoryRoot(t)
 	data, err := os.ReadFile(filepath.Join(repositoryRoot, "evals", "definitive-routing", "cases.json"))
@@ -440,7 +478,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 11 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 13 {
 		t.Fatalf("Definitive Routing Evalが不正です: %v", err)
 	}
 	index, err := LoadVerifiedIndex(filepath.Join(repositoryRoot, "index", "packages.json"), filepath.Join(repositoryRoot, "keys", "trusted.json"))
@@ -488,7 +526,7 @@ func TestFrontendDepthParityEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 12 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 14 {
 		t.Fatalf("Depth Parity Evalが不正です: %v", err)
 	}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {

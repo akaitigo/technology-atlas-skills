@@ -75,6 +75,8 @@ func run(root, sourceCommit, issuedAt string) error {
 		"public_workflow":                   ".github/workflows/verify.yml",
 		"argocd_source_checkpoint":          "contracts/argocd-source-checkpoint.v1.json",
 		"argocd_checkpoint_report":          "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+		"rabbitmq_source_checkpoint":        "contracts/rabbitmq-source-checkpoint.v1.json",
+		"rabbitmq_checkpoint_report":        "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json",
 		"subject_checkpoint_verifier":       "scripts/verify-subject-source-checkpoint.py",
 		"subject_checkpoint_negative_audit": "scripts/test-subject-source-checkpoint-boundary.py",
 		"repository_admission_generator":    "scripts/generate-repo-admission-evidence.py",
@@ -248,7 +250,8 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 			return nil, err
 		}
 	}
-	fixtureV1, fixtureLegacy, frontend, argocd := false, false, false, false
+	fixtureV1, fixtureLegacy, frontend, argocd, rabbitmq := false, false, false, false, false
+	var rabbitmqRoutingGapIDs []string
 	for _, entry := range index.Packages {
 		if entry.Version == "v1.0.0" {
 			proof := entry.DefinitiveEval.IndependentForwardProof
@@ -265,9 +268,13 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 		if entry.Subject == "frontend-behavior" {
 			frontend = entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 2 && sameStringSet(entry.DefinitiveEval.RoutingGapIDs, []string{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"}) && entry.DefinitiveEval.PartialCoverageCells == 112
 		}
+		if entry.Subject == "rabbitmq" {
+			rabbitmq = entry.SourceStatus == "fixed-digest-bound" && entry.DepthParity.ReferenceStatus == "bound" && entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 92 && len(entry.DefinitiveEval.RoutingGapIDs) == 92 && entry.DefinitiveEval.PartialCoverageCells == 0 && entry.EvidenceDependency.Status == "stale-fail-closed"
+			rabbitmqRoutingGapIDs = append([]string(nil), entry.DefinitiveEval.RoutingGapIDs...)
+		}
 	}
-	if !fixtureV1 || !fixtureLegacy || !frontend || !argocd {
-		return nil, fmt.Errorf("独立Forward EvalのFixture限定結果、FE GapまたはArgocd stale境界が不正です")
+	if !fixtureV1 || !fixtureLegacy || !frontend || !argocd || !rabbitmq {
+		return nil, fmt.Errorf("独立Forward EvalのFixture限定結果、FE Gap、ArgocdまたはRabbitMQ stale境界が不正です")
 	}
 	return map[string]any{
 		"binding": "signed-package-index", "contract_state": "main-final", "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
@@ -287,6 +294,11 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 			"argocd_routing_gap_ids":          []string{"skill.build.failure-recovery"},
 			"argocd_partial_coverage_cells":   48,
 			"argocd_evidence_dependency":      "stale-fail-closed",
+			"rabbitmq":                        "not-run",
+			"rabbitmq_source_forward_eval":    "fail-6-of-10",
+			"rabbitmq_routing_gaps":           92,
+			"rabbitmq_routing_gap_ids":        rabbitmqRoutingGapIDs,
+			"rabbitmq_evidence_dependency":    "stale-fail-closed",
 		},
 	}, nil
 }

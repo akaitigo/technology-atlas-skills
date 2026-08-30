@@ -165,8 +165,8 @@ func run(root string) error {
 		return err
 	}
 	index := skills.PackageIndex{
-		SchemaVersion:      12,
-		Sequence:           14,
+		SchemaVersion:      13,
+		Sequence:           15,
 		GeneratedAt:        fixedTime,
 		ExpiresAt:          "2099-12-31T23:59:59Z",
 		SubjectDenominator: &skills.ArtifactProof{Path: denominatorPath, Digest: digest(denominatorData)},
@@ -244,8 +244,11 @@ func attachEvidenceDependency(entries []skills.SubjectEntry) {
 		if entry.Subject == "argocd" {
 			commands = []string{"make skill-definitive-eval", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
 		}
+		if entry.Subject == "rabbitmq" {
+			commands = []string{"make definitive-skill-eval", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		}
 		profile := skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands)
-		if entry.Subject == "argocd" {
+		if entry.Subject == "argocd" || entry.Subject == "rabbitmq" {
 			profile.Status = "stale-fail-closed"
 		}
 		entry.EvidenceDependency = evidenceDependencyProfile(profile)
@@ -445,7 +448,7 @@ func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
 		entries = append(entries, skills.SubjectEntry{Subject: candidate.Subject, AtlasID: candidate.AtlasID, RouterID: candidate.RouterID,
 			Source: source, SourceStatus: candidate.SourceStatus, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
 	}
-	if len(bySubject) != 2 || len(entries) != 7 {
+	if len(bySubject) != 3 || len(entries) != 7 {
 		return nil, fmt.Errorf("Subject denominatorまたは固定Depth Reference件数が不正です")
 	}
 	return entries, nil

@@ -96,6 +96,27 @@
         "reason": "stale-router-digest-mismatch-and-no-real-change-external-oracle-proof",
         "completion_effect": "none"
       }
+    },
+    {
+      "id": "rabbitmq-router-checkpoint-retains-all-92-routing-gaps",
+      "expected": {
+        "matrix_cells": 112,
+        "contract_passed": 20,
+        "routed_cells": 20,
+        "routing_gaps": 92,
+        "routing_gap_ids": "all-source-failed-matrix-case-ids",
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted"
+      }
+    },
+    {
+      "id": "rabbitmq-source-forward-fail-is-not-distribution-forward-pass",
+      "expected": {
+        "source_reported_result": "fail-6-of-10-independent-routing-responses",
+        "source_failed_cases": 4,
+        "distribution_status": "not-run",
+        "completion_effect": "none"
+      }
     }
   ]
 }
