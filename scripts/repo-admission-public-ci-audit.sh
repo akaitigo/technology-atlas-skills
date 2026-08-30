@@ -14,11 +14,12 @@ python3 "$repo_root/scripts/verify-public-ci-attestation.py" --root "$repo_root"
 
 jq -e '
   .schema_version == 1 and .repository_id == "technology-atlas-skills" and
-  .decision_id == "atlas-rollout-authorization" and
+  .decision_id == "atlas-github-workflow-rollout-authorization-2026-08-31" and
   (.decision_commit | test("^[0-9a-f]{40}$")) and
   (.decision_digest | test("^sha256:[0-9a-f]{64}$")) and
   .local_live_gate.status == "passed-on-owner-managed-host" and
-  .local_live_gate.fleet_write == "allowed" and .local_live_gate.workspace_write == "allowed" and
+  .local_live_gate.fleet_write == "blocked-existing-repositories-denied" and .local_live_gate.workspace_write == "allowed" and
+  .local_live_gate.push == "allowed" and
   .local_live_gate.repo_validate == "ok" and
   .public_ci_trust_boundary.validator.path == "scripts/verify-public-ci-attestation.py" and
   (.public_ci_trust_boundary.validator.digest | test("^sha256:[0-9a-f]{64}$")) and
@@ -35,12 +36,16 @@ jq -e '
   .public_ci_boundary.github_secret == "not-required" and
   .public_ci_boundary.verification_mode == "signed-attestation-and-recorded-digests-only" and
   .public_ci_boundary.conclusion == "recorded-owner-attestation-valid-not-live-authority-recheck" and
+  .push_authority_status == "source-authority-checkpoints-verified" and
+  (.push_authority_requirements | sort) == (["platform-cryptographic-signature","platform-dco","platform-ci","control-plane-cryptographic-signature","control-plane-dco","control-plane-ci"] | sort) and
+  .source_authority_checkpoints.platform == {"ci_run_id":33326031701,"commit":"340e5caf08f5e12530fa63fc1ef06e3f29bbf453","cryptographic_signature":"verified","dco":"present","main_ci":"success"} and
+  .source_authority_checkpoints.control_plane == {"ci_run_id":33326036927,"commit":"0a95fec141255dd50203f01207dc9ca721fc4d0c","cryptographic_signature":"verified","dco":"present","main_ci":"success"} and
   .completion_effect == "none" and .distribution_gap_effect == "none" and .authorization_effect == "none"
 ' "$attestation" >/dev/null
 
 jq -e '
-  .status == "current" and (.inputs | length) == 4 and (.outputs | length) == 9 and
-  (.required_outputs | length) == 9 and (.runs | length) == 1 and (.structures | length) == 2
+  .status == "current" and (.inputs | length) == 4 and (.outputs | length) == 10 and
+  (.required_outputs | length) == 10 and (.runs | length) == 1 and (.structures | length) == 2
 ' "$bundle/evidence/dependency-graph.json" >/dev/null
 
 git -C "$core_root" cat-file -e "$core_commit^{commit}"

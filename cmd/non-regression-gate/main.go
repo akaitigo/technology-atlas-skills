@@ -115,32 +115,40 @@ type baseline struct {
 		FrontendStatus        string   `json:"frontend_status"`
 	} `json:"evidence_dependency"`
 	RepositoryAdmission struct {
-		RepoContractPath       string `json:"repo_contract_path"`
-		EvidencePath           string `json:"evidence_path"`
-		GraphPath              string `json:"graph_path"`
-		GeneratorPath          string `json:"generator_path"`
-		AuditPath              string `json:"audit_path"`
-		PublicAuditPath        string `json:"public_audit_path"`
-		PublicVerifierPath     string `json:"public_verifier_path"`
-		PublicNegativePath     string `json:"public_negative_audit_path"`
-		DCORangeAuditPath      string `json:"dco_range_audit_path"`
-		DCORangeNegativePath   string `json:"dco_range_negative_audit_path"`
-		PublicAttestationPath  string `json:"public_attestation_path"`
-		PublicSignersPath      string `json:"public_signers_path"`
-		PublicValidatorBound   string `json:"public_validator_attested_path"`
-		PublicWorkflowBound    string `json:"public_workflow_attested_path"`
-		PublicSignersBound     string `json:"public_signers_attested_path"`
-		PublicCIBoundary       string `json:"public_ci_boundary"`
-		PublicVerification     string `json:"public_ci_verification_mode"`
-		PublicPlatformCheckout string `json:"public_platform_checkout"`
-		PublicLiveRepoValidate string `json:"public_live_repo_validate"`
-		DecisionDigest         string `json:"decision_digest"`
-		DecisionCommit         string `json:"decision_commit"`
-		FleetWrite             string `json:"fleet_write"`
-		WorkspaceWrite         string `json:"workspace_write"`
-		RepoValidate           string `json:"repo_validate"`
-		CompletionEffect       string `json:"completion_effect"`
-		DistributionGapEffect  string `json:"distribution_gap_effect"`
+		RepoContractPath           string   `json:"repo_contract_path"`
+		EvidencePath               string   `json:"evidence_path"`
+		GraphPath                  string   `json:"graph_path"`
+		GeneratorPath              string   `json:"generator_path"`
+		AuditPath                  string   `json:"audit_path"`
+		PublicAuditPath            string   `json:"public_audit_path"`
+		PublicVerifierPath         string   `json:"public_verifier_path"`
+		PublicNegativePath         string   `json:"public_negative_audit_path"`
+		DCORangeAuditPath          string   `json:"dco_range_audit_path"`
+		DCORangeNegativePath       string   `json:"dco_range_negative_audit_path"`
+		PublicAttestationPath      string   `json:"public_attestation_path"`
+		PublicSignersPath          string   `json:"public_signers_path"`
+		PublicValidatorBound       string   `json:"public_validator_attested_path"`
+		PublicWorkflowBound        string   `json:"public_workflow_attested_path"`
+		PublicSignersBound         string   `json:"public_signers_attested_path"`
+		PublicCIBoundary           string   `json:"public_ci_boundary"`
+		PublicVerification         string   `json:"public_ci_verification_mode"`
+		PublicPlatformCheckout     string   `json:"public_platform_checkout"`
+		PublicLiveRepoValidate     string   `json:"public_live_repo_validate"`
+		DecisionDigest             string   `json:"decision_digest"`
+		DecisionCommit             string   `json:"decision_commit"`
+		PlatformCommit             string   `json:"platform_commit"`
+		PlatformCIRunID            int64    `json:"platform_ci_run_id"`
+		ControlPlaneCIRunID        int64    `json:"control_plane_ci_run_id"`
+		AllowedOperations          []string `json:"allowed_operations"`
+		ForbiddenOperations        []string `json:"forbidden_operations"`
+		FleetWrite                 string   `json:"fleet_write"`
+		WorkspaceWrite             string   `json:"workspace_write"`
+		Push                       string   `json:"push"`
+		PushCheckpointStatus       string   `json:"push_checkpoint_status"`
+		PushCheckpointRequirements []string `json:"push_checkpoint_requirements"`
+		RepoValidate               string   `json:"repo_validate"`
+		CompletionEffect           string   `json:"completion_effect"`
+		DistributionGapEffect      string   `json:"distribution_gap_effect"`
 	} `json:"repository_admission"`
 	Skills []struct {
 		ID       string   `json:"id"`
@@ -391,7 +399,7 @@ func verifyCoreDefinitiveBaseline(root string, base baseline) error {
 
 func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	contract := base.RepositoryAdmission
-	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") || len(contract.DecisionCommit) != 40 {
+	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "blocked-existing-repositories-denied" || contract.WorkspaceWrite != "allowed" || contract.Push != "allowed" || contract.PushCheckpointStatus != "source-authority-checkpoints-verified" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") || len(contract.DecisionCommit) != 40 || len(contract.PlatformCommit) != 40 || contract.PlatformCIRunID != 33326031701 || contract.ControlPlaneCIRunID != 33326036927 {
 		return fmt.Errorf("Repository admission非後退baselineが不足しています")
 	}
 	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicVerifierPath, contract.PublicNegativePath, contract.DCORangeAuditPath, contract.DCORangeNegativePath, contract.PublicSignersPath} {
@@ -430,6 +438,8 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		RepositoryID          string `json:"repository_id"`
 		FleetWrite            string `json:"fleet_write"`
 		WorkspaceWrite        string `json:"workspace_write"`
+		Push                  string `json:"push"`
+		PushCheckpointStatus  string `json:"push_checkpoint_status"`
 		RepoValidate          string `json:"repo_validate"`
 		CompletionEffect      string `json:"completion_effect"`
 		DistributionGapEffect string `json:"distribution_gap_effect"`
@@ -437,7 +447,7 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	if err := readJSON(resolve(root, contract.EvidencePath), &summary); err != nil {
 		return err
 	}
-	if summary.Status != "pass" || summary.RepositoryID != "technology-atlas-skills" || summary.FleetWrite != contract.FleetWrite || summary.WorkspaceWrite != contract.WorkspaceWrite || summary.RepoValidate != contract.RepoValidate || summary.CompletionEffect != "none" || summary.DistributionGapEffect != "none" {
+	if summary.Status != "pass" || summary.RepositoryID != "technology-atlas-skills" || summary.FleetWrite != contract.FleetWrite || summary.WorkspaceWrite != contract.WorkspaceWrite || summary.Push != contract.Push || summary.PushCheckpointStatus != contract.PushCheckpointStatus || summary.RepoValidate != contract.RepoValidate || summary.CompletionEffect != "none" || summary.DistributionGapEffect != "none" {
 		return fmt.Errorf("Repository admission Evidenceが権限または非完成境界を保持していません")
 	}
 	var graph struct {
@@ -451,15 +461,40 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	if err := readJSON(resolve(root, contract.GraphPath), &graph); err != nil {
 		return err
 	}
-	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 9 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 9 || len(graph.Structures) != 2 {
+	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 10 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 10 || len(graph.Structures) != 2 {
 		return fmt.Errorf("Repository admission Evidence Dependency Graphが縮小またはstaleです")
 	}
 	var profile struct {
-		DecisionCommit string `json:"decision_commit"`
-		DecisionDigest string `json:"decision_digest"`
+		DecisionCommit             string   `json:"decision_commit"`
+		DecisionDigest             string   `json:"decision_digest"`
+		AllowedOperations          []string `json:"allowed_operations"`
+		ForbiddenOperations        []string `json:"forbidden_operations"`
+		PushCheckpointStatus       string   `json:"push_checkpoint_status"`
+		PushCheckpointRequirements []string `json:"push_checkpoint_requirements"`
+		SourceAuthorityCheckpoints struct {
+			Platform struct {
+				Commit                 string `json:"commit"`
+				CryptographicSignature string `json:"cryptographic_signature"`
+				DCO                    string `json:"dco"`
+				MainCI                 string `json:"main_ci"`
+				CIRunID                int64  `json:"ci_run_id"`
+			} `json:"platform"`
+			ControlPlane struct {
+				Commit                 string `json:"commit"`
+				CryptographicSignature string `json:"cryptographic_signature"`
+				DCO                    string `json:"dco"`
+				MainCI                 string `json:"main_ci"`
+				CIRunID                int64  `json:"ci_run_id"`
+			} `json:"control_plane"`
+		} `json:"source_authority_checkpoints"`
 	}
-	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionCommit != contract.DecisionCommit || profile.DecisionDigest != contract.DecisionDigest {
+	requiredPushCheckpoint := []string{"platform-cryptographic-signature", "platform-dco", "platform-ci", "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci"}
+	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionCommit != contract.DecisionCommit || profile.DecisionDigest != contract.DecisionDigest || !sameSet(profile.AllowedOperations, contract.AllowedOperations) || !sameSet(profile.ForbiddenOperations, contract.ForbiddenOperations) || profile.PushCheckpointStatus != contract.PushCheckpointStatus || !sameSet(profile.PushCheckpointRequirements, contract.PushCheckpointRequirements) || !sameSet(contract.AllowedOperations, []string{"localWorkspaceWrite", "featureBranch", "dcoCommit", "push", "pullRequest", "continuousIntegration", "normalMergeAfterAllGates", "tagAndReleaseAfterAllGates"}) || !sameSet(contract.ForbiddenOperations, []string{"forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment", "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite"}) || !sameSet(contract.PushCheckpointRequirements, requiredPushCheckpoint) {
 		return fmt.Errorf("Repository admission owner decision bindingが一致しません")
+	}
+	checkpoints := profile.SourceAuthorityCheckpoints
+	if checkpoints.Platform.Commit != contract.PlatformCommit || checkpoints.Platform.CryptographicSignature != "verified" || checkpoints.Platform.DCO != "present" || checkpoints.Platform.MainCI != "success" || checkpoints.Platform.CIRunID != contract.PlatformCIRunID || checkpoints.ControlPlane.Commit != contract.DecisionCommit || checkpoints.ControlPlane.CryptographicSignature != "verified" || checkpoints.ControlPlane.DCO != "present" || checkpoints.ControlPlane.MainCI != "success" || checkpoints.ControlPlane.CIRunID != contract.ControlPlaneCIRunID {
+		return fmt.Errorf("Repository admission source authority checkpointが一致しません")
 	}
 	if !safeRelative(contract.PublicAttestationPath) {
 		return fmt.Errorf("Repository admission public attestation Pathが不正です")
@@ -471,9 +506,30 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 			Path   string `json:"path"`
 			Digest string `json:"digest"`
 		} `json:"repository_contract"`
-		CompletionEffect      string `json:"completion_effect"`
-		DistributionGapEffect string `json:"distribution_gap_effect"`
-		AuthorizationEffect   string `json:"authorization_effect"`
+		CompletionEffect           string   `json:"completion_effect"`
+		DistributionGapEffect      string   `json:"distribution_gap_effect"`
+		AuthorizationEffect        string   `json:"authorization_effect"`
+		PushAuthorityStatus        string   `json:"push_authority_status"`
+		PushAuthorityRequirements  []string `json:"push_authority_requirements"`
+		SourceAuthorityCheckpoints struct {
+			Platform struct {
+				Commit                 string `json:"commit"`
+				CryptographicSignature string `json:"cryptographic_signature"`
+				DCO                    string `json:"dco"`
+				MainCI                 string `json:"main_ci"`
+				CIRunID                int64  `json:"ci_run_id"`
+			} `json:"platform"`
+			ControlPlane struct {
+				Commit                 string `json:"commit"`
+				CryptographicSignature string `json:"cryptographic_signature"`
+				DCO                    string `json:"dco"`
+				MainCI                 string `json:"main_ci"`
+				CIRunID                int64  `json:"ci_run_id"`
+			} `json:"control_plane"`
+		} `json:"source_authority_checkpoints"`
+		LocalLiveGate struct {
+			Push string `json:"push"`
+		} `json:"local_live_gate"`
 		PublicCITrustBoundary struct {
 			Validator struct {
 				Path   string `json:"path"`
@@ -514,8 +570,12 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		trust.Validator.Path != contract.PublicValidatorBound || trust.Validator.Digest != digestBytes(validatorData) ||
 		trust.Workflow.Path != contract.PublicWorkflowBound || trust.Workflow.Digest != digestBytes(workflowBoundData) ||
 		trust.Signers.Path != contract.PublicSignersBound || trust.Signers.Digest != digestBytes(signersData) ||
-		attestation.DecisionCommit != contract.DecisionCommit || attestation.DecisionDigest != contract.DecisionDigest || attestation.RepositoryContract.Path != contract.RepoContractPath || attestation.RepositoryContract.Digest != digestBytes(repoData) || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.LiveRepoValidate != contract.PublicLiveRepoValidate || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.PublicPlatformCheckout != contract.PublicPlatformCheckout || boundary.GitHubSecret != "not-required" || boundary.VerificationMode != contract.PublicVerification || boundary.Conclusion != contract.PublicCIBoundary {
+		attestation.DecisionCommit != contract.DecisionCommit || attestation.DecisionDigest != contract.DecisionDigest || attestation.LocalLiveGate.Push != contract.Push || attestation.PushAuthorityStatus != contract.PushCheckpointStatus || !sameSet(attestation.PushAuthorityRequirements, contract.PushCheckpointRequirements) || attestation.RepositoryContract.Path != contract.RepoContractPath || attestation.RepositoryContract.Digest != digestBytes(repoData) || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.LiveRepoValidate != contract.PublicLiveRepoValidate || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.PublicPlatformCheckout != contract.PublicPlatformCheckout || boundary.GitHubSecret != "not-required" || boundary.VerificationMode != contract.PublicVerification || boundary.Conclusion != contract.PublicCIBoundary {
 		return fmt.Errorf("Repository admission public CI権限境界が縮小または偽装されています")
+	}
+	attestedCheckpoints := attestation.SourceAuthorityCheckpoints
+	if attestedCheckpoints.Platform.Commit != checkpoints.Platform.Commit || attestedCheckpoints.Platform.CryptographicSignature != "verified" || attestedCheckpoints.Platform.DCO != "present" || attestedCheckpoints.Platform.MainCI != "success" || attestedCheckpoints.Platform.CIRunID != contract.PlatformCIRunID || attestedCheckpoints.ControlPlane.Commit != checkpoints.ControlPlane.Commit || attestedCheckpoints.ControlPlane.CryptographicSignature != "verified" || attestedCheckpoints.ControlPlane.DCO != "present" || attestedCheckpoints.ControlPlane.MainCI != "success" || attestedCheckpoints.ControlPlane.CIRunID != contract.ControlPlaneCIRunID {
+		return fmt.Errorf("Repository admission public CI source authority checkpointが一致しません")
 	}
 	workflowData, err := os.ReadFile(resolve(root, ".github/workflows/verify.yml"))
 	if err != nil {

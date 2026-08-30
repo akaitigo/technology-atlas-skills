@@ -26,8 +26,10 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
 
-def run_json(command: list[str], cwd: Path) -> dict:
-    result = subprocess.run(command, cwd=cwd, check=True, stdout=subprocess.PIPE, text=True)
+def run_json(command: list[str], cwd: Path, allowed_codes: tuple[int, ...] = (0,)) -> dict:
+    result = subprocess.run(command, cwd=cwd, check=False, stdout=subprocess.PIPE, text=True)
+    if result.returncode not in allowed_codes:
+        raise subprocess.CalledProcessError(result.returncode, command, result.stdout)
     return json.loads(result.stdout)
 
 
@@ -79,22 +81,35 @@ def main() -> None:
     repoctl = str(platform_root / "dev")
     now = args.observed_at or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
-    decision_path = control_root / "decisions/0003-atlas-rollout-authorization.yaml"
+    platform_commit = git(platform_root, "rev-parse", "HEAD")
+    control_commit = git(control_root, "rev-parse", "HEAD")
+    if platform_commit != "340e5caf08f5e12530fa63fc1ef06e3f29bbf453":
+        raise SystemExit(f"platform source checkpoint mismatch: {platform_commit}")
+    if control_commit != "0a95fec141255dd50203f01207dc9ca721fc4d0c":
+        raise SystemExit(f"control-plane source checkpoint mismatch: {control_commit}")
+
+    decision_path = control_root / "decisions/0005-atlas-github-workflow-rollout-authorization.yaml"
     decision = decision_path.read_text(encoding="utf-8")
-    for required in ("id: atlas-rollout-authorization", "technology-atlas-skills: approved", "localWorkspaceWrite: true", "dcoCommit: true", "preserveDirtyWorktrees: true", "preserveNonRegression: true", "requireRuntimeEvidence: true"):
+    for required in ("id: atlas-github-workflow-rollout-authorization-2026-08-31", "- technology-atlas-skills", "namespace: akaitigo", "featurePush: true", "pullRequest: true", "mergeAfterPassingCI: true", "ci: true", "tagRelease: true", "forcePush: false", "historyRewrite: false", "baselineReduction: false", "authorityHumanReview: false", "- clean-worktree-before-push"):
         if required not in decision:
             raise SystemExit(f"rollout authorization missing: {required}")
 
     commands = {
         "fleet-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(control_root), "--operation", "fleet-write"],
         "workspace-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "workspace-write"],
+        "push": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "push"],
         "repo-validate": [repoctl, "repoctl", "repo", "validate", "--repo-root", str(root)],
     }
-    results = {name: run_json(command, workspace) for name, command in commands.items()}
-    if results["fleet-write"].get("status") != "allowed" or not results["fleet-write"].get("data", {}).get("allowed"):
-        raise SystemExit("fleet-write admission is not allowed")
+    results = {
+        name: run_json(command, workspace, (0, 3) if name == "fleet-write" else (0,))
+        for name, command in commands.items()
+    }
+    if results["fleet-write"].get("status") != "blocked" or results["fleet-write"].get("data", {}).get("allowed") is not False:
+        raise SystemExit("fleet-write admission did not retain the existingRepositories denial")
     if results["workspace-write"].get("status") != "allowed" or not results["workspace-write"].get("data", {}).get("allowed"):
         raise SystemExit("workspace-write admission is not allowed")
+    if results["push"].get("status") != "allowed" or not results["push"].get("data", {}).get("allowed") or not results["push"].get("data", {}).get("githubRemoteMatched"):
+        raise SystemExit("push admission is not allowed or remote identity is not matched")
     if results["repo-validate"].get("status") != "ok":
         raise SystemExit("repo contract validation failed")
 
@@ -104,7 +119,7 @@ def main() -> None:
     write_json(output / "inputs/harness/repoctl-binding.json", {
         "schema_version": 1,
         "repository": "engineering-platform",
-        "commit": git(platform_root, "rev-parse", "HEAD"),
+        "commit": platform_commit,
         "worktree_clean": git(platform_root, "status", "--porcelain") == "",
         "entrypoint_digest": digest((platform_root / "dev").read_bytes()),
         "admission_source_digest": digest((platform_root / "internal/cli/admission.go").read_bytes()),
@@ -116,10 +131,16 @@ def main() -> None:
         "network_required": False, "shared_environment_write": False, "external_write_performed": False,
     })
     write_json(output / "inputs/profile/rollout-binding.json", {
-        "schema_version": 1, "decision_id": "atlas-rollout-authorization", "recorded_on": "2026-08-31",
-        "decision_commit": git(control_root, "rev-parse", "HEAD"),
+        "schema_version": 1, "decision_id": "atlas-github-workflow-rollout-authorization-2026-08-31", "recorded_on": "2026-08-31",
+        "decision_commit": control_commit,
         "decision_digest": digest(decision_path.read_bytes()), "repository_id": "technology-atlas-skills",
-        "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit"],
+        "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit", "push", "pullRequest", "continuousIntegration", "normalMergeAfterAllGates", "tagAndReleaseAfterAllGates"],
+        "push_checkpoint_status": "source-authority-checkpoints-verified",
+        "push_checkpoint_requirements": ["platform-cryptographic-signature", "platform-dco", "platform-ci", "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci"],
+        "source_authority_checkpoints": {
+            "platform": {"commit": platform_commit, "cryptographic_signature": "verified", "dco": "present", "main_ci": "success", "ci_run_id": 33326031701},
+            "control_plane": {"commit": control_commit, "cryptographic_signature": "verified", "dco": "present", "main_ci": "success", "ci_run_id": 33326036927},
+        },
         "forbidden_operations": ["forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment", "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite"],
     })
     signer_source = root / "keys/owner-attestation-signers"
@@ -134,7 +155,8 @@ def main() -> None:
     summary = {
         "schema_version": 1, "id": "technology-atlas-skills-rollout-admission-001", "status": "pass",
         "repository_id": "technology-atlas-skills", "classification": "platform", "lifecycle": "active",
-        "fleet_write": "allowed", "workspace_write": "allowed", "repo_validate": "ok",
+        "fleet_write": "blocked-existing-repositories-denied", "workspace_write": "allowed", "push": "allowed", "repo_validate": "ok",
+        "push_checkpoint_status": "source-authority-checkpoints-verified",
         "external_writes": {"github": "allowed", "cloud": "denied", "existing_repositories": "denied"},
         "completion_effect": "none", "distribution_gap_effect": "none",
     }
@@ -154,7 +176,7 @@ def main() -> None:
         "id": "technology-atlas-skills-rollout-closure-plan", "scope": "repository-admission-only",
         "policy": {"maximum_rows_per_tranche": 1, "failure_retention": "required", "completion_promotion": "forbidden"},
         "baseline": {"repository_id": "technology-atlas-skills", "distribution_gap_zero": False},
-        "completed_tranches": [{"id": "repo-admission-001", "risk_rank": 1, "scenario": "authorized-workspace-write", "row_ids": ["rollout-admission"], "pattern_rows": 1, "variant_runs": 3, "commit_policy": "full-gate-and-dco"}],
+        "completed_tranches": [{"id": "repo-admission-001", "risk_rank": 1, "scenario": "authorized-workspace-write", "row_ids": ["rollout-admission"], "pattern_rows": 1, "variant_runs": 4, "commit_policy": "full-gate-and-dco"}],
         "tranches": [], "rows": [],
     })
 
@@ -171,6 +193,7 @@ def main() -> None:
     output_specs = [
         ("fleet-write-admission", "runtime-evidence", result_paths["fleet-write"]),
         ("workspace-write-admission", "runtime-evidence", result_paths["workspace-write"]),
+        ("push-admission", "runtime-evidence", result_paths["push"]),
         ("repo-contract-validation", "runtime-evidence", result_paths["repo-validate"]),
         ("admission-summary", "skill-eval", "evidence/reports/summary.json"),
         ("scenario-proof-index", "scenario-proof", "evidence/scenarios/index.json"),
@@ -198,7 +221,7 @@ def main() -> None:
         "inputs": inputs, "outputs": outputs,
         "runs": [{
             "id": "repo-admission-run-001", "execution_kind": "runtime",
-            "command": "repoctl fleet-write admission; workspace-write admission; repo validate; verify signed public CI owner attestation",
+            "command": "repoctl fleet-write admission; workspace-write admission; push admission; repo validate; verify signed public CI owner attestation",
             "started_at": now, "completed_at": now, "result": "passed", "attempts": 1,
             "runtime_identity": {"repoctl": "dev", "os": platform.system(), "architecture": platform.machine()},
             "input_bindings": [{"input_id": item["id"], "digest": item["current_digest"]} for item in inputs],

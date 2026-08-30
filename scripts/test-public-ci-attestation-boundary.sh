@@ -38,6 +38,12 @@ report="$(make_fixture report-digest-tamper)"
 printf '\n' >>"$report/evidence/admission/technology-atlas-skills-rollout/evidence/reports/repo-validate.json"
 expect_reject report-digest-tamper "$report"
 
+push="$(make_fixture push-admission-tamper)"
+push_report="$push/evidence/admission/technology-atlas-skills-rollout/evidence/reports/push.json"
+jq '.status = "blocked" | .data.allowed = false | .data.githubRemoteMatched = false' "$push_report" >"$push_report.tmp"
+mv "$push_report.tmp" "$push_report"
+expect_reject push-admission-tamper "$push"
+
 repo="$(make_fixture repo-yaml-drift)"
 printf '\n# drift\n' >>"$repo/repo.yaml"
 expect_reject repo-yaml-drift "$repo"
@@ -53,6 +59,18 @@ profile="$decision/evidence/admission/technology-atlas-skills-rollout/inputs/pro
 jq '.decision_commit = "0000000000000000000000000000000000000000"' "$profile" >"$profile.tmp"
 mv "$profile.tmp" "$profile"
 expect_reject decision-commit-drift "$decision"
+
+operations="$(make_fixture push-operation-removed)"
+profile="$operations/evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"
+jq '.allowed_operations -= ["push"]' "$profile" >"$profile.tmp"
+mv "$profile.tmp" "$profile"
+expect_reject push-operation-removed "$operations"
+
+checkpoint="$(make_fixture source-checkpoint-tamper)"
+profile="$checkpoint/evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"
+jq '.source_authority_checkpoints.platform.ci_run_id = 0' "$profile" >"$profile.tmp"
+mv "$profile.tmp" "$profile"
+expect_reject source-checkpoint-tamper "$checkpoint"
 
 checkout="$(make_fixture private-checkout-reintroduced)"
 printf '\n# repository: akaitigo/engineering-platform\n' >>"$checkout/.github/workflows/verify.yml"
@@ -76,4 +94,4 @@ path.write_text(path.read_text().replace("run: make verify-public-ci", "run: mak
 PY
 expect_reject workflow-bypass "$workflow"
 
-echo "Public CI attestation negative fixture合格: signature/report/repo.yaml/platform/decision/private checkout/signer set/validator/workflow driftを拒否"
+echo "Public CI attestation negative fixture合格: signature/report/push/repo.yaml/platform/decision/operation set/source checkpoint/private checkout/signer set/validator/workflow driftを拒否"

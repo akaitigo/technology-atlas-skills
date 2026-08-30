@@ -51,9 +51,9 @@ make verify
 make publication-audit
 ```
 
-Workspace admissionの正本は`repo.yaml`です。`make repo-admission-audit`は承認済みrollout decisionのdigest、repoctl binding、fleet-write／workspace-write admission、contract validation、Core Evidence Dependency Graphを再検証します。
+Workspace admissionの正本は`repo.yaml`です。`make repo-admission-audit`は承認済みrollout decisionのdigest、repoctl binding、fleet-write／workspace-write／push admission（remote identity一致）、contract validation、Core Evidence Dependency Graphを再検証します。Platform `340e5caf...`とControl Plane `0a95fec...`の暗号署名・DCO・main CI成功はsource checkpointとして固定し、実際のpush可否は対象worktreeがcleanな時点のlive admissionで別途fail-closed判定します。
 
-`make verify-public-ci`はprivate control-planeとengineering-platformを取得しない公開runner向けです。署名付きowner attestationから記録済みplatform exact commit、entrypoint／admission／contract source digest、`repo.yaml` digest、fleet／workspace／repo-validate／summary report digestを照合します。この入口はlive owner decisionやlive `repoctl repo validate`を再検証したとは主張せず、synthetic approval、private／platform checkout、GitHub Secretによる権限代替を禁止します。署名、各digest、`repo.yaml`、checkout非再導入はnegative fixtureでも拒否します。ローカルの`make verify`と`make repo-admission-audit`はlive `repoctl`必須のままです。
+`make verify-public-ci`はprivate control-planeとengineering-platformを取得しない公開runner向けです。署名付きowner attestationから記録済みplatform exact commit、entrypoint／admission／contract source digest、`repo.yaml` digest、fleet／workspace／push／repo-validate／summary report digestを照合します。この入口はlive owner decision、live `repoctl`、有効なpush権限を再検証したとは主張せず、synthetic approval、private／platform checkout、GitHub Secretによる権限代替を禁止します。署名、各digest、`repo.yaml`、操作集合、push checkpoint、checkout非再導入はnegative fixtureでも拒否します。ローカルの`make verify`と`make repo-admission-audit`はlive `repoctl`必須のままです。
 
 Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
 

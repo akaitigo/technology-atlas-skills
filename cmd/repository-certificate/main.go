@@ -89,7 +89,7 @@ func run(root, sourceCommit, issuedAt string) error {
 	if err := readJSON(filepath.Join(root, "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json"), &repositoryAdmission); err != nil {
 		return err
 	}
-	if repositoryAdmission["status"] != "pass" || repositoryAdmission["fleet_write"] != "allowed" || repositoryAdmission["workspace_write"] != "allowed" || repositoryAdmission["repo_validate"] != "ok" || repositoryAdmission["completion_effect"] != "none" || repositoryAdmission["distribution_gap_effect"] != "none" {
+	if repositoryAdmission["status"] != "pass" || repositoryAdmission["fleet_write"] != "blocked-existing-repositories-denied" || repositoryAdmission["workspace_write"] != "allowed" || repositoryAdmission["push"] != "allowed" || repositoryAdmission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || repositoryAdmission["repo_validate"] != "ok" || repositoryAdmission["completion_effect"] != "none" || repositoryAdmission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository admission Evidenceが不正です")
 	}
 	var publicAttestation map[string]any
@@ -97,7 +97,10 @@ func run(root, sourceCommit, issuedAt string) error {
 		return err
 	}
 	boundary, boundaryOK := publicAttestation["public_ci_boundary"].(map[string]any)
-	if !boundaryOK || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["live_repo_validate"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["private_checkout"] != "not-requested" || boundary["public_platform_checkout"] != "not-requested" || boundary["github_secret"] != "not-required" || boundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
+	localLive, localLiveOK := publicAttestation["local_live_gate"].(map[string]any)
+	requirements, requirementsOK := publicAttestation["push_authority_requirements"].([]any)
+	requiredPushCheckpoint := []string{"platform-cryptographic-signature", "platform-dco", "platform-ci", "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci"}
+	if !boundaryOK || !localLiveOK || !requirementsOK || !sameAnyStringSet(requirements, requiredPushCheckpoint) || !verifyAuthorityCheckpoints(publicAttestation["source_authority_checkpoints"]) || localLive["push"] != "allowed" || publicAttestation["push_authority_status"] != "source-authority-checkpoints-verified" || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["live_repo_validate"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["private_checkout"] != "not-requested" || boundary["public_platform_checkout"] != "not-requested" || boundary["github_secret"] != "not-required" || boundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
 		return fmt.Errorf("Repository admission public CI権限境界が不正です")
 	}
 	trust, trustOK := publicAttestation["public_ci_trust_boundary"].(map[string]any)
@@ -284,6 +287,39 @@ func sameStringSet(actual, expected []string) bool {
 	}
 	for _, value := range expected {
 		if !seen[value] {
+			return false
+		}
+	}
+	return true
+}
+
+func sameAnyStringSet(actual []any, expected []string) bool {
+	values := make([]string, 0, len(actual))
+	for _, item := range actual {
+		value, ok := item.(string)
+		if !ok {
+			return false
+		}
+		values = append(values, value)
+	}
+	return sameStringSet(values, expected)
+}
+
+func verifyAuthorityCheckpoints(value any) bool {
+	checkpoints, ok := value.(map[string]any)
+	if !ok || len(checkpoints) != 2 {
+		return false
+	}
+	expected := map[string]struct {
+		commit string
+		runID  float64
+	}{
+		"platform":      {"340e5caf08f5e12530fa63fc1ef06e3f29bbf453", 33326031701},
+		"control_plane": {"0a95fec141255dd50203f01207dc9ca721fc4d0c", 33326036927},
+	}
+	for id, want := range expected {
+		entry, ok := checkpoints[id].(map[string]any)
+		if !ok || entry["commit"] != want.commit || entry["cryptographic_signature"] != "verified" || entry["dco"] != "present" || entry["main_ci"] != "success" || entry["ci_run_id"] != want.runID {
 			return false
 		}
 	}

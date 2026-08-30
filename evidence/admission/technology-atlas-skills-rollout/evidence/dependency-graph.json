@@ -1,6 +1,6 @@
 {
   "atlas_id": "technology-atlas-skills-rollout",
-  "generated_at": "2026-08-30T17:19:04Z",
+  "generated_at": "2026-08-30T17:59:40Z",
   "inputs": [
     {
       "baseline_digest": "sha256:99eea4ad3ba70b1e3ca61de2e5d86a266b4b8e9c546320110380a878898958ca",
@@ -10,17 +10,17 @@
       "members": [
         "inputs/source/repo.yaml"
       ],
-      "observed_at": "2026-08-30T17:19:04Z"
+      "observed_at": "2026-08-30T17:59:40Z"
     },
     {
-      "baseline_digest": "sha256:23f46784c0154e65e5d4286d73778c1bf8886c5cead7fe73565c535edb5580db",
-      "current_digest": "sha256:23f46784c0154e65e5d4286d73778c1bf8886c5cead7fe73565c535edb5580db",
+      "baseline_digest": "sha256:91a754ee125da4c722dff4d061f881733f75bbf4e946acf8b8d51291bdd9573c",
+      "current_digest": "sha256:91a754ee125da4c722dff4d061f881733f75bbf4e946acf8b8d51291bdd9573c",
       "id": "harness-inputs",
       "kind": "harness",
       "members": [
         "inputs/harness/repoctl-binding.json"
       ],
-      "observed_at": "2026-08-30T17:19:04Z"
+      "observed_at": "2026-08-30T17:59:40Z"
     },
     {
       "baseline_digest": "sha256:804a2a46281b072fff385857cce4814df5c564e0f55fe4370f0574fd7e363356",
@@ -30,18 +30,18 @@
       "members": [
         "inputs/runtime/runtime.json"
       ],
-      "observed_at": "2026-08-30T17:19:04Z"
+      "observed_at": "2026-08-30T17:59:40Z"
     },
     {
-      "baseline_digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
-      "current_digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
+      "baseline_digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
+      "current_digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
       "id": "profile-inputs",
       "kind": "profile",
       "members": [
         "inputs/profile/rollout-binding.json",
         "inputs/profile/owner-attestation-signers"
       ],
-      "observed_at": "2026-08-30T17:19:04Z"
+      "observed_at": "2026-08-30T17:59:40Z"
     }
   ],
   "outputs": [
@@ -52,7 +52,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:68695636a820f68d6810f8e08894e24b2c9b64e213c9174d76a807b1a4abf1a9",
+      "digest": "sha256:6bece9c1f1273b9285239771535339c0dc7eb30f086d2adbd14a2435b2832539",
       "id": "fleet-write-admission",
       "kind": "runtime-evidence",
       "path": "evidence/reports/fleet-write.json",
@@ -66,10 +66,24 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:d7b170b900e117d73a54b8f9ec151499d4ae61e5eecb2a830600ad758182873b",
+      "digest": "sha256:47c418e9aa43a6a9453faae4ac318feb371ca68a7a6832b735fc1582cf7be5a3",
       "id": "workspace-write-admission",
       "kind": "runtime-evidence",
       "path": "evidence/reports/workspace-write.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:0791a6bab78e24d15cefb9cdb17b32b917b5c9064dd2f7602f04a96b3a48c1ad",
+      "id": "push-admission",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/push.json",
       "run_id": "repo-admission-run-001",
       "status": "current"
     },
@@ -94,7 +108,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
+      "digest": "sha256:95a4b7a31f3f622f80c0d2b5a58d3601a9fabd0be88ce1927ab1bbaa093e2d84",
       "id": "admission-summary",
       "kind": "skill-eval",
       "path": "evidence/reports/summary.json",
@@ -122,7 +136,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:7deb58ddb4d89e392e8532aa41dd5db5c32c5c49eaecb481e69832bff7c23c8f",
+      "digest": "sha256:ed93c57bccfe7d574de3c582233247e8eebd7b66e24302da6a78d034086e775b",
       "id": "scenario-proof",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/admission.proof.json",
@@ -136,7 +150,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:d760c410bd9506c88d74afb56e46afd87fc3a7d9cdf9cb6ae75e517c3b2629ab",
+      "digest": "sha256:3c5a2487d31be99d8d5476dd0162cd627140644c9062e4c6d4893ad3ed971b5c",
       "id": "closure-plan",
       "kind": "closure-plan",
       "path": "evidence/scenarios/closure-plan.json",
@@ -150,7 +164,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:00c29042df9775a250ae32fdd264e0e7036374ee6aca1d1c4d323950d329087b",
+      "digest": "sha256:533f878c16a707ca84f8d4785d821d4cbc23de242df0f2fa98439219e9cdb5df",
       "id": "public-ci-owner-attestation",
       "kind": "derived-evidence",
       "path": "evidence/reports/public-ci-owner-attestation.json",
@@ -164,7 +178,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:f35501992257070438351bfa1b4a259eba2c519380b0bef6eb493c53b0324fd7",
+      "digest": "sha256:6046fe4bf1f4140c80b223562c60fbe2913fae920b247db0c9e4ae43b5efd892",
       "id": "public-ci-owner-attestation-signature",
       "kind": "derived-evidence",
       "path": "evidence/reports/public-ci-owner-attestation.json.sig",
@@ -183,6 +197,7 @@
   "required_outputs": [
     "evidence/reports/fleet-write.json",
     "evidence/reports/workspace-write.json",
+    "evidence/reports/push.json",
     "evidence/reports/repo-validate.json",
     "evidence/reports/summary.json",
     "evidence/scenarios/index.json",
@@ -194,8 +209,8 @@
   "runs": [
     {
       "attempts": 1,
-      "command": "repoctl fleet-write admission; workspace-write admission; repo validate; verify signed public CI owner attestation",
-      "completed_at": "2026-08-30T17:19:04Z",
+      "command": "repoctl fleet-write admission; workspace-write admission; push admission; repo validate; verify signed public CI owner attestation",
+      "completed_at": "2026-08-30T17:59:40Z",
       "execution_kind": "runtime",
       "id": "repo-admission-run-001",
       "input_bindings": [
@@ -204,7 +219,7 @@
           "input_id": "source-inputs"
         },
         {
-          "digest": "sha256:23f46784c0154e65e5d4286d73778c1bf8886c5cead7fe73565c535edb5580db",
+          "digest": "sha256:91a754ee125da4c722dff4d061f881733f75bbf4e946acf8b8d51291bdd9573c",
           "input_id": "harness-inputs"
         },
         {
@@ -212,13 +227,14 @@
           "input_id": "runtime-inputs"
         },
         {
-          "digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
+          "digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
           "input_id": "profile-inputs"
         }
       ],
       "output_ids": [
         "fleet-write-admission",
         "workspace-write-admission",
+        "push-admission",
         "repo-contract-validation",
         "admission-summary",
         "scenario-proof-index",
@@ -233,20 +249,20 @@
         "os": "Darwin",
         "repoctl": "dev"
       },
-      "started_at": "2026-08-30T17:19:04Z"
+      "started_at": "2026-08-30T17:59:40Z"
     }
   ],
   "schema_version": 1,
   "status": "current",
   "structures": [
     {
-      "baseline_digest": "sha256:2e4b780b1d14aed3d52a754ebbd7cf0d636fcf3eea2e4df6f902667a789f7474",
+      "baseline_digest": "sha256:3ef5673250abcf2471accdbec6847a30f5b499db19963d3ff2c56253f4e0cde8",
       "id": "rollout-proof-structure",
       "kind": "scenario-proof-index",
       "path": "evidence/scenarios/index.json"
     },
     {
-      "baseline_digest": "sha256:5a057a1b2aa098a2e8ca6859d16573c22edf43d0795a0aaef456f953be1302b8",
+      "baseline_digest": "sha256:6e09676dc68b92e61c25b731431333accb07d5d5fb13654f3ecc71fb5c88dd13",
       "id": "rollout-closure-structure",
       "kind": "scenario-closure-plan",
       "path": "evidence/scenarios/closure-plan.json"

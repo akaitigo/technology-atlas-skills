@@ -2,11 +2,16 @@
   "allowed_operations": [
     "localWorkspaceWrite",
     "featureBranch",
-    "dcoCommit"
+    "dcoCommit",
+    "push",
+    "pullRequest",
+    "continuousIntegration",
+    "normalMergeAfterAllGates",
+    "tagAndReleaseAfterAllGates"
   ],
-  "decision_commit": "00fe010a0a73cf167302b0fe05d52720bec60d7b",
-  "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
-  "decision_id": "atlas-rollout-authorization",
+  "decision_commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+  "decision_digest": "sha256:ce5d9f2040ce5082d2d4562975f5234698b1b77ecbb5ff1d559cc67fc9dbd21e",
+  "decision_id": "atlas-github-workflow-rollout-authorization-2026-08-31",
   "forbidden_operations": [
     "forcePush",
     "historyRewrite",
@@ -17,7 +22,32 @@
     "publicationPublic",
     "cloudWrite"
   ],
+  "push_checkpoint_requirements": [
+    "platform-cryptographic-signature",
+    "platform-dco",
+    "platform-ci",
+    "control-plane-cryptographic-signature",
+    "control-plane-dco",
+    "control-plane-ci"
+  ],
+  "push_checkpoint_status": "source-authority-checkpoints-verified",
   "recorded_on": "2026-08-31",
   "repository_id": "technology-atlas-skills",
-  "schema_version": 1
+  "schema_version": 1,
+  "source_authority_checkpoints": {
+    "control_plane": {
+      "ci_run_id": 33326036927,
+      "commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    },
+    "platform": {
+      "ci_run_id": 33326031701,
+      "commit": "340e5caf08f5e12530fa63fc1ef06e3f29bbf453",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    }
+  }
 }

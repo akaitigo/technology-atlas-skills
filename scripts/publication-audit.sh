@@ -167,11 +167,17 @@ jq -e '
   and .gates.core_definitive_v2 == "pass-contract-locked-gap-retained"
   and .gates.dco_range == "pass-new-commit-range"
   and .repository_admission.status == "pass"
-  and .repository_admission.fleet_write == "allowed"
+  and .repository_admission.fleet_write == "blocked-existing-repositories-denied"
   and .repository_admission.workspace_write == "allowed"
+  and .repository_admission.push == "allowed"
+  and .repository_admission.push_checkpoint_status == "source-authority-checkpoints-verified"
   and .repository_admission.repo_validate == "ok"
   and .repository_admission.completion_effect == "none"
   and .repository_admission.distribution_gap_effect == "none"
+  and .repository_admission_public_ci.push_authority_status == "source-authority-checkpoints-verified"
+  and (.repository_admission_public_ci.push_authority_requirements | sort) == (["platform-cryptographic-signature","platform-dco","platform-ci","control-plane-cryptographic-signature","control-plane-dco","control-plane-ci"] | sort)
+  and .repository_admission_public_ci.source_authority_checkpoints.platform == {"ci_run_id":33326031701,"commit":"340e5caf08f5e12530fa63fc1ef06e3f29bbf453","cryptographic_signature":"verified","dco":"present","main_ci":"success"}
+  and .repository_admission_public_ci.source_authority_checkpoints.control_plane == {"ci_run_id":33326036927,"commit":"0a95fec141255dd50203f01207dc9ca721fc4d0c","cryptographic_signature":"verified","dco":"present","main_ci":"success"}
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"

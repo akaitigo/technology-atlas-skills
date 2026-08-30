@@ -29,7 +29,7 @@ def main() -> None:
         raise SystemExit("local admission summary is not a bounded pass")
 
     report_bindings = {}
-    for name in ("fleet-write.json", "workspace-write.json", "repo-validate.json", "summary.json"):
+    for name in ("fleet-write.json", "workspace-write.json", "push.json", "repo-validate.json", "summary.json"):
         report_bindings[name] = digest((reports / name).read_bytes())
     document = {
         "schema_version": 1,
@@ -44,6 +44,7 @@ def main() -> None:
             "status": "passed-on-owner-managed-host",
             "fleet_write": summary["fleet_write"],
             "workspace_write": summary["workspace_write"],
+            "push": summary["push"],
             "repo_validate": summary["repo_validate"],
             "report_digests": report_bindings,
         },
@@ -79,6 +80,9 @@ def main() -> None:
             "verification_mode": "signed-attestation-and-recorded-digests-only",
             "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
         },
+        "push_authority_status": summary["push_checkpoint_status"],
+        "push_authority_requirements": profile["push_checkpoint_requirements"],
+        "source_authority_checkpoints": profile["source_authority_checkpoints"],
         "completion_effect": "none",
         "distribution_gap_effect": "none",
         "authorization_effect": "none",

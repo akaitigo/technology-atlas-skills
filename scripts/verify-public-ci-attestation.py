@@ -13,6 +13,19 @@ from pathlib import Path
 
 SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
+ALLOWED_OPERATIONS = {
+    "localWorkspaceWrite", "featureBranch", "dcoCommit", "push", "pullRequest",
+    "continuousIntegration", "normalMergeAfterAllGates", "tagAndReleaseAfterAllGates",
+}
+FORBIDDEN_OPERATIONS = {
+    "forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment",
+    "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite",
+}
+PUSH_CHECKPOINT_REQUIREMENTS = {
+    "platform-cryptographic-signature", "platform-dco", "platform-ci",
+    "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci",
+}
+PUSH_CHECKPOINT_STATUS = "source-authority-checkpoints-verified"
 
 
 def fail(message: str) -> None:
@@ -90,6 +103,20 @@ def main() -> None:
         fail("owner decision commit drift")
     if attestation.get("decision_digest") != profile.get("decision_digest"):
         fail("owner decision digest drift")
+    if set(profile.get("allowed_operations", [])) != ALLOWED_OPERATIONS:
+        fail("owner decision allowed operation set drift")
+    if set(profile.get("forbidden_operations", [])) != FORBIDDEN_OPERATIONS:
+        fail("owner decision forbidden operation set drift")
+    if profile.get("push_checkpoint_status") != PUSH_CHECKPOINT_STATUS:
+        fail("push authority checkpoint status drift")
+    if set(profile.get("push_checkpoint_requirements", [])) != PUSH_CHECKPOINT_REQUIREMENTS:
+        fail("push authority checkpoint requirement set drift")
+    expected_checkpoints = {
+        "platform": {"commit": binding["commit"], "cryptographic_signature": "verified", "dco": "present", "main_ci": "success", "ci_run_id": 33326031701},
+        "control_plane": {"commit": profile["decision_commit"], "cryptographic_signature": "verified", "dco": "present", "main_ci": "success", "ci_run_id": 33326036927},
+    }
+    if profile.get("source_authority_checkpoints") != expected_checkpoints:
+        fail("source authority checkpoint proof drift")
 
     boundary = attestation.get("public_ci_boundary", {})
     expected_boundary = {
@@ -107,18 +134,34 @@ def main() -> None:
         fail("public/private authority boundary mismatch")
     if any(attestation.get(field) != "none" for field in ("completion_effect", "distribution_gap_effect", "authorization_effect")):
         fail("attestation effect escalation")
+    if attestation.get("push_authority_status") != PUSH_CHECKPOINT_STATUS:
+        fail("push authority checkpoint is not fail closed")
+    if set(attestation.get("push_authority_requirements", [])) != PUSH_CHECKPOINT_REQUIREMENTS:
+        fail("push authority checkpoint requirement attestation drift")
+    if attestation.get("source_authority_checkpoints") != expected_checkpoints:
+        fail("source authority checkpoint attestation drift")
 
     reports = bundle / "evidence/reports"
     recorded = attestation.get("local_live_gate", {}).get("report_digests", {})
-    for name in ("fleet-write.json", "workspace-write.json", "repo-validate.json", "summary.json"):
+    for name in ("fleet-write.json", "workspace-write.json", "push.json", "repo-validate.json", "summary.json"):
         path = reports / name
         if recorded.get(name) != digest(path):
             fail(f"local-live report digest drift: {name}")
     repo_validate = load(reports / "repo-validate.json")
     if repo_validate.get("schemaVersion") != 1 or repo_validate.get("command") != "repo validate" or repo_validate.get("status") != "ok" or repo_validate.get("data", {}).get("id") != "technology-atlas-skills":
         fail("recorded repo validate result is not an exact local pass")
+    fleet = load(reports / "fleet-write.json")
+    if fleet.get("schemaVersion") != 1 or fleet.get("command") != "admission evaluate" or fleet.get("status") != "blocked" or fleet.get("data", {}).get("operation") != "fleet-write" or fleet.get("data", {}).get("allowed") is not False:
+        fail("recorded fleet-write denial is not retained")
+    push = load(reports / "push.json")
+    if push.get("schemaVersion") != 1 or push.get("command") != "admission evaluate" or push.get("status") != "allowed" or push.get("data", {}).get("operation") != "push" or push.get("data", {}).get("githubRemoteMatched") is not True:
+        fail("recorded push admission is not an exact allowed remote match")
     if attestation.get("local_live_gate", {}).get("status") != "passed-on-owner-managed-host":
         fail("local-live owner gate is not retained")
+    if attestation.get("local_live_gate", {}).get("fleet_write") != "blocked-existing-repositories-denied":
+        fail("local-live fleet-write denial is not retained")
+    if attestation.get("local_live_gate", {}).get("push") != "allowed":
+        fail("local-live push admission is not retained")
 
     workflow = (root / expected_trust_paths["workflow"]).read_text(encoding="utf-8")
     forbidden_workflow_fragments = (

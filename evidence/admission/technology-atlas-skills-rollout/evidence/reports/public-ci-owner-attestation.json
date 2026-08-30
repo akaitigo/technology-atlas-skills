@@ -1,20 +1,22 @@
 {
-  "attested_at": "2026-08-30T17:19:04Z",
+  "attested_at": "2026-08-30T17:59:40Z",
   "authorization_effect": "none",
   "completion_effect": "none",
-  "decision_commit": "00fe010a0a73cf167302b0fe05d52720bec60d7b",
-  "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
-  "decision_id": "atlas-rollout-authorization",
+  "decision_commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+  "decision_digest": "sha256:ce5d9f2040ce5082d2d4562975f5234698b1b77ecbb5ff1d559cc67fc9dbd21e",
+  "decision_id": "atlas-github-workflow-rollout-authorization-2026-08-31",
   "distribution_gap_effect": "none",
   "id": "technology-atlas-skills-public-ci-owner-attestation-001",
   "local_live_gate": {
-    "fleet_write": "allowed",
+    "fleet_write": "blocked-existing-repositories-denied",
+    "push": "allowed",
     "repo_validate": "ok",
     "report_digests": {
-      "fleet-write.json": "sha256:68695636a820f68d6810f8e08894e24b2c9b64e213c9174d76a807b1a4abf1a9",
+      "fleet-write.json": "sha256:6bece9c1f1273b9285239771535339c0dc7eb30f086d2adbd14a2435b2832539",
+      "push.json": "sha256:0791a6bab78e24d15cefb9cdb17b32b917b5c9064dd2f7602f04a96b3a48c1ad",
       "repo-validate.json": "sha256:d6fe5523022147ea55c4d5545c13359d220e3df729871342b5830076a7196120",
-      "summary.json": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
-      "workspace-write.json": "sha256:d7b170b900e117d73a54b8f9ec151499d4ae61e5eecb2a830600ad758182873b"
+      "summary.json": "sha256:95a4b7a31f3f622f80c0d2b5a58d3601a9fabd0be88ce1927ab1bbaa093e2d84",
+      "workspace-write.json": "sha256:47c418e9aa43a6a9453faae4ac318feb371ca68a7a6832b735fc1582cf7be5a3"
     },
     "status": "passed-on-owner-managed-host",
     "workspace_write": "allowed"
@@ -36,7 +38,7 @@
       "path": "keys/owner-attestation-signers"
     },
     "validator": {
-      "digest": "sha256:7e18bcc347f6d7ace1f35d00b7e606fe0c9e279447ea134b3acbbbfdbccb557e",
+      "digest": "sha256:0ca7cf406a09c113d5704d76c11098f8e05cc697b95ed28f2f0589710339fce8",
       "path": "scripts/verify-public-ci-attestation.py"
     },
     "workflow": {
@@ -46,11 +48,20 @@
   },
   "public_harness": {
     "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
-    "commit": "9436175392e9a94ad039e92f22659fbe8da5e161",
+    "commit": "340e5caf08f5e12530fa63fc1ef06e3f29bbf453",
     "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
     "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
     "repository": "engineering-platform"
   },
+  "push_authority_requirements": [
+    "platform-cryptographic-signature",
+    "platform-dco",
+    "platform-ci",
+    "control-plane-cryptographic-signature",
+    "control-plane-dco",
+    "control-plane-ci"
+  ],
+  "push_authority_status": "source-authority-checkpoints-verified",
   "repository_contract": {
     "digest": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
     "path": "repo.yaml"
@@ -60,5 +71,21 @@
   "signature": {
     "namespace": "atlas-owner-attestation",
     "principal": "84075783+akaitigo@users.noreply.github.com"
+  },
+  "source_authority_checkpoints": {
+    "control_plane": {
+      "ci_run_id": 33326036927,
+      "commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    },
+    "platform": {
+      "ci_run_id": 33326031701,
+      "commit": "340e5caf08f5e12530fa63fc1ef06e3f29bbf453",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    }
   }
 }

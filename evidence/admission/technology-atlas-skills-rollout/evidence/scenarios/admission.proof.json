@@ -7,6 +7,10 @@
       "variant_id": "fleet-write"
     },
     {
+      "path": "evidence/reports/push.json",
+      "variant_id": "push"
+    },
+    {
       "path": "evidence/reports/repo-validate.json",
       "variant_id": "repo-validate"
     },

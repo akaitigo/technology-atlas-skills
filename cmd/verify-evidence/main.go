@@ -113,12 +113,15 @@ func verifyRepositoryCertificate(root string) error {
 	semantics, semanticsOK := certificate["completion_semantics"].(map[string]any)
 	gates, gatesOK := certificate["gates"].(map[string]any)
 	admission, admissionOK := certificate["repository_admission"].(map[string]any)
-	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "allowed" || admission["workspace_write"] != "allowed" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
+	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "blocked-existing-repositories-denied" || admission["workspace_write"] != "allowed" || admission["push"] != "allowed" || admission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのadmission境界が不正です")
 	}
 	publicAdmission, publicAdmissionOK := certificate["repository_admission_public_ci"].(map[string]any)
 	publicBoundary, publicBoundaryOK := publicAdmission["public_ci_boundary"].(map[string]any)
-	if !publicAdmissionOK || !publicBoundaryOK || publicBoundary["private_source_availability"] != "not-authorized-in-public-ci" || publicBoundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || publicBoundary["live_repo_validate"] != "local-gate-required-not-replaced" || publicBoundary["synthetic_approval"] != "forbidden" || publicBoundary["private_checkout"] != "not-requested" || publicBoundary["public_platform_checkout"] != "not-requested" || publicBoundary["github_secret"] != "not-required" || publicBoundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || publicBoundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAdmission["completion_effect"] != "none" || publicAdmission["distribution_gap_effect"] != "none" || publicAdmission["authorization_effect"] != "none" {
+	publicLocalLive, publicLocalLiveOK := publicAdmission["local_live_gate"].(map[string]any)
+	publicRequirements, publicRequirementsOK := publicAdmission["push_authority_requirements"].([]any)
+	requiredPushCheckpoint := []string{"platform-cryptographic-signature", "platform-dco", "platform-ci", "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci"}
+	if !publicAdmissionOK || !publicBoundaryOK || !publicLocalLiveOK || !publicRequirementsOK || !sameAnyStringSet(publicRequirements, requiredPushCheckpoint) || !verifyAuthorityCheckpoints(publicAdmission["source_authority_checkpoints"]) || publicLocalLive["push"] != "allowed" || publicAdmission["push_authority_status"] != "source-authority-checkpoints-verified" || publicBoundary["private_source_availability"] != "not-authorized-in-public-ci" || publicBoundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || publicBoundary["live_repo_validate"] != "local-gate-required-not-replaced" || publicBoundary["synthetic_approval"] != "forbidden" || publicBoundary["private_checkout"] != "not-requested" || publicBoundary["public_platform_checkout"] != "not-requested" || publicBoundary["github_secret"] != "not-required" || publicBoundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || publicBoundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAdmission["completion_effect"] != "none" || publicAdmission["distribution_gap_effect"] != "none" || publicAdmission["authorization_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのpublic CI authority境界が不正です")
 	}
 	trust, trustOK := publicAdmission["public_ci_trust_boundary"].(map[string]any)
@@ -221,4 +224,45 @@ func readJSON(path string, value any) error {
 func digest(data []byte) string {
 	sum := sha256.Sum256(data)
 	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+func sameAnyStringSet(actual []any, expected []string) bool {
+	if len(actual) != len(expected) {
+		return false
+	}
+	seen := make(map[string]bool, len(actual))
+	for _, item := range actual {
+		value, ok := item.(string)
+		if !ok {
+			return false
+		}
+		seen[value] = true
+	}
+	for _, value := range expected {
+		if !seen[value] {
+			return false
+		}
+	}
+	return true
+}
+
+func verifyAuthorityCheckpoints(value any) bool {
+	checkpoints, ok := value.(map[string]any)
+	if !ok || len(checkpoints) != 2 {
+		return false
+	}
+	expected := map[string]struct {
+		commit string
+		runID  float64
+	}{
+		"platform":      {"340e5caf08f5e12530fa63fc1ef06e3f29bbf453", 33326031701},
+		"control_plane": {"0a95fec141255dd50203f01207dc9ca721fc4d0c", 33326036927},
+	}
+	for id, want := range expected {
+		entry, ok := checkpoints[id].(map[string]any)
+		if !ok || entry["commit"] != want.commit || entry["cryptographic_signature"] != "verified" || entry["dco"] != "present" || entry["main_ci"] != "success" || entry["ci_run_id"] != want.runID {
+			return false
+		}
+	}
+	return true
 }

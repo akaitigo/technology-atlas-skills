@@ -13,7 +13,7 @@
         "rollout-admission"
       ],
       "scenario": "authorized-workspace-write",
-      "variant_runs": 3
+      "variant_runs": 4
     }
   ],
   "id": "technology-atlas-skills-rollout-closure-plan",
