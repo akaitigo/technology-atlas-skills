@@ -38,6 +38,7 @@ def main() -> None:
         "repository_id": "technology-atlas-skills",
         "repository_contract": {"path": "repo.yaml", "digest": digest((root / "repo.yaml").read_bytes())},
         "decision_id": profile["decision_id"],
+        "decision_commit": profile["decision_commit"],
         "decision_digest": profile["decision_digest"],
         "local_live_gate": {
             "status": "passed-on-owner-managed-host",
@@ -52,6 +53,20 @@ def main() -> None:
             "entrypoint_digest": harness["entrypoint_digest"],
             "admission_source_digest": harness["admission_source_digest"],
             "contract_source_digest": harness["contract_source_digest"],
+        },
+        "public_ci_trust_boundary": {
+            "validator": {
+                "path": "scripts/verify-public-ci-attestation.py",
+                "digest": digest((root / "scripts/verify-public-ci-attestation.py").read_bytes()),
+            },
+            "workflow": {
+                "path": ".github/workflows/verify.yml",
+                "digest": digest((root / ".github/workflows/verify.yml").read_bytes()),
+            },
+            "signers": {
+                "path": "keys/owner-attestation-signers",
+                "digest": digest((root / "keys/owner-attestation-signers").read_bytes()),
+            },
         },
         "public_ci_boundary": {
             "private_source_availability": "not-authorized-in-public-ci",

@@ -1,6 +1,6 @@
 # 非後退Baseline Gate
 
-`contracts/non-regression-baseline.v1.json`はCore Definitive Gate v2移行前に存在するSkill、実行Eval case、Mastery Outcome／Surface、Coverage Target、Failure Fixture、Required Profileを固定します。`make verify`はこのBaselineを現在の成果物と実行結果へ照合します。
+`contracts/non-regression-baseline.v1.json`はCore Definitive Gate v2 final契約への移行前から存在するSkill、実行Eval case、Mastery Outcome／Surface、Coverage Target、Failure Fixture、Required Profileを固定します。`make verify`はこのBaselineを現在の成果物と実行結果へ照合します。
 
 同BaselineはFrontend BehaviorのDepth正本commit、18軸、1 satisfied／17 partial、導入非対象、およびDepth Parity Eval 4 caseも固定します。軸やcaseの削除、partialの可視性喪失、`subject-definitive`または導入対象への根拠なしの変更はGateで拒否します。
 
@@ -10,11 +10,11 @@ Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、11
 
 独立Agent Forward Evalについては、`fixture-routing`の5 required case、fresh context、外部oracle非開示、実変更1 Path、変更前failure保持、権限境界、専用Evidence Dependency Graph、Completion／配布効果`none`を固定します。Fixture結果をFE正本へ転用する変更、case削除・skip・optional化、failure Artifact削除、Scope拡大を拒否します。
 
-Repository admissionについては、`repo.yaml`のclassification、lifecycle、sensitivity、Host class、`make verify`、External Write境界、承認decision digest、fleet-write／workspace-write／contract validation結果、専用Evidence Dependency Graphを固定します。`existingRepositories`またはcloud writeの許可、admission結果のCompletion昇格、再実行入口やEvidenceの削除を拒否します。
+Repository admissionについては、`repo.yaml`のclassification、lifecycle、sensitivity、Host class、`make verify`、External Write境界、承認decision commit／digest、engineering-platform exact commit、fleet-write／workspace-write／contract validation結果、専用Evidence Dependency Graphを固定します。local Gateは両commitのローカルGit objectから一時snapshotを作って実`repoctl`を再実行し、sibling checkoutのbranch変更をauthority変更として誤認しません。`existingRepositories`またはcloud writeの許可、admission結果のCompletion昇格、再実行入口やEvidenceの削除を拒否します。
 
 Evidence DependencyについてはCore正式main、4 input kind、2 structure、4禁止操作、Completion／推奨回答fail-closed、全Adapter machine reference、Subject固有rerun resource、`install --all`の未発行Subject Gap表示を10 caseで固定します。Fixture v1.0のcurrent Subject graphと、旧v0.9／FEのmissing graphを別状態として固定し、rerun resourceの権限境界、Gap表示、caseの削除・集約・optional化を拒否します。
 
-Public CI admissionは署名attestationと追跡済みdigestだけを検証し、engineering-platform／private control-plane checkoutとlive `repoctl`を禁止します。platform exact commit／entrypoint・admission・contract digest、`repo.yaml` digest、local-live report digest、local-only Gate非代替をbaselineへ固定し、checkoutや権限代替の再導入を拒否します。
+Public CI admissionは署名attestationと追跡済みdigestだけを検証し、engineering-platform／private control-plane checkoutとlive `repoctl`を禁止します。platform exact commit／entrypoint・admission・contract digest、`repo.yaml` digest、local-live report digest、local-only Gate非代替に加え、public validator、workflow、trusted signer set自身のpath／digestをowner署名へ固定します。signer追加、validator緩和、workflow bypass、checkoutや権限代替の再導入を拒否します。DCO監査はPRのbase..head、pushのbefore..shaへ限定し、zero-beforeと`workflow_dispatch`の安全なmerge-base／main同一HEAD方針、境界不正、default ref欠如、merge-baseなし、range内signoff欠如、過去履歴の非誤検出をself-testで固定します。
 
 ## 禁止する回避
 
@@ -22,7 +22,7 @@ Public CI admissionは署名attestationと追跡済みdigestだけを検証し�
 - Baseline IDの削除、Evalのskip／disabled／optional化、複数caseの一caseへの集約。
 - `case_pass_score`、`suite_minimum_pass_rate`、critical policy、dimension weightの緩和。
 - Required Surface、deliverable、Completion-required Target Set、Required Profile Evidenceの削減。
-- Core v2適合前のv1 bounded成果を`subject-definitive`として案内すること。
+- Core v2 final Profileだけを根拠に、Gapを残すv1 bounded成果を`subject-definitive`として案内すること。
 
 満たせないcaseは削除せず、実行結果をfailのまま残します。これはGate全体が未完了であることを表し、Scope縮小でpassへ変換してはいけません。
 
@@ -43,4 +43,4 @@ ID置換が必要な場合は`migrations/non-regression-replacements.json`へ一
 make non-regression-gate
 ```
 
-このGateはCore v2 Definitive Gateの代替ではありません。Core状態が`pending-v2-final`の間、Completionは`bounded/epoch-complete`かつ`subject-definitive: not-asserted`に固定されます。
+このGateは実Subjectに対するCore v2 Definitive Gateの代替ではありません。Core契約状態は`main-final`ですが、Subject GapとDefinitive Certificateが未成立の間、Completionは`bounded-complete`かつ`subject-definitive: not-asserted`に固定されます。

@@ -65,6 +65,13 @@ func run(root, sourceCommit, issuedAt string) error {
 		"repository_public_signature":    "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
 		"repository_public_signers":      "keys/owner-attestation-signers",
 		"fixture_subject_graph":          "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+		"core_definitive_lock":           "contracts/core-definitive-v2.lock.json",
+		"core_definitive_eval":           "evals/definitive-gate-v2-preparation/cases.json",
+		"core_definitive_verifier":       "scripts/verify-core-definitive-v2.py",
+		"dco_range_audit":                "scripts/dco-range-audit.sh",
+		"dco_range_negative_audit":       "scripts/test-dco-range-audit.sh",
+		"public_attestation_verifier":    "scripts/verify-public-ci-attestation.py",
+		"public_workflow":                ".github/workflows/verify.yml",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -93,12 +100,28 @@ func run(root, sourceCommit, issuedAt string) error {
 	if !boundaryOK || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["live_repo_validate"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["private_checkout"] != "not-requested" || boundary["public_platform_checkout"] != "not-requested" || boundary["github_secret"] != "not-required" || boundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
 		return fmt.Errorf("Repository admission public CI権限境界が不正です")
 	}
+	trust, trustOK := publicAttestation["public_ci_trust_boundary"].(map[string]any)
+	trustPaths := map[string]string{
+		"validator": "scripts/verify-public-ci-attestation.py",
+		"workflow":  ".github/workflows/verify.yml",
+		"signers":   "keys/owner-attestation-signers",
+	}
+	if !trustOK || len(trust) != len(trustPaths) {
+		return fmt.Errorf("Repository admission public CI trust bindingがありません")
+	}
+	for id, relative := range trustPaths {
+		entry, ok := trust[id].(map[string]any)
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))
+		if !ok || err != nil || entry["path"] != relative || entry["digest"] != digest(data) {
+			return fmt.Errorf("Repository admission public CI trust bindingが不正です: %s", id)
+		}
+	}
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
 		"source_commit": sourceCommit, "core_commit": coreLock["commit"], "issued_at": issuedAt,
 		"completion_semantics": map[string]any{
-			"subject_release": "bounded/epoch-complete", "subject_definitive": "not-asserted",
-			"core_v2_definitive_gate": "pending", "warning_code": "legacy-v1-not-subject-definitive",
+			"subject_release": "bounded-complete", "subject_definitive": "not-asserted",
+			"core_v2_definitive_gate": "main-final", "warning_code": "legacy-v1-not-subject-definitive",
 			"coverage_policy": "coverage-gap-must-remain-visible", "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
 		},
 		"gates": map[string]any{
@@ -114,6 +137,8 @@ func run(root, sourceCommit, issuedAt string) error {
 			"independent_forward_eval": "pass-isolated-fixture-not-subject-completion",
 			"evidence_dependency":      "pass-fail-closed",
 			"repository_admission":     "pass-no-completion-effect",
+			"core_definitive_v2":       "pass-contract-locked-gap-retained",
+			"dco_range":                "pass-new-commit-range",
 		},
 		"evidence_dependency":            evidenceDependency,
 		"repository_admission":           repositoryAdmission,

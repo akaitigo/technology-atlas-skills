@@ -4,6 +4,7 @@
     "featureBranch",
     "dcoCommit"
   ],
+  "decision_commit": "00fe010a0a73cf167302b0fe05d52720bec60d7b",
   "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
   "decision_id": "atlas-rollout-authorization",
   "forbidden_operations": [

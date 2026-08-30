@@ -15,10 +15,17 @@ python3 "$repo_root/scripts/verify-public-ci-attestation.py" --root "$repo_root"
 jq -e '
   .schema_version == 1 and .repository_id == "technology-atlas-skills" and
   .decision_id == "atlas-rollout-authorization" and
+  (.decision_commit | test("^[0-9a-f]{40}$")) and
   (.decision_digest | test("^sha256:[0-9a-f]{64}$")) and
   .local_live_gate.status == "passed-on-owner-managed-host" and
   .local_live_gate.fleet_write == "allowed" and .local_live_gate.workspace_write == "allowed" and
   .local_live_gate.repo_validate == "ok" and
+  .public_ci_trust_boundary.validator.path == "scripts/verify-public-ci-attestation.py" and
+  (.public_ci_trust_boundary.validator.digest | test("^sha256:[0-9a-f]{64}$")) and
+  .public_ci_trust_boundary.workflow.path == ".github/workflows/verify.yml" and
+  (.public_ci_trust_boundary.workflow.digest | test("^sha256:[0-9a-f]{64}$")) and
+  .public_ci_trust_boundary.signers.path == "keys/owner-attestation-signers" and
+  (.public_ci_trust_boundary.signers.digest | test("^sha256:[0-9a-f]{64}$")) and
   .public_ci_boundary.private_source_availability == "not-authorized-in-public-ci" and
   .public_ci_boundary.live_owner_decision_recheck == "local-gate-required-not-replaced" and
   .public_ci_boundary.live_repo_validate == "local-gate-required-not-replaced" and

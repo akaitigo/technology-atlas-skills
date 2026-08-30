@@ -100,7 +100,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion < 1 || index.SchemaVersion > 9 || index.Sequence < 1 {
+	if index.SchemaVersion < 1 || index.SchemaVersion > 10 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -144,6 +144,9 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのEvidence Dependencyが不正です", entry.Subject)
+		}
+		if index.SchemaVersion >= 10 && (entry.CoreDefinitive == nil || entry.CoreDefinitive.Validate() != nil) {
+			return PackageIndex{}, fmt.Errorf("Subject候補%sのCore Definitive v2契約が不正です", entry.Subject)
 		}
 		for _, adapter := range entry.Adapters {
 			if !supportedAdapters[adapter] {
@@ -195,6 +198,9 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
 			return PackageIndex{}, fmt.Errorf("Package %s@%sのEvidence Dependencyが不正です", entry.Subject, entry.Version)
+		}
+		if index.SchemaVersion >= 10 && (entry.CoreDefinitive == nil || entry.CoreDefinitive.Validate() != nil) {
+			return PackageIndex{}, fmt.Errorf("Package %s@%sのCore Definitive v2契約が不正です", entry.Subject, entry.Version)
 		}
 		key := entry.Subject + "@" + entry.Version
 		if seen[key] {

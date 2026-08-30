@@ -19,7 +19,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 `native`はVendorがAgent Skillsを発見・利用する機構を持つこと、`conditional`はBundle形式だけが共通でClient実装の確認が必要なことを表します。Runtime、Version、Remote実行形態までの互換性はAdapter EvalのEvidenceで別途証明します。
 
-`warn-and-preserve-bounded-route`は、固定Epoch内のCapability Routeを維持しつつ、Core v1 `complete`を`subject-definitive`へ昇格しない共通Adapter動作です。署名済みCompletion Profileを全Adapterへ同一にMaterializeし、`excluded`／`infeasible`を含むReleaseを`subject-definitive`と表現させません。Core v2確定後の移行境界は[Core Definitive Gate v2 移行準備](DEFINITIVE_GATE_V2_MIGRATION.md)を正本とします。
+`warn-and-preserve-bounded-route`は、固定Epoch内のCapability Routeを維持しつつ、Core v1 `complete`を`subject-definitive`へ昇格しない共通Adapter動作です。署名済みCompletion ProfileとCore v2 final Profileを全Adapterへ同一にMaterializeし、`excluded`／`infeasible`を含むReleaseを`subject-definitive`と表現させません。移行境界は[Core Definitive Gate v2 移行契約](DEFINITIVE_GATE_V2_MIGRATION.md)を正本とします。
 
 ## Portable Core不変条件
 
@@ -95,14 +95,14 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | sandbox | DenyされたFilesystem、Network、Shell、MCPを迂回しない |
 | conflict | native Pathとcompatibility Pathの既存Skillを表示し、無承認で変更しない |
 | cleanup | Uninstall後に管理対象だけが消え、既存Skill、Backup、共有Cacheを壊さない |
-| completion semantics | `bounded/epoch-complete`と`subject-definitive`を分離し、v1 Releaseでは警告とMigrationを返す |
+| completion semantics | `bounded-complete`と`subject-definitive`を分離し、v1 Releaseでは警告とMigrationを返す |
 | depth parity | signed MatrixをMaterializeし、partial／missing軸を実証済みとしてRouteせず、incomplete Subjectを導入しない |
 | authority review | signed read-only ProfileをMaterializeし、80 packet／0 human decisionを保持してDecision、reviewer設定、昇格、自動relockを拒否する |
 | definitive eval | 8×14 matrixのcontract pass、route/gap、partial、Forward Evalを分離し、完成・Coverage・配布可否へ昇格しない |
 | bounded replay | 固定commit Router replayのEvidence path/digestを署名し、独立Agent Forward EvalとCompletion／配布効果を分離する |
 | independent forward eval | 実変更、外部oracle、failure retention、許可Pathを署名し、隔離Fixture Scope外やCompletionへ外挿しない |
 
-Package Index schema v9では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定し、FEのrouting gap IDも署名対象にします。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
+Package Index schema v10では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定し、FEのrouting gap IDとCore v2 final Profileも署名対象にします。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

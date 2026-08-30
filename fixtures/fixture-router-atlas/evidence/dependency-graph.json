@@ -1,6 +1,6 @@
 {
   "atlas_id": "fixture-router-atlas",
-  "generated_at": "2026-08-30T15:43:08Z",
+  "generated_at": "2026-08-30T17:12:36Z",
   "inputs": [
     {
       "baseline_digest": "sha256:85c9ee3a39ebd83ff78bf8390ed944a7e01b559ce52f765e06d262aee61e57ea",
@@ -18,7 +18,7 @@
         "operations/runbooks/safe-recovery.json",
         "operations/runbooks/security-scope.json"
       ],
-      "observed_at": "2026-08-30T15:43:08Z"
+      "observed_at": "2026-08-30T17:12:36Z"
     },
     {
       "baseline_digest": "sha256:7dc3240f915850db0ce129f9c7e8d39f57742566f193edfd1f351bf2392159e5",
@@ -30,7 +30,7 @@
         "tests/e2e.sh",
         ".agents/skills/fixture-routing-router/scripts/route.py"
       ],
-      "observed_at": "2026-08-30T15:43:08Z"
+      "observed_at": "2026-08-30T17:12:36Z"
     },
     {
       "baseline_digest": "sha256:4fb8b2788323becb71ef077d6c69d5b15dd6a45681ffba237fa5eb75efdfd827",
@@ -40,11 +40,11 @@
       "members": [
         "evidence/dependency-inputs/runtime.json"
       ],
-      "observed_at": "2026-08-30T15:43:08Z"
+      "observed_at": "2026-08-30T17:12:36Z"
     },
     {
-      "baseline_digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
-      "current_digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
+      "baseline_digest": "sha256:84be64f94e52b4dca1aa6259912616bef1baf338bc24939817a5de32120c418b",
+      "current_digest": "sha256:84be64f94e52b4dca1aa6259912616bef1baf338bc24939817a5de32120c418b",
       "id": "profile-inputs",
       "kind": "profile",
       "members": [
@@ -54,7 +54,7 @@
         "skill.package.yaml",
         "DEPTH_PARITY_MATRIX.json"
       ],
-      "observed_at": "2026-08-30T15:43:08Z"
+      "observed_at": "2026-08-30T17:12:36Z"
     }
   ],
   "outputs": [
@@ -463,7 +463,7 @@
     {
       "attempts": 1,
       "command": "make e2e core-audit; generate fixture Subject dependency graph",
-      "completed_at": "2026-08-30T15:43:08Z",
+      "completed_at": "2026-08-30T17:12:36Z",
       "execution_kind": "runtime",
       "id": "fixture-subject-rerun-001",
       "input_bindings": [
@@ -480,7 +480,7 @@
           "input_id": "runtime-inputs"
         },
         {
-          "digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
+          "digest": "sha256:84be64f94e52b4dca1aa6259912616bef1baf338bc24939817a5de32120c418b",
           "input_id": "profile-inputs"
         }
       ],
@@ -518,7 +518,7 @@
         "go": "go1.26.0",
         "os": "Darwin"
       },
-      "started_at": "2026-08-30T15:43:08Z"
+      "started_at": "2026-08-30T17:12:36Z"
     }
   ],
   "schema_version": 1,

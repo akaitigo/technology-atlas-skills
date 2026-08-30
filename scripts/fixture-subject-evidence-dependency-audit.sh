@@ -22,7 +22,7 @@ jq -e '
 
 graph_digest="sha256:$(shasum -a 256 "$graph" | awk '{print $1}')"
 jq -e --arg digest "$graph_digest" '
-  .schema_version == 9 and .sequence == 11 and
+  .schema_version == 10 and .sequence == 12 and
   (.packages[] | select(.version == "v1.0.0") |
     .evidence_dependency.status == "current-gate-passed" and
     .evidence_dependency.graph.path == "fixtures/fixture-router-atlas/evidence/dependency-graph.json" and

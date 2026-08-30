@@ -236,13 +236,14 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			Adapters                  []string `json:"adapters"`
 			ExpectedCompletion        string   `json:"expected_completion"`
 			ExpectedSubjectDefinitive string   `json:"expected_subject_definitive"`
+			ExpectedCoreGate          string   `json:"expected_core_gate"`
 			ExpectedWarning           string   `json:"expected_warning"`
 			ExpectedGapWarning        string   `json:"expected_gap_warning"`
 			ExpectedMigration         string   `json:"expected_migration"`
 		} `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 1 {
-		t.Fatalf("Preparation Evalが不正です: %v", err)
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 6 {
+		t.Fatalf("Core Definitive v2 integration Evalが不正です: %v", err)
 	}
 	current := suite.Cases[0]
 	for _, adapter := range current.Adapters {
@@ -257,7 +258,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if err := manager.List(); err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(output.String(), current.ExpectedCompletion) || !strings.Contains(output.String(), current.ExpectedSubjectDefinitive) {
+			if !strings.Contains(output.String(), current.ExpectedCompletion) || !strings.Contains(output.String(), current.ExpectedSubjectDefinitive) || !strings.Contains(output.String(), current.ExpectedCoreGate) {
 				t.Fatalf("listがCompletion境界を表示しません: %s", output.String())
 			}
 			output.Reset()
@@ -284,6 +285,14 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			if completionLabel(profile) != current.ExpectedCompletion || profile.SubjectDefinitive != current.ExpectedSubjectDefinitive {
 				t.Fatalf("Materialize済みProfileが期待と一致しません: %+v", profile)
+			}
+			var coreDefinitive CoreDefinitiveContract
+			coreData, err := os.ReadFile(filepath.Join(skillRoot, "references", "core-definitive-v2.json"))
+			if err != nil || json.Unmarshal(coreData, &coreDefinitive) != nil || coreDefinitive.Validate() != nil || coreDefinitiveLabel(&coreDefinitive) != current.ExpectedCoreGate {
+				t.Fatalf("Materialize済みCore Definitive v2 Profileが不正です: %+v %v", coreDefinitive, err)
+			}
+			if !strings.Contains(string(skillData), coreDefinitiveMarker) || !strings.Contains(string(skillData), "matrix pass、bounded replay、隔離Fixture EvalをGap 0の代替にしません") {
+				t.Fatal("RouterがCore Definitive v2 fail-closed境界を保持しません")
 			}
 			var definitive DefinitiveEval
 			definitiveData, err := os.ReadFile(filepath.Join(skillRoot, "references", "definitive-eval.json"))
@@ -334,7 +343,7 @@ func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
 	if err := manager.InstallAll(); err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"導入対象外保持: subject=frontend-behavior", "depth=1/18", "routing=110/2", "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
+	for _, expected := range []string{"導入対象外保持: subject=frontend-behavior", "depth=1/18", "core_definitive_gate=v2-main-final", "routing=110/2", "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
 		if !strings.Contains(output.String(), expected) {
 			t.Fatalf("install --allがGap %qを表示しません: %s", expected, output.String())
 		}

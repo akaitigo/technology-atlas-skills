@@ -59,6 +59,19 @@ def main() -> None:
     if verification.returncode != 0:
         fail("detached signature mismatch")
 
+    trust_boundary = attestation.get("public_ci_trust_boundary", {})
+    expected_trust_paths = {
+        "validator": "scripts/verify-public-ci-attestation.py",
+        "workflow": ".github/workflows/verify.yml",
+        "signers": "keys/owner-attestation-signers",
+    }
+    if set(trust_boundary) != set(expected_trust_paths):
+        fail("public CI trust boundary set drift")
+    for identifier, relative in expected_trust_paths.items():
+        expected = {"path": relative, "digest": digest(root / relative)}
+        if trust_boundary.get(identifier) != expected:
+            fail(f"public CI trust boundary drift: {identifier}")
+
     binding = load(bundle / "inputs/harness/repoctl-binding.json")
     if binding.get("schema_version") != 1 or binding.get("repository") != "engineering-platform" or binding.get("version") != "dev":
         fail("platform binding identity mismatch")
@@ -71,6 +84,12 @@ def main() -> None:
     for field in ("repository", "commit", "entrypoint_digest", "admission_source_digest", "contract_source_digest"):
         if public_harness.get(field) != binding.get(field):
             fail(f"platform binding drift: {field}")
+
+    profile = load(bundle / "inputs/profile/rollout-binding.json")
+    if not COMMIT.fullmatch(attestation.get("decision_commit", "")) or attestation.get("decision_commit") != profile.get("decision_commit"):
+        fail("owner decision commit drift")
+    if attestation.get("decision_digest") != profile.get("decision_digest"):
+        fail("owner decision digest drift")
 
     boundary = attestation.get("public_ci_boundary", {})
     expected_boundary = {
@@ -101,7 +120,7 @@ def main() -> None:
     if attestation.get("local_live_gate", {}).get("status") != "passed-on-owner-managed-host":
         fail("local-live owner gate is not retained")
 
-    workflow = (root / ".github/workflows/verify.yml").read_text(encoding="utf-8")
+    workflow = (root / expected_trust_paths["workflow"]).read_text(encoding="utf-8")
     forbidden_workflow_fragments = (
         "akaitigo/engineering-platform",
         "Checkout locked public engineering platform",

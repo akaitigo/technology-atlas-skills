@@ -1,6 +1,6 @@
 {
-  "schema_version": 9,
-  "sequence": 11,
+  "schema_version": 10,
+  "sequence": 12,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subjects": [
@@ -290,6 +290,28 @@
             "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
           }
         ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
       }
     }
   ],
@@ -387,7 +409,7 @@
         "subject_definitive": "not-asserted",
         "reason_codes": [
           "fixture-depth-parity-satisfied",
-          "core-v2-subject-definitive-pending"
+          "core-v2-subject-definitive-gate-not-run"
         ],
         "reference": {
           "repository": "akaitigo/technology-atlas-skills",
@@ -532,6 +554,28 @@
           }
         ]
       },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {
         "certificate_digest": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
@@ -647,7 +691,7 @@
         "subject_definitive": "not-asserted",
         "reason_codes": [
           "fixture-depth-parity-satisfied",
-          "core-v2-subject-definitive-pending"
+          "core-v2-subject-definitive-gate-not-run"
         ],
         "reference": {
           "repository": "akaitigo/technology-atlas-skills",
@@ -775,7 +819,7 @@
         "recommendation_answer": "fail-closed",
         "graph": {
           "path": "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
-          "digest": "sha256:0461d71010f6e5255ce539e39ce15a4684e83908fc6b419adf37d778a2cee9a7"
+          "digest": "sha256:48e9836fee5b643af5fecf617d01d8560eabb0b8124629b761bf2b65de95590e"
         },
         "rerun_route": {
           "status": "actual-rerun-required",
@@ -809,6 +853,28 @@
             "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
           }
         ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
       },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {

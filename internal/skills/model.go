@@ -14,14 +14,15 @@ type PackageIndex struct {
 }
 
 type SubjectEntry struct {
-	Subject            string              `json:"subject"`
-	AtlasID            string              `json:"atlas_id"`
-	Source             string              `json:"source"`
-	Adapters           []string            `json:"adapters"`
-	DepthParity        DepthParity         `json:"depth_parity"`
-	AuthorityReview    *AuthorityReview    `json:"authority_review,omitempty"`
-	DefinitiveEval     *DefinitiveEval     `json:"definitive_eval"`
-	EvidenceDependency *EvidenceDependency `json:"evidence_dependency"`
+	Subject            string                  `json:"subject"`
+	AtlasID            string                  `json:"atlas_id"`
+	Source             string                  `json:"source"`
+	Adapters           []string                `json:"adapters"`
+	DepthParity        DepthParity             `json:"depth_parity"`
+	AuthorityReview    *AuthorityReview        `json:"authority_review,omitempty"`
+	DefinitiveEval     *DefinitiveEval         `json:"definitive_eval"`
+	EvidenceDependency *EvidenceDependency     `json:"evidence_dependency"`
+	CoreDefinitive     *CoreDefinitiveContract `json:"core_definitive"`
 }
 
 type PackageEntry struct {
@@ -37,9 +38,23 @@ type PackageEntry struct {
 	AuthorityReview    *AuthorityReview                `json:"authority_review,omitempty"`
 	DefinitiveEval     *DefinitiveEval                 `json:"definitive_eval"`
 	EvidenceDependency *EvidenceDependency             `json:"evidence_dependency"`
+	CoreDefinitive     *CoreDefinitiveContract         `json:"core_definitive"`
 	Source             string                          `json:"source"`
 	Binding            ReleaseBinding                  `json:"release_binding"`
 	Artifact           ArtifactEntry                   `json:"artifact"`
+}
+
+type CoreDefinitiveContract struct {
+	SchemaVersion          int           `json:"schema_version"`
+	ContractState          string        `json:"contract_state"`
+	CoreCommit             string        `json:"core_commit"`
+	DefinitiveGateVersion  int           `json:"definitive_gate_version"`
+	BoundedCompletionClass string        `json:"bounded_completion_class"`
+	SubjectDefinitiveClass string        `json:"subject_definitive_class"`
+	V1CertificateHandling  string        `json:"v1_certificate_handling"`
+	PromotionPolicy        string        `json:"promotion_policy"`
+	RequiredGapDimensions  []string      `json:"required_gap_dimensions"`
+	Reference              ArtifactProof `json:"reference"`
 }
 
 type EvidenceDependency struct {

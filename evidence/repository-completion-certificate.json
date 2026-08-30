@@ -1,49 +1,56 @@
 {
   "artifact_digests": {
     "authority_review_eval": "sha256:cbd92b0fd35bdf84b3b08dc48eb9628e614520898931d8ef8389ab0c66b36a09",
-    "authority_review_policy": "sha256:496e480757c32ac058747272f6eb884766d81c671c2c850b7d6fc1496daeca10",
+    "authority_review_policy": "sha256:96b109724783dbb94653c69af7f376adedb44a0051e201e22b71cc3f8a5eebe5",
     "authority_review_references": "sha256:53e62cc39c46a19a84999b240ebd5adb3c7e4bb515cb9d51d0ffd58ec59c44a3",
-    "definitive_eval_policy": "sha256:ab12a4a410945b19f8038eb6fdb7be4a7f93cbec1567312aef81abcd62d13bb4",
+    "core_definitive_eval": "sha256:a07167c29aeb7ac9e8af289e4c5d282ddfd8a9b76fb4d4a97d5a3cde9fcd8048",
+    "core_definitive_lock": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e",
+    "core_definitive_verifier": "sha256:db0ee273da3feb123ef870229f7cc26e1c63530a3d71bf5ba064c6f10a8a9f95",
+    "dco_range_audit": "sha256:3ce14766a352d019742ae70072604c9b848593ef655383b407220558438a2a08",
+    "dco_range_negative_audit": "sha256:445006427fadbc8f548d905c8e881ea373965b3dce80c63755b5ced31a31eb18",
+    "definitive_eval_policy": "sha256:3001734d6c02bfb5c9ddd921ac9257c680db6c12a8f4b03cd56fcdbc0e21bf15",
     "definitive_eval_references": "sha256:52496fb41399b1902213bcc032cc41631c28b0cee3ee3171fd3a9cb6fc8e8310",
     "definitive_eval_suite": "sha256:940d3a5367e1aedcc66b108be03e2f5595f0065602fafccfd3389db86cb70155",
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:4bc939e357071f7e15dd14baa4ab9a8569b84cf18f5ffc735f657bccd826cbec",
+    "depth_parity_policy": "sha256:fcb8df3e6826a7f9b67d130a1188b34218bb99ca6e8c26477bb2b73fdd77e436",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
-    "evidence_dependency_policy": "sha256:077e9e38925419b6bc51bf812585cd1c94f7c36ec4f3bd5012b68d8a4219a6a0",
+    "evidence_dependency_policy": "sha256:9f5c7925b8f96c4c05661807ee4810cb806497300d2dc176afea4f725e3b6dea",
     "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
     "evidence_dependency_suite": "sha256:ff82422bb2469fed560b197f11dbaf783a7ed5cd9a234ae5e117e0e6b4ec7bb3",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
-    "fixture_subject_graph": "sha256:0461d71010f6e5255ce539e39ce15a4684e83908fc6b419adf37d778a2cee9a7",
+    "fixture_subject_graph": "sha256:48e9836fee5b643af5fecf617d01d8560eabb0b8124629b761bf2b65de95590e",
     "forward_eval_replay": "sha256:9af1df6f1db6d9525666d9feff20b7aa4c7edaa2675befac98c79e3077b30500",
     "independent_forward_eval": "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65",
     "independent_forward_graph": "sha256:a7bb46314556482c93436a1bb436ea0f5763f34aedea43735216be4a1594b1b9",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:db90d8a3dd9ca2e91bb2cb451e896d95597095445dc6f493de6dda842ac6c858",
-    "package_index": "sha256:3f9d94cbbeec9c0cf9f8fb1725fb93fe20d85d1a6955e5dc33439fad48ca9dcb",
-    "package_index_signature": "sha256:b16d585981158109eda9e982797a5c73911c287d17fed1ddc56adf23a548f0b7",
+    "non_regression_baseline": "sha256:c05f6dc18cad4e3387cdb0915ccbf9cc7927ff1ef8809e8a72bde5b7db7e3e1c",
+    "package_index": "sha256:ae08e302e8aac13ad25f5c9f911818832b4cc100b8f326364207521e143bfc24",
+    "package_index_signature": "sha256:a5c01375f847536b136aeb2e9bb37716da331990c7377267db8eb91dcd446f7f",
+    "public_attestation_verifier": "sha256:7e18bcc347f6d7ace1f35d00b7e606fe0c9e279447ea134b3acbbbfdbccb557e",
+    "public_workflow": "sha256:94996137d8bdd405941a5e5cb31b9cf39006cdff78d3a9234cbcac363f72b1a9",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_admission_graph": "sha256:e7cc06822707ca67cf9f2a93c668886e1a793d5d4a85ed47764b4751970c8870",
+    "repository_admission_graph": "sha256:c6903a60721009d2f46bec31a610637ecdf526a9640137c4213428364f82277d",
     "repository_admission_summary": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
     "repository_contract": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
-    "repository_public_attestation": "sha256:a038f15ce5ce3b5985b7f8e94b44f0def3441b1cebd3d8dc68aa027db1f82d2b",
-    "repository_public_signature": "sha256:7d42740c81bd9e17896bdf539ccc07bdc023aec973947486b11bfd2720e0d30c",
+    "repository_public_attestation": "sha256:00c29042df9775a250ae32fdd264e0e7036374ee6aca1d1c4d323950d329087b",
+    "repository_public_signature": "sha256:f35501992257070438351bfa1b4a259eba2c519380b0bef6eb493c53b0324fd7",
     "repository_public_signers": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
     "repository_release_lock": "sha256:5e9e3a38b624dd9c69a2089f7a5fb0ec5da7b236c3cbfc909ca9a93d08d82298",
-    "repository_rollout_binding": "sha256:e199c59478981956c0eac2b90c6928e5beec71b3db1a43fe00f274a86dd6d653",
+    "repository_rollout_binding": "sha256:12ec64a13294105e21a194802d2dc423e25cda09b5f4fd9f643928be597f66d1",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:1e1b980af9deaf433286249f16606854ab74e87643df057ec18cba4601c94b7f"
+    "self_audit": "sha256:d4c926bd405c2d510050577dc55c8f9a48f3497c529451a77afa63ff1f016304"
   },
   "completion_semantics": {
-    "core_v2_definitive_gate": "pending",
+    "core_v2_definitive_gate": "main-final",
     "coverage_policy": "coverage-gap-must-remain-visible",
     "migration": "docs/DEFINITIVE_GATE_V2_MIGRATION.md",
     "subject_definitive": "not-asserted",
-    "subject_release": "bounded/epoch-complete",
+    "subject_release": "bounded-complete",
     "warning_code": "legacy-v1-not-subject-definitive"
   },
-  "core_commit": "b32f6afe888e2e07eef0e2e016f6f7d139582159",
+  "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
   "evidence_dependency": {
     "binding": "signed-package-index",
     "completion_answer": "fail-closed-when-not-current",
@@ -64,8 +71,8 @@
       "scope": "repository-isolated-fixture-only"
     },
     "missing_graph_fail_closed": 2,
-    "package_index_schema": 9,
-    "package_index_sequence": 11,
+    "package_index_schema": 10,
+    "package_index_sequence": 12,
     "profiles_total": 3,
     "recommendation_answer": "fail-closed-when-not-current",
     "skill_completion": "not-asserted",
@@ -77,7 +84,9 @@
     "agent_skill_validation": "pass",
     "authority_review": "pass",
     "core_audit": "pass",
+    "core_definitive_v2": "pass-contract-locked-gap-retained",
     "dco": "pass",
+    "dco_range": "pass-new-commit-range",
     "definitive_eval": "pass-contract-only-not-completion",
     "depth_parity": "pass",
     "evidence_dependency": "pass-fail-closed",
@@ -118,9 +127,10 @@
     "workspace_write": "allowed"
   },
   "repository_admission_public_ci": {
-    "attested_at": "2026-08-30T16:20:28Z",
+    "attested_at": "2026-08-30T17:19:04Z",
     "authorization_effect": "none",
     "completion_effect": "none",
+    "decision_commit": "00fe010a0a73cf167302b0fe05d52720bec60d7b",
     "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
     "decision_id": "atlas-rollout-authorization",
     "distribution_gap_effect": "none",
@@ -148,6 +158,20 @@
       "synthetic_approval": "forbidden",
       "verification_mode": "signed-attestation-and-recorded-digests-only"
     },
+    "public_ci_trust_boundary": {
+      "signers": {
+        "digest": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
+        "path": "keys/owner-attestation-signers"
+      },
+      "validator": {
+        "digest": "sha256:7e18bcc347f6d7ace1f35d00b7e606fe0c9e279447ea134b3acbbbfdbccb557e",
+        "path": "scripts/verify-public-ci-attestation.py"
+      },
+      "workflow": {
+        "digest": "sha256:94996137d8bdd405941a5e5cb31b9cf39006cdff78d3a9234cbcac363f72b1a9",
+        "path": ".github/workflows/verify.yml"
+      }
+    },
     "public_harness": {
       "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
       "commit": "9436175392e9a94ad039e92f22659fbe8da5e161",
@@ -168,7 +192,7 @@
   },
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:30276afbd15e17b5adb79bed21fccbb2fdc9c162fb94a09801134269670be065",
+    "digest": "sha256:df76befe6999099180d08bc6de945e3734ab1e21d759d389ffd099f14b82a501",
     "type": "payload-sha256"
   },
   "source_commit": "976800b03720bfbc420efc55ab4e1d0c1cd1140e",

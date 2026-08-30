@@ -67,6 +67,10 @@ func run(root string) error {
 	if err != nil {
 		return err
 	}
+	coreDefinitive, err := coreDefinitiveContract(root)
+	if err != nil {
+		return err
+	}
 	depthParity, err := fixtureDepthParity(root)
 	if err != nil {
 		return err
@@ -82,6 +86,10 @@ func run(root string) error {
 		return err
 	}
 	attachEvidenceDependency(depthSubjects)
+	for position := range depthSubjects {
+		profile := coreDefinitive
+		depthSubjects[position].CoreDefinitive = &profile
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -141,6 +149,7 @@ func run(root string) error {
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
 			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(definitive),
 			EvidenceDependency: evidenceDependencyProfile(evidenceDependency),
+			CoreDefinitive:     coreDefinitiveProfile(coreDefinitive),
 			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
@@ -151,8 +160,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 9,
-		Sequence:      11,
+		SchemaVersion: 10,
+		Sequence:      12,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -175,8 +184,47 @@ func run(root string) error {
 }
 
 func definitiveProfile(profile skills.DefinitiveEval) *skills.DefinitiveEval { return &profile }
+func coreDefinitiveProfile(profile skills.CoreDefinitiveContract) *skills.CoreDefinitiveContract {
+	return &profile
+}
 func evidenceDependencyProfile(profile skills.EvidenceDependency) *skills.EvidenceDependency {
 	return &profile
+}
+
+func coreDefinitiveContract(root string) (skills.CoreDefinitiveContract, error) {
+	path := filepath.Join(root, "contracts", "core-definitive-v2.lock.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	var lock struct {
+		SchemaVersion          int      `json:"schema_version"`
+		Commit                 string   `json:"commit"`
+		ContractState          string   `json:"contract_state"`
+		DefinitiveGateVersion  int      `json:"definitive_gate_version"`
+		BoundedCompletionClass string   `json:"bounded_completion_class"`
+		SubjectDefinitiveClass string   `json:"subject_definitive_class"`
+		V1CertificateHandling  string   `json:"v1_certificate_handling"`
+		PromotionPolicy        string   `json:"promotion_policy"`
+		RequiredGapDimensions  []string `json:"required_gap_dimensions"`
+	}
+	if err := json.Unmarshal(data, &lock); err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	profile := skills.CoreDefinitiveContract{
+		SchemaVersion: lock.SchemaVersion, ContractState: lock.ContractState,
+		CoreCommit: lock.Commit, DefinitiveGateVersion: lock.DefinitiveGateVersion,
+		BoundedCompletionClass: lock.BoundedCompletionClass,
+		SubjectDefinitiveClass: lock.SubjectDefinitiveClass,
+		V1CertificateHandling:  lock.V1CertificateHandling,
+		PromotionPolicy:        lock.PromotionPolicy,
+		RequiredGapDimensions:  lock.RequiredGapDimensions,
+		Reference:              skills.ArtifactProof{Path: "contracts/core-definitive-v2.lock.json", Digest: digest(data)},
+	}
+	if err := profile.Validate(); err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	return profile, nil
 }
 
 func attachEvidenceDependency(entries []skills.SubjectEntry) {
@@ -366,12 +414,12 @@ func completionSemantics(root string) (skills.CompletionSemantics, error) {
 
 func prepareFixtureAtlas(root string) error {
 	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
-	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "core.lock.json"))
+	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "legacy-v1.lock.json"))
 	if err != nil {
 		return fmt.Errorf("Core Lockを読み込めません: %w", err)
 	}
 	var coreLock struct {
-		Commit string `json:"commit"`
+		Commit string `json:"core_commit"`
 	}
 	if err := json.Unmarshal(coreLockData, &coreLock); err != nil || len(coreLock.Commit) != 40 {
 		return fmt.Errorf("Core Lockのcommitが不正です")
@@ -443,9 +491,9 @@ func prepareFixtureAtlas(root string) error {
 	return nil
 }
 
-// readCoreFileAtCommit deliberately reads the locked Git object rather than
-// the sibling working tree. Core v2 preparation may coexist there, but it must
-// never rewrite or re-sign the immutable Core v1 fixture release.
+// readCoreFileAtCommit deliberately reads the historical v1 Git object rather
+// than the sibling working tree. Core v2 is final, but it must never rewrite or
+// re-sign the immutable Core v1 fixture release.
 func readCoreFileAtCommit(coreRoot, commit, path string) ([]byte, error) {
 	command := exec.Command("git", "-C", coreRoot, "show", commit+":"+path)
 	data, err := command.Output()

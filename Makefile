@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify verify-public-ci clean
+.PHONY: build test fixture e2e subject-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify verify-public-ci clean
 
 build:
 	mkdir -p bin
@@ -15,6 +15,15 @@ e2e: fixture
 
 core-audit:
 	./scripts/core-audit.sh
+
+core-definitive-v2-audit: build
+	./scripts/core-definitive-v2-audit.sh
+
+core-definitive-v2-negative-audit:
+	./scripts/test-core-definitive-v2-boundary.sh
+
+dco-range-audit:
+	./scripts/test-dco-range-audit.sh
 
 fixture-subject-evidence-dependency-audit: e2e core-audit
 	./scripts/fixture-subject-evidence-dependency-audit.sh
@@ -68,10 +77,10 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
-verify-public-ci: test e2e subject-validate skill-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify-public-ci: test e2e subject-validate skill-validate core-audit core-definitive-v2-audit core-definitive-v2-negative-audit dco-range-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-public-ci-audit repo-admission-public-ci-negative-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

@@ -7,14 +7,8 @@ cd "$repo_root"
 test -z "$(git status --porcelain)"
 git rev-parse --verify HEAD >/dev/null
 
-missing_dco=0
-while IFS= read -r commit; do
-  if ! git show -s --format=%B "$commit" | grep -q '^Signed-off-by: '; then
-    echo "DCO署名がないCommitです: $commit" >&2
-    missing_dco=1
-  fi
-done < <(git rev-list HEAD)
-test "$missing_dco" -eq 0
+./scripts/dco-range-audit.sh
+./scripts/test-dco-range-audit.sh
 
 secret_pattern='(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|sk-(proj-)?[0-9A-Za-z_-]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|aws_secret_access_key[[:space:]]*[:=]|_authToken[[:space:]]*=)'
 user_path='/'"Users/"
@@ -60,11 +54,15 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 9 and .sequence >= 10 and
+  .schema_version == 10 and .sequence >= 12 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
     .completion.subject_definitive == "not-asserted" and
+    .core_definitive.contract_state == "main-final" and
+    .core_definitive.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
+    .core_definitive.bounded_completion_class == "bounded-complete" and
+    .core_definitive.promotion_policy == "fail-closed-unless-core-definitive-gate-passes" and
     (.completion.warning_codes | index("legacy-v1-not-subject-definitive")) and
     (.completion.warning_codes | index("coverage-gap-must-remain-visible")) and
     .completion.migration.status == "required" and
@@ -100,6 +98,8 @@ jq -e '
     (.depth_parity.partial_axes | length) == 17 and
     .depth_parity.install_eligible == false and
     .depth_parity.subject_definitive == "not-asserted" and
+    .core_definitive.contract_state == "main-final" and
+    .core_definitive.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
     .authority_review.status == "incomplete-human-review-required" and
     .authority_review.mode == "read-only-proposal-only" and
     .authority_review.packet_count == 80 and
@@ -125,6 +125,8 @@ jq -e '
 ' index/packages.json >/dev/null
 
 ./scripts/verify-legacy-v1.sh
+./scripts/core-definitive-v2-audit.sh
+./scripts/test-core-definitive-v2-boundary.sh
 ./scripts/depth-parity-audit.sh
 ./scripts/authority-review-audit.sh
 ./scripts/definitive-eval-audit.sh
@@ -149,9 +151,9 @@ GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$r
 ./scripts/verify-evidence.sh
 test "$(jq -r .status evidence/repository-completion-certificate.json)" = "local-complete"
 jq -e '
-  .completion_semantics.subject_release == "bounded/epoch-complete" and
+  .completion_semantics.subject_release == "bounded-complete" and
   .completion_semantics.subject_definitive == "not-asserted" and
-  .completion_semantics.core_v2_definitive_gate == "pending" and
+  .completion_semantics.core_v2_definitive_gate == "main-final" and
   .completion_semantics.coverage_policy == "coverage-gap-must-remain-visible" and
   .gates.non_regression_baseline == "pass" and
   .gates.neutral_language == "pass" and
@@ -162,6 +164,8 @@ jq -e '
   and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .gates.repository_admission == "pass-no-completion-effect"
+  and .gates.core_definitive_v2 == "pass-contract-locked-gap-retained"
+  and .gates.dco_range == "pass-new-commit-range"
   and .repository_admission.status == "pass"
   and .repository_admission.fleet_write == "allowed"
   and .repository_admission.workspace_write == "allowed"
@@ -171,8 +175,8 @@ jq -e '
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 9
-  and .evidence_dependency.package_index_sequence == 11
+  and .evidence_dependency.package_index_schema == 10
+  and .evidence_dependency.package_index_sequence == 12
   and .evidence_dependency.profiles_total == 3
   and .evidence_dependency.current_gate_passed == 1
   and .evidence_dependency.missing_graph_fail_closed == 2

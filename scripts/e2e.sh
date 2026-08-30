@@ -17,7 +17,7 @@ run_logged ./scripts/release-fixture.sh
 
 depth_root="$test_root/depth"
 run_logged ./bin/atlas skills list --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache"
-grep -q $'frontend-behavior\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\t1/18\tincomplete\tfalse' "$e2e_log"
+grep -q $'frontend-behavior\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\tv2-main-final\t1/18\tincomplete\tfalse' "$e2e_log"
 grep -q $'false\t80/0\tread-only-proposal-only' "$e2e_log"
 grep -q $'112/112-contract-only\t110/2\tskill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics\tpass-bounded-replay\tnot-run\tnot-asserted/not-asserted' "$e2e_log"
 grep -q 'akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f' "$e2e_log"
@@ -34,6 +34,7 @@ grep -q 'routing=110/2' "$e2e_log"
 grep -q 'gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics' "$e2e_log"
 grep -q 'forward_eval=not-run' "$e2e_log"
 grep -q 'completion=not-asserted/not-asserted' "$e2e_log"
+grep -q 'core_definitive_gate=v2-main-final' "$e2e_log"
 test ! -e "$depth_root/skills"
 echo "depth-parity-install-rejected" >>"$e2e_log"
 
@@ -47,6 +48,8 @@ for adapter in codex claude-code cursor generic-agent-skills; do
   jq -e '.reproducible_replay.status == "not-run" and .reproducible_replay.independent_agent_forward_eval == "not-run" and .reproducible_replay.completion_effect == "none" and .reproducible_replay.distribution_effect == "none"' "$skill_root/fixture-routing-router/references/definitive-eval.json" >/dev/null
   jq -e '.contract_state == "main-final" and .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and .status == "current-gate-passed" and .graph.path == "fixtures/fixture-router-atlas/evidence/dependency-graph.json" and (.graph.digest | test("^sha256:[0-9a-f]{64}$")) and .completion_answer == "fail-closed" and .recommendation_answer == "fail-closed" and .rerun_route.status == "actual-rerun-required"' "$skill_root/fixture-routing-router/references/evidence-dependency.json" >/dev/null
   jq -e '.status == "actual-rerun-required" and .subject == "fixture-routing" and .atlas_id == "fixture-router-atlas" and .procedure == "references/evidence-dependency-rerun.json" and .authorization == "host-and-user-approval-required" and .commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"' "$skill_root/fixture-routing-router/references/evidence-dependency-rerun.json" >/dev/null
+  jq -e '.contract_state == "main-final" and .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and .definitive_gate_version == 2 and .bounded_completion_class == "bounded-complete" and .promotion_policy == "fail-closed-unless-core-definitive-gate-passes"' "$skill_root/fixture-routing-router/references/core-definitive-v2.json" >/dev/null
+  grep -q 'atlas-core-definitive-v2-main-final' "$skill_root/fixture-routing-router/SKILL.md"
   grep -q 'contract passをSkill完成、Coverage完成、配布可否として扱いません' "$skill_root/fixture-routing-router/SKILL.md"
   run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
   run_logged ./bin/atlas skills rollback --yes "${common[@]}" fixture-routing v0.9.0

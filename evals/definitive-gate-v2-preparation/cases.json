@@ -1,18 +1,74 @@
 {
-  "schema_version": 1,
-  "suite_id": "definitive-gate-v2-preparation",
-  "core_contract_state": "pending-v2-final",
+  "schema_version": 2,
+  "suite_id": "definitive-gate-v2-integration",
+  "core_contract_state": "main-final",
+  "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
   "cases": [
     {
       "id": "legacy-v1-all-adapter-warning",
+      "status": "required",
       "subject": "fixture-routing",
       "version": "v1.0.0",
       "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"],
-      "expected_completion": "bounded/epoch-complete",
+      "expected_completion": "bounded-complete",
       "expected_subject_definitive": "not-asserted",
+      "expected_core_gate": "v2-main-final",
       "expected_warning": "legacy-v1-not-subject-definitive",
       "expected_gap_warning": "coverage-gap-must-remain-visible",
       "expected_migration": "core-v2-subject-definitive"
+    },
+    {
+      "id": "core-main-definitive-v2-is-digest-locked",
+      "status": "required",
+      "requirement": "core-contract-lock",
+      "assertions": [
+        {"id":"exact-main-commit","critical":true},
+        {"id":"all-contract-artifact-digests-match","critical":true},
+        {"id":"contract-state-main-final","critical":true}
+      ]
+    },
+    {
+      "id": "bounded-class-does-not-promote-v1-release",
+      "status": "required",
+      "requirement": "completion-class-boundary",
+      "assertions": [
+        {"id":"cli-label-bounded-complete","critical":true},
+        {"id":"subject-definitive-not-asserted","critical":true},
+        {"id":"historical-v1-certificate-preserved","critical":true}
+      ]
+    },
+    {
+      "id": "all-adapters-materialize-core-v2-reference",
+      "status": "required",
+      "requirement": "adapter-contract",
+      "assertions": [
+        {"id":"signed-index-profile-present","critical":true},
+        {"id":"machine-reference-present","critical":true},
+        {"id":"router-fail-closed-boundary-present","critical":true}
+      ]
+    },
+    {
+      "id": "frontend-gaps-remain-after-core-finalization",
+      "status": "required",
+      "requirement": "gap-retention",
+      "assertions": [
+        {"id":"routing-gap-two-and-fixed-ids","critical":true},
+        {"id":"partial-coverage-112","critical":true},
+        {"id":"independent-forward-not-run","critical":true},
+        {"id":"human-decisions-zero","critical":true},
+        {"id":"evidence-dependency-missing-fail-closed","critical":true}
+      ]
+    },
+    {
+      "id": "promotion-relaxation-is-rejected",
+      "status": "required",
+      "requirement": "negative-fixture",
+      "assertions": [
+        {"id":"pending-state-reintroduction-rejected","critical":true},
+        {"id":"matrix-only-promotion-rejected","critical":true},
+        {"id":"gap-erasure-rejected","critical":true},
+        {"id":"machine-human-decision-promotion-rejected","critical":true}
+      ]
     }
   ]
 }

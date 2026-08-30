@@ -182,6 +182,31 @@ func TestNonRegressionGateRejectsPublicCIAuthoritySubstitution(t *testing.T) {
 	}
 }
 
+func TestNonRegressionGateRejectsPublicCITrustBoundaryDrift(t *testing.T) {
+	repository := repositoryRoot(t)
+	tests := []struct {
+		name string
+		key  string
+	}{
+		{name: "validator", key: "validator"},
+		{name: "workflow", key: "workflow"},
+		{name: "signers", key: "signers"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			root := copyInputs(t, repository)
+			path := filepath.Join(root, "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json")
+			mutateJSON(t, path, func(document map[string]any) {
+				document["public_ci_trust_boundary"].(map[string]any)[test.key].(map[string]any)["digest"] = "sha256:" + strings.Repeat("0", 64)
+			})
+			err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+			if err == nil || !strings.Contains(err.Error(), "public CI権限境界") {
+				t.Fatalf("%s trust binding driftが拒否されませんでした: %v", test.name, err)
+			}
+		})
+	}
+}
+
 func TestNonRegressionGateRejectsCaseAggregationAndRequiredEvidenceRemoval(t *testing.T) {
 	repository := repositoryRoot(t)
 
@@ -243,6 +268,7 @@ func copyInputs(t *testing.T, repository string) string {
 	root := t.TempDir()
 	paths := []string{
 		"contracts/non-regression-baseline.v1.json",
+		"contracts/core-definitive-v2.lock.json",
 		"contracts/depth-parity-references.json",
 		"contracts/authority-review-references.json",
 		"contracts/definitive-eval-references.json",
@@ -252,6 +278,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/depth-parity/cases.json",
 		"evals/authority-review/cases.json",
 		"evals/definitive-routing/cases.json",
+		"evals/definitive-gate-v2-preparation/cases.json",
 		"evals/evidence-dependency/cases.json",
 		"evals/results/fixture-v1/result.json",
 		"evidence/forward-eval/frontend-behavior-router-contract-replay.json",
@@ -268,6 +295,11 @@ func copyInputs(t *testing.T, repository string) string {
 		"scripts/repo-admission-public-ci-audit.sh",
 		"scripts/verify-public-ci-attestation.py",
 		"scripts/test-public-ci-attestation-boundary.sh",
+		"scripts/dco-range-audit.sh",
+		"scripts/test-dco-range-audit.sh",
+		"scripts/verify-core-definitive-v2.py",
+		"scripts/core-definitive-v2-audit.sh",
+		"scripts/test-core-definitive-v2-boundary.sh",
 		"keys/owner-attestation-signers",
 		"evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
 		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",

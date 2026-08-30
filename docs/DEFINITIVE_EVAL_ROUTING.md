@@ -19,7 +19,7 @@ Skills基盤はFrontend Behavior Atlas commit `8a9e34a89a55cc53702032783c06ede72
 
 `112/112`はRouter contract conformanceであり、Skill完成、Coverage完成、`subject-definitive`、導入推奨、配布可否を意味しません。CLIは`112/112-contract-only`、`110/2`、gap IDの`skill.operate.foundations-mechanics`と`skill.troubleshoot.foundations-mechanics`、`not-run`、`not-asserted/not-asserted`を別列で表示します。配布判定はDepth Parity、Completion意味論、署名済みArtifactなどの独立Gateで行います。
 
-`evidence/forward-eval/frontend-behavior-router-contract-replay.json`は固定commitをEphemeral workspaceへ展開し、`node --import tsx scripts/evaluate-router.ts`を再実行した結果です。19/19 Router case、8/8 Core Skill category、112-cell contract、5境界を再観測しますが、Source側Harnessの再実行であり独立Agentによる実Project変更評価ではありません。Package Index schema v9はこのdigestと2件のgap IDを署名し、CLIでは`ROUTING_GAP_IDS`、`BOUNDED_REPLAY`、`FORWARD_EVAL`を別列にします。したがってFEの`independent_forward_eval: not-run`、2 gap、112 partial、Completion／配布効果`none`を維持します。
+`evidence/forward-eval/frontend-behavior-router-contract-replay.json`は固定commitをEphemeral workspaceへ展開し、`node --import tsx scripts/evaluate-router.ts`を再実行した結果です。19/19 Router case、8/8 Core Skill category、112-cell contract、5境界を再観測しますが、Source側Harnessの再実行であり独立Agentによる実Project変更評価ではありません。Package Index schema v10はこのdigest、2件のgap ID、Core v2 final Profileを署名し、CLIでは`ROUTING_GAP_IDS`、`BOUNDED_REPLAY`、`FORWARD_EVAL`、`CORE_DEFINITIVE_GATE`を別列にします。したがってFEの`independent_forward_eval: not-run`、2 gap、112 partial、Completion／配布効果`none`を維持します。
 
 同schemaは`fixture-routing@v1.0.0`について、fresh-context Agentが隔離Projectへ実変更を行い、Agentへ非公開の外部oracleが変更前2/5 failと変更後5/5 passを判定したEvidenceを`pass-isolated-fixture`として署名します。これはRepository内Fixtureだけの結果で、8×14 matrix、Skill完成、Coverage完成、Subject definitive、FE正本へ転用しません。
 

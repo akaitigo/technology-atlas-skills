@@ -57,7 +57,7 @@ func legacyIndexCompletion() CompletionSemantics {
 
 func (profile CompletionSemantics) Validate(requireVersionedBasis bool) error {
 	if profile.Scope != completionScopeBounded || profile.Status != completionStatusEpochComplete {
-		return fmt.Errorf("Completionはbounded/epoch-completeである必要があります")
+		return fmt.Errorf("履歴Completion fieldはscope=bounded/status=epoch-completeである必要があります（表示class: bounded-complete）")
 	}
 	if profile.SubjectDefinitive != subjectDefinitiveNotAsserted && profile.SubjectDefinitive != subjectDefinitiveVerified {
 		return fmt.Errorf("subject_definitiveが不正です: %s", profile.SubjectDefinitive)
@@ -103,6 +103,9 @@ func containsCompletionValue(values []string, expected string) bool {
 }
 
 func completionLabel(profile CompletionSemantics) string {
+	if profile.Scope == completionScopeBounded && profile.Status == completionStatusEpochComplete {
+		return "bounded-complete"
+	}
 	return profile.Scope + "/" + profile.Status
 }
 

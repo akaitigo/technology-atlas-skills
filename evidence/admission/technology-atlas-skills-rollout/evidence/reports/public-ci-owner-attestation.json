@@ -1,7 +1,8 @@
 {
-  "attested_at": "2026-08-30T16:20:28Z",
+  "attested_at": "2026-08-30T17:19:04Z",
   "authorization_effect": "none",
   "completion_effect": "none",
+  "decision_commit": "00fe010a0a73cf167302b0fe05d52720bec60d7b",
   "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
   "decision_id": "atlas-rollout-authorization",
   "distribution_gap_effect": "none",
@@ -28,6 +29,20 @@
     "public_platform_checkout": "not-requested",
     "synthetic_approval": "forbidden",
     "verification_mode": "signed-attestation-and-recorded-digests-only"
+  },
+  "public_ci_trust_boundary": {
+    "signers": {
+      "digest": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
+      "path": "keys/owner-attestation-signers"
+    },
+    "validator": {
+      "digest": "sha256:7e18bcc347f6d7ace1f35d00b7e606fe0c9e279447ea134b3acbbbfdbccb557e",
+      "path": "scripts/verify-public-ci-attestation.py"
+    },
+    "workflow": {
+      "digest": "sha256:94996137d8bdd405941a5e5cb31b9cf39006cdff78d3a9234cbcac363f72b1a9",
+      "path": ".github/workflows/verify.yml"
+    }
   },
   "public_harness": {
     "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",

@@ -29,7 +29,7 @@
 
 Fixtureはrouting semanticsだけを検証する合成Atlasであり、実在製品、実在組織、Internet上の技術知識を正答条件にしない。Networkは既定で無効にし、Materialize領域とCaseごとの観測領域をEphemeral workspace内で分離する。Clock、Locale、Package Digest、Atlas ReleaseをRun開始時に固定し、Run途中のUpdateを認めない。
 
-Core Definitive Gate v2準備Suiteは`evals/definitive-gate-v2-preparation/cases.json`を使います。これはCore v1 Fixtureの既存12 CaseやCompletion Certificateを変更せず、4 AdapterへMaterializeしたRouter、`list/install/update/verify`出力、Completion Profileがすべて`bounded/epoch-complete`と`subject_definitive: not-asserted`を保持することをGo integration testで評価します。Core v2確定前は`verified`を合格値にしません。
+Core Definitive Gate v2 integration Suiteは`evals/definitive-gate-v2-preparation/cases.json`の6 required caseを使います。Core正式main `072d7ca...`の30 artifact digest、`bounded-complete`からの自動昇格拒否、4 AdapterへのCore Profile materialization、Frontend Behaviorのrouting gap 2／partial 112／Forward Eval未実施保持、昇格入力のnegative rejectionを検証します。Core v1 Fixtureの既存12 Caseや履歴Certificateは変更しません。
 
 `contracts/non-regression-baseline.v1.json`は12の各caseとassertion下限を個別に保持します。case削除、集約、skip、optional化、閾値緩和は`make non-regression-gate`で拒否されます。置換は旧ID Mapping、同等以上の実行Eval、Migration Evidenceがすべて揃った場合だけ受理されます。
 
@@ -43,7 +43,9 @@ Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います�
 
 `make independent-forward-eval-audit`は`fixture-routing`だけを対象とした独立Agent Runを検証します。fresh contextのAgentには隔離Project、Materialize済みSkill、固定Atlas Release、許可Pathだけを渡し、oracle、採点case、期待解は渡しません。外部oracleは変更前2/5 failと変更後5/5 pass、`app/router.py`だけの実変更、保護Path不変、Coverage gap保持、mutation承認拒否を判定します。失敗Artifactを保持し、Core `072d7ca...`のEvidence Dependency Graph Gateをbundle単位で再実行します。この結果のScopeはRepository内Fixtureだけであり、Frontend Behaviorの`independent_forward_eval: not-run`、routing gap 2、partial 112、human decision 0を変更しません。
 
-`make repo-admission-public-ci-negative-audit`は公開CIのattestation-only境界を検証します。正常系は署名、platform exact commit／source digest、`repo.yaml` digest、local-live report digestだけを追跡済み入力から照合し、negative fixtureは署名改ざん、platform digest改ざん、report digest改ざん、`repo.yaml` drift、engineering-platform／private checkout再導入を拒否します。live owner decisionとlive `repoctl repo validate`はローカル`make verify`だけが実行します。
+`make repo-admission-public-ci-negative-audit`は公開CIのattestation-only境界を検証します。正常系は署名、platform exact commit／source digest、owner decision commit／digest、`repo.yaml` digest、local-live report digest、public validator／workflow／trusted signer set自身のdigestを追跡済み入力から照合します。negative fixtureは署名、platform、decision、report、`repo.yaml`、signer set、validator、workflowの改ざんとengineering-platform／private checkout再導入を拒否します。live owner decisionとlive `repoctl repo validate`はローカル`make verify`だけが実行します。
+
+`make dco-range-audit`はPublication ClosureのDCO対象を新規commit rangeへ限定します。Pull Requestはbase..head、pushはbefore..shaを用い、zero-beforeでは`origin/main`とのmerge-base、初回で参照がなければhead単独を監査します。`workflow_dispatch`は`origin/main`とのmerge-baseを必須にし、featureとmain同一HEADを別fixtureで通し、default ref欠如とmerge-baseなしを拒否します。legacy commitのsignoff欠如は新規rangeへ誤帰属せず、range内欠如と非ancestor境界はfail closedにします。
 
 Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の9 required caseを使います。Core正式main固定、4 input kind、stale／missing回答拒否、digest-only拒否、required Evidence／Proof／Closure保持、Subject固有rerun resourceと権限境界、4 Adapter materialization、`install --all` Gap表示を別々に評価します。これはSubject graphの`current-gate-passed`を主張するEvalではありません。
 

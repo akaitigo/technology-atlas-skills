@@ -17,7 +17,23 @@ type baseline struct {
 	SchemaVersion     int    `json:"schema_version"`
 	SourceCommit      string `json:"source_commit"`
 	CoreContractState string `json:"core_contract_state"`
-	DepthParity       struct {
+	CoreDefinitive    struct {
+		LockPath               string   `json:"lock_path"`
+		EvalSuitePath          string   `json:"eval_suite_path"`
+		VerifierPath           string   `json:"verifier_path"`
+		AuditPath              string   `json:"audit_path"`
+		NegativeAuditPath      string   `json:"negative_audit_path"`
+		CoreCommit             string   `json:"core_commit"`
+		ContractState          string   `json:"contract_state"`
+		DefinitiveGateVersion  int      `json:"definitive_gate_version"`
+		BoundedCompletionClass string   `json:"bounded_completion_class"`
+		SubjectDefinitiveClass string   `json:"subject_definitive_class"`
+		V1CertificateHandling  string   `json:"v1_certificate_handling"`
+		PromotionPolicy        string   `json:"promotion_policy"`
+		RequiredGapDimensions  []string `json:"required_gap_dimensions"`
+		RequiredCaseIDs        []string `json:"required_case_ids"`
+	} `json:"core_definitive"`
+	DepthParity struct {
 		ReferencePath   string   `json:"reference_path"`
 		EvalSuitePath   string   `json:"eval_suite_path"`
 		RequiredCaseIDs []string `json:"required_case_ids"`
@@ -107,13 +123,19 @@ type baseline struct {
 		PublicAuditPath        string `json:"public_audit_path"`
 		PublicVerifierPath     string `json:"public_verifier_path"`
 		PublicNegativePath     string `json:"public_negative_audit_path"`
+		DCORangeAuditPath      string `json:"dco_range_audit_path"`
+		DCORangeNegativePath   string `json:"dco_range_negative_audit_path"`
 		PublicAttestationPath  string `json:"public_attestation_path"`
 		PublicSignersPath      string `json:"public_signers_path"`
+		PublicValidatorBound   string `json:"public_validator_attested_path"`
+		PublicWorkflowBound    string `json:"public_workflow_attested_path"`
+		PublicSignersBound     string `json:"public_signers_attested_path"`
 		PublicCIBoundary       string `json:"public_ci_boundary"`
 		PublicVerification     string `json:"public_ci_verification_mode"`
 		PublicPlatformCheckout string `json:"public_platform_checkout"`
 		PublicLiveRepoValidate string `json:"public_live_repo_validate"`
 		DecisionDigest         string `json:"decision_digest"`
+		DecisionCommit         string `json:"decision_commit"`
 		FleetWrite             string `json:"fleet_write"`
 		WorkspaceWrite         string `json:"workspace_write"`
 		RepoValidate           string `json:"repo_validate"`
@@ -238,8 +260,11 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := readJSON(resolve(root, replacementsPath), &mappings); err != nil {
 		return fmt.Errorf("replacement mapping: %w", err)
 	}
-	if base.SchemaVersion != 1 || mappings.SchemaVersion != 1 || base.CoreContractState != "pending-v2-final" || len(base.SourceCommit) != 40 {
-		return fmt.Errorf("baselineまたはCore v2 pending状態が不正です")
+	if base.SchemaVersion != 1 || mappings.SchemaVersion != 1 || base.CoreContractState != "main-final" || len(base.SourceCommit) != 40 {
+		return fmt.Errorf("baselineまたはCore v2 main-final状態が不正です")
+	}
+	if err := verifyCoreDefinitiveBaseline(root, base); err != nil {
+		return err
 	}
 	lookup, err := replacementLookup(mappings.Replacements)
 	if err != nil {
@@ -290,12 +315,86 @@ func verify(root, baselinePath, replacementsPath string) error {
 	return verifyBoundedCompletion(root)
 }
 
+func verifyCoreDefinitiveBaseline(root string, base baseline) error {
+	contract := base.CoreDefinitive
+	expectedGaps := []string{"depth-parity", "authority-human-decisions", "routing-gaps", "partial-coverage-cells", "independent-forward-eval", "evidence-dependency"}
+	if contract.CoreCommit != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || contract.ContractState != "main-final" || contract.DefinitiveGateVersion != 2 || contract.BoundedCompletionClass != "bounded-complete" || contract.SubjectDefinitiveClass != "subject-definitive" || contract.V1CertificateHandling != "historical-bounded-complete-only" || contract.PromotionPolicy != "fail-closed-unless-core-definitive-gate-passes" || !sameSet(contract.RequiredGapDimensions, expectedGaps) || len(contract.RequiredCaseIDs) != 6 {
+		return fmt.Errorf("Core Definitive v2非後退baselineが不足しています")
+	}
+	for _, relative := range []string{contract.LockPath, contract.EvalSuitePath, contract.VerifierPath, contract.AuditPath, contract.NegativeAuditPath} {
+		if !safeRelative(relative) {
+			return fmt.Errorf("Core Definitive v2検証Pathが不正です: %s", relative)
+		}
+		if _, err := os.Stat(resolve(root, relative)); err != nil {
+			return fmt.Errorf("Core Definitive v2検証入口がありません: %s", relative)
+		}
+	}
+	var lock struct {
+		SchemaVersion          int      `json:"schema_version"`
+		Commit                 string   `json:"commit"`
+		ContractState          string   `json:"contract_state"`
+		DefinitiveGateVersion  int      `json:"definitive_gate_version"`
+		BoundedCompletionClass string   `json:"bounded_completion_class"`
+		SubjectDefinitiveClass string   `json:"subject_definitive_class"`
+		V1CertificateHandling  string   `json:"v1_certificate_handling"`
+		PromotionPolicy        string   `json:"promotion_policy"`
+		RequiredGapDimensions  []string `json:"required_gap_dimensions"`
+		Artifacts              []struct {
+			Path   string `json:"path"`
+			Digest string `json:"digest"`
+		} `json:"artifacts"`
+	}
+	if err := readJSON(resolve(root, contract.LockPath), &lock); err != nil {
+		return err
+	}
+	if lock.SchemaVersion != 1 || lock.Commit != contract.CoreCommit || lock.ContractState != contract.ContractState || lock.DefinitiveGateVersion != 2 || lock.BoundedCompletionClass != contract.BoundedCompletionClass || lock.SubjectDefinitiveClass != contract.SubjectDefinitiveClass || lock.V1CertificateHandling != contract.V1CertificateHandling || lock.PromotionPolicy != contract.PromotionPolicy || !sameSet(lock.RequiredGapDimensions, expectedGaps) || len(lock.Artifacts) != 30 {
+		return fmt.Errorf("Core Definitive v2 lockが縮小または緩和されています")
+	}
+	seenArtifacts := map[string]bool{}
+	for _, artifact := range lock.Artifacts {
+		if !safeRelative(artifact.Path) || !strings.HasPrefix(artifact.Digest, "sha256:") || len(artifact.Digest) != 71 || seenArtifacts[artifact.Path] {
+			return fmt.Errorf("Core Definitive v2 artifact lockが不正です: %s", artifact.Path)
+		}
+		seenArtifacts[artifact.Path] = true
+	}
+	var suite struct {
+		CoreContractState string `json:"core_contract_state"`
+		CoreCommit        string `json:"core_commit"`
+		Cases             []struct {
+			ID       string `json:"id"`
+			Status   string `json:"status"`
+			Disabled bool   `json:"disabled"`
+			Optional bool   `json:"optional"`
+			Skip     bool   `json:"skip"`
+		} `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	if suite.CoreContractState != "main-final" || suite.CoreCommit != contract.CoreCommit || len(suite.Cases) < len(contract.RequiredCaseIDs) {
+		return fmt.Errorf("Core Definitive v2 Eval suiteが縮小されています")
+	}
+	caseByID := map[string]bool{}
+	for _, item := range suite.Cases {
+		if item.Status != "required" || item.Disabled || item.Optional || item.Skip {
+			return fmt.Errorf("Core Definitive v2 Eval caseが無効化されています: %s", item.ID)
+		}
+		caseByID[item.ID] = true
+	}
+	for _, id := range contract.RequiredCaseIDs {
+		if !caseByID[id] {
+			return fmt.Errorf("Core Definitive v2 required Eval caseがありません: %s", id)
+		}
+	}
+	return nil
+}
+
 func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	contract := base.RepositoryAdmission
-	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
+	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") || len(contract.DecisionCommit) != 40 {
 		return fmt.Errorf("Repository admission非後退baselineが不足しています")
 	}
-	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicVerifierPath, contract.PublicNegativePath, contract.PublicSignersPath} {
+	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicVerifierPath, contract.PublicNegativePath, contract.DCORangeAuditPath, contract.DCORangeNegativePath, contract.PublicSignersPath} {
 		if !safeRelative(relative) {
 			return fmt.Errorf("Repository admission再実行Pathが不正です: %s", relative)
 		}
@@ -356,15 +455,17 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		return fmt.Errorf("Repository admission Evidence Dependency Graphが縮小またはstaleです")
 	}
 	var profile struct {
+		DecisionCommit string `json:"decision_commit"`
 		DecisionDigest string `json:"decision_digest"`
 	}
-	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionDigest != contract.DecisionDigest {
+	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionCommit != contract.DecisionCommit || profile.DecisionDigest != contract.DecisionDigest {
 		return fmt.Errorf("Repository admission owner decision bindingが一致しません")
 	}
 	if !safeRelative(contract.PublicAttestationPath) {
 		return fmt.Errorf("Repository admission public attestation Pathが不正です")
 	}
 	var attestation struct {
+		DecisionCommit     string `json:"decision_commit"`
 		DecisionDigest     string `json:"decision_digest"`
 		RepositoryContract struct {
 			Path   string `json:"path"`
@@ -373,7 +474,21 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		CompletionEffect      string `json:"completion_effect"`
 		DistributionGapEffect string `json:"distribution_gap_effect"`
 		AuthorizationEffect   string `json:"authorization_effect"`
-		PublicCIBoundary      struct {
+		PublicCITrustBoundary struct {
+			Validator struct {
+				Path   string `json:"path"`
+				Digest string `json:"digest"`
+			} `json:"validator"`
+			Workflow struct {
+				Path   string `json:"path"`
+				Digest string `json:"digest"`
+			} `json:"workflow"`
+			Signers struct {
+				Path   string `json:"path"`
+				Digest string `json:"digest"`
+			} `json:"signers"`
+		} `json:"public_ci_trust_boundary"`
+		PublicCIBoundary struct {
 			PrivateSourceAvailability string `json:"private_source_availability"`
 			LiveOwnerDecisionRecheck  string `json:"live_owner_decision_recheck"`
 			LiveRepoValidate          string `json:"live_repo_validate"`
@@ -390,7 +505,16 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	}
 	boundary := attestation.PublicCIBoundary
 	repoData, repoErr := os.ReadFile(resolve(root, contract.RepoContractPath))
-	if repoErr != nil || attestation.DecisionDigest != contract.DecisionDigest || attestation.RepositoryContract.Path != contract.RepoContractPath || attestation.RepositoryContract.Digest != digestBytes(repoData) || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.LiveRepoValidate != contract.PublicLiveRepoValidate || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.PublicPlatformCheckout != contract.PublicPlatformCheckout || boundary.GitHubSecret != "not-required" || boundary.VerificationMode != contract.PublicVerification || boundary.Conclusion != contract.PublicCIBoundary {
+	trust := attestation.PublicCITrustBoundary
+	validatorData, validatorErr := os.ReadFile(resolve(root, contract.PublicValidatorBound))
+	workflowBoundData, workflowBoundErr := os.ReadFile(resolve(root, contract.PublicWorkflowBound))
+	signersData, signersErr := os.ReadFile(resolve(root, contract.PublicSignersBound))
+	if repoErr != nil || validatorErr != nil || workflowBoundErr != nil || signersErr != nil ||
+		contract.PublicValidatorBound != contract.PublicVerifierPath || contract.PublicWorkflowBound != ".github/workflows/verify.yml" || contract.PublicSignersBound != contract.PublicSignersPath ||
+		trust.Validator.Path != contract.PublicValidatorBound || trust.Validator.Digest != digestBytes(validatorData) ||
+		trust.Workflow.Path != contract.PublicWorkflowBound || trust.Workflow.Digest != digestBytes(workflowBoundData) ||
+		trust.Signers.Path != contract.PublicSignersBound || trust.Signers.Digest != digestBytes(signersData) ||
+		attestation.DecisionCommit != contract.DecisionCommit || attestation.DecisionDigest != contract.DecisionDigest || attestation.RepositoryContract.Path != contract.RepoContractPath || attestation.RepositoryContract.Digest != digestBytes(repoData) || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.LiveRepoValidate != contract.PublicLiveRepoValidate || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.PublicPlatformCheckout != contract.PublicPlatformCheckout || boundary.GitHubSecret != "not-required" || boundary.VerificationMode != contract.PublicVerification || boundary.Conclusion != contract.PublicCIBoundary {
 		return fmt.Errorf("Repository admission public CI権限境界が縮小または偽装されています")
 	}
 	workflowData, err := os.ReadFile(resolve(root, ".github/workflows/verify.yml"))
@@ -405,6 +529,11 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	}
 	if !strings.Contains(workflow, "make verify-public-ci") || !strings.Contains(workflow, "ATLAS_ADMISSION_MODE: public-attestation") {
 		return fmt.Errorf("Repository admission public CI attestation入口がありません")
+	}
+	for _, required := range []string{"ATLAS_DCO_EVENT_NAME", "ATLAS_DCO_PR_BASE", "ATLAS_DCO_PUSH_BEFORE", "ATLAS_DCO_HEAD", "ATLAS_DCO_DEFAULT_REF"} {
+		if !strings.Contains(workflow, required) {
+			return fmt.Errorf("public CIのDCO range境界が不足しています: %s", required)
+		}
 	}
 	if _, err := os.Stat(resolve(root, contract.PublicAttestationPath+".sig")); err != nil {
 		return fmt.Errorf("Repository admission public attestation署名がありません")

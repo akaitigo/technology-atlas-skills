@@ -68,6 +68,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--workspace-root", type=Path, required=True)
+    parser.add_argument("--observed-at", help="actual rerun timestamp recorded by the caller")
     args = parser.parse_args()
 
     root = args.root.resolve()
@@ -76,7 +77,7 @@ def main() -> None:
     control_root = workspace / "engineering-control-plane"
     output = root / "evidence/admission/technology-atlas-skills-rollout"
     repoctl = str(platform_root / "dev")
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    now = args.observed_at or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
     decision_path = control_root / "decisions/0003-atlas-rollout-authorization.yaml"
     decision = decision_path.read_text(encoding="utf-8")
@@ -116,6 +117,7 @@ def main() -> None:
     })
     write_json(output / "inputs/profile/rollout-binding.json", {
         "schema_version": 1, "decision_id": "atlas-rollout-authorization", "recorded_on": "2026-08-31",
+        "decision_commit": git(control_root, "rev-parse", "HEAD"),
         "decision_digest": digest(decision_path.read_bytes()), "repository_id": "technology-atlas-skills",
         "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit"],
         "forbidden_operations": ["forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment", "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite"],
@@ -160,7 +162,7 @@ def main() -> None:
         "source": ["inputs/source/repo.yaml"],
         "harness": ["inputs/harness/repoctl-binding.json"],
         "runtime": ["inputs/runtime/runtime.json"],
-        "profile": ["inputs/profile/rollout-binding.json"],
+        "profile": ["inputs/profile/rollout-binding.json", "inputs/profile/owner-attestation-signers"],
     }
     inputs = []
     for kind, members in groups.items():

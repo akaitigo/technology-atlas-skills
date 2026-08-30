@@ -44,7 +44,7 @@ Target変更前に次を完了します。
 5. ArchiveのAbsolute Path、`..`、Symlink、Hardlink、Device、File数/Size上限違反を拒否する。
 6. `skill.package.yaml`とIndexの`atlas_id`、`atlas_release`、`router.id`、Adapterを照合する。
 7. Completion Certificate、Authority Lock、Evidence Set、Skill Eval、Capability／Lab／Decision／Runbook／Evidence IndexのDigestを`release.binding.json`とIndex間で照合する。
-8. IndexのCompletion Profileを検証し、Core v1は`bounded/epoch-complete`かつ`subject_definitive: not-asserted`として警告する。
+8. IndexのCore v2 final ProfileとCompletion Profileを検証し、Core v1 Releaseは`bounded-complete`かつ`subject_definitive: not-asserted`として警告する。
 9. Portable Coreへ選択Adapterと署名済みCompletion ProfileだけをOverlayし、最終Tree Digestを計算する。元ArtifactとCertificateは変更しない。
 
 Package内`scripts/`は導入時に実行しません。
@@ -57,7 +57,7 @@ CLIはCommit前に次を表示します。
 - Target Adapter、Target Directory
 - Conflict class
 - Artifact Digest、Signature Key ID
-- `bounded/epoch-complete`、Subject Definitive状態、警告Code、Migration経路
+- `bounded-complete`、Subject Definitive状態、Core Definitive Gate状態、警告Code、Migration経路
 
 Interactive実行は`y`/`yes`だけを承認として扱います。`--yes`は表示済みPlanの非対話承認であり、署名、Digest、Conflict検査を省略しません。
 

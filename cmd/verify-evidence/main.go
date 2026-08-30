@@ -110,15 +110,28 @@ func verifyRepositoryCertificate(root string) error {
 	if certificate["status"] != "local-complete" {
 		return fmt.Errorf("Repository Completion Certificateがlocal-completeではありません")
 	}
+	semantics, semanticsOK := certificate["completion_semantics"].(map[string]any)
 	gates, gatesOK := certificate["gates"].(map[string]any)
 	admission, admissionOK := certificate["repository_admission"].(map[string]any)
-	if !gatesOK || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "allowed" || admission["workspace_write"] != "allowed" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
+	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "allowed" || admission["workspace_write"] != "allowed" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのadmission境界が不正です")
 	}
 	publicAdmission, publicAdmissionOK := certificate["repository_admission_public_ci"].(map[string]any)
 	publicBoundary, publicBoundaryOK := publicAdmission["public_ci_boundary"].(map[string]any)
 	if !publicAdmissionOK || !publicBoundaryOK || publicBoundary["private_source_availability"] != "not-authorized-in-public-ci" || publicBoundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || publicBoundary["live_repo_validate"] != "local-gate-required-not-replaced" || publicBoundary["synthetic_approval"] != "forbidden" || publicBoundary["private_checkout"] != "not-requested" || publicBoundary["public_platform_checkout"] != "not-requested" || publicBoundary["github_secret"] != "not-required" || publicBoundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || publicBoundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAdmission["completion_effect"] != "none" || publicAdmission["distribution_gap_effect"] != "none" || publicAdmission["authorization_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのpublic CI authority境界が不正です")
+	}
+	trust, trustOK := publicAdmission["public_ci_trust_boundary"].(map[string]any)
+	trustPaths := map[string]string{"validator": "scripts/verify-public-ci-attestation.py", "workflow": ".github/workflows/verify.yml", "signers": "keys/owner-attestation-signers"}
+	if !trustOK || len(trust) != len(trustPaths) {
+		return fmt.Errorf("Repository Certificateのpublic CI trust bindingがありません")
+	}
+	for id, relative := range trustPaths {
+		entry, ok := trust[id].(map[string]any)
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))
+		if !ok || err != nil || entry["path"] != relative || entry["digest"] != digest(data) {
+			return fmt.Errorf("Repository Certificateのpublic CI trust bindingが不正です: %s", id)
+		}
 	}
 	var releaseLock map[string]any
 	if err := readJSON(filepath.Join(root, "contracts", "repository-release.lock.json"), &releaseLock); err != nil {
@@ -130,7 +143,7 @@ func verifyRepositoryCertificate(root string) error {
 	dependency, ok := certificate["evidence_dependency"].(map[string]any)
 	forward, forwardOK := dependency["independent_forward_eval"].(map[string]any)
 	gapIDs, gapIDsOK := forward["frontend_routing_gap_ids"].([]any)
-	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(9) || dependency["package_index_sequence"] != float64(11) || dependency["profiles_total"] != float64(3) || dependency["current_gate_passed"] != float64(1) || dependency["missing_graph_fail_closed"] != float64(2) || dependency["stale_fail_closed"] != float64(0) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || !forwardOK || forward["fixture_routing"] != "pass-isolated-fixture" || forward["scope"] != "repository-isolated-fixture-only" || forward["completion_effect"] != "none" || forward["distribution_effect"] != "none" || forward["frontend_behavior"] != "not-run" || forward["frontend_routing_gaps"] != float64(2) || !gapIDsOK || len(gapIDs) != 2 || gapIDs[0] != "skill.operate.foundations-mechanics" || gapIDs[1] != "skill.troubleshoot.foundations-mechanics" || forward["frontend_partial_coverage_cells"] != float64(112) {
+	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(10) || dependency["package_index_sequence"] != float64(12) || dependency["profiles_total"] != float64(3) || dependency["current_gate_passed"] != float64(1) || dependency["missing_graph_fail_closed"] != float64(2) || dependency["stale_fail_closed"] != float64(0) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || !forwardOK || forward["fixture_routing"] != "pass-isolated-fixture" || forward["scope"] != "repository-isolated-fixture-only" || forward["completion_effect"] != "none" || forward["distribution_effect"] != "none" || forward["frontend_behavior"] != "not-run" || forward["frontend_routing_gaps"] != float64(2) || !gapIDsOK || len(gapIDs) != 2 || gapIDs[0] != "skill.operate.foundations-mechanics" || gapIDs[1] != "skill.troubleshoot.foundations-mechanics" || forward["frontend_partial_coverage_cells"] != float64(112) {
 		return fmt.Errorf("Repository CertificateのEvidence Dependency bindingまたは非完成境界が不正です")
 	}
 	digests, ok := certificate["artifact_digests"].(map[string]any)
@@ -163,6 +176,13 @@ func verifyRepositoryCertificate(root string) error {
 		"repository_public_signature":    "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
 		"repository_public_signers":      "keys/owner-attestation-signers",
 		"fixture_subject_graph":          "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+		"core_definitive_lock":           "contracts/core-definitive-v2.lock.json",
+		"core_definitive_eval":           "evals/definitive-gate-v2-preparation/cases.json",
+		"core_definitive_verifier":       "scripts/verify-core-definitive-v2.py",
+		"dco_range_audit":                "scripts/dco-range-audit.sh",
+		"dco_range_negative_audit":       "scripts/test-dco-range-audit.sh",
+		"public_attestation_verifier":    "scripts/verify-public-ci-attestation.py",
+		"public_workflow":                ".github/workflows/verify.yml",
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",

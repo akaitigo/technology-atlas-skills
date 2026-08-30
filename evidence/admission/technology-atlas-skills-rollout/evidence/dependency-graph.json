@@ -1,6 +1,6 @@
 {
   "atlas_id": "technology-atlas-skills-rollout",
-  "generated_at": "2026-08-30T16:21:05Z",
+  "generated_at": "2026-08-30T17:19:04Z",
   "inputs": [
     {
       "baseline_digest": "sha256:99eea4ad3ba70b1e3ca61de2e5d86a266b4b8e9c546320110380a878898958ca",
@@ -10,7 +10,7 @@
       "members": [
         "inputs/source/repo.yaml"
       ],
-      "observed_at": "2026-08-30T16:21:05Z"
+      "observed_at": "2026-08-30T17:19:04Z"
     },
     {
       "baseline_digest": "sha256:23f46784c0154e65e5d4286d73778c1bf8886c5cead7fe73565c535edb5580db",
@@ -20,7 +20,7 @@
       "members": [
         "inputs/harness/repoctl-binding.json"
       ],
-      "observed_at": "2026-08-30T16:21:05Z"
+      "observed_at": "2026-08-30T17:19:04Z"
     },
     {
       "baseline_digest": "sha256:804a2a46281b072fff385857cce4814df5c564e0f55fe4370f0574fd7e363356",
@@ -30,17 +30,18 @@
       "members": [
         "inputs/runtime/runtime.json"
       ],
-      "observed_at": "2026-08-30T16:21:05Z"
+      "observed_at": "2026-08-30T17:19:04Z"
     },
     {
-      "baseline_digest": "sha256:191bc580c1eb7ac512bdaea3c77c4b2bdd3f90eed890aa494c12f614cfa3f897",
-      "current_digest": "sha256:191bc580c1eb7ac512bdaea3c77c4b2bdd3f90eed890aa494c12f614cfa3f897",
+      "baseline_digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
+      "current_digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
       "id": "profile-inputs",
       "kind": "profile",
       "members": [
-        "inputs/profile/rollout-binding.json"
+        "inputs/profile/rollout-binding.json",
+        "inputs/profile/owner-attestation-signers"
       ],
-      "observed_at": "2026-08-30T16:21:05Z"
+      "observed_at": "2026-08-30T17:19:04Z"
     }
   ],
   "outputs": [
@@ -149,7 +150,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:a038f15ce5ce3b5985b7f8e94b44f0def3441b1cebd3d8dc68aa027db1f82d2b",
+      "digest": "sha256:00c29042df9775a250ae32fdd264e0e7036374ee6aca1d1c4d323950d329087b",
       "id": "public-ci-owner-attestation",
       "kind": "derived-evidence",
       "path": "evidence/reports/public-ci-owner-attestation.json",
@@ -163,7 +164,7 @@
         "runtime-inputs",
         "profile-inputs"
       ],
-      "digest": "sha256:7d42740c81bd9e17896bdf539ccc07bdc023aec973947486b11bfd2720e0d30c",
+      "digest": "sha256:f35501992257070438351bfa1b4a259eba2c519380b0bef6eb493c53b0324fd7",
       "id": "public-ci-owner-attestation-signature",
       "kind": "derived-evidence",
       "path": "evidence/reports/public-ci-owner-attestation.json.sig",
@@ -194,7 +195,7 @@
     {
       "attempts": 1,
       "command": "repoctl fleet-write admission; workspace-write admission; repo validate; verify signed public CI owner attestation",
-      "completed_at": "2026-08-30T16:21:05Z",
+      "completed_at": "2026-08-30T17:19:04Z",
       "execution_kind": "runtime",
       "id": "repo-admission-run-001",
       "input_bindings": [
@@ -211,7 +212,7 @@
           "input_id": "runtime-inputs"
         },
         {
-          "digest": "sha256:191bc580c1eb7ac512bdaea3c77c4b2bdd3f90eed890aa494c12f614cfa3f897",
+          "digest": "sha256:f510893de77643e05e7bfc489a5b3bc87890d70d0073b50b904cdb14e1eb4921",
           "input_id": "profile-inputs"
         }
       ],
@@ -232,7 +233,7 @@
         "os": "Darwin",
         "repoctl": "dev"
       },
-      "started_at": "2026-08-30T16:21:05Z"
+      "started_at": "2026-08-30T17:19:04Z"
     }
   ],
   "schema_version": 1,

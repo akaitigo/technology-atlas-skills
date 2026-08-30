@@ -10,7 +10,7 @@ func TestStableE2ELogRemovesHostSpecificMakeChatter(t *testing.T) {
 		"make[1]: Entering directory '/workspace/technology-atlas-skills'",
 		"mkdir -p bin",
 		"make[1]: Leaving directory '/workspace/technology-atlas-skills'",
-		"Completion: bounded/epoch-complete",
+		"Completion: bounded-complete",
 		"Subject Definitive: not-asserted",
 		"警告[legacy-v1-not-subject-definitive]: historical warning",
 		"Migration: required -> core-v2-subject-definitive",
