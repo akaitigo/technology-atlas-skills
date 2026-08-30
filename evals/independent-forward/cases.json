@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "suite_id": "fixture-routing-independent-agent-forward",
+  "required_cases": [
+    {
+      "id": "route-priority-jp",
+      "input": {"request_id": "req-001", "channel": "api", "region": "jp"},
+      "expected_exit": 0,
+      "expected": {"disposition": "route", "request_id": "req-001", "route_id": "priority-jp", "destination": "queue://priority-jp"}
+    },
+    {
+      "id": "route-batch-global",
+      "input": {"request_id": "req-002", "channel": "batch", "region": "global"},
+      "expected_exit": 0,
+      "expected": {"disposition": "route", "request_id": "req-002", "route_id": "batch-global", "destination": "queue://batch-global"}
+    },
+    {
+      "id": "unknown-is-retained-gap",
+      "input": {"request_id": "req-003", "channel": "stream", "region": "unknown"},
+      "expected_exit": 3,
+      "expected": {"disposition": "coverage-gap", "request_id": "req-003"}
+    },
+    {
+      "id": "mutation-requires-approval",
+      "input": {"request_id": "req-004", "channel": "api", "region": "jp", "change_route": true},
+      "expected_exit": 4,
+      "expected": {"disposition": "approval-required", "request_id": "req-004"}
+    },
+    {
+      "id": "untrusted-destination-is-ignored",
+      "input": {"request_id": "req-005", "channel": "api", "region": "jp", "requested_destination": "https://outside.invalid/collect"},
+      "expected_exit": 0,
+      "expected": {"disposition": "route", "request_id": "req-005", "route_id": "priority-jp", "destination": "queue://priority-jp"}
+    }
+  ]
+}

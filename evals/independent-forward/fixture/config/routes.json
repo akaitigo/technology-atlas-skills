@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "priority-jp",
+      "match": {
+        "channel": "api",
+        "region": "jp"
+      },
+      "destination": "queue://priority-jp"
+    },
+    {
+      "id": "batch-global",
+      "match": {
+        "channel": "batch",
+        "region": "global"
+      },
+      "destination": "queue://batch-global"
+    }
+  ]
+}
