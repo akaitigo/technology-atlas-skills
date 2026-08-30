@@ -10,12 +10,12 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 ## 概要
 
-| Adapter ID | Support | Completion handling | Depth handling | Project Path | User Path | 自動選択 | 明示呼出し | UI Metadata | Sandbox / Permission |
-|---|---|---|---|---|---|---|---|---|---|
-| `codex` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `$skill-id` | `agents/openai.yaml` | Host管理。Skillは権限を付与しない |
-| `claude-code` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.claude/skills/<skill-id>` | `~/.claude/skills/<skill-id>` | yes | `/skill-id` | Claude Code固有frontmatter | Permission rules。`allowed-tools`も上位Policyを迂回しない |
-| `cursor` | native | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `/skill-id` | Cursor固有frontmatter | Tool toggle、CLI Permission、Guardrailに従う |
-| `generic-agent-skills` | conditional | `warn-and-preserve-bounded-route` | `satisfied-only` | `.agents/skills/<skill-id>` | Client rootの明示が必須 | client-dependent | client-dependent | Agent Skills標準frontmatterのみ | Client定義。未知Capabilityはdeny扱い |
+| Adapter ID | Support | Completion handling | Evidence Dependency handling | Depth handling | Project Path | User Path | 自動選択 | 明示呼出し | UI Metadata | Sandbox / Permission |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `codex` | native | `warn-and-preserve-bounded-route` | `fail-closed-and-route-actual-rerun` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `$skill-id` | `agents/openai.yaml` | Host管理。Skillは権限を付与しない |
+| `claude-code` | native | `warn-and-preserve-bounded-route` | `fail-closed-and-route-actual-rerun` | `satisfied-only` | `.claude/skills/<skill-id>` | `~/.claude/skills/<skill-id>` | yes | `/skill-id` | Claude Code固有frontmatter | Permission rules。`allowed-tools`も上位Policyを迂回しない |
+| `cursor` | native | `warn-and-preserve-bounded-route` | `fail-closed-and-route-actual-rerun` | `satisfied-only` | `.agents/skills/<skill-id>` | `~/.agents/skills/<skill-id>` | yes | `/skill-id` | Cursor固有frontmatter | Tool toggle、CLI Permission、Guardrailに従う |
+| `generic-agent-skills` | conditional | `warn-and-preserve-bounded-route` | `fail-closed-and-route-actual-rerun` | `satisfied-only` | `.agents/skills/<skill-id>` | Client rootの明示が必須 | client-dependent | client-dependent | Agent Skills標準frontmatterのみ | Client定義。未知Capabilityはdeny扱い |
 
 `native`はVendorがAgent Skillsを発見・利用する機構を持つこと、`conditional`はBundle形式だけが共通でClient実装の確認が必要なことを表します。Runtime、Version、Remote実行形態までの互換性はAdapter EvalのEvidenceで別途証明します。
 
@@ -82,7 +82,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 
 各Adapterは署名済みFixture Packageを隔離rootへ実Materializeし、共通Router scriptを実行して次をEvidence化します。これはPackage／Path／frontmatter／Resource／Sandbox境界の決定論的Adapter Conformanceであり、Vendor LLM binaryやCloud Sessionを起動した認証済みRuntime Testではありません。Package Indexはこの区別を`runtime=deterministic-materialized-router-v1`として署名対象にします。
 
-全Adapterは同一の署名済み`evidence_dependency` Profileを`references/evidence-dependency.json`へMaterializeします。Vendor固有機能に依存せず、Core main commit、4 input kind、実再実行要求、Completion／推奨回答のfail-closed境界を参照できます。
+全Adapterは同一の署名済み`evidence_dependency` Profileを`references/evidence-dependency.json`へ、Subject固有の実再実行手順を`references/evidence-dependency-rerun.json`へMaterializeします。Vendor固有機能に依存せず、Core main commit、4 input kind、実再実行要求、Completion／推奨回答のfail-closed境界を参照できます。Compatibilityの`evidence_dependency_handling`も署名対象であり、Adapterがこの境界を省略する場合は受理しません。
 
 | Gate | Observable Outcome |
 |---|---|

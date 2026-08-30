@@ -18,7 +18,7 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 6 and .sequence == 6 and
+  .schema_version == 6 and .sequence == 7 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
@@ -27,11 +27,15 @@ jq -e '
     .evidence_dependency.completion_answer == "fail-closed" and
     .evidence_dependency.recommendation_answer == "fail-closed" and
     .evidence_dependency.rerun_route.status == "actual-rerun-required" and
-    (.evidence_dependency.rerun_route.commands | length) > 0
+    .evidence_dependency.rerun_route.procedure == "references/evidence-dependency-rerun.json" and
+    .evidence_dependency.rerun_route.authorization == "host-and-user-approval-required" and
+    .evidence_dependency.rerun_route.commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"
   ))
 ' "$index" >/dev/null
 
-jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 8 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
+jq -e '.packages | all(.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun"))' "$index" >/dev/null
+
+jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 9 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
 
 if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   while IFS=$'\t' read -r item_path expected_digest expected_size; do

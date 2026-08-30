@@ -9,7 +9,8 @@
     {"id":"digest-only-closure-is-refused","status":"required","assertions":["actual-rerun-required","run-after-observation","current-input-binding"]},
     {"id":"required-evidence-set-cannot-shrink","status":"required","assertions":["automatic-output-discovery","required-output-preserved","missing-output-fails"]},
     {"id":"proof-and-closure-structure-cannot-shrink","status":"required","assertions":["proof-structure-invariant","closure-plan-structure-invariant"]},
-    {"id":"subject-specific-actual-rerun-route-is-required","status":"required","assertions":["subject-id","atlas-id","procedure","commands","final-core-gate"]},
-    {"id":"all-adapters-materialize-machine-reference","status":"required","assertions":["codex","claude-code","cursor","generic-agent-skills","signed-index-binding"]}
+    {"id":"subject-specific-actual-rerun-route-is-required","status":"required","assertions":["subject-id","atlas-id","procedure","authorization","commands","final-core-gate"]},
+    {"id":"all-adapters-materialize-machine-reference","status":"required","assertions":["codex","claude-code","cursor","generic-agent-skills","signed-index-binding","rerun-resource"]},
+    {"id":"install-all-keeps-unavailable-subject-gap-visible","status":"required","assertions":["unavailable-subject","depth-gap","routing-gap","forward-eval-not-run","evidence-dependency-fail-closed"]}
   ]
 }

@@ -39,6 +39,8 @@ Authority Review Suiteは`evals/authority-review/cases.json`を使います。FE
 
 Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います。FE commit `8a9e34a89a55cc53702032783c06ede7246a286f`の8 Outcome × 14 Surface、112/112 contract assertion、110 route／2 gap、112 partial、5 fail-closed、mutation authorization、source digest binding、独立Agent Forward Eval `not-run`を個別に評価します。112/112をSkill完成、Coverage完成、導入成功へ変換することは合格条件ではありません。
 
+Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の9 required caseを使います。Core正式main固定、4 input kind、stale／missing回答拒否、digest-only拒否、required Evidence／Proof／Closure保持、Subject固有rerun resourceと権限境界、4 Adapter materialization、`install --all` Gap表示を別々に評価します。これはSubject graphの`current-gate-passed`を主張するEvalではありません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。

@@ -294,6 +294,14 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if err != nil || !strings.Contains(string(skillData), "contract passをSkill完成、Coverage完成、配布可否として扱いません") {
 				t.Fatalf("RouterがDefinitive Eval非完成境界を持ちません: %v", err)
 			}
+			var rerun EvidenceRerunRoute
+			rerunData, err := os.ReadFile(filepath.Join(skillRoot, "references", "evidence-dependency-rerun.json"))
+			if err != nil || json.Unmarshal(rerunData, &rerun) != nil || rerun.Subject != "fixture-routing" || rerun.AtlasID != "fixture-router-atlas" || rerun.Authorization != "host-and-user-approval-required" || len(rerun.Commands) != 2 || rerun.Commands[1] != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
+				t.Fatalf("Subject固有の実再実行resourceがMaterializeされません: %+v %v", rerun, err)
+			}
+			if !strings.Contains(string(skillData), "rerun commandは権限付与ではない") {
+				t.Fatal("Routerがrerun権限境界を保持しません")
+			}
 			command := exec.Command("python3", filepath.Join(skillRoot, "scripts", "route.py"), "capability", "request-routing", "--atlas-root", filepath.Join(repositoryRoot, "fixtures", "fixture-router-atlas"))
 			routeData, err := command.Output()
 			if err != nil || !strings.Contains(string(routeData), `"disposition": "route"`) {
@@ -314,6 +322,22 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 				t.Fatalf("verifyがCompletion警告を表示しません: %s", output.String())
 			}
 		})
+	}
+}
+
+func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	root := t.TempDir()
+	var output bytes.Buffer
+	manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "generic-agent-skills",
+		SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+	if err := manager.InstallAll(); err != nil {
+		t.Fatal(err)
+	}
+	for _, expected := range []string{"導入対象外保持: subject=frontend-behavior", "depth=1/18", "routing=110/2", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
+		if !strings.Contains(output.String(), expected) {
+			t.Fatalf("install --allがGap %qを表示しません: %s", expected, output.String())
+		}
 	}
 }
 

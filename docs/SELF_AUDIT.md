@@ -9,7 +9,7 @@
 - 共通契約: 一Subject一Router、日本語正本・英語識別子、知識非複製、固定Release Route。
 - 生成: 任意の完成SubjectからCapability、Lab、Decision、Runbook、Evidence Indexを非破壊生成し、標準Skill validatorを通す。
 - 互換: Codex、Claude Code、Cursor、generic Agent SkillsへPortable CoreとAdapter差分をMaterializeする。
-- 導入: `list/install --all/install --target/update/verify/rollback/uninstall`、Plan、承認、Conflict、Atomic Rename、State Lock、Rollback、Offline Cache。
+- 導入: `list/install --all/install --target/update/verify/rollback/uninstall`、Plan、承認、Conflict、Atomic Rename、State Lock、Rollback、Offline Cache。`install --all`でもArtifact未発行SubjectのDepth／routing／Forward Eval／Evidence Dependency Gapを表示する。
 - Supply Chain: Ed25519 Index／Artifact署名、SHA-256、Key lifecycle、Index anti-rollback、Completion Certificate／Route Index Binding。
 - Eval: 署名Packageを4 Adapterへ実Materializeし、Router scriptとCanonical Record Digestを実行検証する12 Case／8 Category。
 - Publication: LICENSE、NOTICE、SBOM、third-party manifest、provenance、秘密／内部Pathを含まないEvidence。
@@ -19,7 +19,7 @@
 - Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
 - Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。contract passを完成・Coverage・配布判定へ使用しない。
-- Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。
+- Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
 
 ## 意図的な非主張
 

@@ -253,6 +253,15 @@ func (manager *Manager) InstallAll() error {
 				return fmt.Errorf("%sのInstallに失敗しました: %w", entry.Subject, err)
 			}
 		}
+		candidates := append([]SubjectEntry(nil), index.Subjects...)
+		sort.Slice(candidates, func(i, j int) bool { return candidates[i].Subject < candidates[j].Subject })
+		for _, candidate := range candidates {
+			if !stringSliceContains(candidate.Adapters, manager.Target) {
+				continue
+			}
+			fmt.Fprintf(manager.Out, "導入対象外保持: subject=%s depth=%s status=%s definitive_eval=%s routing=%s forward_eval=%s evidence_dependency=%s answers=%s rerun=%s\n",
+				candidate.Subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency))
+		}
 		return nil
 	})
 }

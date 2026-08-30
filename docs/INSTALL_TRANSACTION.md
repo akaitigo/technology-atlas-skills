@@ -12,7 +12,7 @@
 |---|---|
 | `atlas skills list` | 署名済みIndexからSubject、Version、Atlas Release、Target、Support、Completion、Subject Definitive、警告、Install状態、Conflict、Sourceを表示する |
 | `atlas skills install <subject>` | 一つのRouterを検証、Plan表示、承認後にAtomic Installする |
-| `atlas skills install --all` | 対応Targetの各Subjectを決定論的順序で導入し、各Subjectを独立Atomic Transactionにする |
+| `atlas skills install --all` | 対応Targetの各配布Packageを決定論的順序で導入し、各Subjectを独立Atomic Transactionにする。Artifact未発行SubjectはGapを表示して保持する |
 | `atlas skills install --target <adapter> <subject>` | `codex`、`claude-code`、`cursor`、`generic-agent-skills`を明示選択する |
 | `atlas skills update` | 管理StateにあるSubjectだけを最新の署名済みVersionへ更新する |
 | `atlas skills verify [subject]` | 署名済みIndex、Cache Artifact署名、Release Binding、Installed Tree Digestを非破壊で再検証する |

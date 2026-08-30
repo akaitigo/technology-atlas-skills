@@ -215,7 +215,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 			seenAdapters[adapter] = true
 			compatibility, ok := entry.Compatibility[adapter]
-			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn {
+			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn || index.SchemaVersion >= 6 && compatibility.EvidenceDependencyHandling != "fail-closed-and-route-actual-rerun" {
 				return PackageIndex{}, fmt.Errorf("Package %sの%s Compatibility Evidenceが不正です", key, adapter)
 			}
 		}

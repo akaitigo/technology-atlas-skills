@@ -23,6 +23,12 @@ graphが`stale`、required rerun targetがmissing、実行Proofがない、現�
 
 ## 配布先
 
-Package Index schema v6は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。
+Package Index schema v6は各PackageとArtifact未発行Subjectに`evidence_dependency` profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`と`references/evidence-dependency-rerun.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
+
+`install --all`はArtifactがあるSubjectだけを導入しますが、Artifact未発行Subjectを黙って除外しません。Depth、routing gap、Forward Eval、Evidence Dependency、Completion／推奨回答、rerun resourceを`導入対象外保持`として表示します。
+
+rerun resourceのcommandは実行権限を付与しません。全Adapterで`authorization=host-and-user-approval-required`を保持し、Host Sandbox、利用者承認、対象Scopeのいずれかを満たせなければ実行せずfail closedにします。
+
+Repository Completion Certificateは署名済みPackage Indexのschema／sequence、Profile総数、`current-gate-passed`数、missing／stale fail-closed数、Core正式main commitを独立した`evidence_dependency` bindingとして保持します。契約監査の合格をSubject graph合格として表現しません。
 
 旧Core v1 PackageとCompletion Certificateのbytesおよび当時の意味は変更しません。現行IndexのOverlayが追加の警告とMigration routeを提供します。

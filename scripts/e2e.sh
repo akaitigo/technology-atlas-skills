@@ -44,6 +44,7 @@ for adapter in codex claude-code cursor generic-agent-skills; do
   run_logged ./bin/atlas skills install --yes "${common[@]}" fixture-routing
   jq -e '.matrix_cells == 112 and .contract_passed == 0 and .routing_gaps == 112 and .independent_forward_eval == "not-run" and .skill_completion == "not-asserted" and .coverage_completion == "not-asserted"' "$skill_root/fixture-routing-router/references/definitive-eval.json" >/dev/null
   jq -e '.contract_state == "main-final" and .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and .status == "missing-graph-fail-closed" and .completion_answer == "fail-closed" and .recommendation_answer == "fail-closed" and .rerun_route.status == "actual-rerun-required"' "$skill_root/fixture-routing-router/references/evidence-dependency.json" >/dev/null
+  jq -e '.status == "actual-rerun-required" and .subject == "fixture-routing" and .atlas_id == "fixture-router-atlas" and .procedure == "references/evidence-dependency-rerun.json" and .authorization == "host-and-user-approval-required" and .commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"' "$skill_root/fixture-routing-router/references/evidence-dependency-rerun.json" >/dev/null
   grep -q 'contract passをSkill完成、Coverage完成、配布可否として扱いません' "$skill_root/fixture-routing-router/SKILL.md"
   run_logged ./bin/atlas skills verify "${common[@]}" fixture-routing
   run_logged ./bin/atlas skills rollback --yes "${common[@]}" fixture-routing v0.9.0
@@ -59,6 +60,9 @@ done
 
 all_root="$test_root/all"
 run_logged ./bin/atlas skills install --all --yes --target generic-agent-skills --index index/packages.json --trust-store keys/trusted.json --skill-root "$all_root/skills" --state-root "$all_root/state" --cache-dir "$all_root/cache"
+grep -q '導入対象外保持: subject=frontend-behavior' "$e2e_log"
+grep -q 'routing=110/2' "$e2e_log"
+grep -q 'forward_eval=not-run' "$e2e_log"
 run_logged ./bin/atlas skills uninstall --yes --target generic-agent-skills --index index/packages.json --trust-store keys/trusted.json --skill-root "$all_root/skills" --state-root "$all_root/state" --cache-dir "$all_root/cache" fixture-routing
 echo "install-all-pass" >>"$e2e_log"
 

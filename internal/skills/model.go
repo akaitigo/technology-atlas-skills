@@ -68,11 +68,12 @@ type EvidenceDependencyPolicy struct {
 }
 
 type EvidenceRerunRoute struct {
-	Status    string   `json:"status"`
-	Subject   string   `json:"subject"`
-	AtlasID   string   `json:"atlas_id"`
-	Procedure string   `json:"procedure"`
-	Commands  []string `json:"commands"`
+	Status        string   `json:"status"`
+	Subject       string   `json:"subject"`
+	AtlasID       string   `json:"atlas_id"`
+	Procedure     string   `json:"procedure"`
+	Authorization string   `json:"authorization"`
+	Commands      []string `json:"commands"`
 }
 
 type DefinitiveEval struct {
@@ -143,11 +144,12 @@ type DepthReference struct {
 }
 
 type AdapterCompatibility struct {
-	SupportLevel       string `json:"support_level"`
-	Runtime            string `json:"runtime"`
-	EvidenceDigest     string `json:"evidence_digest"`
-	ContractDigest     string `json:"contract_digest"`
-	DefinitiveHandling string `json:"definitive_handling"`
+	SupportLevel               string `json:"support_level"`
+	Runtime                    string `json:"runtime"`
+	EvidenceDigest             string `json:"evidence_digest"`
+	ContractDigest             string `json:"contract_digest"`
+	DefinitiveHandling         string `json:"definitive_handling"`
+	EvidenceDependencyHandling string `json:"evidence_dependency_handling,omitempty"`
 }
 
 type CompletionSemantics struct {

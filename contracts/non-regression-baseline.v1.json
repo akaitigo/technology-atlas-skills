@@ -105,6 +105,7 @@
     "reference_path": "contracts/evidence-dependency-references.json",
     "eval_suite_path": "evals/evidence-dependency/cases.json",
     "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+    "adapter_handling": "fail-closed-and-route-actual-rerun",
     "required_case_ids": [
       "core-main-reference-is-digest-locked",
       "four-input-kinds-trigger-gate",
@@ -113,7 +114,8 @@
       "required-evidence-set-cannot-shrink",
       "proof-and-closure-structure-cannot-shrink",
       "subject-specific-actual-rerun-route-is-required",
-      "all-adapters-materialize-machine-reference"
+      "all-adapters-materialize-machine-reference",
+      "install-all-keeps-unavailable-subject-gap-visible"
     ],
     "input_kinds": ["source", "harness", "runtime", "profile"],
     "required_structures": ["scenario-proof-index", "scenario-closure-plan"],

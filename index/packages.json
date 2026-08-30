@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "sequence": 6,
+  "sequence": 7,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subjects": [
@@ -247,10 +247,11 @@
           "status": "actual-rerun-required",
           "subject": "frontend-behavior",
           "atlas_id": "frontend-behavior-atlas",
-          "procedure": "operations/runbooks/evidence-dependency-rerun.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
             "make verify",
-            "atlas audit . --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [
@@ -295,28 +296,32 @@
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         }
       },
       "completion": {
@@ -467,10 +472,11 @@
           "status": "actual-rerun-required",
           "subject": "fixture-routing",
           "atlas_id": "fixture-router-atlas",
-          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
             "make e2e",
-            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [
@@ -534,28 +540,32 @@
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun"
         }
       },
       "completion": {
@@ -706,10 +716,11 @@
           "status": "actual-rerun-required",
           "subject": "fixture-routing",
           "atlas_id": "fixture-router-atlas",
-          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
             "make e2e",
-            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [

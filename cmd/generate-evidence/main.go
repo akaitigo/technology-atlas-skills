@@ -221,6 +221,9 @@ func stableE2ELog(text string) string {
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/release-fixture") {
 			line = "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t[no test files]"
 		}
+		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/repository-certificate") {
+			line = "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/repository-certificate\t[no test files]"
+		}
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate") {
 			continue
 		}
@@ -228,6 +231,7 @@ func stableE2ELog(text string) string {
 		// repository Eval, not in the immutable Core v1 Subject evidence chain.
 		if strings.HasPrefix(line, "SUBJECT\tVERSION\t") || strings.HasPrefix(line, "fixture-routing\t") || strings.HasPrefix(line, "frontend-behavior\t") ||
 			strings.HasPrefix(line, "エラー: 導入対象外です: subject=frontend-behavior") || line == "depth-parity-install-rejected" ||
+			strings.HasPrefix(line, "導入対象外保持: subject=") ||
 			strings.HasPrefix(line, "Depth Parity: ") || strings.HasPrefix(line, "Depth Routing: ") || strings.HasPrefix(line, "Depth Install Eligible: ") ||
 			strings.HasPrefix(line, "Depth理由[") || strings.HasPrefix(line, "未実証(partial): ") || strings.HasPrefix(line, "未実証(missing): ") {
 			continue

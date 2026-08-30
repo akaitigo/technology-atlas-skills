@@ -37,7 +37,7 @@ func newEvidenceDependencyContract() evidenceDependencyContract {
 		RequiredStructures:    []string{"scenario-proof-index", "scenario-closure-plan"},
 		ForbiddenActions:      []string{"rewrite-digest-without-actual-rerun", "move-evidence-outside-required-set", "shrink-scenario-proof-structure", "shrink-scenario-closure-plan"},
 		FailClosedOutputs:     []string{"completion-answer", "recommendation-answer"},
-		RerunRouteRequirement: map[string]string{"scope": "subject-specific", "execution": "actual", "final_gate": "evidence-dependency"},
+		RerunRouteRequirement: map[string]string{"scope": "subject-specific", "execution": "actual", "resource": "references/evidence-dependency-rerun.json", "final_gate": "evidence-dependency"},
 	}
 }
 

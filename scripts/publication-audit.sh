@@ -70,6 +70,7 @@ jq -e '
     .completion.migration.status == "required" and
     .completion.migration.target == "core-v2-subject-definitive" and
     (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route")) and
+    (.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun")) and
     .depth_parity.status == "satisfied" and
     .depth_parity.install_eligible == true and
     .depth_parity.routing_mode == "satisfied-only" and
@@ -131,6 +132,17 @@ jq -e '
   .gates.authority_review == "pass"
   and .gates.definitive_eval == "pass-contract-only-not-completion"
   and .gates.evidence_dependency == "pass-fail-closed"
+  and .evidence_dependency.binding == "signed-package-index"
+  and .evidence_dependency.contract_state == "main-final"
+  and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
+  and .evidence_dependency.package_index_schema == 6
+  and .evidence_dependency.package_index_sequence == 7
+  and .evidence_dependency.profiles_total == 3
+  and .evidence_dependency.current_gate_passed == 0
+  and .evidence_dependency.missing_graph_fail_closed == 3
+  and .evidence_dependency.completion_answer == "fail-closed-when-not-current"
+  and .evidence_dependency.recommendation_answer == "fail-closed-when-not-current"
+  and .evidence_dependency.independent_forward_eval == "not-run"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 

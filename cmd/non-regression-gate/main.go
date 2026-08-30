@@ -62,6 +62,7 @@ type baseline struct {
 		ReferencePath      string   `json:"reference_path"`
 		EvalSuitePath      string   `json:"eval_suite_path"`
 		CoreCommit         string   `json:"core_commit"`
+		AdapterHandling    string   `json:"adapter_handling"`
 		RequiredCaseIDs    []string `json:"required_case_ids"`
 		InputKinds         []string `json:"input_kinds"`
 		RequiredStructures []string `json:"required_structures"`
@@ -233,7 +234,7 @@ func verify(root, baselinePath, replacementsPath string) error {
 }
 
 func verifyEvidenceDependencyBaseline(root string, base baseline) error {
-	if len(base.EvidenceDependency.CoreCommit) != 40 || len(base.EvidenceDependency.RequiredCaseIDs) != 8 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 {
+	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 9 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 {
 		return fmt.Errorf("Evidence Dependency非後退baselineが不足しています")
 	}
 	var references struct {
@@ -269,6 +270,23 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 	}
 	if suite.CoreCommit != base.EvidenceDependency.CoreCommit || !sameStrings(caseIDs, base.EvidenceDependency.RequiredCaseIDs) {
 		return fmt.Errorf("Evidence Dependency Eval caseが削除または集約されています")
+	}
+	var index struct {
+		Packages []struct {
+			Compatibility map[string]struct {
+				EvidenceDependencyHandling string `json:"evidence_dependency_handling"`
+			} `json:"compatibility"`
+		} `json:"packages"`
+	}
+	if err := readJSON(resolve(root, "index/packages.json"), &index); err != nil {
+		return err
+	}
+	for _, item := range index.Packages {
+		for adapter, compatibility := range item.Compatibility {
+			if compatibility.EvidenceDependencyHandling != base.EvidenceDependency.AdapterHandling {
+				return fmt.Errorf("%s AdapterのEvidence Dependency処理が非後退baseline未満です", adapter)
+			}
+		}
 	}
 	return nil
 }

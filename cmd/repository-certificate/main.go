@@ -62,6 +62,10 @@ func run(root, sourceCommit, issuedAt string) error {
 		}
 		digests[id] = digest(data)
 	}
+	evidenceDependency, err := evidenceDependencyBinding(filepath.Join(root, "index", "packages.json"))
+	if err != nil {
+		return err
+	}
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
 		"source_commit": sourceCommit, "core_commit": coreLock["commit"], "issued_at": issuedAt,
@@ -81,8 +85,9 @@ func run(root, sourceCommit, issuedAt string) error {
 			"definitive_eval":         "pass-contract-only-not-completion",
 			"evidence_dependency":     "pass-fail-closed",
 		},
-		"artifact_digests": digests,
-		"publication":      map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
+		"evidence_dependency": evidenceDependency,
+		"artifact_digests":    digests,
+		"publication":         map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {
@@ -95,6 +100,67 @@ func run(root, sourceCommit, issuedAt string) error {
 	}
 	path := filepath.Join(root, "evidence", "repository-completion-certificate.json")
 	return os.WriteFile(path, append(data, '\n'), 0o644)
+}
+
+func evidenceDependencyBinding(path string) (map[string]any, error) {
+	type dependencyProfile struct {
+		Status               string `json:"status"`
+		CoreCommit           string `json:"core_commit"`
+		ContractState        string `json:"contract_state"`
+		CompletionAnswer     string `json:"completion_answer"`
+		RecommendationAnswer string `json:"recommendation_answer"`
+	}
+	var index struct {
+		SchemaVersion int `json:"schema_version"`
+		Sequence      int `json:"sequence"`
+		Packages      []struct {
+			EvidenceDependency dependencyProfile `json:"evidence_dependency"`
+		} `json:"packages"`
+		Subjects []struct {
+			EvidenceDependency dependencyProfile `json:"evidence_dependency"`
+		} `json:"subjects"`
+	}
+	if err := readJSON(path, &index); err != nil {
+		return nil, err
+	}
+	total, current, missing, stale := 0, 0, 0, 0
+	consume := func(status, commit, state, completion, recommendation string) error {
+		total++
+		if commit != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || state != "main-final" {
+			return fmt.Errorf("Evidence Dependency ProfileがCore正式mainへ固定されていません")
+		}
+		switch status {
+		case "current-gate-passed":
+			current++
+		case "missing-graph-fail-closed":
+			missing++
+		case "stale-fail-closed":
+			stale++
+		default:
+			return fmt.Errorf("Evidence Dependency statusが不正です: %s", status)
+		}
+		if status != "current-gate-passed" && (completion != "fail-closed" || recommendation != "fail-closed") {
+			return fmt.Errorf("未評価Evidence Dependencyの回答がfail closedではありません")
+		}
+		return nil
+	}
+	for _, entry := range index.Packages {
+		if err := consume(entry.EvidenceDependency.Status, entry.EvidenceDependency.CoreCommit, entry.EvidenceDependency.ContractState, entry.EvidenceDependency.CompletionAnswer, entry.EvidenceDependency.RecommendationAnswer); err != nil {
+			return nil, err
+		}
+	}
+	for _, entry := range index.Subjects {
+		if err := consume(entry.EvidenceDependency.Status, entry.EvidenceDependency.CoreCommit, entry.EvidenceDependency.ContractState, entry.EvidenceDependency.CompletionAnswer, entry.EvidenceDependency.RecommendationAnswer); err != nil {
+			return nil, err
+		}
+	}
+	return map[string]any{
+		"binding": "signed-package-index", "contract_state": "main-final", "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+		"package_index_schema": index.SchemaVersion, "package_index_sequence": index.Sequence, "profiles_total": total,
+		"current_gate_passed": current, "missing_graph_fail_closed": missing, "stale_fail_closed": stale,
+		"completion_answer": "fail-closed-when-not-current", "recommendation_answer": "fail-closed-when-not-current",
+		"subject_definitive": "not-asserted", "skill_completion": "not-asserted", "independent_forward_eval": "not-run",
+	}, nil
 }
 
 func readJSON(path string, value any) error {

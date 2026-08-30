@@ -92,7 +92,7 @@ func run(root string) error {
 		if adapter == "generic-agent-skills" {
 			supportLevel = "conditional"
 		}
-		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route"}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun"}
 	}
 	var packages []skills.PackageEntry
 	for _, version := range []string{"v0.9.0", "v1.0.0"} {
@@ -115,7 +115,7 @@ func run(root string) error {
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
 			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()),
-			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json", []string{"make e2e", "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"})),
+			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})),
 			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
@@ -127,7 +127,7 @@ func run(root string) error {
 	}
 	index := skills.PackageIndex{
 		SchemaVersion: 6,
-		Sequence:      6,
+		Sequence:      7,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,
@@ -157,8 +157,8 @@ func evidenceDependencyProfile(profile skills.EvidenceDependency) *skills.Eviden
 func attachEvidenceDependency(entries []skills.SubjectEntry) {
 	for position := range entries {
 		entry := &entries[position]
-		procedure := "operations/runbooks/evidence-dependency-rerun.json"
-		commands := []string{"make verify", "atlas audit . --gate evidence-dependency"}
+		procedure := "references/evidence-dependency-rerun.json"
+		commands := []string{"make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
 		entry.EvidenceDependency = evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands))
 	}
 }

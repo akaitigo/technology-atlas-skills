@@ -10,6 +10,7 @@ import (
 
 const evidenceDependencyOverlayMarker = "<!-- atlas-evidence-dependency-profile-v1 -->"
 const evidenceDependencyCoreCommit = "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
+const evidenceDependencyRerunResource = "references/evidence-dependency-rerun.json"
 
 var evidenceDependencyInputKinds = []string{"source", "harness", "runtime", "profile"}
 var evidenceDependencyStructures = []string{"scenario-proof-index", "scenario-closure-plan"}
@@ -30,7 +31,7 @@ func NewUnassessedEvidenceDependency(subject, atlasID, procedure string, command
 		RequiredStructures: append([]string(nil), evidenceDependencyStructures...),
 		ForbiddenActions:   append([]string(nil), evidenceDependencyForbiddenActions...),
 		CompletionAnswer:   "fail-closed", RecommendationAnswer: "fail-closed",
-		RerunRoute: EvidenceRerunRoute{Status: "actual-rerun-required", Subject: subject, AtlasID: atlasID, Procedure: procedure, Commands: append([]string(nil), commands...)},
+		RerunRoute: EvidenceRerunRoute{Status: "actual-rerun-required", Subject: subject, AtlasID: atlasID, Procedure: procedure, Authorization: "host-and-user-approval-required", Commands: append([]string(nil), commands...)},
 		References: []DepthReference{
 			{Repository: "akaitigo/reference-atlas-core", Commit: evidenceDependencyCoreCommit, Path: "docs/EVIDENCE_DEPENDENCY_GRAPH.md", Digest: "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"},
 			{Repository: "akaitigo/reference-atlas-core", Commit: evidenceDependencyCoreCommit, Path: "schemas/evidence-dependency-graph.schema.json", Digest: "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"},
@@ -53,7 +54,7 @@ func (profile EvidenceDependency) Validate(subject, atlasID string) error {
 	if !p.TransitiveStaleness || !p.DigestOnlyClosureForbidden || !p.ActualRerunRequired || !p.MissingRerunTargetsFail || !p.ProofStructureInvariant || !p.ClosurePlanStructureInvariant {
 		return fmt.Errorf("Evidence Dependency policyを緩和できません")
 	}
-	if profile.RerunRoute.Status != "actual-rerun-required" || profile.RerunRoute.Subject != subject || profile.RerunRoute.AtlasID != atlasID || !safePackageRelative(profile.RerunRoute.Procedure) || len(profile.RerunRoute.Commands) == 0 {
+	if profile.RerunRoute.Status != "actual-rerun-required" || profile.RerunRoute.Subject != subject || profile.RerunRoute.AtlasID != atlasID || profile.RerunRoute.Procedure != evidenceDependencyRerunResource || profile.RerunRoute.Authorization != "host-and-user-approval-required" || len(profile.RerunRoute.Commands) < 2 || profile.RerunRoute.Commands[len(profile.RerunRoute.Commands)-1] != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
 		return fmt.Errorf("Subject固有の実再実行Routeがありません")
 	}
 	if profile.Status != "current-gate-passed" && (profile.CompletionAnswer != "fail-closed" || profile.RecommendationAnswer != "fail-closed") {
@@ -125,6 +126,21 @@ func materializeEvidenceDependencyOverlay(staging string, profile *EvidenceDepen
 	} else if err := os.WriteFile(profilePath, data, 0o644); err != nil {
 		return err
 	}
+	routeData, err := json.MarshalIndent(profile.RerunRoute, "", "  ")
+	if err != nil {
+		return err
+	}
+	routeData = append(routeData, '\n')
+	routePath := filepath.Join(staging, filepath.FromSlash(evidenceDependencyRerunResource))
+	if existing, readErr := os.ReadFile(routePath); readErr == nil {
+		if string(existing) != string(routeData) {
+			return fmt.Errorf("Artifact内のEvidence Dependency rerun resourceが署名済みIndexと一致しません")
+		}
+	} else if !os.IsNotExist(readErr) {
+		return readErr
+	} else if err := os.WriteFile(routePath, routeData, 0o644); err != nil {
+		return err
+	}
 
 	skillPath := filepath.Join(staging, "SKILL.md")
 	skillData, err := os.ReadFile(skillPath)
@@ -144,6 +160,7 @@ Source、Harness、Runtime、Profileの変更後はSubject固有の実再実行�
 - digestだけを書き換えてClosureしない。
 - Evidenceをrequired set外へ移さない。
 - Scenario ProofまたはClosure Planの構造を縮小しない。
+- rerun commandは権限付与ではない。HostのSandboxと利用者承認を満たせない場合は実行せずfail closedにする。
 - 実再実行手順: `+"`%s`"+`
 - 機械可読契約: `+"`references/evidence-dependency.json`"+`
 `, evidenceDependencyOverlayMarker, profile.GateCommand, profile.RerunRoute.Procedure)
