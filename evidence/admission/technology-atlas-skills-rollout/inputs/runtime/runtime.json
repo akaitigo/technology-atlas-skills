@@ -1,0 +1,8 @@
+{
+  "architecture": "arm64",
+  "external_write_performed": false,
+  "network_required": false,
+  "os": "Darwin",
+  "schema_version": 1,
+  "shared_environment_write": false
+}

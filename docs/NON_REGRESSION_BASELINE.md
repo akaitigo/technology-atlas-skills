@@ -10,6 +10,8 @@ Definitive EvalについてはFE commit、8 Outcome、14 Surface、112 cell、11
 
 独立Agent Forward Evalについては、`fixture-routing`の5 required case、fresh context、外部oracle非開示、実変更1 Path、変更前failure保持、権限境界、専用Evidence Dependency Graph、Completion／配布効果`none`を固定します。Fixture結果をFE正本へ転用する変更、case削除・skip・optional化、failure Artifact削除、Scope拡大を拒否します。
 
+Repository admissionについては、`repo.yaml`のclassification、lifecycle、sensitivity、Host class、`make verify`、External Write境界、承認decision digest、fleet-write／workspace-write／contract validation結果、専用Evidence Dependency Graphを固定します。`existingRepositories`またはcloud writeの許可、admission結果のCompletion昇格、再実行入口やEvidenceの削除を拒否します。
+
 Evidence DependencyについてはCore正式main、4 input kind、2 structure、4禁止操作、Completion／推奨回答fail-closed、全Adapter machine reference、Subject固有rerun resource、`install --all`の未発行Subject Gap表示を9 caseで固定します。rerun resourceの権限境界、Gap表示、caseの削除・集約・optional化を拒否します。
 
 ## 禁止する回避

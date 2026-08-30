@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
+.PHONY: build test fixture e2e subject-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
 
 build:
 	mkdir -p bin
@@ -31,6 +31,9 @@ forward-eval-replay-audit:
 independent-forward-eval-audit:
 	./scripts/independent-forward-eval-audit.sh
 
+repo-admission-audit:
+	./scripts/repo-admission-audit.sh
+
 evidence-dependency-audit:
 	./scripts/evidence-dependency-audit.sh
 
@@ -56,7 +59,7 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify: test e2e subject-validate skill-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

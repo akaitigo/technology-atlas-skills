@@ -1,0 +1,23 @@
+{
+  "command": "admission evaluate",
+  "data": {
+    "allowed": true,
+    "contractValidated": true,
+    "decisionSource": "bootstrap-policy",
+    "githubRemoteMatched": false,
+    "lifecycle": "active",
+    "operation": "fleet-write",
+    "profile": "platform-control-plane",
+    "reason": "fleet write is explicitly admitted",
+    "repositoryId": "engineering-control-plane",
+    "requiredChecks": [
+      "local-content-inventory",
+      "existing-verification-preserved",
+      "capability-gates-passed",
+      "owner-rollout-approval",
+      "pull-request-plan"
+    ]
+  },
+  "schemaVersion": 1,
+  "status": "allowed"
+}

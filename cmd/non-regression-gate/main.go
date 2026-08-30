@@ -9,6 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
 
 type baseline struct {
@@ -89,6 +91,19 @@ type baseline struct {
 		ForbiddenActions   []string `json:"forbidden_actions"`
 		FailClosedOutputs  []string `json:"fail_closed_outputs"`
 	} `json:"evidence_dependency"`
+	RepositoryAdmission struct {
+		RepoContractPath      string `json:"repo_contract_path"`
+		EvidencePath          string `json:"evidence_path"`
+		GraphPath             string `json:"graph_path"`
+		GeneratorPath         string `json:"generator_path"`
+		AuditPath             string `json:"audit_path"`
+		DecisionDigest        string `json:"decision_digest"`
+		FleetWrite            string `json:"fleet_write"`
+		WorkspaceWrite        string `json:"workspace_write"`
+		RepoValidate          string `json:"repo_validate"`
+		CompletionEffect      string `json:"completion_effect"`
+		DistributionGapEffect string `json:"distribution_gap_effect"`
+	} `json:"repository_admission"`
 	Skills []struct {
 		ID       string   `json:"id"`
 		Subject  string   `json:"subject"`
@@ -253,7 +268,84 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyIndependentForwardEvalBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifyRepositoryAdmissionBaseline(root, base); err != nil {
+		return err
+	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
+	contract := base.RepositoryAdmission
+	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
+		return fmt.Errorf("Repository admission非後退baselineが不足しています")
+	}
+	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath} {
+		if !safeRelative(relative) {
+			return fmt.Errorf("Repository admission再実行Pathが不正です: %s", relative)
+		}
+		if _, err := os.Stat(resolve(root, relative)); err != nil {
+			return fmt.Errorf("Repository admission再実行入口がありません: %s", relative)
+		}
+	}
+	var repoContract struct {
+		SchemaVersion  int    `yaml:"schemaVersion"`
+		ID             string `yaml:"id"`
+		Classification string `yaml:"classification"`
+		Lifecycle      string `yaml:"lifecycle"`
+		Sensitivity    string `yaml:"sensitivity"`
+		HostClass      string `yaml:"hostClass"`
+		Commands       struct {
+			Verify string `yaml:"verify"`
+		} `yaml:"commands"`
+		ExternalWrites struct {
+			GitHub               string `yaml:"github"`
+			Cloud                string `yaml:"cloud"`
+			ExistingRepositories string `yaml:"existingRepositories"`
+		} `yaml:"externalWrites"`
+	}
+	data, err := os.ReadFile(resolve(root, contract.RepoContractPath))
+	if err != nil || yaml.Unmarshal(data, &repoContract) != nil {
+		return fmt.Errorf("repo.yamlを検証できません: %v", err)
+	}
+	if repoContract.SchemaVersion != 1 || repoContract.ID != "technology-atlas-skills" || repoContract.Classification != "platform" || repoContract.Lifecycle != "active" || repoContract.Sensitivity != "public" || repoContract.HostClass != "managed-development-mac" || repoContract.Commands.Verify != "make verify" || repoContract.ExternalWrites.GitHub != "allowed" || repoContract.ExternalWrites.Cloud != "denied" || repoContract.ExternalWrites.ExistingRepositories != "denied" {
+		return fmt.Errorf("Repository admission契約が縮小または緩和されています")
+	}
+	var summary struct {
+		Status                string `json:"status"`
+		RepositoryID          string `json:"repository_id"`
+		FleetWrite            string `json:"fleet_write"`
+		WorkspaceWrite        string `json:"workspace_write"`
+		RepoValidate          string `json:"repo_validate"`
+		CompletionEffect      string `json:"completion_effect"`
+		DistributionGapEffect string `json:"distribution_gap_effect"`
+	}
+	if err := readJSON(resolve(root, contract.EvidencePath), &summary); err != nil {
+		return err
+	}
+	if summary.Status != "pass" || summary.RepositoryID != "technology-atlas-skills" || summary.FleetWrite != contract.FleetWrite || summary.WorkspaceWrite != contract.WorkspaceWrite || summary.RepoValidate != contract.RepoValidate || summary.CompletionEffect != "none" || summary.DistributionGapEffect != "none" {
+		return fmt.Errorf("Repository admission Evidenceが権限または非完成境界を保持していません")
+	}
+	var graph struct {
+		Status          string `json:"status"`
+		Inputs          []any  `json:"inputs"`
+		Outputs         []any  `json:"outputs"`
+		Runs            []any  `json:"runs"`
+		RequiredOutputs []any  `json:"required_outputs"`
+		Structures      []any  `json:"structures"`
+	}
+	if err := readJSON(resolve(root, contract.GraphPath), &graph); err != nil {
+		return err
+	}
+	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 7 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 7 || len(graph.Structures) != 2 {
+		return fmt.Errorf("Repository admission Evidence Dependency Graphが縮小またはstaleです")
+	}
+	var profile struct {
+		DecisionDigest string `json:"decision_digest"`
+	}
+	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionDigest != contract.DecisionDigest {
+		return fmt.Errorf("Repository admission owner decision bindingが一致しません")
+	}
+	return nil
 }
 
 func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
@@ -1114,6 +1206,11 @@ func resolve(root, path string) string {
 		return path
 	}
 	return filepath.Join(root, filepath.FromSlash(path))
+}
+
+func safeRelative(path string) bool {
+	clean := filepath.Clean(filepath.FromSlash(path))
+	return path != "" && !filepath.IsAbs(path) && clean != ".." && !strings.HasPrefix(clean, ".."+string(filepath.Separator))
 }
 
 func containsAll(current, required []string) bool {

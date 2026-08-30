@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+workspace_root="$(dirname "$repo_root")"
+platform_root="$workspace_root/engineering-platform"
+control_root="$workspace_root/engineering-control-plane"
+bundle="$repo_root/evidence/admission/technology-atlas-skills-rollout"
+core_root="$workspace_root/reference-atlas-core"
+core_commit="072d7ca77981f51754e824d70c6d4ecd55ea67e5"
+temp_root="$(mktemp -d)"
+trap 'rm -rf "$temp_root"' EXIT
+
+cmp "$repo_root/repo.yaml" "$bundle/inputs/source/repo.yaml"
+
+jq -e '
+  .schema_version == 1 and .repository == "engineering-platform" and .version == "dev" and
+  .worktree_clean == true and
+  (.commit | test("^[0-9a-f]{40}$")) and
+  (.entrypoint_digest | test("^sha256:[0-9a-f]{64}$")) and
+  (.admission_source_digest | test("^sha256:[0-9a-f]{64}$")) and
+  (.contract_source_digest | test("^sha256:[0-9a-f]{64}$"))
+' "$bundle/inputs/harness/repoctl-binding.json" >/dev/null
+
+test "$(git -C "$platform_root" rev-parse HEAD)" = "$(jq -r .commit "$bundle/inputs/harness/repoctl-binding.json")"
+test -z "$(git -C "$platform_root" status --porcelain)"
+test "sha256:$(shasum -a 256 "$platform_root/dev" | awk '{print $1}')" = "$(jq -r .entrypoint_digest "$bundle/inputs/harness/repoctl-binding.json")"
+test "sha256:$(shasum -a 256 "$platform_root/internal/cli/admission.go" | awk '{print $1}')" = "$(jq -r .admission_source_digest "$bundle/inputs/harness/repoctl-binding.json")"
+test "sha256:$(shasum -a 256 "$platform_root/internal/repocontract/contract.go" | awk '{print $1}')" = "$(jq -r .contract_source_digest "$bundle/inputs/harness/repoctl-binding.json")"
+
+decision="$control_root/decisions/0003-atlas-rollout-authorization.yaml"
+test "sha256:$(shasum -a 256 "$decision" | awk '{print $1}')" = "$(jq -r .decision_digest "$bundle/inputs/profile/rollout-binding.json")"
+grep -q '^  id: atlas-rollout-authorization$' "$decision"
+grep -q '^    technology-atlas-skills: approved$' "$decision"
+grep -q '^    preserveDirtyWorktrees: true$' "$decision"
+grep -q '^    preserveNonRegression: true$' "$decision"
+grep -q '^    requireRuntimeEvidence: true$' "$decision"
+
+(
+  cd "$workspace_root"
+  engineering-platform/dev repoctl admission evaluate --repo-root "$control_root" --operation fleet-write >"$temp_root/fleet-write.json"
+  engineering-platform/dev repoctl admission evaluate --repo-root "$repo_root" --operation workspace-write >"$temp_root/workspace-write.json"
+  engineering-platform/dev repoctl repo validate --repo-root "$repo_root" >"$temp_root/repo-validate.json"
+)
+cmp <(jq -S . "$temp_root/fleet-write.json") <(jq -S . "$bundle/evidence/reports/fleet-write.json")
+cmp <(jq -S . "$temp_root/workspace-write.json") <(jq -S . "$bundle/evidence/reports/workspace-write.json")
+cmp <(jq -S . "$temp_root/repo-validate.json") <(jq -S . "$bundle/evidence/reports/repo-validate.json")
+
+jq -e '
+  .schema_version == 1 and .status == "pass" and
+  .repository_id == "technology-atlas-skills" and .classification == "platform" and .lifecycle == "active" and
+  .fleet_write == "allowed" and .workspace_write == "allowed" and .repo_validate == "ok" and
+  .external_writes == {"cloud":"denied","existing_repositories":"denied","github":"allowed"} and
+  .completion_effect == "none" and .distribution_gap_effect == "none"
+' "$bundle/evidence/reports/summary.json" >/dev/null
+
+jq -e '
+  .status == "current" and (.inputs | length) == 4 and (.outputs | length) == 7 and (.runs | length) == 1 and
+  ([.inputs[].kind] | sort) == (["source","harness","runtime","profile"] | sort) and
+  .policy.transitive_staleness == true and .policy.digest_only_closure_forbidden == true and
+  .policy.actual_rerun_required == true and .policy.missing_rerun_targets_fail == true and
+  .policy.proof_structure_invariant == true and .policy.closure_plan_structure_invariant == true and
+  (.required_outputs | length) == 7 and (.structures | length) == 2
+' "$bundle/evidence/dependency-graph.json" >/dev/null
+
+git -C "$core_root" cat-file -e "$core_commit^{commit}"
+mkdir -p "$temp_root/core"
+git -C "$core_root" archive "$core_commit" | tar -x -C "$temp_root/core"
+(
+  cd "$temp_root/core"
+  GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas validate "$bundle/evidence/dependency-graph.json"
+  GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$bundle" --gate evidence-dependency
+)
+
+echo "Repository admission監査済み: fleet-write=allowed workspace-write=allowed contract=valid graph=current completion-effect=none"

@@ -33,6 +33,8 @@ FE Subjectのrerun routeはSkills側のbounded replay監査を先に実行しま
 
 rerun resourceのcommandは実行権限を付与しません。全Adapterで`authorization=host-and-user-approval-required`を保持し、Host Sandbox、利用者承認、対象Scopeのいずれかを満たせなければ実行せずfail closedにします。
 
+Repository rollout admissionは`repo.yaml`、repoctl実装binding、Host runtime、owner decision digestを4 input kindとして`evidence/admission/technology-atlas-skills-rollout/`へ分離します。`make repo-admission-audit`はfleet-write、workspace-write、contract validationを実再実行し、Core Evidence Dependency Gateを通します。この合格はRepository変更のadmissionだけを表し、Subject Completion、配布可否、公開許可を追加しません。
+
 Repository Completion Certificateは署名済みPackage Indexのschema／sequence、Profile総数、`current-gate-passed`数、missing／stale fail-closed数、Core正式main commitを独立した`evidence_dependency` bindingとして保持します。契約監査の合格をSubject graph合格として表現しません。
 
 旧Core v1 PackageとCompletion Certificateのbytesおよび当時の意味は変更しません。現行IndexのOverlayが追加の警告とMigration routeを提供します。

@@ -1,0 +1,20 @@
+{
+  "behavior_scope": "repository-admission",
+  "id": "technology-atlas-skills-rollout-admission-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/reports/fleet-write.json",
+      "variant_id": "fleet-write"
+    },
+    {
+      "path": "evidence/reports/repo-validate.json",
+      "variant_id": "repo-validate"
+    },
+    {
+      "path": "evidence/reports/workspace-write.json",
+      "variant_id": "workspace-write"
+    }
+  ],
+  "target_id": "technology-atlas-skills",
+  "target_set": "atlas-subset-rollout"
+}

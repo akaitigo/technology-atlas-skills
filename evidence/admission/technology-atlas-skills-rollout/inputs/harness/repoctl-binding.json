@@ -1,0 +1,10 @@
+{
+  "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
+  "commit": "9436175392e9a94ad039e92f22659fbe8da5e161",
+  "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
+  "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
+  "repository": "engineering-platform",
+  "schema_version": 1,
+  "version": "dev",
+  "worktree_clean": true
+}

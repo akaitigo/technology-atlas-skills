@@ -157,6 +157,19 @@
     ],
     "fail_closed_outputs": ["completion-answer", "recommendation-answer"]
   },
+  "repository_admission": {
+    "repo_contract_path": "repo.yaml",
+    "evidence_path": "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+    "graph_path": "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
+    "generator_path": "scripts/generate-repo-admission-evidence.py",
+    "audit_path": "scripts/repo-admission-audit.sh",
+    "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
+    "fleet_write": "allowed",
+    "workspace_write": "allowed",
+    "repo_validate": "ok",
+    "completion_effect": "none",
+    "distribution_gap_effect": "none"
+  },
   "skills": [
     {
       "id": "fixture-routing-router",

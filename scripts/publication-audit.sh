@@ -130,6 +130,7 @@ jq -e '
 ./scripts/definitive-eval-audit.sh
 ./scripts/forward-eval-replay-audit.sh
 ./scripts/independent-forward-eval-audit.sh
+./scripts/repo-admission-audit.sh
 ./scripts/evidence-dependency-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
@@ -148,6 +149,13 @@ jq -e '
   and .gates.forward_eval_replay == "pass-bounded-not-independent"
   and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
   and .gates.evidence_dependency == "pass-fail-closed"
+  and .gates.repository_admission == "pass-no-completion-effect"
+  and .repository_admission.status == "pass"
+  and .repository_admission.fleet_write == "allowed"
+  and .repository_admission.workspace_write == "allowed"
+  and .repository_admission.repo_validate == "ok"
+  and .repository_admission.completion_effect == "none"
+  and .repository_admission.distribution_gap_effect == "none"
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"

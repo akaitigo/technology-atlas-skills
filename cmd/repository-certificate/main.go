@@ -57,6 +57,10 @@ func run(root, sourceCommit, issuedAt string) error {
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
+		"repository_contract":            "repo.yaml",
+		"repository_admission_summary":   "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"repository_admission_graph":     "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
+		"repository_rollout_binding":     "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -69,6 +73,13 @@ func run(root, sourceCommit, issuedAt string) error {
 	evidenceDependency, err := evidenceDependencyBinding(filepath.Join(root, "index", "packages.json"))
 	if err != nil {
 		return err
+	}
+	var repositoryAdmission map[string]any
+	if err := readJSON(filepath.Join(root, "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json"), &repositoryAdmission); err != nil {
+		return err
+	}
+	if repositoryAdmission["status"] != "pass" || repositoryAdmission["fleet_write"] != "allowed" || repositoryAdmission["workspace_write"] != "allowed" || repositoryAdmission["repo_validate"] != "ok" || repositoryAdmission["completion_effect"] != "none" || repositoryAdmission["distribution_gap_effect"] != "none" {
+		return fmt.Errorf("Repository admission Evidenceが不正です")
 	}
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
@@ -90,10 +101,12 @@ func run(root, sourceCommit, issuedAt string) error {
 			"forward_eval_replay":      "pass-bounded-not-independent",
 			"independent_forward_eval": "pass-isolated-fixture-not-subject-completion",
 			"evidence_dependency":      "pass-fail-closed",
+			"repository_admission":     "pass-no-completion-effect",
 		},
-		"evidence_dependency": evidenceDependency,
-		"artifact_digests":    digests,
-		"publication":         map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
+		"evidence_dependency":  evidenceDependency,
+		"repository_admission": repositoryAdmission,
+		"artifact_digests":     digests,
+		"publication":          map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {

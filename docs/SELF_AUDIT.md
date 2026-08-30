@@ -20,6 +20,7 @@
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
 - Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。固定commit Router replayの再現Evidenceも独立Agent EvalやCompletionへ昇格させない。
 - Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
+- Repository admission: `repo.yaml`と承認済みrollout decision digestをrepoctlの実行結果へ結び、fleet-write／workspace-write／contract validationと専用Evidence Dependency Graphを再検証する。admission passをSubject Completionや公開許可へ昇格しない。
 
 ## 意図的な非主張
 

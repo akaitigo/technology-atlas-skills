@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Capture rollout admission as a public, dependency-bound evidence bundle."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import shutil
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def digest(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def canonical_digest(value: object) -> str:
+    return digest(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
+
+def run_json(command: list[str], cwd: Path) -> dict:
+    result = subprocess.run(command, cwd=cwd, check=True, stdout=subprocess.PIPE, text=True)
+    return json.loads(result.stdout)
+
+
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(root), *args], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+def aggregate(root: Path, members: list[str]) -> str:
+    return canonical_digest([{"path": item, "digest": digest((root / item).read_bytes())} for item in sorted(members)])
+
+
+def proof_structure_digest(root: Path, relative: str) -> str:
+    document = json.loads((root / relative).read_text(encoding="utf-8"))
+    files = []
+    for item in document["files"]:
+        proof = json.loads((root / item["path"]).read_text(encoding="utf-8"))
+        files.append({
+            "id": item["id"], "pattern_id": item["pattern_id"], "scenario": item["scenario"], "path": item["path"],
+            "proof_id": proof["id"], "target_id": proof["target_id"], "target_set": proof["target_set"],
+            "behavior_scope": proof["behavior_scope"],
+            "source_bindings": [{"variant_id": value["variant_id"], "path": value["path"]} for value in proof["source_bindings"]],
+        })
+    return canonical_digest({"id": document["id"], "atlas_id": document["atlas_id"], "denominator": document["denominator"], "files": files})
+
+
+def closure_structure_digest(root: Path, relative: str) -> str:
+    document = json.loads((root / relative).read_text(encoding="utf-8"))
+    tranches = []
+    for field in ("completed_tranches", "tranches"):
+        for item in document[field]:
+            tranches.append({key: item[key] for key in ("id", "risk_rank", "scenario", "row_ids", "pattern_rows", "variant_runs", "commit_policy")})
+    ordered = [row for item in document["completed_tranches"] for row in item["row_ids"]]
+    ordered.extend(item["id"] for item in document["rows"])
+    return canonical_digest({"id": document["id"], "scope": document["scope"], "policy": document["policy"], "baseline": document["baseline"], "tranches": tranches, "ordered_row_ids": ordered})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--workspace-root", type=Path, required=True)
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    workspace = args.workspace_root.resolve()
+    platform_root = workspace / "engineering-platform"
+    control_root = workspace / "engineering-control-plane"
+    output = root / "evidence/admission/technology-atlas-skills-rollout"
+    repoctl = str(platform_root / "dev")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+    decision_path = control_root / "decisions/0003-atlas-rollout-authorization.yaml"
+    decision = decision_path.read_text(encoding="utf-8")
+    for required in ("id: atlas-rollout-authorization", "technology-atlas-skills: approved", "localWorkspaceWrite: true", "dcoCommit: true", "preserveDirtyWorktrees: true", "preserveNonRegression: true", "requireRuntimeEvidence: true"):
+        if required not in decision:
+            raise SystemExit(f"rollout authorization missing: {required}")
+
+    commands = {
+        "fleet-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(control_root), "--operation", "fleet-write"],
+        "workspace-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "workspace-write"],
+        "repo-validate": [repoctl, "repoctl", "repo", "validate", "--repo-root", str(root)],
+    }
+    results = {name: run_json(command, workspace) for name, command in commands.items()}
+    if results["fleet-write"].get("status") != "allowed" or not results["fleet-write"].get("data", {}).get("allowed"):
+        raise SystemExit("fleet-write admission is not allowed")
+    if results["workspace-write"].get("status") != "allowed" or not results["workspace-write"].get("data", {}).get("allowed"):
+        raise SystemExit("workspace-write admission is not allowed")
+    if results["repo-validate"].get("status") != "ok":
+        raise SystemExit("repo contract validation failed")
+
+    source_path = output / "inputs/source/repo.yaml"
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(root / "repo.yaml", source_path)
+    write_json(output / "inputs/harness/repoctl-binding.json", {
+        "schema_version": 1,
+        "repository": "engineering-platform",
+        "commit": git(platform_root, "rev-parse", "HEAD"),
+        "worktree_clean": git(platform_root, "status", "--porcelain") == "",
+        "entrypoint_digest": digest((platform_root / "dev").read_bytes()),
+        "admission_source_digest": digest((platform_root / "internal/cli/admission.go").read_bytes()),
+        "contract_source_digest": digest((platform_root / "internal/repocontract/contract.go").read_bytes()),
+        "version": run_json([repoctl, "repoctl", "version"], workspace)["data"]["version"],
+    })
+    write_json(output / "inputs/runtime/runtime.json", {
+        "schema_version": 1, "os": platform.system(), "architecture": platform.machine(),
+        "network_required": False, "shared_environment_write": False, "external_write_performed": False,
+    })
+    write_json(output / "inputs/profile/rollout-binding.json", {
+        "schema_version": 1, "decision_id": "atlas-rollout-authorization", "recorded_on": "2026-08-31",
+        "decision_digest": digest(decision_path.read_bytes()), "repository_id": "technology-atlas-skills",
+        "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit"],
+        "forbidden_operations": ["forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment", "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite"],
+    })
+
+    result_paths = {}
+    for name, value in results.items():
+        relative = f"evidence/reports/{name}.json"
+        write_json(output / relative, value)
+        result_paths[name] = relative
+    summary = {
+        "schema_version": 1, "id": "technology-atlas-skills-rollout-admission-001", "status": "pass",
+        "repository_id": "technology-atlas-skills", "classification": "platform", "lifecycle": "active",
+        "fleet_write": "allowed", "workspace_write": "allowed", "repo_validate": "ok",
+        "external_writes": {"github": "allowed", "cloud": "denied", "existing_repositories": "denied"},
+        "completion_effect": "none", "distribution_gap_effect": "none",
+    }
+    write_json(output / "evidence/reports/summary.json", summary)
+    proof = {
+        "id": "technology-atlas-skills-rollout-admission-proof", "target_id": "technology-atlas-skills",
+        "target_set": "atlas-subset-rollout", "behavior_scope": "repository-admission",
+        "source_bindings": [{"variant_id": name, "path": path} for name, path in sorted(result_paths.items())],
+    }
+    write_json(output / "evidence/scenarios/admission.proof.json", proof)
+    write_json(output / "evidence/scenarios/index.json", {
+        "id": "technology-atlas-skills-rollout-proof-index", "atlas_id": "technology-atlas-skills-rollout",
+        "denominator": {"required_rows": 1, "completed_rows": 1},
+        "files": [{"id": "rollout-admission", "pattern_id": "repository-admission", "scenario": "authorized-workspace-write", "path": "evidence/scenarios/admission.proof.json"}],
+    })
+    write_json(output / "evidence/scenarios/closure-plan.json", {
+        "id": "technology-atlas-skills-rollout-closure-plan", "scope": "repository-admission-only",
+        "policy": {"maximum_rows_per_tranche": 1, "failure_retention": "required", "completion_promotion": "forbidden"},
+        "baseline": {"repository_id": "technology-atlas-skills", "distribution_gap_zero": False},
+        "completed_tranches": [{"id": "repo-admission-001", "risk_rank": 1, "scenario": "authorized-workspace-write", "row_ids": ["rollout-admission"], "pattern_rows": 1, "variant_runs": 3, "commit_policy": "full-gate-and-dco"}],
+        "tranches": [], "rows": [],
+    })
+
+    groups = {
+        "source": ["inputs/source/repo.yaml"],
+        "harness": ["inputs/harness/repoctl-binding.json"],
+        "runtime": ["inputs/runtime/runtime.json"],
+        "profile": ["inputs/profile/rollout-binding.json"],
+    }
+    inputs = []
+    for kind, members in groups.items():
+        current = aggregate(output, members)
+        inputs.append({"id": f"{kind}-inputs", "kind": kind, "members": members, "baseline_digest": current, "current_digest": current, "observed_at": now})
+    output_specs = [
+        ("fleet-write-admission", "runtime-evidence", result_paths["fleet-write"]),
+        ("workspace-write-admission", "runtime-evidence", result_paths["workspace-write"]),
+        ("repo-contract-validation", "runtime-evidence", result_paths["repo-validate"]),
+        ("admission-summary", "skill-eval", "evidence/reports/summary.json"),
+        ("scenario-proof-index", "scenario-proof", "evidence/scenarios/index.json"),
+        ("scenario-proof", "scenario-proof", "evidence/scenarios/admission.proof.json"),
+        ("closure-plan", "closure-plan", "evidence/scenarios/closure-plan.json"),
+    ]
+    output_ids = [item[0] for item in output_specs]
+    outputs = [{
+        "id": item_id, "kind": kind, "path": path, "digest": digest((output / path).read_bytes()),
+        "depends_on": ["source-inputs", "harness-inputs", "runtime-inputs", "profile-inputs"],
+        "status": "current", "run_id": "repo-admission-run-001",
+    } for item_id, kind, path in output_specs]
+    graph = {
+        "schema_version": 1, "atlas_id": "technology-atlas-skills-rollout", "generated_at": now, "status": "current",
+        "policy": {"transitive_staleness": True, "digest_only_closure_forbidden": True, "actual_rerun_required": True, "missing_rerun_targets_fail": True, "proof_structure_invariant": True, "closure_plan_structure_invariant": True},
+        "inputs": inputs, "outputs": outputs,
+        "runs": [{
+            "id": "repo-admission-run-001", "execution_kind": "runtime",
+            "command": "repoctl fleet-write admission; workspace-write admission; repo validate",
+            "started_at": now, "completed_at": now, "result": "passed", "attempts": 1,
+            "runtime_identity": {"repoctl": "dev", "os": platform.system(), "architecture": platform.machine()},
+            "input_bindings": [{"input_id": item["id"], "digest": item["current_digest"]} for item in inputs],
+            "output_ids": output_ids,
+        }],
+        "required_outputs": [item[2] for item in output_specs],
+        "structures": [
+            {"id": "rollout-proof-structure", "kind": "scenario-proof-index", "path": "evidence/scenarios/index.json", "baseline_digest": proof_structure_digest(output, "evidence/scenarios/index.json")},
+            {"id": "rollout-closure-structure", "kind": "scenario-closure-plan", "path": "evidence/scenarios/closure-plan.json", "baseline_digest": closure_structure_digest(output, "evidence/scenarios/closure-plan.json")},
+        ],
+    }
+    write_json(output / "evidence/dependency-graph.json", graph)
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

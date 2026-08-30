@@ -110,6 +110,11 @@ func verifyRepositoryCertificate(root string) error {
 	if certificate["status"] != "local-complete" {
 		return fmt.Errorf("Repository Completion Certificateがlocal-completeではありません")
 	}
+	gates, gatesOK := certificate["gates"].(map[string]any)
+	admission, admissionOK := certificate["repository_admission"].(map[string]any)
+	if !gatesOK || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "allowed" || admission["workspace_write"] != "allowed" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
+		return fmt.Errorf("Repository Certificateのadmission境界が不正です")
+	}
 	var releaseLock map[string]any
 	if err := readJSON(filepath.Join(root, "contracts", "repository-release.lock.json"), &releaseLock); err != nil {
 		return err
@@ -145,6 +150,10 @@ func verifyRepositoryCertificate(root string) error {
 		"independent_forward_eval":       "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
 		"independent_forward_graph":      "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
 		"independent_forward_suite":      "evals/independent-forward/cases.json",
+		"repository_contract":            "repo.yaml",
+		"repository_admission_summary":   "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"repository_admission_graph":     "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
+		"repository_rollout_binding":     "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",

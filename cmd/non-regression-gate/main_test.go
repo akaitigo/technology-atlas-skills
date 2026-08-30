@@ -145,6 +145,24 @@ func TestReplacementRequiresMappingEvalEvidenceAndReason(t *testing.T) {
 	}
 }
 
+func TestNonRegressionGateRejectsRepositoryAdmissionRelaxation(t *testing.T) {
+	repository := repositoryRoot(t)
+	root := copyInputs(t, repository)
+	path := filepath.Join(root, "repo.yaml")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data = []byte(strings.Replace(string(data), "existingRepositories: denied", "existingRepositories: allowed", 1))
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	err = verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+	if err == nil || !strings.Contains(err.Error(), "Repository admission契約") {
+		t.Fatalf("existingRepositories緩和が拒否されませんでした: %v", err)
+	}
+}
+
 func TestNonRegressionGateRejectsCaseAggregationAndRequiredEvidenceRemoval(t *testing.T) {
 	repository := repositoryRoot(t)
 
@@ -221,6 +239,12 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/independent-forward/cases.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"repo.yaml",
+		"scripts/generate-repo-admission-evidence.py",
+		"scripts/repo-admission-audit.sh",
+		"evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
+		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",
 		"fixtures/fixture-router-atlas/coverage.yaml",

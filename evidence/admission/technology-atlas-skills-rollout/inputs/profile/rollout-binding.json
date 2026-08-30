@@ -1,0 +1,22 @@
+{
+  "allowed_operations": [
+    "localWorkspaceWrite",
+    "featureBranch",
+    "dcoCommit"
+  ],
+  "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
+  "decision_id": "atlas-rollout-authorization",
+  "forbidden_operations": [
+    "forcePush",
+    "historyRewrite",
+    "paidServices",
+    "productionOrSharedEnvironment",
+    "authorityHumanReview",
+    "baselineReduction",
+    "publicationPublic",
+    "cloudWrite"
+  ],
+  "recorded_on": "2026-08-31",
+  "repository_id": "technology-atlas-skills",
+  "schema_version": 1
+}
