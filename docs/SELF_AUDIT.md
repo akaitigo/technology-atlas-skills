@@ -19,6 +19,7 @@
 - Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
 - Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。固定commit Router replayの再現Evidenceも独立Agent EvalやCompletionへ昇格させない。
+- Independent Forward provenance: 隔離Fixtureのexternal oracleがbefore／after run時刻を秒精度UTCで明示記録し、Evidence Graphのobserved／generated／started／completed時刻をそのreportへ束縛する。filesystem mtime変更後の再materializeが同一bytesになる決定性testを保持する。
 - Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
 - Fixture Subject Graph: `fixture-router-atlas` v1.0の実E2E/Core runを26 output、4 input kind、6 Scenario Proof、Closure Planへ束縛し、署名Indexではcurrent 1／missing 2を保持する。旧v0.9とFEのmissing状態、全Completion／推奨fail-closedを維持する。
 - Repository admission: `repo.yaml`と承認済みrollout decision digestをrepoctlの実行結果へ結び、fleet-write／workspace-write／contract validationと専用Evidence Dependency Graphを再検証する。admission passをSubject Completionや公開許可へ昇格しない。

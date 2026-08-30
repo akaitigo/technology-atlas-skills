@@ -101,6 +101,12 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 				proof["completion_effect"] = "complete"
 			},
 		},
+		{
+			name: "forward-evidence-allows-host-mtime", path: "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json", message: "独立性、failure、権限またはGap境界",
+			mutate: func(document map[string]any) {
+				document["run_metadata"].(map[string]any)["filesystem_mtime_used"] = true
+			},
+		},
 	}
 	for _, current := range tests {
 		t.Run(current.name, func(t *testing.T) {
@@ -251,6 +257,8 @@ func copyInputs(t *testing.T, repository string) string {
 		"evidence/forward-eval/frontend-behavior-router-contract-replay.json",
 		"evals/independent-forward/cases.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/before.json",
+		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/after.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
 		"fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 		"repo.yaml",

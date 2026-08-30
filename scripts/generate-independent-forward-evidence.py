@@ -246,7 +246,6 @@ def main() -> None:
         "status": "current", "policy": {
             "transitive_staleness": True, "digest_only_closure_forbidden": True, "actual_rerun_required": True,
             "missing_rerun_targets_fail": True, "proof_structure_invariant": True, "closure_plan_structure_invariant": True,
-            "host_metadata_timestamps_forbidden": True,
         },
         "inputs": inputs, "outputs": outputs,
         "runs": [{

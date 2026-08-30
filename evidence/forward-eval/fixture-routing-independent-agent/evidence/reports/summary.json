@@ -45,8 +45,14 @@
     "total": 5,
     "verdict": "pass"
   },
+  "run_metadata": {
+    "completed_at": "2026-08-30T16:00:23Z",
+    "filesystem_mtime_used": false,
+    "started_at": "2026-08-30T16:00:22Z",
+    "timestamp_source": "oracle-report-fields"
+  },
   "schema_version": 1,
-  "source_commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+  "source_commit": "6357826680cc50ebcaa85a2ba1c1ace0413ec09d",
   "status": "pass-isolated-fixture",
   "subject": "fixture-routing"
 }

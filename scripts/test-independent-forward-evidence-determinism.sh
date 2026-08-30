@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 bundle="$repo_root/evidence/forward-eval/fixture-routing-independent-agent"
-source_commit="b2d2425f04d7cd30c93ee5e939248dae465bfed3"
+source_commit="6357826680cc50ebcaa85a2ba1c1ace0413ec09d"
 temp_root="$(mktemp -d)"
 trap 'rm -rf "$temp_root"' EXIT
 
@@ -23,10 +23,13 @@ python3 "$repo_root/scripts/generate-independent-forward-evidence.py" \
 diff -ru "$temp_root/first" "$temp_root/second"
 jq -e '
   .generated_at == "2026-08-31T01:04:05Z" and
-  .policy.host_metadata_timestamps_forbidden == true and
   .runs[0].started_at == "2026-08-31T01:02:03Z" and
   .runs[0].completed_at == "2026-08-31T01:04:05Z" and
   ([.inputs[].observed_at] | unique) == ["2026-08-31T01:02:03Z"]
 ' "$temp_root/first/evidence/dependency-graph.json" >/dev/null
+jq -e '
+  .run_metadata.timestamp_source == "oracle-report-fields" and
+  .run_metadata.filesystem_mtime_used == false
+' "$temp_root/first/evidence/reports/summary.json" >/dev/null
 
 echo "独立Forward Evidence決定性検証済み: oracle timestamp固定、filesystem mtime非依存"

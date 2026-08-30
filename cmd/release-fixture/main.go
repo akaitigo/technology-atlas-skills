@@ -119,7 +119,7 @@ func run(root string) error {
 				Scope:           "repository-isolated-fixture-only",
 				Evidence: &skills.ArtifactProof{
 					Path:   "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
-					Digest: "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
+					Digest: "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65",
 				},
 				ActualChange: true, ExternalOracle: true, FailureRetained: true,
 				AuthorityBoundary: "allowed-path-only", CompletionEffect: "none", DistributionEffect: "none",

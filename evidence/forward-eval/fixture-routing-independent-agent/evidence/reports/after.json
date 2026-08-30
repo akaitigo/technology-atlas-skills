@@ -2,6 +2,7 @@
   "schema_version": 1,
   "suite_id": "fixture-routing-independent-agent-forward",
   "phase": "after",
+  "observed_at": "2026-08-30T16:00:23Z",
   "verdict": "pass",
   "passed": 5,
   "total": 5,

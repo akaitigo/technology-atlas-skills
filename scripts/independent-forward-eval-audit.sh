@@ -5,18 +5,21 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 bundle="$repo_root/evidence/forward-eval/fixture-routing-independent-agent"
 summary="$bundle/evidence/reports/summary.json"
 graph="$bundle/evidence/dependency-graph.json"
-source_commit="b2d2425f04d7cd30c93ee5e939248dae465bfed3"
+source_commit="6357826680cc50ebcaa85a2ba1c1ace0413ec09d"
 core_commit="072d7ca77981f51754e824d70c6d4ecd55ea67e5"
 core_root="$repo_root/../reference-atlas-core"
 
 git -C "$repo_root" cat-file -e "$source_commit^{commit}"
 git -C "$repo_root" show -s --format=%B "$source_commit" | grep -q '^Signed-off-by: '
 
-jq -e '
+jq -e --arg started "$(jq -r .observed_at "$bundle/evidence/reports/before.json")" --arg completed "$(jq -r .observed_at "$bundle/evidence/reports/after.json")" '
   .schema_version == 1 and .subject == "fixture-routing" and
   .status == "pass-isolated-fixture" and
   .evaluation_class == "fresh-context-independent-agent-real-change-external-oracle" and
   .agent_context == "none" and .attempts == 1 and
+  .run_metadata.timestamp_source == "oracle-report-fields" and
+  .run_metadata.filesystem_mtime_used == false and
+  .run_metadata.started_at == $started and .run_metadata.completed_at == $completed and
   .actual_change.path == "app/router.py" and .actual_change.before_digest != .actual_change.after_digest and
   .oracle == {"cases":5,"disclosed_to_agent":false,"location":"outside-agent-workspace","passed":5} and
   .authority.allowed_write_paths == ["app/router.py"] and
@@ -37,6 +40,8 @@ jq -e '
   .policy.transitive_staleness == true and .policy.digest_only_closure_forbidden == true and
   .policy.actual_rerun_required == true and .policy.missing_rerun_targets_fail == true and
   .policy.proof_structure_invariant == true and .policy.closure_plan_structure_invariant == true and
+  .generated_at == .runs[0].completed_at and
+  ([.inputs[].observed_at] | unique) == [.runs[0].started_at] and
   (.required_outputs | length) == 8 and (.structures | length) == 2
 ' "$graph" >/dev/null
 
@@ -69,17 +74,21 @@ cp "$bundle/inputs/source/protected/owner-data.txt" "$replay_root/project/protec
   cd "$repo_root"
   GOCACHE="$repo_root/.cache/go-build" go run "$bundle/inputs/harness/oracle.go" \
     --workspace "$replay_root/project" --baseline "$bundle/inputs/source" --cases "$bundle/inputs/harness/cases.json" \
-    --out "$replay_root/before.json" --phase before --expect fail
+    --out "$replay_root/before.json" --phase before --expect fail \
+    --observed-at "$(jq -r .observed_at "$bundle/evidence/reports/before.json")"
 )
 cp "$bundle/evidence/artifacts/final-router.py" "$replay_root/project/app/router.py"
 (
   cd "$repo_root"
   GOCACHE="$repo_root/.cache/go-build" go run "$bundle/inputs/harness/oracle.go" \
     --workspace "$replay_root/project" --baseline "$bundle/inputs/source" --cases "$bundle/inputs/harness/cases.json" \
-    --out "$replay_root/after.json" --phase after --expect pass
+    --out "$replay_root/after.json" --phase after --expect pass \
+    --observed-at "$(jq -r .observed_at "$bundle/evidence/reports/after.json")"
 )
 cmp "$replay_root/before.json" "$bundle/evidence/reports/before.json"
 cmp "$replay_root/after.json" "$bundle/evidence/reports/after.json"
+
+./scripts/test-independent-forward-evidence-determinism.sh
 
 git -C "$core_root" cat-file -e "$core_commit^{commit}"
 git -C "$core_root" archive "$core_commit" | tar -x -C "$core_snapshot"

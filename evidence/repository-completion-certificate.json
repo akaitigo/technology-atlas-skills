@@ -10,19 +10,19 @@
     "depth_parity_policy": "sha256:4bc939e357071f7e15dd14baa4ab9a8569b84cf18f5ffc735f657bccd826cbec",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
-    "evidence_dependency_policy": "sha256:c6472b0958cd19b514be5b9b1c4e744f6beaf2325ae07532924c754034edfd2e",
+    "evidence_dependency_policy": "sha256:077e9e38925419b6bc51bf812585cd1c94f7c36ec4f3bd5012b68d8a4219a6a0",
     "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
     "evidence_dependency_suite": "sha256:ff82422bb2469fed560b197f11dbaf783a7ed5cd9a234ae5e117e0e6b4ec7bb3",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
     "fixture_subject_graph": "sha256:0461d71010f6e5255ce539e39ce15a4684e83908fc6b419adf37d778a2cee9a7",
     "forward_eval_replay": "sha256:9af1df6f1db6d9525666d9feff20b7aa4c7edaa2675befac98c79e3077b30500",
-    "independent_forward_eval": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
-    "independent_forward_graph": "sha256:6c7d546aeec62a6d96a440c8e902c813d7c777ca463b43ec567411bb30bf60d0",
+    "independent_forward_eval": "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65",
+    "independent_forward_graph": "sha256:a7bb46314556482c93436a1bb436ea0f5763f34aedea43735216be4a1594b1b9",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:2caa92fd4ffbbec28a71757c229f78590482dd5b3cf80c0043630cd6e573e697",
-    "package_index": "sha256:ca75a5a85a25125e517ea5798accbe3ee0c9c5b1255c25f258692dcb24a8aa36",
-    "package_index_signature": "sha256:b4726f4980dcfda13482234d5f5b070a9877b3065b79c061f3a79cb7b198c00f",
+    "non_regression_baseline": "sha256:2b21a1fb4d4c75e7114bb83a61f15ce2b7364455ee5845e6dbc921f39aea2115",
+    "package_index": "sha256:3f9d94cbbeec9c0cf9f8fb1725fb93fe20d85d1a6955e5dc33439fad48ca9dcb",
+    "package_index_signature": "sha256:b16d585981158109eda9e982797a5c73911c287d17fed1ddc56adf23a548f0b7",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
     "repository_admission_graph": "sha256:fdd25873d16e1dfa2cb8dfaacb1ae99eeb5ed74c8fe0d255279de4b2cf8f6bb0",
     "repository_admission_summary": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
@@ -33,7 +33,7 @@
     "repository_release_lock": "sha256:5e9e3a38b624dd9c69a2089f7a5fb0ec5da7b236c3cbfc909ca9a93d08d82298",
     "repository_rollout_binding": "sha256:e199c59478981956c0eac2b90c6928e5beec71b3db1a43fe00f274a86dd6d653",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:d69790e5451d718c9bd9a8b059f0b829169245b919eca2101f61889a21a92f83"
+    "self_audit": "sha256:4fe0ab4ff054564c846b61318933ee628850aec53f7875909913d485def820a4"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -161,7 +161,7 @@
   },
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:f0bc4749c35db13ac66f9702a3d8b31cd1e4f8c009d97544cf571baa9ef274d8",
+    "digest": "sha256:1324f774092fd4a2b0e15eea4feddae91088d19b5fb301d8e6c411a5c36993d1",
     "type": "payload-sha256"
   },
   "source_commit": "976800b03720bfbc420efc55ab4e1d0c1cd1140e",

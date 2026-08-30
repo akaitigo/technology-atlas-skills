@@ -37,4 +37,6 @@ Repository rollout admissionは`repo.yaml`、repoctl実装binding、Host runtime
 
 Repository Completion Certificateは署名済みPackage Indexのschema／sequence、Profile総数、`current-gate-passed`数、missing／stale fail-closed数、Core正式main commitを独立した`evidence_dependency` bindingとして保持します。契約監査の合格をSubject graph合格として表現しません。
 
+独立Forward Evalのrun時刻はexternal oracleがbefore／after reportへ明示記録した秒精度UTCを使います。Evidence Graph generatorはfilesystem mtimeを時刻源にせず、mtimeだけを変更した二回の再materializeが同一になることをGateで検証します。
+
 旧Core v1 PackageとCompletion Certificateのbytesおよび当時の意味は変更しません。現行IndexのOverlayが追加の警告とMigration routeを提供します。

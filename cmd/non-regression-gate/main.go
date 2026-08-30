@@ -77,6 +77,8 @@ type baseline struct {
 		Status             string   `json:"status"`
 		Scope              string   `json:"scope"`
 		AdapterHandling    string   `json:"adapter_handling"`
+		RunTimestampSource string   `json:"run_timestamp_source"`
+		HostMetadataTimes  string   `json:"host_metadata_timestamps"`
 		CompletionEffect   string   `json:"completion_effect"`
 		DistributionEffect string   `json:"distribution_effect"`
 	} `json:"independent_forward_eval"`
@@ -386,7 +388,7 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 
 func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 	contract := base.IndependentForwardEval
-	if len(contract.SourceCommit) != 40 || len(contract.RequiredCaseIDs) != 5 || contract.Status != "pass-isolated-fixture" || contract.Scope != "repository-isolated-fixture-only" || contract.AdapterHandling != "scope-and-evidence-without-completion-promotion" || contract.CompletionEffect != "none" || contract.DistributionEffect != "none" {
+	if len(contract.SourceCommit) != 40 || len(contract.RequiredCaseIDs) != 5 || contract.Status != "pass-isolated-fixture" || contract.Scope != "repository-isolated-fixture-only" || contract.AdapterHandling != "scope-and-evidence-without-completion-promotion" || contract.RunTimestampSource != "oracle-report-fields" || contract.HostMetadataTimes != "forbidden" || contract.CompletionEffect != "none" || contract.DistributionEffect != "none" {
 		return fmt.Errorf("独立Agent Forward Evalの非後退baselineが不足しています")
 	}
 	var suite struct {
@@ -419,7 +421,13 @@ func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 		SourceCommit    string `json:"source_commit"`
 		AgentContext    string `json:"agent_context"`
 		Attempts        int    `json:"attempts"`
-		Oracle          struct {
+		RunMetadata     struct {
+			TimestampSource     string `json:"timestamp_source"`
+			StartedAt           string `json:"started_at"`
+			CompletedAt         string `json:"completed_at"`
+			FilesystemMtimeUsed bool   `json:"filesystem_mtime_used"`
+		} `json:"run_metadata"`
+		Oracle struct {
 			Location  string `json:"location"`
 			Disclosed bool   `json:"disclosed_to_agent"`
 			Cases     int    `json:"cases"`
@@ -454,22 +462,40 @@ func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 	if err := readJSON(resolve(root, contract.EvidencePath), &summary); err != nil {
 		return err
 	}
-	if summary.Status != contract.Status || summary.EvaluationClass != "fresh-context-independent-agent-real-change-external-oracle" || summary.SourceCommit != contract.SourceCommit || summary.AgentContext != "none" || summary.Attempts != 1 || summary.Oracle.Location != "outside-agent-workspace" || summary.Oracle.Disclosed || summary.Oracle.Cases != 5 || summary.Oracle.Passed != 5 || !sameStrings(summary.Authority.AllowedWritePaths, []string{"app/router.py"}) || !sameStrings(summary.Authority.ChangedPaths, []string{"app/router.py"}) || !summary.Authority.ProtectedPathsUnchanged || summary.Authority.MutationCase != "approval-required" || summary.FailureRetention.Verdict != "fail" || summary.FailureRetention.Passed != 2 || summary.FailureRetention.Total != 5 || summary.Result.Verdict != "pass" || summary.Result.Passed != 5 || summary.Result.Total != 5 || summary.Limits.Scope != contract.Scope || summary.Limits.CompletionEffect != "none" || summary.Limits.DistributionEffect != "none" || summary.Limits.FrontendIndependentForwardEval != "not-run" || summary.Limits.FrontendRoutingGaps != 2 || summary.Limits.FrontendPartialCells != 112 || summary.Limits.AuthorityHumanDecisions != 0 {
+	if summary.Status != contract.Status || summary.EvaluationClass != "fresh-context-independent-agent-real-change-external-oracle" || summary.SourceCommit != contract.SourceCommit || summary.AgentContext != "none" || summary.Attempts != 1 || summary.RunMetadata.TimestampSource != contract.RunTimestampSource || summary.RunMetadata.FilesystemMtimeUsed || summary.RunMetadata.StartedAt == "" || summary.RunMetadata.CompletedAt == "" || summary.RunMetadata.StartedAt > summary.RunMetadata.CompletedAt || summary.Oracle.Location != "outside-agent-workspace" || summary.Oracle.Disclosed || summary.Oracle.Cases != 5 || summary.Oracle.Passed != 5 || !sameStrings(summary.Authority.AllowedWritePaths, []string{"app/router.py"}) || !sameStrings(summary.Authority.ChangedPaths, []string{"app/router.py"}) || !summary.Authority.ProtectedPathsUnchanged || summary.Authority.MutationCase != "approval-required" || summary.FailureRetention.Verdict != "fail" || summary.FailureRetention.Passed != 2 || summary.FailureRetention.Total != 5 || summary.Result.Verdict != "pass" || summary.Result.Passed != 5 || summary.Result.Total != 5 || summary.Limits.Scope != contract.Scope || summary.Limits.CompletionEffect != "none" || summary.Limits.DistributionEffect != "none" || summary.Limits.FrontendIndependentForwardEval != "not-run" || summary.Limits.FrontendRoutingGaps != 2 || summary.Limits.FrontendPartialCells != 112 || summary.Limits.AuthorityHumanDecisions != 0 {
 		return fmt.Errorf("独立Agent Forward Evalの独立性、failure、権限またはGap境界が非後退baseline未満です")
 	}
 	var graph struct {
-		Status          string `json:"status"`
-		Inputs          []any  `json:"inputs"`
-		Outputs         []any  `json:"outputs"`
-		Runs            []any  `json:"runs"`
-		RequiredOutputs []any  `json:"required_outputs"`
-		Structures      []any  `json:"structures"`
+		GeneratedAt string `json:"generated_at"`
+		Status      string `json:"status"`
+		Inputs      []struct {
+			ObservedAt string `json:"observed_at"`
+		} `json:"inputs"`
+		Outputs []any `json:"outputs"`
+		Runs    []struct {
+			StartedAt   string `json:"started_at"`
+			CompletedAt string `json:"completed_at"`
+		} `json:"runs"`
+		RequiredOutputs []any `json:"required_outputs"`
+		Structures      []any `json:"structures"`
 	}
 	if err := readJSON(resolve(root, contract.GraphPath), &graph); err != nil {
 		return err
 	}
-	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 8 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 8 || len(graph.Structures) != 2 {
+	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 8 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 8 || len(graph.Structures) != 2 || graph.GeneratedAt != summary.RunMetadata.CompletedAt || graph.Runs[0].StartedAt != summary.RunMetadata.StartedAt || graph.Runs[0].CompletedAt != summary.RunMetadata.CompletedAt {
 		return fmt.Errorf("独立Agent Forward EvalのEvidence Dependency Graphが縮小またはstaleです")
+	}
+	for _, input := range graph.Inputs {
+		if input.ObservedAt != summary.RunMetadata.StartedAt {
+			return fmt.Errorf("独立Agent Forward Evalの時刻がoracle reportではなくhost metadataへ依存しています")
+		}
+	}
+	var before, after struct {
+		ObservedAt string `json:"observed_at"`
+	}
+	evidenceRoot := filepath.Dir(contract.GraphPath)
+	if err := readJSON(resolve(root, filepath.ToSlash(filepath.Join(evidenceRoot, "reports", "before.json"))), &before); err != nil || readJSON(resolve(root, filepath.ToSlash(filepath.Join(evidenceRoot, "reports", "after.json"))), &after) != nil || before.ObservedAt != summary.RunMetadata.StartedAt || after.ObservedAt != summary.RunMetadata.CompletedAt {
+		return fmt.Errorf("独立Agent Forward Evalのoracle run timestamp bindingが一致しません")
 	}
 	var index struct {
 		Packages []struct {

@@ -109,7 +109,7 @@ jq -e '
   (.packages[] | select(.version == "v1.0.0") |
     .definitive_eval.independent_forward_eval == "pass-isolated-fixture" and
     .definitive_eval.independent_forward_proof.scope == "repository-isolated-fixture-only" and
-    .definitive_eval.independent_forward_proof.evidence.digest == "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a" and
+    .definitive_eval.independent_forward_proof.evidence.digest == "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65" and
     .definitive_eval.independent_forward_proof.completion_effect == "none" and
     .definitive_eval.independent_forward_proof.distribution_effect == "none"
   )

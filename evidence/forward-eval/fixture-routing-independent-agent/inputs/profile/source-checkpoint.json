@@ -1,7 +1,9 @@
 {
-  "commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+  "commit": "6357826680cc50ebcaa85a2ba1c1ace0413ec09d",
   "expected_answer_disclosed_to_agent": false,
+  "filesystem_mtime_used": false,
   "fork_context": "none",
   "oracle_disclosed_to_agent": false,
-  "repository": "technology-atlas-skills"
+  "repository": "technology-atlas-skills",
+  "run_timestamp_source": "oracle-report-fields"
 }

@@ -117,7 +117,7 @@
     "eval_suite_path": "evals/independent-forward/cases.json",
     "evidence_path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
     "graph_path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
-    "source_commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+    "source_commit": "6357826680cc50ebcaa85a2ba1c1ace0413ec09d",
     "required_case_ids": [
       "route-priority-jp",
       "route-batch-global",
@@ -128,6 +128,8 @@
     "status": "pass-isolated-fixture",
     "scope": "repository-isolated-fixture-only",
     "adapter_handling": "scope-and-evidence-without-completion-promotion",
+    "run_timestamp_source": "oracle-report-fields",
+    "host_metadata_timestamps": "forbidden",
     "completion_effect": "none",
     "distribution_effect": "none"
   },
