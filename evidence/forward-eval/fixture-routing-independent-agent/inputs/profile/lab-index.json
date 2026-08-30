@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "subject_id": "fixture-routing",
+  "kind": "lab",
+  "records": [
+    {
+      "id": "request-routing-lab",
+      "uri": "atlas://fixture-router-atlas/v1.0.0/labs/request-routing.json",
+      "digest": "sha256:f237c0ef2ad2a48ce098275a1db34c64e54fc6bce31b8d324b60eb8075c21834"
+    }
+  ]
+}

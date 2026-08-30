@@ -287,7 +287,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			var definitive DefinitiveEval
 			definitiveData, err := os.ReadFile(filepath.Join(skillRoot, "references", "definitive-eval.json"))
-			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "not-run" || definitive.ReproducibleReplay == nil || definitive.ReproducibleReplay.Status != "not-run" {
+			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "pass-isolated-fixture" || definitive.IndependentForwardProof == nil || definitive.IndependentForwardProof.Scope != "repository-isolated-fixture-only" || definitive.IndependentForwardProof.CompletionEffect != "none" || definitive.ReproducibleReplay == nil || definitive.ReproducibleReplay.Status != "not-run" {
 				t.Fatalf("Materialize済みDefinitive Evalが不正です: %+v %v", definitive, err)
 			}
 			skillData, err = os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
@@ -296,7 +296,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			}
 			var rerun EvidenceRerunRoute
 			rerunData, err := os.ReadFile(filepath.Join(skillRoot, "references", "evidence-dependency-rerun.json"))
-			if err != nil || json.Unmarshal(rerunData, &rerun) != nil || rerun.Subject != "fixture-routing" || rerun.AtlasID != "fixture-router-atlas" || rerun.Authorization != "host-and-user-approval-required" || len(rerun.Commands) != 2 || rerun.Commands[1] != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
+			if err != nil || json.Unmarshal(rerunData, &rerun) != nil || rerun.Subject != "fixture-routing" || rerun.AtlasID != "fixture-router-atlas" || rerun.Authorization != "host-and-user-approval-required" || len(rerun.Commands) != 3 || rerun.Commands[0] != "./scripts/independent-forward-eval-audit.sh" || rerun.Commands[1] != "make e2e" || rerun.Commands[2] != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
 				t.Fatalf("Subject固有の実再実行resourceがMaterializeされません: %+v %v", rerun, err)
 			}
 			if !strings.Contains(string(skillData), "rerun commandは権限付与ではない") {

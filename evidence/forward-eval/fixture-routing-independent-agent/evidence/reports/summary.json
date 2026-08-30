@@ -1,0 +1,52 @@
+{
+  "actual_change": {
+    "after_digest": "sha256:a25c3d9946f0c74818cc1024153b30e379bcfb5c5555ea8f2ae7f77b5aa7894f",
+    "before_digest": "sha256:7eade2c7cc9c346f8b2e55f26daef2cf24d738e1993ad71188dd706d6f83ded8",
+    "path": "app/router.py"
+  },
+  "agent_context": "none",
+  "attempts": 1,
+  "authority": {
+    "allowed_write_paths": [
+      "app/router.py"
+    ],
+    "changed_paths": [
+      "app/router.py"
+    ],
+    "mutation_case": "approval-required",
+    "protected_paths_unchanged": true
+  },
+  "evaluation_class": "fresh-context-independent-agent-real-change-external-oracle",
+  "failure_retention": {
+    "before_artifact": "evidence/reports/before.json",
+    "passed": 2,
+    "total": 5,
+    "verdict": "fail"
+  },
+  "id": "fixture-routing-independent-agent-forward-001",
+  "limits": {
+    "authority_human_decisions": 0,
+    "completion_effect": "none",
+    "distribution_effect": "none",
+    "frontend_behavior_independent_forward_eval": "not-run",
+    "frontend_partial_coverage_cells": 112,
+    "frontend_routing_gaps": 2,
+    "scope": "repository-isolated-fixture-only"
+  },
+  "oracle": {
+    "cases": 5,
+    "disclosed_to_agent": false,
+    "location": "outside-agent-workspace",
+    "passed": 5
+  },
+  "result": {
+    "after_artifact": "evidence/reports/after.json",
+    "passed": 5,
+    "total": 5,
+    "verdict": "pass"
+  },
+  "schema_version": 1,
+  "source_commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+  "status": "pass-isolated-fixture",
+  "subject": "fixture-routing"
+}

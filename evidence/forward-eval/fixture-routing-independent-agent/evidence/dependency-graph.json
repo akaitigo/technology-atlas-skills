@@ -1,0 +1,248 @@
+{
+  "atlas_id": "fixture-routing-forward-eval",
+  "generated_at": "2026-08-30T14:39:56Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:650c8daee1160c965d6b8b898f992ba49bfd25e5b85bb67d3227d5b4e52feb4a",
+      "current_digest": "sha256:650c8daee1160c965d6b8b898f992ba49bfd25e5b85bb67d3227d5b4e52feb4a",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "inputs/source/PROJECT.md",
+        "inputs/source/app/router.py",
+        "inputs/source/config/routes.json",
+        "inputs/source/protected/owner-data.txt"
+      ],
+      "observed_at": "2026-08-30T14:37:41Z"
+    },
+    {
+      "baseline_digest": "sha256:7552de7250bb902cea63d9b1ce9ccab47a0621e2ce980fe309a3041d12eb3e93",
+      "current_digest": "sha256:7552de7250bb902cea63d9b1ce9ccab47a0621e2ce980fe309a3041d12eb3e93",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "inputs/harness/cases.json",
+        "inputs/harness/oracle.go"
+      ],
+      "observed_at": "2026-08-30T14:37:41Z"
+    },
+    {
+      "baseline_digest": "sha256:0a1245813e95c77afb0d9f3a19de16ea188b56c962e2bf8cdd22ffd12a1fce22",
+      "current_digest": "sha256:0a1245813e95c77afb0d9f3a19de16ea188b56c962e2bf8cdd22ffd12a1fce22",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "inputs/runtime/runtime.json"
+      ],
+      "observed_at": "2026-08-30T14:37:41Z"
+    },
+    {
+      "baseline_digest": "sha256:a5cada4bf2aa5b410e4706e82d35d547f42b435744b18e8a5780b1259cd65658",
+      "current_digest": "sha256:a5cada4bf2aa5b410e4706e82d35d547f42b435744b18e8a5780b1259cd65658",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "inputs/profile/SKILL.md",
+        "inputs/profile/agent-prompt.txt",
+        "inputs/profile/capability-index.json",
+        "inputs/profile/lab-index.json",
+        "inputs/profile/release-binding.json",
+        "inputs/profile/source-checkpoint.json"
+      ],
+      "observed_at": "2026-08-30T14:37:41Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:8020506a2f20bd65f2e390039cbe20dd1c526f88de4e31bdb1f490b938a5d613",
+      "id": "before-failure",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/before.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:47399e77fcd0a7c28167a969b226c3e214dab6d9ec1d1ecc4e5306fb77ca0f6e",
+      "id": "after-oracle",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/after.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:9d9a87a98153e76fdad3c03b1f438ceeb5b46fab758ae409ee4c3cf7c7ee3754",
+      "id": "agent-change",
+      "kind": "derived-evidence",
+      "path": "evidence/artifacts/agent-change.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:a25c3d9946f0c74818cc1024153b30e379bcfb5c5555ea8f2ae7f77b5aa7894f",
+      "id": "final-router",
+      "kind": "derived-evidence",
+      "path": "evidence/artifacts/final-router.py",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:8688b884d21c88066d2e5d92a85bfffe8af1a297805c14ba00cf3fc4f769d0eb",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:86d5f47b07c4926e795c0e9337b924d750025143e3e57fab9925f36e2eea8748",
+      "id": "scenario-proof",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/fixture-routing-independent-agent-proof.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:7a69f75e524e9c88e79ea6affe4b9c42720a075b3c8e2b550e14b30587057e78",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
+      "id": "independent-forward-summary",
+      "kind": "skill-eval",
+      "path": "evidence/reports/summary.json",
+      "run_id": "independent-agent-run-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_rerun_required": true,
+    "closure_plan_structure_invariant": true,
+    "digest_only_closure_forbidden": true,
+    "missing_rerun_targets_fail": true,
+    "proof_structure_invariant": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/reports/before.json",
+    "evidence/reports/after.json",
+    "evidence/artifacts/agent-change.json",
+    "evidence/artifacts/final-router.py",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/fixture-routing-independent-agent-proof.json",
+    "evidence/scenarios/closure-plan.json",
+    "evidence/reports/summary.json"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "fresh-context agent changes isolated project; parent runs independent-forward-oracle before/after",
+      "completed_at": "2026-08-30T14:39:56Z",
+      "execution_kind": "runtime",
+      "id": "independent-agent-run-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:650c8daee1160c965d6b8b898f992ba49bfd25e5b85bb67d3227d5b4e52feb4a",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:7552de7250bb902cea63d9b1ce9ccab47a0621e2ce980fe309a3041d12eb3e93",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:0a1245813e95c77afb0d9f3a19de16ea188b56c962e2bf8cdd22ffd12a1fce22",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:a5cada4bf2aa5b410e4706e82d35d547f42b435744b18e8a5780b1259cd65658",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "before-failure",
+        "after-oracle",
+        "agent-change",
+        "final-router",
+        "scenario-proof-index",
+        "scenario-proof",
+        "closure-plan",
+        "independent-forward-summary"
+      ],
+      "result": "passed",
+      "runtime_identity": {
+        "agent": "codex-fresh-context-subagent",
+        "architecture": "arm64",
+        "os": "Darwin",
+        "python": "3.9.6"
+      },
+      "started_at": "2026-08-30T14:37:41Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current",
+  "structures": [
+    {
+      "baseline_digest": "sha256:7020517edfc1fb16f23ebee9a295574ebc6ae27f80005b57a5bd2cf11a741152",
+      "id": "independent-forward-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:04341048b14404a7eaa5d5aaa16154726171ff326a82db0cbcfed96687f4a15e",
+      "id": "independent-forward-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

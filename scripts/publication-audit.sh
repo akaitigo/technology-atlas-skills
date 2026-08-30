@@ -60,7 +60,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 7 and .sequence >= 8 and
+  .schema_version == 8 and .sequence >= 9 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -72,12 +72,17 @@ jq -e '
     (.compatibility | to_entries | all(.value.definitive_handling == "warn-and-preserve-bounded-route")) and
     (.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun")) and
     (.compatibility | to_entries | all(.value.bounded_replay_handling == "separate-from-independent-forward-eval-and-completion")) and
+    (.compatibility | to_entries | all(.value.independent_forward_handling == "scope-and-evidence-without-completion-promotion")) and
     .depth_parity.status == "satisfied" and
     .depth_parity.install_eligible == true and
     .depth_parity.routing_mode == "satisfied-only" and
     .depth_parity.subject_definitive == "not-asserted"
     and .definitive_eval.matrix_cells == 112
-    and .definitive_eval.independent_forward_eval == "not-run"
+    and (.version == "v0.9.0" and .definitive_eval.independent_forward_eval == "not-run" or
+      .version == "v1.0.0" and .definitive_eval.independent_forward_eval == "pass-isolated-fixture" and
+      .definitive_eval.independent_forward_proof.scope == "repository-isolated-fixture-only" and
+      .definitive_eval.independent_forward_proof.completion_effect == "none" and
+      .definitive_eval.independent_forward_proof.distribution_effect == "none")
     and .definitive_eval.reproducible_replay.status == "not-run"
     and .definitive_eval.skill_completion == "not-asserted"
     and .definitive_eval.coverage_completion == "not-asserted"
@@ -123,6 +128,7 @@ jq -e '
 ./scripts/authority-review-audit.sh
 ./scripts/definitive-eval-audit.sh
 ./scripts/forward-eval-replay-audit.sh
+./scripts/independent-forward-eval-audit.sh
 ./scripts/evidence-dependency-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
@@ -139,18 +145,25 @@ jq -e '
   .gates.authority_review == "pass"
   and .gates.definitive_eval == "pass-contract-only-not-completion"
   and .gates.forward_eval_replay == "pass-bounded-not-independent"
+  and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 7
-  and .evidence_dependency.package_index_sequence == 8
+  and .evidence_dependency.package_index_schema == 8
+  and .evidence_dependency.package_index_sequence == 9
   and .evidence_dependency.profiles_total == 3
   and .evidence_dependency.current_gate_passed == 0
   and .evidence_dependency.missing_graph_fail_closed == 3
   and .evidence_dependency.completion_answer == "fail-closed-when-not-current"
   and .evidence_dependency.recommendation_answer == "fail-closed-when-not-current"
-  and .evidence_dependency.independent_forward_eval == "not-run"
+  and .evidence_dependency.independent_forward_eval.fixture_routing == "pass-isolated-fixture"
+  and .evidence_dependency.independent_forward_eval.scope == "repository-isolated-fixture-only"
+  and .evidence_dependency.independent_forward_eval.completion_effect == "none"
+  and .evidence_dependency.independent_forward_eval.distribution_effect == "none"
+  and .evidence_dependency.independent_forward_eval.frontend_behavior == "not-run"
+  and .evidence_dependency.independent_forward_eval.frontend_routing_gaps == 2
+  and .evidence_dependency.independent_forward_eval.frontend_partial_coverage_cells == 112
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 

@@ -1,6 +1,6 @@
 {
-  "schema_version": 7,
-  "sequence": 8,
+  "schema_version": 8,
+  "sequence": 9,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subjects": [
@@ -310,7 +310,8 @@
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "codex": {
           "support_level": "native",
@@ -319,7 +320,8 @@
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "cursor": {
           "support_level": "native",
@@ -328,7 +330,8 @@
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
@@ -337,7 +340,8 @@
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         }
       },
       "completion": {
@@ -498,6 +502,7 @@
           "procedure": "references/evidence-dependency-rerun.json",
           "authorization": "host-and-user-approval-required",
           "commands": [
+            "./scripts/independent-forward-eval-audit.sh",
             "make e2e",
             "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
@@ -565,7 +570,8 @@
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "codex": {
           "support_level": "native",
@@ -574,7 +580,8 @@
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "cursor": {
           "support_level": "native",
@@ -583,7 +590,8 @@
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
@@ -592,7 +600,8 @@
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
           "definitive_handling": "warn-and-preserve-bounded-route",
           "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
-          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion"
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         }
       },
       "completion": {
@@ -646,7 +655,7 @@
       "definitive_eval": {
         "schema_version": 1,
         "status": "not-assessed",
-        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "semantic_scope": "subject-template-contract-plus-isolated-fixture-independent-agent-forward-eval",
         "outcome_count": 8,
         "surface_count": 14,
         "matrix_cells": 112,
@@ -656,7 +665,21 @@
         "partial_coverage_cells": 0,
         "boundary_cases": 5,
         "boundary_passed": 0,
-        "independent_forward_eval": "not-run",
+        "independent_forward_eval": "pass-isolated-fixture",
+        "independent_forward_proof": {
+          "evaluation_class": "fresh-context-independent-agent-real-change-external-oracle",
+          "scope": "repository-isolated-fixture-only",
+          "evidence": {
+            "path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+            "digest": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a"
+          },
+          "actual_change": true,
+          "external_oracle": true,
+          "failure_retained": true,
+          "authority_boundary": "allowed-path-only",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
         "reproducible_replay": {
           "status": "not-run",
           "evaluation_class": "none",
@@ -710,7 +733,7 @@
         ],
         "reason_codes": [
           "matrix-contract-not-assessed",
-          "independent-forward-eval-not-run",
+          "isolated-fixture-forward-eval-not-subject-completion",
           "contract-pass-not-completion"
         ]
       },
@@ -753,6 +776,7 @@
           "procedure": "references/evidence-dependency-rerun.json",
           "authorization": "host-and-user-approval-required",
           "commands": [
+            "./scripts/independent-forward-eval-audit.sh",
             "make e2e",
             "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]

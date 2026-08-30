@@ -80,7 +80,7 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 7 and .sequence >= 8 and
+  .schema_version == 8 and .sequence >= 9 and
   ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
   (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.definitive_eval == $expected and
@@ -93,7 +93,6 @@ jq -e --slurpfile lock "$lock" '
   $subject.depth_parity.install_eligible == false and
   (.packages | all(
     .definitive_eval.matrix_cells == 112 and
-    .definitive_eval.independent_forward_eval == "not-run" and
     .definitive_eval.reproducible_replay.status == "not-run" and
     .definitive_eval.skill_completion == "not-asserted" and
     .definitive_eval.coverage_completion == "not-asserted" and
@@ -102,5 +101,16 @@ jq -e --slurpfile lock "$lock" '
 ' "$index" >/dev/null
 
 jq -e '.packages | all(.compatibility | to_entries | all(.value.bounded_replay_handling == "separate-from-independent-forward-eval-and-completion"))' "$index" >/dev/null
+jq -e '.packages | all(.compatibility | to_entries | all(.value.independent_forward_handling == "scope-and-evidence-without-completion-promotion"))' "$index" >/dev/null
+jq -e '
+  (.packages[] | select(.version == "v0.9.0") | .definitive_eval.independent_forward_eval == "not-run") and
+  (.packages[] | select(.version == "v1.0.0") |
+    .definitive_eval.independent_forward_eval == "pass-isolated-fixture" and
+    .definitive_eval.independent_forward_proof.scope == "repository-isolated-fixture-only" and
+    .definitive_eval.independent_forward_proof.evidence.digest == "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a" and
+    .definitive_eval.independent_forward_proof.completion_effect == "none" and
+    .definitive_eval.independent_forward_proof.distribution_effect == "none"
+  )
+' "$index" >/dev/null
 
 echo "Definitive Eval監査済み: contract=112/112 route=110 gap=2 partial=112 forward-eval=not-run completion=not-asserted"

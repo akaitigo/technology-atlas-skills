@@ -82,6 +82,19 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 				document["subjects"].([]any)[0].(map[string]any)["independent_forward_eval"] = "pass"
 			},
 		},
+		{
+			name: "independent-forward-case-optional", path: "evals/independent-forward/cases.json", message: "skip/disabled/optional化",
+			mutate: func(document map[string]any) {
+				document["required_cases"].([]any)[0].(map[string]any)["status"] = "optional"
+			},
+		},
+		{
+			name: "isolated-forward-promotes-completion", path: "index/packages.json", message: "署名Package binding",
+			mutate: func(document map[string]any) {
+				proof := document["packages"].([]any)[1].(map[string]any)["definitive_eval"].(map[string]any)["independent_forward_proof"].(map[string]any)
+				proof["completion_effect"] = "complete"
+			},
+		},
 	}
 	for _, current := range tests {
 		t.Run(current.name, func(t *testing.T) {
@@ -199,6 +212,9 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/evidence-dependency/cases.json",
 		"evals/results/fixture-v1/result.json",
 		"evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+		"evals/independent-forward/cases.json",
+		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",
 		"fixtures/fixture-router-atlas/coverage.yaml",

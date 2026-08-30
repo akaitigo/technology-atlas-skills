@@ -1,0 +1,15 @@
+{
+  "after_verdict": "pass",
+  "before_verdict": "fail",
+  "behavior_scope": "request-routing-real-change",
+  "id": "fixture-routing-independent-agent-proof",
+  "oracle": "external-deterministic-5-case",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/final-router.py",
+      "variant_id": "python-router"
+    }
+  ],
+  "target_id": "fixture-routing-isolated-project",
+  "target_set": "repository-isolated-fixture"
+}

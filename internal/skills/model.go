@@ -77,31 +77,32 @@ type EvidenceRerunRoute struct {
 }
 
 type DefinitiveEval struct {
-	SchemaVersion          int              `json:"schema_version"`
-	Status                 string           `json:"status"`
-	SemanticScope          string           `json:"semantic_scope"`
-	OutcomeCount           int              `json:"outcome_count"`
-	SurfaceCount           int              `json:"surface_count"`
-	MatrixCells            int              `json:"matrix_cells"`
-	ContractPassed         int              `json:"contract_passed"`
-	RoutedCells            int              `json:"routed_cells"`
-	RoutingGaps            int              `json:"routing_gaps"`
-	PartialCoverageCells   int              `json:"partial_coverage_cells"`
-	BoundaryCases          int              `json:"boundary_cases"`
-	BoundaryPassed         int              `json:"boundary_passed"`
-	IndependentForwardEval string           `json:"independent_forward_eval"`
-	ReproducibleReplay     *ForwardReplay   `json:"reproducible_replay,omitempty"`
-	SkillCompletion        string           `json:"skill_completion"`
-	CoverageCompletion     string           `json:"coverage_completion"`
-	DistributionDecision   string           `json:"distribution_decision"`
-	MutationAuthorization  string           `json:"mutation_authorization"`
-	SourceDigestBinding    string           `json:"source_digest_binding"`
-	RequiredRouteBindings  []string         `json:"required_route_bindings"`
-	FailClosedConditions   []string         `json:"fail_closed_conditions"`
-	OutcomeIDs             []string         `json:"outcome_ids"`
-	SurfaceIDs             []string         `json:"surface_ids"`
-	ReasonCodes            []string         `json:"reason_codes"`
-	References             []DepthReference `json:"references,omitempty"`
+	SchemaVersion           int                      `json:"schema_version"`
+	Status                  string                   `json:"status"`
+	SemanticScope           string                   `json:"semantic_scope"`
+	OutcomeCount            int                      `json:"outcome_count"`
+	SurfaceCount            int                      `json:"surface_count"`
+	MatrixCells             int                      `json:"matrix_cells"`
+	ContractPassed          int                      `json:"contract_passed"`
+	RoutedCells             int                      `json:"routed_cells"`
+	RoutingGaps             int                      `json:"routing_gaps"`
+	PartialCoverageCells    int                      `json:"partial_coverage_cells"`
+	BoundaryCases           int                      `json:"boundary_cases"`
+	BoundaryPassed          int                      `json:"boundary_passed"`
+	IndependentForwardEval  string                   `json:"independent_forward_eval"`
+	IndependentForwardProof *IndependentForwardProof `json:"independent_forward_proof,omitempty"`
+	ReproducibleReplay      *ForwardReplay           `json:"reproducible_replay,omitempty"`
+	SkillCompletion         string                   `json:"skill_completion"`
+	CoverageCompletion      string                   `json:"coverage_completion"`
+	DistributionDecision    string                   `json:"distribution_decision"`
+	MutationAuthorization   string                   `json:"mutation_authorization"`
+	SourceDigestBinding     string                   `json:"source_digest_binding"`
+	RequiredRouteBindings   []string                 `json:"required_route_bindings"`
+	FailClosedConditions    []string                 `json:"fail_closed_conditions"`
+	OutcomeIDs              []string                 `json:"outcome_ids"`
+	SurfaceIDs              []string                 `json:"surface_ids"`
+	ReasonCodes             []string                 `json:"reason_codes"`
+	References              []DepthReference         `json:"references,omitempty"`
 }
 
 type ForwardReplay struct {
@@ -116,6 +117,18 @@ type ForwardReplay struct {
 type ArtifactProof struct {
 	Path   string `json:"path"`
 	Digest string `json:"digest"`
+}
+
+type IndependentForwardProof struct {
+	EvaluationClass    string         `json:"evaluation_class"`
+	Scope              string         `json:"scope"`
+	Evidence           *ArtifactProof `json:"evidence"`
+	ActualChange       bool           `json:"actual_change"`
+	ExternalOracle     bool           `json:"external_oracle"`
+	FailureRetained    bool           `json:"failure_retained"`
+	AuthorityBoundary  string         `json:"authority_boundary"`
+	CompletionEffect   string         `json:"completion_effect"`
+	DistributionEffect string         `json:"distribution_effect"`
 }
 
 type AuthorityReview struct {
@@ -166,6 +179,7 @@ type AdapterCompatibility struct {
 	DefinitiveHandling         string `json:"definitive_handling"`
 	EvidenceDependencyHandling string `json:"evidence_dependency_handling,omitempty"`
 	BoundedReplayHandling      string `json:"bounded_replay_handling,omitempty"`
+	IndependentForwardHandling string `json:"independent_forward_handling,omitempty"`
 }
 
 type CompletionSemantics struct {

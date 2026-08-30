@@ -100,7 +100,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion < 1 || index.SchemaVersion > 7 || index.Sequence < 1 {
+	if index.SchemaVersion < 1 || index.SchemaVersion > 8 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -221,7 +221,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 			seenAdapters[adapter] = true
 			compatibility, ok := entry.Compatibility[adapter]
-			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn || index.SchemaVersion >= 6 && compatibility.EvidenceDependencyHandling != "fail-closed-and-route-actual-rerun" || index.SchemaVersion >= 7 && compatibility.BoundedReplayHandling != "separate-from-independent-forward-eval-and-completion" {
+			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn || index.SchemaVersion >= 6 && compatibility.EvidenceDependencyHandling != "fail-closed-and-route-actual-rerun" || index.SchemaVersion >= 7 && compatibility.BoundedReplayHandling != "separate-from-independent-forward-eval-and-completion" || index.SchemaVersion >= 8 && compatibility.IndependentForwardHandling != "scope-and-evidence-without-completion-promotion" {
 				return PackageIndex{}, fmt.Errorf("Package %sの%s Compatibility Evidenceが不正です", key, adapter)
 			}
 		}

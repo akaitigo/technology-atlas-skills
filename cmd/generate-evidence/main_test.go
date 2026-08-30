@@ -48,7 +48,13 @@ func TestStableE2ELogNormalizesVolatileVerificationValues(t *testing.T) {
 }
 
 func TestStableE2ELogPreservesLegacyReleaseFixtureObservation(t *testing.T) {
-	input := "ok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate\t0.100s\nok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t0.123s\n"
+	input := strings.Join([]string{
+		"ok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate\t0.100s",
+		"ok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/independent-forward-oracle\t0.101s",
+		"?   \tgithub.com/akaitigo/technology-atlas-skills/evidence/forward-eval/fixture-routing-independent-agent/inputs/harness\t[no test files]",
+		"ok  \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t0.123s",
+		"",
+	}, "\n")
 	want := "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t[no test files]\n"
 	if got := stableE2ELog(input); got != want {
 		t.Fatalf("stableE2ELog() mismatch\nwant: %q\n got: %q", want, got)

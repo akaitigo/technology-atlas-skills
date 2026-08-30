@@ -1,0 +1,7 @@
+{
+  "commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+  "expected_answer_disclosed_to_agent": false,
+  "fork_context": "none",
+  "oracle_disclosed_to_agent": false,
+  "repository": "technology-atlas-skills"
+}

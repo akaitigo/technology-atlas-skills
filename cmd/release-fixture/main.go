@@ -92,7 +92,7 @@ func run(root string) error {
 		if adapter == "generic-agent-skills" {
 			supportLevel = "conditional"
 		}
-		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun", BoundedReplayHandling: "separate-from-independent-forward-eval-and-completion"}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun", BoundedReplayHandling: "separate-from-independent-forward-eval-and-completion", IndependentForwardHandling: "scope-and-evidence-without-completion-promotion"}
 	}
 	var packages []skills.PackageEntry
 	for _, version := range []string{"v0.9.0", "v1.0.0"} {
@@ -110,12 +110,28 @@ func run(root string) error {
 		}
 		artifactDigest := digest(artifactData)
 		artifactSignature := ed25519.Sign(privateKey, []byte(artifactDigest))
+		definitive := skills.NewUnassessedDefinitiveEval()
+		if version == "v1.0.0" {
+			definitive.SemanticScope = "subject-template-contract-plus-isolated-fixture-independent-agent-forward-eval"
+			definitive.IndependentForwardEval = "pass-isolated-fixture"
+			definitive.IndependentForwardProof = &skills.IndependentForwardProof{
+				EvaluationClass: "fresh-context-independent-agent-real-change-external-oracle",
+				Scope:           "repository-isolated-fixture-only",
+				Evidence: &skills.ArtifactProof{
+					Path:   "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+					Digest: "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
+				},
+				ActualChange: true, ExternalOracle: true, FailureRetained: true,
+				AuthorityBoundary: "allowed-path-only", CompletionEffect: "none", DistributionEffect: "none",
+			}
+			definitive.ReasonCodes = []string{"matrix-contract-not-assessed", "isolated-fixture-forward-eval-not-subject-completion", "contract-pass-not-completion"}
+		}
 		packages = append(packages, skills.PackageEntry{
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()),
-			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})),
+			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(definitive),
+			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})),
 			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
@@ -126,8 +142,8 @@ func run(root string) error {
 		})
 	}
 	index := skills.PackageIndex{
-		SchemaVersion: 7,
-		Sequence:      8,
+		SchemaVersion: 8,
+		Sequence:      9,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,

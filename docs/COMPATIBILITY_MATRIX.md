@@ -100,8 +100,9 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | authority review | signed read-only ProfileをMaterializeし、80 packet／0 human decisionを保持してDecision、reviewer設定、昇格、自動relockを拒否する |
 | definitive eval | 8×14 matrixのcontract pass、route/gap、partial、Forward Evalを分離し、完成・Coverage・配布可否へ昇格しない |
 | bounded replay | 固定commit Router replayのEvidence path/digestを署名し、独立Agent Forward EvalとCompletion／配布効果を分離する |
+| independent forward eval | 実変更、外部oracle、failure retention、許可Pathを署名し、隔離Fixture Scope外やCompletionへ外挿しない |
 
-Package Index schema v7では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ固定します。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
+Package Index schema v8では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定します。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

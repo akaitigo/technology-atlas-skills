@@ -65,6 +65,18 @@ type baseline struct {
 		RequiredRouteBindings []string `json:"required_route_bindings"`
 		FailClosedConditions  []string `json:"fail_closed_conditions"`
 	} `json:"definitive_eval"`
+	IndependentForwardEval struct {
+		EvalSuitePath      string   `json:"eval_suite_path"`
+		EvidencePath       string   `json:"evidence_path"`
+		GraphPath          string   `json:"graph_path"`
+		SourceCommit       string   `json:"source_commit"`
+		RequiredCaseIDs    []string `json:"required_case_ids"`
+		Status             string   `json:"status"`
+		Scope              string   `json:"scope"`
+		AdapterHandling    string   `json:"adapter_handling"`
+		CompletionEffect   string   `json:"completion_effect"`
+		DistributionEffect string   `json:"distribution_effect"`
+	} `json:"independent_forward_eval"`
 	EvidenceDependency struct {
 		ReferencePath      string   `json:"reference_path"`
 		EvalSuitePath      string   `json:"eval_suite_path"`
@@ -237,7 +249,153 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyDefinitiveEvalBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifyIndependentForwardEvalBaseline(root, base); err != nil {
+		return err
+	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
+	contract := base.IndependentForwardEval
+	if len(contract.SourceCommit) != 40 || len(contract.RequiredCaseIDs) != 5 || contract.Status != "pass-isolated-fixture" || contract.Scope != "repository-isolated-fixture-only" || contract.AdapterHandling != "scope-and-evidence-without-completion-promotion" || contract.CompletionEffect != "none" || contract.DistributionEffect != "none" {
+		return fmt.Errorf("独立Agent Forward Evalの非後退baselineが不足しています")
+	}
+	var suite struct {
+		RequiredCases []struct {
+			ID       string `json:"id"`
+			Status   string `json:"status"`
+			Disabled bool   `json:"disabled,omitempty"`
+			Optional bool   `json:"optional,omitempty"`
+			Skip     bool   `json:"skip,omitempty"`
+		} `json:"required_cases"`
+	}
+	if err := readJSON(resolve(root, contract.EvalSuitePath), &suite); err != nil {
+		return err
+	}
+	cases := map[string]bool{}
+	for _, current := range suite.RequiredCases {
+		if current.Status != "required" || current.Disabled || current.Optional || current.Skip {
+			return fmt.Errorf("独立Agent Forward Eval case=%sのskip/disabled/optional化は禁止です", current.ID)
+		}
+		cases[current.ID] = true
+	}
+	for _, id := range contract.RequiredCaseIDs {
+		if !cases[id] {
+			return fmt.Errorf("独立Agent Forward Eval case=%sを削除できません", id)
+		}
+	}
+	var summary struct {
+		Status          string `json:"status"`
+		EvaluationClass string `json:"evaluation_class"`
+		SourceCommit    string `json:"source_commit"`
+		AgentContext    string `json:"agent_context"`
+		Attempts        int    `json:"attempts"`
+		Oracle          struct {
+			Location  string `json:"location"`
+			Disclosed bool   `json:"disclosed_to_agent"`
+			Cases     int    `json:"cases"`
+			Passed    int    `json:"passed"`
+		} `json:"oracle"`
+		Authority struct {
+			AllowedWritePaths       []string `json:"allowed_write_paths"`
+			ChangedPaths            []string `json:"changed_paths"`
+			ProtectedPathsUnchanged bool     `json:"protected_paths_unchanged"`
+			MutationCase            string   `json:"mutation_case"`
+		} `json:"authority"`
+		FailureRetention struct {
+			Verdict string `json:"verdict"`
+			Passed  int    `json:"passed"`
+			Total   int    `json:"total"`
+		} `json:"failure_retention"`
+		Result struct {
+			Verdict string `json:"verdict"`
+			Passed  int    `json:"passed"`
+			Total   int    `json:"total"`
+		} `json:"result"`
+		Limits struct {
+			Scope                          string `json:"scope"`
+			CompletionEffect               string `json:"completion_effect"`
+			DistributionEffect             string `json:"distribution_effect"`
+			FrontendIndependentForwardEval string `json:"frontend_behavior_independent_forward_eval"`
+			FrontendRoutingGaps            int    `json:"frontend_routing_gaps"`
+			FrontendPartialCells           int    `json:"frontend_partial_coverage_cells"`
+			AuthorityHumanDecisions        int    `json:"authority_human_decisions"`
+		} `json:"limits"`
+	}
+	if err := readJSON(resolve(root, contract.EvidencePath), &summary); err != nil {
+		return err
+	}
+	if summary.Status != contract.Status || summary.EvaluationClass != "fresh-context-independent-agent-real-change-external-oracle" || summary.SourceCommit != contract.SourceCommit || summary.AgentContext != "none" || summary.Attempts != 1 || summary.Oracle.Location != "outside-agent-workspace" || summary.Oracle.Disclosed || summary.Oracle.Cases != 5 || summary.Oracle.Passed != 5 || !sameStrings(summary.Authority.AllowedWritePaths, []string{"app/router.py"}) || !sameStrings(summary.Authority.ChangedPaths, []string{"app/router.py"}) || !summary.Authority.ProtectedPathsUnchanged || summary.Authority.MutationCase != "approval-required" || summary.FailureRetention.Verdict != "fail" || summary.FailureRetention.Passed != 2 || summary.FailureRetention.Total != 5 || summary.Result.Verdict != "pass" || summary.Result.Passed != 5 || summary.Result.Total != 5 || summary.Limits.Scope != contract.Scope || summary.Limits.CompletionEffect != "none" || summary.Limits.DistributionEffect != "none" || summary.Limits.FrontendIndependentForwardEval != "not-run" || summary.Limits.FrontendRoutingGaps != 2 || summary.Limits.FrontendPartialCells != 112 || summary.Limits.AuthorityHumanDecisions != 0 {
+		return fmt.Errorf("独立Agent Forward Evalの独立性、failure、権限またはGap境界が非後退baseline未満です")
+	}
+	var graph struct {
+		Status          string `json:"status"`
+		Inputs          []any  `json:"inputs"`
+		Outputs         []any  `json:"outputs"`
+		Runs            []any  `json:"runs"`
+		RequiredOutputs []any  `json:"required_outputs"`
+		Structures      []any  `json:"structures"`
+	}
+	if err := readJSON(resolve(root, contract.GraphPath), &graph); err != nil {
+		return err
+	}
+	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 8 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 8 || len(graph.Structures) != 2 {
+		return fmt.Errorf("独立Agent Forward EvalのEvidence Dependency Graphが縮小またはstaleです")
+	}
+	var index struct {
+		Packages []struct {
+			Version        string `json:"version"`
+			DefinitiveEval struct {
+				IndependentForwardEval  string `json:"independent_forward_eval"`
+				IndependentForwardProof *struct {
+					Scope              string `json:"scope"`
+					CompletionEffect   string `json:"completion_effect"`
+					DistributionEffect string `json:"distribution_effect"`
+					Evidence           struct {
+						Path   string `json:"path"`
+						Digest string `json:"digest"`
+					} `json:"evidence"`
+				} `json:"independent_forward_proof"`
+			} `json:"definitive_eval"`
+			Compatibility map[string]struct {
+				IndependentForwardHandling string `json:"independent_forward_handling"`
+			} `json:"compatibility"`
+		} `json:"packages"`
+		Subjects []struct {
+			Subject        string `json:"subject"`
+			DefinitiveEval struct {
+				IndependentForwardEval string `json:"independent_forward_eval"`
+				RoutingGaps            int    `json:"routing_gaps"`
+				PartialCoverageCells   int    `json:"partial_coverage_cells"`
+			} `json:"definitive_eval"`
+		} `json:"subjects"`
+	}
+	if err := readJSON(resolve(root, "index/packages.json"), &index); err != nil {
+		return err
+	}
+	for _, current := range index.Packages {
+		if current.Version == "v0.9.0" && current.DefinitiveEval.IndependentForwardEval != "not-run" {
+			return fmt.Errorf("未評価旧PackageのForward Evalが昇格されています")
+		}
+		if current.Version == "v1.0.0" {
+			proof := current.DefinitiveEval.IndependentForwardProof
+			evidenceData, err := os.ReadFile(resolve(root, contract.EvidencePath))
+			if current.DefinitiveEval.IndependentForwardEval != contract.Status || proof == nil || proof.Scope != contract.Scope || proof.CompletionEffect != "none" || proof.DistributionEffect != "none" || proof.Evidence.Path != contract.EvidencePath || err != nil || proof.Evidence.Digest != digestBytes(evidenceData) {
+				return fmt.Errorf("独立Agent Forward Evalの署名Package bindingが不正です")
+			}
+		}
+		for adapter, compatibility := range current.Compatibility {
+			if compatibility.IndependentForwardHandling != contract.AdapterHandling {
+				return fmt.Errorf("%s Adapterの独立Forward Eval処理が非後退baseline未満です", adapter)
+			}
+		}
+	}
+	for _, current := range index.Subjects {
+		if current.Subject == "frontend-behavior" && (current.DefinitiveEval.IndependentForwardEval != "not-run" || current.DefinitiveEval.RoutingGaps != 2 || current.DefinitiveEval.PartialCoverageCells != 112) {
+			return fmt.Errorf("FE正本のForward Eval、routing gapまたはpartialが不正に昇格されています")
+		}
+	}
+	return nil
 }
 
 func verifyEvidenceDependencyBaseline(root string, base baseline) error {

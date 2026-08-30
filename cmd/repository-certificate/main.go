@@ -51,6 +51,9 @@ func run(root, sourceCommit, issuedAt string) error {
 		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
 		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
 		"forward_eval_replay":            "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+		"independent_forward_eval":       "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"independent_forward_graph":      "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"independent_forward_suite":      "evals/independent-forward/cases.json",
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
@@ -79,13 +82,14 @@ func run(root, sourceCommit, issuedAt string) error {
 			"core_audit": "pass", "subject_generation": "pass", "agent_skill_validation": "pass",
 			"adapter_e2e": "pass", "semantic_eval": "12/12", "supply_chain": "pass",
 			"rights": "pass", "failure_recovery": "pass", "uninstall_cleanup": "pass", "dco": "pass",
-			"non_regression_baseline": "pass",
-			"neutral_language":        "pass",
-			"depth_parity":            "pass",
-			"authority_review":        "pass",
-			"definitive_eval":         "pass-contract-only-not-completion",
-			"forward_eval_replay":     "pass-bounded-not-independent",
-			"evidence_dependency":     "pass-fail-closed",
+			"non_regression_baseline":  "pass",
+			"neutral_language":         "pass",
+			"depth_parity":             "pass",
+			"authority_review":         "pass",
+			"definitive_eval":          "pass-contract-only-not-completion",
+			"forward_eval_replay":      "pass-bounded-not-independent",
+			"independent_forward_eval": "pass-isolated-fixture-not-subject-completion",
+			"evidence_dependency":      "pass-fail-closed",
 		},
 		"evidence_dependency": evidenceDependency,
 		"artifact_digests":    digests,
@@ -116,9 +120,24 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 		SchemaVersion int `json:"schema_version"`
 		Sequence      int `json:"sequence"`
 		Packages      []struct {
+			Version        string `json:"version"`
+			DefinitiveEval struct {
+				IndependentForwardEval  string `json:"independent_forward_eval"`
+				IndependentForwardProof *struct {
+					Scope              string `json:"scope"`
+					CompletionEffect   string `json:"completion_effect"`
+					DistributionEffect string `json:"distribution_effect"`
+				} `json:"independent_forward_proof"`
+			} `json:"definitive_eval"`
 			EvidenceDependency dependencyProfile `json:"evidence_dependency"`
 		} `json:"packages"`
 		Subjects []struct {
+			Subject        string `json:"subject"`
+			DefinitiveEval struct {
+				IndependentForwardEval string `json:"independent_forward_eval"`
+				RoutingGaps            int    `json:"routing_gaps"`
+				PartialCoverageCells   int    `json:"partial_coverage_cells"`
+			} `json:"definitive_eval"`
 			EvidenceDependency dependencyProfile `json:"evidence_dependency"`
 		} `json:"subjects"`
 	}
@@ -156,12 +175,35 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 			return nil, err
 		}
 	}
+	fixtureV1, fixtureLegacy, frontend := false, false, false
+	for _, entry := range index.Packages {
+		if entry.Version == "v1.0.0" {
+			proof := entry.DefinitiveEval.IndependentForwardProof
+			fixtureV1 = entry.DefinitiveEval.IndependentForwardEval == "pass-isolated-fixture" && proof != nil && proof.Scope == "repository-isolated-fixture-only" && proof.CompletionEffect == "none" && proof.DistributionEffect == "none"
+		}
+		if entry.Version == "v0.9.0" {
+			fixtureLegacy = entry.DefinitiveEval.IndependentForwardEval == "not-run"
+		}
+	}
+	for _, entry := range index.Subjects {
+		if entry.Subject == "frontend-behavior" {
+			frontend = entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 2 && entry.DefinitiveEval.PartialCoverageCells == 112
+		}
+	}
+	if !fixtureV1 || !fixtureLegacy || !frontend {
+		return nil, fmt.Errorf("独立Forward EvalのFixture限定結果またはFE Gap境界が不正です")
+	}
 	return map[string]any{
 		"binding": "signed-package-index", "contract_state": "main-final", "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
 		"package_index_schema": index.SchemaVersion, "package_index_sequence": index.Sequence, "profiles_total": total,
 		"current_gate_passed": current, "missing_graph_fail_closed": missing, "stale_fail_closed": stale,
 		"completion_answer": "fail-closed-when-not-current", "recommendation_answer": "fail-closed-when-not-current",
-		"subject_definitive": "not-asserted", "skill_completion": "not-asserted", "independent_forward_eval": "not-run",
+		"subject_definitive": "not-asserted", "skill_completion": "not-asserted",
+		"independent_forward_eval": map[string]any{
+			"fixture_routing": "pass-isolated-fixture", "scope": "repository-isolated-fixture-only",
+			"completion_effect": "none", "distribution_effect": "none",
+			"frontend_behavior": "not-run", "frontend_routing_gaps": 2, "frontend_partial_coverage_cells": 112,
+		},
 	}, nil
 }
 

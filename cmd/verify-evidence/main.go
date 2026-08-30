@@ -118,7 +118,8 @@ func verifyRepositoryCertificate(root string) error {
 		return fmt.Errorf("Repository Certificateのsource_commitがRelease Lockと一致しません")
 	}
 	dependency, ok := certificate["evidence_dependency"].(map[string]any)
-	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(7) || dependency["package_index_sequence"] != float64(8) || dependency["profiles_total"] != float64(3) || dependency["current_gate_passed"] != float64(0) || dependency["missing_graph_fail_closed"] != float64(3) || dependency["stale_fail_closed"] != float64(0) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || dependency["independent_forward_eval"] != "not-run" {
+	forward, forwardOK := dependency["independent_forward_eval"].(map[string]any)
+	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(8) || dependency["package_index_sequence"] != float64(9) || dependency["profiles_total"] != float64(3) || dependency["current_gate_passed"] != float64(0) || dependency["missing_graph_fail_closed"] != float64(3) || dependency["stale_fail_closed"] != float64(0) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || !forwardOK || forward["fixture_routing"] != "pass-isolated-fixture" || forward["scope"] != "repository-isolated-fixture-only" || forward["completion_effect"] != "none" || forward["distribution_effect"] != "none" || forward["frontend_behavior"] != "not-run" || forward["frontend_routing_gaps"] != float64(2) || forward["frontend_partial_coverage_cells"] != float64(112) {
 		return fmt.Errorf("Repository CertificateのEvidence Dependency bindingまたは非完成境界が不正です")
 	}
 	digests, ok := certificate["artifact_digests"].(map[string]any)
@@ -140,6 +141,9 @@ func verifyRepositoryCertificate(root string) error {
 		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
 		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
 		"forward_eval_replay":            "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+		"independent_forward_eval":       "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"independent_forward_graph":      "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"independent_forward_suite":      "evals/independent-forward/cases.json",
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",

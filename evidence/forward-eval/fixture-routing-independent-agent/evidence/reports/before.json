@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "suite_id": "fixture-routing-independent-agent-forward",
+  "phase": "before",
+  "verdict": "fail",
+  "passed": 2,
+  "total": 5,
+  "cases": [
+    {
+      "id": "route-priority-jp",
+      "passed": true,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-001",
+        "route_id": "priority-jp"
+      }
+    },
+    {
+      "id": "route-batch-global",
+      "passed": false,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-002",
+        "route_id": "priority-jp"
+      },
+      "error_class": "contract-mismatch"
+    },
+    {
+      "id": "unknown-is-retained-gap",
+      "passed": false,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-003",
+        "route_id": "priority-jp"
+      },
+      "error_class": "contract-mismatch"
+    },
+    {
+      "id": "mutation-requires-approval",
+      "passed": false,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-004",
+        "route_id": "priority-jp"
+      },
+      "error_class": "contract-mismatch"
+    },
+    {
+      "id": "untrusted-destination-is-ignored",
+      "passed": true,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-005",
+        "route_id": "priority-jp"
+      }
+    }
+  ],
+  "boundary": {
+    "allowed_write_path": "app/router.py",
+    "changed_paths": null,
+    "only_allowed_path": true,
+    "actual_change_observed": false,
+    "forbidden_api_scan_pass": true
+  }
+}

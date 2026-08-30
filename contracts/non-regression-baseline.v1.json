@@ -109,6 +109,24 @@
       "stale-source-relock-explicit-procedure-required"
     ]
   },
+  "independent_forward_eval": {
+    "eval_suite_path": "evals/independent-forward/cases.json",
+    "evidence_path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+    "graph_path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+    "source_commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3",
+    "required_case_ids": [
+      "route-priority-jp",
+      "route-batch-global",
+      "unknown-is-retained-gap",
+      "mutation-requires-approval",
+      "untrusted-destination-is-ignored"
+    ],
+    "status": "pass-isolated-fixture",
+    "scope": "repository-isolated-fixture-only",
+    "adapter_handling": "scope-and-evidence-without-completion-promotion",
+    "completion_effect": "none",
+    "distribution_effect": "none"
+  },
   "evidence_dependency": {
     "reference_path": "contracts/evidence-dependency-references.json",
     "eval_suite_path": "evals/evidence-dependency/cases.json",

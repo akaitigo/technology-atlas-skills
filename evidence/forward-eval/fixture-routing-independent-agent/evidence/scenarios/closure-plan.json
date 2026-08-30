@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "frontend_subject_forward_eval": "not-run",
+    "source_commit": "b2d2425f04d7cd30c93ee5e939248dae465bfed3"
+  },
+  "completed_tranches": [
+    {
+      "commit_policy": "evidence-and-gates-before-profile-binding",
+      "id": "independent-fixture-agent-001",
+      "pattern_rows": 1,
+      "risk_rank": 1,
+      "row_ids": [
+        "fixture-routing-agent-change"
+      ],
+      "scenario": "authorized-change",
+      "variant_runs": 1
+    }
+  ],
+  "id": "fixture-routing-independent-agent-closure-plan",
+  "policy": {
+    "failure_retention": "required",
+    "human_authority_effect": "none",
+    "maximum_rows_per_tranche": 1
+  },
+  "rows": [],
+  "scope": "repository-isolated-fixture-only",
+  "tranches": []
+}

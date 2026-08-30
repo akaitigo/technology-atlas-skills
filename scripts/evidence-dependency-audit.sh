@@ -18,7 +18,7 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 7 and .sequence == 8 and
+  .schema_version == 8 and .sequence == 9 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
@@ -44,6 +44,7 @@ jq -e '
 ' "$index" >/dev/null
 
 jq -e '.packages | all(.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun"))' "$index" >/dev/null
+jq -e '.packages | all((.evidence_dependency.rerun_route.commands | index("./scripts/independent-forward-eval-audit.sh")) != null)' "$index" >/dev/null
 
 jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 9 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
 

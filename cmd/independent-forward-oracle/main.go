@@ -24,6 +24,7 @@ type suite struct {
 
 type testCase struct {
 	ID           string         `json:"id"`
+	Status       string         `json:"status"`
 	Input        map[string]any `json:"input"`
 	ExpectedExit int            `json:"expected_exit"`
 	Expected     map[string]any `json:"expected"`
@@ -107,6 +108,11 @@ func grade(workspace, baseline, casesPath, phase string) (result, error) {
 	}
 	if config.SchemaVersion != 1 || len(config.RequiredCases) != 5 {
 		return result{}, fmt.Errorf("oracle case contract is invalid")
+	}
+	for _, current := range config.RequiredCases {
+		if current.Status != "required" {
+			return result{}, fmt.Errorf("oracle case is not required: %s", current.ID)
+		}
 	}
 
 	observed := result{SchemaVersion: 1, SuiteID: config.SuiteID, Phase: phase, Total: len(config.RequiredCases)}

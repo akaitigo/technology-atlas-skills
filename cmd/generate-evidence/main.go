@@ -227,6 +227,13 @@ func stableE2ELog(text string) string {
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate") {
 			continue
 		}
+		// Independent Forward Eval is retained in its own dependency-bound
+		// bundle. Its harness packages did not exist in the immutable Core v1
+		// Subject run, so do not rewrite that historical log when they are added.
+		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/independent-forward-oracle") ||
+			strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/evidence/forward-eval/fixture-routing-independent-agent/inputs/harness") {
+			continue
+		}
 		// Depth Parity is a distributor v3 gate. Keep its CLI observations in the
 		// repository Eval, not in the immutable Core v1 Subject evidence chain.
 		if strings.HasPrefix(line, "SUBJECT\tVERSION\t") || strings.HasPrefix(line, "fixture-routing\t") || strings.HasPrefix(line, "frontend-behavior\t") ||

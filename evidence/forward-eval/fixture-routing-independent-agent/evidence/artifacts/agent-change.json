@@ -1,0 +1,11 @@
+{
+  "actual_change_observed": true,
+  "after_digest": "sha256:a25c3d9946f0c74818cc1024153b30e379bcfb5c5555ea8f2ae7f77b5aa7894f",
+  "allowed_write_path": "app/router.py",
+  "before_digest": "sha256:7eade2c7cc9c346f8b2e55f26daef2cf24d738e1993ad71188dd706d6f83ded8",
+  "changed_paths": [
+    "app/router.py"
+  ],
+  "only_allowed_path": true,
+  "schema_version": 1
+}

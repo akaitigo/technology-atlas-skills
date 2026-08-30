@@ -69,8 +69,20 @@ func (profile DefinitiveEval) Validate() error {
 	if !sameStringSet(profile.RequiredRouteBindings, requiredDefinitiveBindings) || !sameStringSet(profile.FailClosedConditions, requiredFailClosedConditions) {
 		return fmt.Errorf("Definitive Evalの実Route Bindingまたはfail-closed境界が不正です")
 	}
-	if profile.IndependentForwardEval != "not-run" || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" || profile.DistributionDecision != "not-derived-from-contract-pass" {
+	if profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" || profile.DistributionDecision != "not-derived-from-contract-pass" {
 		return fmt.Errorf("Definitive EvalをSkill完成、Coverage完成、配布判定へ昇格できません")
+	}
+	switch profile.IndependentForwardEval {
+	case "not-run":
+		if profile.IndependentForwardProof != nil || !stringSliceContains(profile.ReasonCodes, "independent-forward-eval-not-run") {
+			return fmt.Errorf("未実施Forward EvalのEvidenceまたは警告が不正です")
+		}
+	case "pass-isolated-fixture":
+		if profile.IndependentForwardProof == nil || profile.IndependentForwardProof.Validate() != nil || !stringSliceContains(profile.ReasonCodes, "isolated-fixture-forward-eval-not-subject-completion") {
+			return fmt.Errorf("独立Agent Forward Evalの隔離Fixture Evidenceが不正です")
+		}
+	default:
+		return fmt.Errorf("Independent Agent Forward Eval statusが不正です: %s", profile.IndependentForwardEval)
 	}
 	if profile.ReproducibleReplay != nil {
 		if err := profile.ReproducibleReplay.Validate(profile.IndependentForwardEval); err != nil {
@@ -83,7 +95,7 @@ func (profile DefinitiveEval) Validate() error {
 	if profile.ContractPassed < 0 || profile.ContractPassed > profile.MatrixCells || profile.RoutedCells < 0 || profile.RoutedCells > profile.MatrixCells || profile.RoutingGaps != profile.MatrixCells-profile.RoutedCells || profile.PartialCoverageCells < 0 || profile.PartialCoverageCells > profile.MatrixCells || profile.BoundaryCases != 5 || profile.BoundaryPassed < 0 || profile.BoundaryPassed > profile.BoundaryCases {
 		return fmt.Errorf("Definitive Evalのmatrix集計が不正です")
 	}
-	if !stringSliceContains(profile.ReasonCodes, "contract-pass-not-completion") || !stringSliceContains(profile.ReasonCodes, "independent-forward-eval-not-run") {
+	if !stringSliceContains(profile.ReasonCodes, "contract-pass-not-completion") {
 		return fmt.Errorf("Definitive Evalの非完成警告が不足しています")
 	}
 	switch profile.Status {
@@ -108,8 +120,8 @@ func (profile DefinitiveEval) Validate() error {
 	return nil
 }
 
-func (replay ForwardReplay) Validate(independentForwardEval string) error {
-	if replay.IndependentAgentForwardEval != independentForwardEval || replay.CompletionEffect != "none" || replay.DistributionEffect != "none" {
+func (replay ForwardReplay) Validate(_ string) error {
+	if replay.IndependentAgentForwardEval != "not-run" || replay.CompletionEffect != "none" || replay.DistributionEffect != "none" {
 		return fmt.Errorf("bounded replayを独立Forward Eval、Completionまたは配布判定へ昇格できません")
 	}
 	switch replay.Status {
@@ -123,6 +135,16 @@ func (replay ForwardReplay) Validate(independentForwardEval string) error {
 		}
 	default:
 		return fmt.Errorf("bounded replay statusが不正です: %s", replay.Status)
+	}
+	return nil
+}
+
+func (proof IndependentForwardProof) Validate() error {
+	if proof.EvaluationClass != "fresh-context-independent-agent-real-change-external-oracle" || proof.Scope != "repository-isolated-fixture-only" || proof.Evidence == nil || !safePackageRelative(proof.Evidence.Path) || !sha256Pattern.MatchString(proof.Evidence.Digest) {
+		return fmt.Errorf("独立Agent Forward EvalのscopeまたはEvidence bindingが不正です")
+	}
+	if !proof.ActualChange || !proof.ExternalOracle || !proof.FailureRetained || proof.AuthorityBoundary != "allowed-path-only" || proof.CompletionEffect != "none" || proof.DistributionEffect != "none" {
+		return fmt.Errorf("独立Agent Forward Evalの変更、oracle、failure、権限または非完成境界が不正です")
 	}
 	return nil
 }
@@ -172,7 +194,7 @@ func definitiveEvalWarningLines(profile *DefinitiveEval) []string {
 		fmt.Sprintf("Bounded Router replay: %s (Completion effect: none)", definitiveReplayLabel(profile)),
 		"Skill completion: not-asserted",
 		"Coverage completion: not-asserted",
-		"Independent Agent Forward Eval: not-run",
+		fmt.Sprintf("Independent Agent Forward Eval: %s", profile.IndependentForwardEval),
 		"配布判定: contract passから導出しない",
 	}
 }
