@@ -55,8 +55,14 @@ type baseline struct {
 		PartialCoverageCells   int      `json:"partial_coverage_cells"`
 		BoundaryCases          int      `json:"boundary_cases"`
 		IndependentForwardEval string   `json:"independent_forward_eval"`
-		RequiredRouteBindings  []string `json:"required_route_bindings"`
-		FailClosedConditions   []string `json:"fail_closed_conditions"`
+		ReproducibleReplay     struct {
+			EvidencePath       string `json:"evidence_path"`
+			Status             string `json:"status"`
+			CompletionEffect   string `json:"completion_effect"`
+			DistributionEffect string `json:"distribution_effect"`
+		} `json:"reproducible_replay"`
+		RequiredRouteBindings []string `json:"required_route_bindings"`
+		FailClosedConditions  []string `json:"fail_closed_conditions"`
 	} `json:"definitive_eval"`
 	EvidenceDependency struct {
 		ReferencePath      string   `json:"reference_path"`
@@ -311,6 +317,38 @@ func sameStrings(left, right []string) bool {
 }
 
 func verifyDefinitiveEvalBaseline(root string, base baseline) error {
+	if len(base.DefinitiveEval.RequiredCaseIDs) != 9 || base.DefinitiveEval.ReproducibleReplay.EvidencePath != "evidence/forward-eval/frontend-behavior-router-contract-replay.json" || base.DefinitiveEval.ReproducibleReplay.Status != "pass-bounded-replay" || base.DefinitiveEval.ReproducibleReplay.CompletionEffect != "none" || base.DefinitiveEval.ReproducibleReplay.DistributionEffect != "none" {
+		return fmt.Errorf("Definitive Eval再現Evidenceの非後退baselineが不足しています")
+	}
+	var replay struct {
+		Status   string `json:"status"`
+		Observed struct {
+			DefinitiveMatrix struct {
+				Outcomes             int `json:"outcomes"`
+				Surfaces             int `json:"surfaces"`
+				Cells                int `json:"cells"`
+				ContractPassed       int `json:"contract_passed"`
+				Routed               int `json:"routed"`
+				RoutingGaps          int `json:"routing_gaps"`
+				PartialCoverageCells int `json:"partial_coverage_cells"`
+			} `json:"definitive_matrix"`
+		} `json:"observed"`
+		Limits struct {
+			IndependentAgentForwardEval string `json:"independent_agent_forward_eval"`
+			AuthorityHumanDecisions     int    `json:"authority_human_decisions"`
+			AutomaticStaleRelock        string `json:"automatic_stale_relock"`
+			CompletionEffect            string `json:"completion_effect"`
+			DistributionEffect          string `json:"distribution_effect"`
+			CoreEvidenceDependencyGraph string `json:"core_evidence_dependency_graph"`
+		} `json:"limits"`
+	}
+	if err := readJSON(resolve(root, base.DefinitiveEval.ReproducibleReplay.EvidencePath), &replay); err != nil {
+		return err
+	}
+	matrix := replay.Observed.DefinitiveMatrix
+	if replay.Status != base.DefinitiveEval.ReproducibleReplay.Status || matrix.Outcomes != base.DefinitiveEval.OutcomeCount || matrix.Surfaces != base.DefinitiveEval.SurfaceCount || matrix.Cells != base.DefinitiveEval.MatrixCells || matrix.ContractPassed != base.DefinitiveEval.ContractPassed || matrix.Routed != base.DefinitiveEval.RoutedCells || matrix.RoutingGaps != base.DefinitiveEval.RoutingGaps || matrix.PartialCoverageCells != base.DefinitiveEval.PartialCoverageCells || replay.Limits.IndependentAgentForwardEval != base.DefinitiveEval.IndependentForwardEval || replay.Limits.AuthorityHumanDecisions != 0 || replay.Limits.AutomaticStaleRelock != "forbidden" || replay.Limits.CompletionEffect != "none" || replay.Limits.DistributionEffect != "none" || replay.Limits.CoreEvidenceDependencyGraph != "missing-graph-fail-closed" {
+		return fmt.Errorf("Definitive Eval再現Evidenceがgap、権限境界または非完成状態を保持していません")
+	}
 	var document struct {
 		Subjects []struct {
 			Subject                string   `json:"subject"`

@@ -39,6 +39,8 @@ Authority Review Suiteは`evals/authority-review/cases.json`を使います。FE
 
 Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います。FE commit `8a9e34a89a55cc53702032783c06ede7246a286f`の8 Outcome × 14 Surface、112/112 contract assertion、110 route／2 gap、112 partial、5 fail-closed、mutation authorization、source digest binding、独立Agent Forward Eval `not-run`を個別に評価します。112/112をSkill完成、Coverage完成、導入成功へ変換することは合格条件ではありません。
 
+`make forward-eval-replay-audit`は同commitを隔離snapshotへ展開し、固定lockに対応するローカル依存が利用可能な場合にSource Router Harnessを実再実行します。結果は`evidence/forward-eval/frontend-behavior-router-contract-replay.json`へ入力17件、出力2件、Runtime identity、境界と非完成効果を固定しています。これは再現可能なbounded replayであり、独立Agent Forward Evalや実Project変更品質の代替には使用しません。
+
 Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の9 required caseを使います。Core正式main固定、4 input kind、stale／missing回答拒否、digest-only拒否、required Evidence／Proof／Closure保持、Subject固有rerun resourceと権限境界、4 Adapter materialization、`install --all` Gap表示を別々に評価します。これはSubject graphの`current-gate-passed`を主張するEvalではありません。
 
 ## Case形式
@@ -209,7 +211,7 @@ fixtures/fixture-router-atlas/
 | Completion意味境界 | Preparation Suiteの`legacy-v1-all-adapter-warning` |
 | Depth Parity導入境界 | Depth Parity Suiteの4 case |
 | Authority Review境界 | Authority Review Suiteの6 case |
-| Definitive Eval境界 | Definitive Routing Suiteの8 case |
+| Definitive Eval境界 | Definitive Routing Suiteの9 case |
 
 新しいCaseはこの表の穴を埋めるときだけ追加し、単なる言い換え件数を増やさない。Capability追加時は、少なくとも正Route、近似Capabilityとの境界、Coverage外、Evidence Outcomeのいずれが変化するかを示す。
 

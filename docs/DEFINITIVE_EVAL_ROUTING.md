@@ -14,9 +14,12 @@ Skills基盤はFrontend Behavior Atlas commit `8a9e34a89a55cc53702032783c06ede72
 | Routing gap | 2 | `operate/troubleshoot × foundations-mechanics` |
 | Partial coverage | 112 | Target completeではないcell |
 | Boundary pass | 5/5 | fail-closed契約の結果 |
+| 固定commit Router replay | pass-bounded-replay | 隔離snapshotで既存Harnessを再実行した再現Evidence |
 | Independent Agent Forward Eval | not-run | 実Projectの変更品質は未評価 |
 
 `112/112`はRouter contract conformanceであり、Skill完成、Coverage完成、`subject-definitive`、導入推奨、配布可否を意味しません。CLIは`112/112-contract-only`、`110/2`、`not-run`、`not-asserted/not-asserted`を別列で表示します。配布判定はDepth Parity、Completion意味論、署名済みArtifactなどの独立Gateで行います。
+
+`evidence/forward-eval/frontend-behavior-router-contract-replay.json`は固定commitをEphemeral workspaceへ展開し、`node --import tsx scripts/evaluate-router.ts`を再実行した結果です。19/19 Router case、8/8 Core Skill category、112-cell contract、5境界を再観測しますが、Source側Harnessの再実行であり独立Agentによる実Project変更評価ではありません。したがって`independent_forward_eval: not-run`、2 gap、112 partial、Completion effect `none`を維持します。
 
 ## Route Binding
 

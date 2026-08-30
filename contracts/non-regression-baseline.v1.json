@@ -79,7 +79,8 @@
       "five-boundaries-fail-closed",
       "mutation-and-source-binding-are-required",
       "routing-gap-partial-and-forward-eval-remain-visible",
-      "every-subject-template-retains-unassessed-matrix"
+      "every-subject-template-retains-unassessed-matrix",
+      "pinned-router-replay-is-bounded-not-independent-forward-eval"
     ],
     "subject": "frontend-behavior",
     "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
@@ -92,6 +93,12 @@
     "partial_coverage_cells": 112,
     "boundary_cases": 5,
     "independent_forward_eval": "not-run",
+    "reproducible_replay": {
+      "evidence_path": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+      "status": "pass-bounded-replay",
+      "completion_effect": "none",
+      "distribution_effect": "none"
+    },
     "required_route_bindings": ["target", "variant", "authority", "runtime-evidence"],
     "fail_closed_conditions": [
       "ambiguous-no-match",

@@ -139,6 +139,7 @@ func verifyRepositoryCertificate(root string) error {
 		"definitive_eval_references":     "contracts/definitive-eval-references.json",
 		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
 		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"forward_eval_replay":            "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
 		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
 		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
 		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",

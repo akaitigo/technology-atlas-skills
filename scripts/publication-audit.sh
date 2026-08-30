@@ -116,6 +116,7 @@ jq -e '
 ./scripts/depth-parity-audit.sh
 ./scripts/authority-review-audit.sh
 ./scripts/definitive-eval-audit.sh
+./scripts/forward-eval-replay-audit.sh
 ./scripts/evidence-dependency-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
@@ -131,6 +132,7 @@ jq -e '
   .gates.depth_parity == "pass" and
   .gates.authority_review == "pass"
   and .gates.definitive_eval == "pass-contract-only-not-completion"
+  and .gates.forward_eval_replay == "pass-bounded-not-independent"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"

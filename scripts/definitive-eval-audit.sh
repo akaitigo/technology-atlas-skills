@@ -5,6 +5,13 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 frontend_root="$repo_root/../frontend-behavior-atlas"
 lock="$repo_root/contracts/definitive-eval-references.json"
 index="$repo_root/index/packages.json"
+suite="$repo_root/evals/definitive-routing/cases.json"
+
+jq -e '
+  (.cases | length) == 9 and
+  ([.cases[].id] | unique | length) == 9 and
+  ([.cases[].id] | index("pinned-router-replay-is-bounded-not-independent-forward-eval")) != null
+' "$suite" >/dev/null
 
 jq -e '
   .schema_version == 1 and (.subjects | length) == 1 and

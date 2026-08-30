@@ -60,6 +60,17 @@
         "default_status": "unassessed",
         "completion_effect": "none"
       }
+    },
+    {
+      "id": "pinned-router-replay-is-bounded-not-independent-forward-eval",
+      "expected": {
+        "evidence": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+        "status": "pass-bounded-replay",
+        "routing_gaps": 2,
+        "partial_coverage_cells": 112,
+        "independent_agent_forward_eval": "not-run",
+        "completion_effect": "none"
+      }
     }
   ]
 }

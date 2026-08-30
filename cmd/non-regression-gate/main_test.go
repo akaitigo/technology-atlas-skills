@@ -198,6 +198,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/definitive-routing/cases.json",
 		"evals/evidence-dependency/cases.json",
 		"evals/results/fixture-v1/result.json",
+		"evidence/forward-eval/frontend-behavior-router-contract-replay.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",
 		"fixtures/fixture-router-atlas/coverage.yaml",

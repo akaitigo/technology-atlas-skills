@@ -63,6 +63,8 @@ FE Authority review packet／Portal exportは80 packet・human decision 0のread
 
 FE Definitive Evalは8 Outcome × 14 Surfaceの112/112 contract passですが、実Route 110、routing gap 2、全112 cell partial、独立Agent Forward Eval未実施です。`112/112`をSkill完成、Coverage完成、配布判定として扱いません。共通Subject template、CLI、Index、Evalの分離規則は[Definitive Eval Routing契約](docs/DEFINITIVE_EVAL_ROUTING.md)を参照してください。
 
+固定FE commitのRouter HarnessはEphemeral snapshotで再実行可能で、19/19 Router case、8/8 Core Skill category、112-cell contract、5/5境界を再観測しています。このbounded replayは独立Agent Forward Evalではなく、2 routing gap、112 partial、human decision 0、stale relock停止、Completion effectなしを保持します。
+
 Evidence Dependency GraphはCore main commit `072d7ca77981f51754e824d70c6d4ecd55ea67e5`へ固定しています。Source／Harness／Runtime／Profile変更後はSubject固有rerun resourceによる実再実行とCore gateを要求し、staleまたはmissing rerun targetではCompletion回答と推奨回答をfail closedにします。Certificateは契約監査合格とSubject graph未評価を分離し、`install --all`も未発行SubjectのGapを表示します。機械可読参照、禁止操作、Adapter共通境界は[Evidence Dependency Routing契約](docs/EVIDENCE_DEPENDENCY_ROUTING.md)を参照してください。
 
 SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。
