@@ -23,7 +23,7 @@
     "package_index": "sha256:3c1e41ef938133cd782c91f232ef8b3835b4ac2d6c6ec716e9b32ff73d638b75",
     "package_index_signature": "sha256:ab61a29a02b076cee0084a329ba585d917aa5a6e8882f7ec7d502c9c57af1b6f",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_release_lock": "sha256:3d86bd76593958394fe466a7c55dd26d36a46ecc65520878aafd08c54de6c60d",
+    "repository_release_lock": "sha256:be62e10514f62e1ef4362cf23bf7b592094653be49f55e1feaa61ab1fa84e73a",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
     "self_audit": "sha256:2df7cc4a2806a9206c86c427ccdbc3e733ef96fa49d74dd44de7d21b7a88d67e"
   },
@@ -92,9 +92,9 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:a076e8e9e0c303e03ba06f7476573cc76e0ddb169ae103cc23b0a6c3034d0e19",
+    "digest": "sha256:e2788d77dd82b1256bb414d0c4aeac3d12bbe30eeee621c4080905478d213e57",
     "type": "payload-sha256"
   },
-  "source_commit": "d1ec99c844baff2f021a7afffe18f68ecd7a2763",
+  "source_commit": "f031561b9b7a42b8c9fd5e5d61c271b3a361bcac",
   "status": "local-complete"
 }
