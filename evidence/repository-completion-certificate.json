@@ -10,7 +10,7 @@
     "depth_parity_policy": "sha256:4bc939e357071f7e15dd14baa4ab9a8569b84cf18f5ffc735f657bccd826cbec",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
-    "evidence_dependency_policy": "sha256:5f1af648ced517179d726d682ab26d923d885891678f3e4e4a06e1ed9ce449f9",
+    "evidence_dependency_policy": "sha256:328d9a65c882182a01a0bd5cef19cb95648aa014be0bbb3e4baf945471809f6f",
     "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
     "evidence_dependency_suite": "sha256:7c81c3d1b560e88dbc3f35f1181f5763cae0d2349f6d266a36f7df2f81f15ffd",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
@@ -19,13 +19,17 @@
     "independent_forward_eval": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
     "independent_forward_graph": "sha256:6c7d546aeec62a6d96a440c8e902c813d7c777ca463b43ec567411bb30bf60d0",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:89fbf02bb3ac88c1f1adbdc756e6968b4caf14b2bf50257fcb0d07c9da81c885",
+    "non_regression_baseline": "sha256:e176deb397aa95a6c2198981d3123a890a3772da18e6601cb30cd8bf44c28026",
     "package_index": "sha256:3c1e41ef938133cd782c91f232ef8b3835b4ac2d6c6ec716e9b32ff73d638b75",
     "package_index_signature": "sha256:ab61a29a02b076cee0084a329ba585d917aa5a6e8882f7ec7d502c9c57af1b6f",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_release_lock": "sha256:be62e10514f62e1ef4362cf23bf7b592094653be49f55e1feaa61ab1fa84e73a",
+    "repository_admission_graph": "sha256:b21d9f845198545719aadb7214ad49f846f7c2cbe15c4c70b94462e764991d2e",
+    "repository_admission_summary": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
+    "repository_contract": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
+    "repository_release_lock": "sha256:5e9e3a38b624dd9c69a2089f7a5fb0ec5da7b236c3cbfc909ca9a93d08d82298",
+    "repository_rollout_binding": "sha256:e199c59478981956c0eac2b90c6928e5beec71b3db1a43fe00f274a86dd6d653",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:2df7cc4a2806a9206c86c427ccdbc3e733ef96fa49d74dd44de7d21b7a88d67e"
+    "self_audit": "sha256:7841768a1f7a16ee902da3943b6c08ec3af14c24cc2affe95ac73eb281d0077a"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -78,6 +82,7 @@
     "independent_forward_eval": "pass-isolated-fixture-not-subject-completion",
     "neutral_language": "pass",
     "non_regression_baseline": "pass",
+    "repository_admission": "pass-no-completion-effect",
     "rights": "pass",
     "semantic_eval": "12/12",
     "subject_generation": "pass",
@@ -90,11 +95,29 @@
     "local_completion": "pass"
   },
   "repository": "technology-atlas-skills",
+  "repository_admission": {
+    "classification": "platform",
+    "completion_effect": "none",
+    "distribution_gap_effect": "none",
+    "external_writes": {
+      "cloud": "denied",
+      "existing_repositories": "denied",
+      "github": "allowed"
+    },
+    "fleet_write": "allowed",
+    "id": "technology-atlas-skills-rollout-admission-001",
+    "lifecycle": "active",
+    "repo_validate": "ok",
+    "repository_id": "technology-atlas-skills",
+    "schema_version": 1,
+    "status": "pass",
+    "workspace_write": "allowed"
+  },
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:e2788d77dd82b1256bb414d0c4aeac3d12bbe30eeee621c4080905478d213e57",
+    "digest": "sha256:85420f41a77bedcfd882af4edf7058c51bbaabaebe3b7dbf83e8099550457a55",
     "type": "payload-sha256"
   },
-  "source_commit": "f031561b9b7a42b8c9fd5e5d61c271b3a361bcac",
+  "source_commit": "976800b03720bfbc420efc55ab4e1d0c1cd1140e",
   "status": "local-complete"
 }
