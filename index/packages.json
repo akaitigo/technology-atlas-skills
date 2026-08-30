@@ -1,19 +1,19 @@
 {
-  "schema_version": 11,
-  "sequence": 13,
+  "schema_version": 12,
+  "sequence": 14,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
   "subject_denominator": {
     "path": "contracts/subject-distribution-denominator.v1.json",
-    "digest": "sha256:23db14599cc62766dd739bf7f7c283569fd9d614c3c19f898afe30f2c00d4e46"
+    "digest": "sha256:da1364a0c7993cf741e5715a2d953b75f6d778d16505d55c39590cb66e1c8f67"
   },
   "subjects": [
     {
       "subject": "argocd",
       "atlas_id": "argocd-reference-atlas",
       "router_id": "argocd-atlas-router",
-      "source": "akaitigo/argocd-reference-atlas",
-      "source_status": "release-unbound-fail-closed",
+      "source": "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d",
+      "source_status": "fixed-digest-bound",
       "adapters": [
         "codex",
         "claude-code",
@@ -24,10 +24,10 @@
         "schema_version": 2,
         "status": "incomplete",
         "total_axes": 18,
-        "satisfied_axes": [],
-        "partial_axes": [],
-        "missing_axes": [
-          "non-regression-gate",
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
+        "partial_axes": [
           "authority-body-digestion",
           "surface-atomic-behavior-variant",
           "real-runtime-lab",
@@ -39,37 +39,51 @@
           "scenario-migration",
           "scenario-operations",
           "scenario-security",
-          "scenario-performance",
           "scenario-compatibility",
           "artifact-trace",
-          "integrated-reference-system",
           "skill-eval",
           "rights-provenance"
+        ],
+        "missing_axes": [
+          "scenario-performance",
+          "integrated-reference-system"
         ],
         "routing_mode": "satisfied-only",
         "install_eligible": false,
         "subject_definitive": "not-asserted",
         "reason_codes": [
-          "depth-reference-missing",
-          "18-depth-axes-unassessed",
+          "depth-reference-incomplete",
+          "15-depth-axes-partial",
+          "2-depth-axes-missing",
           "artifact-not-published",
-          "source-release-unbound"
+          "fixed-checkpoint-not-release",
+          "router-forward-binding-stale",
+          "evidence-graph-router-input-missing"
         ],
-        "reference_status": "missing-fail-closed"
+        "reference_status": "bound",
+        "reference": {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": "definitive/argocd-depth-parity.json",
+          "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c"
+        }
       },
       "definitive_eval": {
         "schema_version": 1,
-        "status": "not-assessed",
-        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "status": "incomplete-target-or-routing-gaps",
+        "semantic_scope": "fixed-checkpoint-router-contract-stale-forward-eval",
         "outcome_count": 8,
         "surface_count": 14,
         "matrix_cells": 112,
-        "contract_passed": 0,
-        "routed_cells": 0,
-        "routing_gaps": 112,
-        "partial_coverage_cells": 0,
+        "contract_passed": 112,
+        "routed_cells": 111,
+        "routing_gaps": 1,
+        "routing_gap_ids": [
+          "skill.build.failure-recovery"
+        ],
+        "partial_coverage_cells": 48,
         "boundary_cases": 5,
-        "boundary_passed": 0,
+        "boundary_passed": 5,
         "independent_forward_eval": "not-run",
         "reproducible_replay": {
           "status": "not-run",
@@ -123,14 +137,50 @@
           "agent-skill"
         ],
         "reason_codes": [
-          "matrix-contract-not-assessed",
+          "contract-pass-not-completion",
+          "1-mastery-routing-gap",
+          "48-partial-coverage-cells",
+          "22-open-required-targets",
+          "source-forward-eval-stale",
           "independent-forward-eval-not-run",
-          "contract-pass-not-completion"
+          "artifact-not-published"
+        ],
+        "references": [
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": "evals/argocd-atlas-router.definitive-skill-eval.json",
+            "digest": "sha256:47c6dbd8909ae6289b5a0e9977b2052fe5c42142c1e5cc593665133cc3eab20f"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/references/mastery-contract.json",
+            "digest": "sha256:b41270a27c93af32f1beeda60a537ee52cef8c4790a60eb1d669360eb8bcb9a5"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+            "digest": "sha256:2ae1fcd329c82ca10065801ab5bd3ecdc730fdbccd0b04f592205263d3317a29"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/SKILL.md",
+            "digest": "sha256:015ed2f3499f39ab073e51aaaee8f62be09728c006e246c3010989af3788850f"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": "evals/argocd-atlas-router.definitive-forward-eval.json",
+            "digest": "sha256:be1084bd4008137f6a71d2a765f101e57da302f8e5fa772aebb904a53286b9a3"
+          }
         ]
       },
       "evidence_dependency": {
         "schema_version": 1,
-        "status": "missing-graph-fail-closed",
+        "status": "stale-fail-closed",
         "contract_state": "main-final",
         "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
         "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
@@ -167,6 +217,7 @@
           "procedure": "references/evidence-dependency-rerun.json",
           "authorization": "host-and-user-approval-required",
           "commands": [
+            "make skill-definitive-eval",
             "make verify",
             "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]

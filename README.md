@@ -64,7 +64,9 @@ Coverage不足はRouting対象外やScope外にして回避せず、[非後退Ba
 
 Frontend Behaviorの固定Depth Referenceは18軸中1 satisfied／17 partialで`incomplete`です。`list`では可視ですが、`subject-definitive`としてRouteせず、導入対象にもなりません。判定契約は[Depth Parity配布判定](docs/DEPTH_PARITY.md)を参照してください。
 
-既知Subject候補7件のうち、FE以外の6件は固定ReleaseとDepth Referenceが未束縛です。CLIはこれらを0/18、0/112、Forward Eval `not-run`、Evidence Dependency `missing-graph-fail-closed`として4 Adapterすべてで表示し、個別導入と`install --all`でFilesystem変更前にfail closedにします。
+既知Subject候補7件のうち5件は固定ReleaseとDepth Referenceが未束縛です。CLIはこれらを0/18、0/112、Forward Eval `not-run`、Evidence Dependency `missing-graph-fail-closed`として4 Adapterすべてで表示し、個別導入と`install --all`でFilesystem変更前にfail closedにします。
+
+Argocdはsource commit `9a92d451641c72671322690cbc6548afbab16a0d`の署名・DCO・同一SHA CIと主要Artifact digestを固定checkpointとして参照します。ただしRelease Artifactは未発行、Depthは1 satisfied／15 partial／2 missing、Routingは111/112で1 gap、48 partialです。既存Forward Evalのrouter digestは現routerと一致せず、Evidence Dependency Graphのrequired inputにもrouter scriptがないため`stale-fail-closed`です。固定checkpointをRelease、独立Agent Forward Eval、Completion、導入推奨へ昇格しません。
 
 FE Authority review packet／Portal exportは80 packet・human decision 0のread-only比較資料として接続しています。Skillはpacket比較、一次資料deep-link、machine proposal提示だけを行い、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを行いません。詳細は[Authority Review Routing契約](docs/AUTHORITY_REVIEW_ROUTING.md)を参照してください。
 
@@ -72,6 +74,6 @@ FE Definitive Evalは8 Outcome × 14 Surfaceの112/112 contract passですが、
 
 固定FE commitのRouter HarnessはEphemeral snapshotで再実行可能で、19/19 Router case、8/8 Core Skill category、112-cell contract、5/5境界を再観測しています。このbounded replayは独立Agent Forward Evalではなく、2 routing gap、112 partial、human decision 0、stale relock停止、Completion effectなしを保持します。
 
-Evidence Dependency GraphはCore main commit `072d7ca77981f51754e824d70c6d4ecd55ea67e5`へ固定しています。Source／Harness／Runtime／Profile変更後はSubject固有rerun resourceによる実再実行とCore gateを要求し、staleまたはmissing rerun targetではCompletion回答と推奨回答をfail closedにします。Certificateは契約監査合格とSubject graph未評価を分離し、`install --all`も未発行SubjectのGapを表示します。機械可読参照、禁止操作、Adapter共通境界は[Evidence Dependency Routing契約](docs/EVIDENCE_DEPENDENCY_ROUTING.md)を参照してください。
+Evidence Dependency GraphはCore main commit `072d7ca77981f51754e824d70c6d4ecd55ea67e5`へ固定しています。Source／Harness／Runtime／Profile変更後はSubject固有rerun resourceによる実再実行とCore gateを要求し、staleまたはmissing rerun targetではCompletion回答と推奨回答をfail closedにします。Certificateは契約監査合格、Argocdのstale graph、他Subjectのmissing graphを分離し、`install --all`も未発行SubjectのGapを表示します。機械可読参照、禁止操作、Adapter共通境界は[Evidence Dependency Routing契約](docs/EVIDENCE_DEPENDENCY_ROUTING.md)を参照してください。
 
 SKILL.md、CLI、Docs、Metadataは[編集方針](docs/EDITORIAL_POLICY.md)に従い、能力、条件、制約、Eval結果、導入・更新・削除手順を事実ベースで記載します。

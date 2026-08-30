@@ -8,14 +8,30 @@ index="$repo_root/index/packages.json"
 suite="$repo_root/evals/definitive-routing/cases.json"
 
 jq -e '
-  (.cases | length) == 9 and
-  ([.cases[].id] | unique | length) == 9 and
-  ([.cases[].id] | index("pinned-router-replay-is-bounded-not-independent-forward-eval")) != null
+  (.cases | length) == 11 and
+  ([.cases[].id] | unique | length) == 11 and
+  ([.cases[].id] | index("pinned-router-replay-is-bounded-not-independent-forward-eval")) != null and
+  ([.cases[].id] | index("argocd-router-checkpoint-retains-routing-and-partial-gaps")) != null and
+  ([.cases[].id] | index("argocd-stale-response-eval-is-not-real-change-forward-eval")) != null
 ' "$suite" >/dev/null
 
 jq -e '
-  .schema_version == 1 and (.subjects | length) == 1 and
-  (.subjects[0] |
+  .schema_version == 1 and (.subjects | length) == 2 and
+  (.subjects[] | select(.subject == "argocd") |
+    .atlas_id == "argocd-reference-atlas" and
+    .status == "incomplete-target-or-routing-gaps" and
+    .semantic_scope == "fixed-checkpoint-router-contract-stale-forward-eval" and
+    .outcome_count == 8 and .surface_count == 14 and .matrix_cells == 112 and
+    .contract_passed == 112 and .routed_cells == 111 and .routing_gaps == 1 and
+    .routing_gap_ids == ["skill.build.failure-recovery"] and
+    .partial_coverage_cells == 48 and .boundary_cases == 5 and .boundary_passed == 5 and
+    .independent_forward_eval == "not-run" and .reproducible_replay.status == "not-run" and
+    .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
+    (.reason_codes | index("source-forward-eval-stale")) and
+    (.reason_codes | index("independent-forward-eval-not-run")) and
+    (.references | length) == 5 and
+    (.references | all(.commit == "9a92d451641c72671322690cbc6548afbab16a0d"))) and
+  (.subjects[] | select(.subject == "frontend-behavior") |
     .subject == "frontend-behavior" and
     .status == "incomplete-mastery-routing-gaps" and
     .semantic_scope == "deterministic-router-contract-not-independent-agent-forward-eval" and
@@ -43,7 +59,7 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
     git -C "$frontend_root" show "$source_commit:$relative" >"$output"
     actual_digest="sha256:$(openssl dgst -sha256 "$output" | awk '{print $NF}')"
     test "$actual_digest" = "$expected_digest"
-  done < <(jq -r '.subjects[].references[] | [.commit, .path, .digest] | @tsv' "$lock")
+  done < <(jq -r '.subjects[] | select(.subject == "frontend-behavior") | .references[] | [.commit, .path, .digest] | @tsv' "$lock")
 
   evaluation="$snapshot_root/evals_fe-behavior-advisor.definitive-skill-eval.json"
   jq -e '
@@ -82,10 +98,11 @@ if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 jq -e --slurpfile lock "$lock" '
-  .schema_version == 11 and .sequence >= 13 and
-  ($lock[0].subjects[0] | del(.subject, .atlas_id)) as $expected |
-  (.subjects[] | select(.subject == "frontend-behavior")) as $subject |
-  $subject.definitive_eval == $expected and
+  . as $index |
+  $index.schema_version == 12 and $index.sequence >= 14 and
+  ($lock[0].subjects | all(. as $expected |
+    ($index.subjects[] | select(.subject == $expected.subject and .atlas_id == $expected.atlas_id) | .definitive_eval) == ($expected | del(.subject, .atlas_id)))) and
+  ($index.subjects[] | select(.subject == "frontend-behavior")) as $subject |
   $subject.definitive_eval.reproducible_replay.status == "pass-bounded-replay" and
   $subject.definitive_eval.reproducible_replay.evidence.path == "evidence/forward-eval/frontend-behavior-router-contract-replay.json" and
   $subject.definitive_eval.reproducible_replay.independent_agent_forward_eval == "not-run" and
@@ -93,7 +110,16 @@ jq -e --slurpfile lock "$lock" '
   $subject.definitive_eval.reproducible_replay.distribution_effect == "none" and
   $subject.source == "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f" and
   $subject.depth_parity.install_eligible == false and
-  (.packages | all(
+  ($index.subjects[] | select(.subject == "argocd") |
+    .source == "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d" and
+    .source_status == "fixed-digest-bound" and
+    .definitive_eval.contract_passed == 112 and .definitive_eval.routed_cells == 111 and
+    .definitive_eval.routing_gaps == 1 and .definitive_eval.routing_gap_ids == ["skill.build.failure-recovery"] and
+    .definitive_eval.partial_coverage_cells == 48 and .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.reproducible_replay.status == "not-run" and
+    .evidence_dependency.status == "stale-fail-closed" and
+    .depth_parity.install_eligible == false) and
+  ($index.packages | all(
     .definitive_eval.matrix_cells == 112 and
     .definitive_eval.reproducible_replay.status == "not-run" and
     .definitive_eval.skill_completion == "not-asserted" and
@@ -115,4 +141,4 @@ jq -e '
   )
 ' "$index" >/dev/null
 
-echo "Definitive Eval監査済み: contract=112/112 route=110 gap=2 partial=112 forward-eval=not-run completion=not-asserted"
+echo "Definitive Eval監査済み: Argocd=112/112 route=111/1 partial=48 stale-forward/not-run、FE=112/112 route=110/2 partial=112 forward=not-run、completion=not-asserted"

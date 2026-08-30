@@ -17,6 +17,7 @@ cmp "$repo_root/keys/owner-attestation-signers" "$bundle/inputs/profile/owner-at
 jq -e '
   .schema_version == 1 and .repository == "engineering-platform" and .version == "dev" and
   .worktree_clean == true and
+  .source_mode == "fixed-commit-git-snapshot" and
   (.commit | test("^[0-9a-f]{40}$")) and
   (.entrypoint_digest | test("^sha256:[0-9a-f]{64}$")) and
   (.admission_source_digest | test("^sha256:[0-9a-f]{64}$")) and
@@ -108,6 +109,14 @@ jq -e '
   (.push_authority_requirements | sort) == (["platform-cryptographic-signature","platform-dco","platform-ci","control-plane-cryptographic-signature","control-plane-dco","control-plane-ci"] | sort) and
   .source_authority_checkpoints.platform == {"ci_run_id":33326031701,"commit":"340e5caf08f5e12530fa63fc1ef06e3f29bbf453","cryptographic_signature":"verified","dco":"present","main_ci":"success"} and
   .source_authority_checkpoints.control_plane == {"ci_run_id":33326036927,"commit":"0a95fec141255dd50203f01207dc9ca721fc4d0c","cryptographic_signature":"verified","dco":"present","main_ci":"success"} and
+  .subject_source_checkpoint.subject == "argocd" and
+  .subject_source_checkpoint.commit == "9a92d451641c72671322690cbc6548afbab16a0d" and
+  .subject_source_checkpoint.status == "fixed-checkpoint-bound-incomplete" and
+  .subject_source_checkpoint.release_status == "not-published" and
+  .subject_source_checkpoint.evidence_dependency == "stale-fail-closed" and
+  .subject_source_checkpoint.local_source_verification == "required-not-replaced" and
+  .subject_source_checkpoint.public_source_checkout == "not-requested" and
+  .subject_source_checkpoint.completion_effect == "none" and .subject_source_checkpoint.distribution_effect == "none" and
   .completion_effect == "none" and .distribution_gap_effect == "none" and .authorization_effect == "none"
 ' "$attestation" >/dev/null
 python3 "$repo_root/scripts/verify-public-ci-attestation.py" --root "$repo_root" --bundle "$bundle"

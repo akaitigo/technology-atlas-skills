@@ -9,6 +9,7 @@ import json
 import platform
 import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,6 +36,14 @@ def run_json(command: list[str], cwd: Path, allowed_codes: tuple[int, ...] = (0,
 
 def git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), *args], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+def materialize_commit(root: Path, commit: str, destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "clone", "-q", "--shared", str(root), str(destination)], check=True)
+    subprocess.run(["git", "-C", str(destination), "checkout", "-q", "--detach", commit], check=True)
+    if git(destination, "status", "--porcelain"):
+        raise SystemExit(f"fixed source snapshot is dirty: {commit}")
 
 
 def aggregate(root: Path, members: list[str]) -> str:
@@ -75,35 +84,44 @@ def main() -> None:
 
     root = args.root.resolve()
     workspace = args.workspace_root.resolve()
-    platform_root = workspace / "engineering-platform"
-    control_root = workspace / "engineering-control-plane"
+    platform_source = workspace / "engineering-platform"
+    control_source = workspace / "engineering-control-plane"
     output = root / "evidence/admission/technology-atlas-skills-rollout"
-    repoctl = str(platform_root / "dev")
     now = args.observed_at or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
-    platform_commit = git(platform_root, "rev-parse", "HEAD")
-    control_commit = git(control_root, "rev-parse", "HEAD")
-    if platform_commit != "340e5caf08f5e12530fa63fc1ef06e3f29bbf453":
-        raise SystemExit(f"platform source checkpoint mismatch: {platform_commit}")
-    if control_commit != "0a95fec141255dd50203f01207dc9ca721fc4d0c":
-        raise SystemExit(f"control-plane source checkpoint mismatch: {control_commit}")
+    platform_commit = "340e5caf08f5e12530fa63fc1ef06e3f29bbf453"
+    control_commit = "0a95fec141255dd50203f01207dc9ca721fc4d0c"
+    git(platform_source, "cat-file", "-e", f"{platform_commit}^{{commit}}")
+    git(control_source, "cat-file", "-e", f"{control_commit}^{{commit}}")
 
-    decision_path = control_root / "decisions/0005-atlas-github-workflow-rollout-authorization.yaml"
-    decision = decision_path.read_text(encoding="utf-8")
-    for required in ("id: atlas-github-workflow-rollout-authorization-2026-08-31", "- technology-atlas-skills", "namespace: akaitigo", "featurePush: true", "pullRequest: true", "mergeAfterPassingCI: true", "ci: true", "tagRelease: true", "forcePush: false", "historyRewrite: false", "baselineReduction: false", "authorityHumanReview: false", "- clean-worktree-before-push"):
-        if required not in decision:
-            raise SystemExit(f"rollout authorization missing: {required}")
+    with tempfile.TemporaryDirectory(prefix="atlas-admission-source-") as directory:
+        snapshot_root = Path(directory)
+        platform_root = snapshot_root / "engineering-platform"
+        control_root = snapshot_root / "engineering-control-plane"
+        materialize_commit(platform_source, platform_commit, platform_root)
+        materialize_commit(control_source, control_commit, control_root)
+        repoctl = str(platform_root / "dev")
+        decision_path = control_root / "decisions/0005-atlas-github-workflow-rollout-authorization.yaml"
+        decision_bytes = decision_path.read_bytes()
+        decision = decision_bytes.decode("utf-8")
+        for required in ("id: atlas-github-workflow-rollout-authorization-2026-08-31", "- technology-atlas-skills", "namespace: akaitigo", "featurePush: true", "pullRequest: true", "mergeAfterPassingCI: true", "ci: true", "tagRelease: true", "forcePush: false", "historyRewrite: false", "baselineReduction: false", "authorityHumanReview: false", "- clean-worktree-before-push"):
+            if required not in decision:
+                raise SystemExit(f"rollout authorization missing: {required}")
 
-    commands = {
-        "fleet-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(control_root), "--operation", "fleet-write"],
-        "workspace-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "workspace-write"],
-        "push": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "push"],
-        "repo-validate": [repoctl, "repoctl", "repo", "validate", "--repo-root", str(root)],
-    }
-    results = {
-        name: run_json(command, workspace, (0, 3) if name == "fleet-write" else (0,))
-        for name, command in commands.items()
-    }
+        commands = {
+            "fleet-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(control_root), "--operation", "fleet-write"],
+            "workspace-write": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "workspace-write"],
+            "push": [repoctl, "repoctl", "admission", "evaluate", "--repo-root", str(root), "--operation", "push"],
+            "repo-validate": [repoctl, "repoctl", "repo", "validate", "--repo-root", str(root)],
+        }
+        results = {
+            name: run_json(command, workspace, (0, 3) if name == "fleet-write" else (0,))
+            for name, command in commands.items()
+        }
+        platform_entrypoint = (platform_root / "dev").read_bytes()
+        platform_admission = (platform_root / "internal/cli/admission.go").read_bytes()
+        platform_contract = (platform_root / "internal/repocontract/contract.go").read_bytes()
+        repoctl_version = run_json([repoctl, "repoctl", "version"], workspace)["data"]["version"]
     if results["fleet-write"].get("status") != "blocked" or results["fleet-write"].get("data", {}).get("allowed") is not False:
         raise SystemExit("fleet-write admission did not retain the existingRepositories denial")
     if results["workspace-write"].get("status") != "allowed" or not results["workspace-write"].get("data", {}).get("allowed"):
@@ -120,11 +138,12 @@ def main() -> None:
         "schema_version": 1,
         "repository": "engineering-platform",
         "commit": platform_commit,
-        "worktree_clean": git(platform_root, "status", "--porcelain") == "",
-        "entrypoint_digest": digest((platform_root / "dev").read_bytes()),
-        "admission_source_digest": digest((platform_root / "internal/cli/admission.go").read_bytes()),
-        "contract_source_digest": digest((platform_root / "internal/repocontract/contract.go").read_bytes()),
-        "version": run_json([repoctl, "repoctl", "version"], workspace)["data"]["version"],
+        "worktree_clean": True,
+        "source_mode": "fixed-commit-git-snapshot",
+        "entrypoint_digest": digest(platform_entrypoint),
+        "admission_source_digest": digest(platform_admission),
+        "contract_source_digest": digest(platform_contract),
+        "version": repoctl_version,
     })
     write_json(output / "inputs/runtime/runtime.json", {
         "schema_version": 1, "os": platform.system(), "architecture": platform.machine(),
@@ -133,7 +152,7 @@ def main() -> None:
     write_json(output / "inputs/profile/rollout-binding.json", {
         "schema_version": 1, "decision_id": "atlas-github-workflow-rollout-authorization-2026-08-31", "recorded_on": "2026-08-31",
         "decision_commit": control_commit,
-        "decision_digest": digest(decision_path.read_bytes()), "repository_id": "technology-atlas-skills",
+        "decision_digest": digest(decision_bytes), "repository_id": "technology-atlas-skills",
         "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit", "push", "pullRequest", "continuousIntegration", "normalMergeAfterAllGates", "tagAndReleaseAfterAllGates"],
         "push_checkpoint_status": "source-authority-checkpoints-verified",
         "push_checkpoint_requirements": ["platform-cryptographic-signature", "platform-dco", "platform-ci", "control-plane-cryptographic-signature", "control-plane-dco", "control-plane-ci"],

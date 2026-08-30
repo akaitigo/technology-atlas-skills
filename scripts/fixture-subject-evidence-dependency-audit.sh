@@ -22,10 +22,11 @@ jq -e '
 
 graph_digest="sha256:$(shasum -a 256 "$graph" | awk '{print $1}')"
 jq -e --arg digest "$graph_digest" '
-  .schema_version == 11 and .sequence == 13 and
+  .schema_version == 12 and .sequence == 14 and
   ([.packages[], .subjects[]] | length) == 9 and
   ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "current-gate-passed")) | length) == 1 and
-  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "missing-graph-fail-closed")) | length) == 8 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "missing-graph-fail-closed")) | length) == 7 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "stale-fail-closed")) | length) == 1 and
   (.packages[] | select(.version == "v1.0.0") |
     .evidence_dependency.status == "current-gate-passed" and
     .evidence_dependency.graph.path == "fixtures/fixture-router-atlas/evidence/dependency-graph.json" and
@@ -42,7 +43,12 @@ jq -e --arg digest "$graph_digest" '
     .evidence_dependency.status == "missing-graph-fail-closed" and
     .definitive_eval.independent_forward_eval == "not-run" and
     .definitive_eval.routing_gaps == 2 and
-    .definitive_eval.partial_coverage_cells == 112)
+    .definitive_eval.partial_coverage_cells == 112) and
+  (.subjects[] | select(.subject == "argocd") |
+    .evidence_dependency.status == "stale-fail-closed" and
+    .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.routing_gaps == 1 and
+    .definitive_eval.partial_coverage_cells == 48)
 ' "$index" >/dev/null
 
 git -C "$core_root" cat-file -e "$core_commit^{commit}"
@@ -65,4 +71,4 @@ if (
 fi
 grep -q 'current_digest' "$temp_root/stale.log"
 
-echo "Fixture Subject Evidence Dependency監査済み: current=1 missing=8 actual-rerun=bound stale-source=fail-closed completion=not-asserted"
+echo "Fixture Subject Evidence Dependency監査済み: current=1 stale=1 missing=7 actual-rerun=bound stale-source=fail-closed completion=not-asserted"

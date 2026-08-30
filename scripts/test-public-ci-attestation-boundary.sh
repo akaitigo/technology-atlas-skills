@@ -9,11 +9,14 @@ trap 'rm -rf "$temp_root"' EXIT
 make_fixture() {
   local name="$1"
   local root="$temp_root/$name"
-  mkdir -p "$root/keys" "$root/evidence/admission" "$root/.github/workflows" "$root/scripts"
+  mkdir -p "$root/keys" "$root/contracts" "$root/evidence/admission" "$root/evidence/subject-checkpoints" "$root/.github/workflows" "$root/scripts"
   cp "$repo_root/repo.yaml" "$root/repo.yaml"
   cp "$repo_root/.github/workflows/verify.yml" "$root/.github/workflows/verify.yml"
   cp "$repo_root/keys/owner-attestation-signers" "$root/keys/owner-attestation-signers"
   cp "$repo_root/scripts/verify-public-ci-attestation.py" "$root/scripts/verify-public-ci-attestation.py"
+  cp "$repo_root/scripts/verify-subject-source-checkpoint.py" "$root/scripts/verify-subject-source-checkpoint.py"
+  cp "$repo_root/contracts/argocd-source-checkpoint.v1.json" "$root/contracts/argocd-source-checkpoint.v1.json"
+  cp "$repo_root/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json" "$root/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
   cp -R "$source_bundle" "$root/evidence/admission/technology-atlas-skills-rollout"
   printf '%s\n' "$root"
 }
@@ -76,6 +79,24 @@ checkout="$(make_fixture private-checkout-reintroduced)"
 printf '\n# repository: akaitigo/engineering-platform\n' >>"$checkout/.github/workflows/verify.yml"
 expect_reject private-checkout-reintroduced "$checkout"
 
+subject_checkout="$(make_fixture subject-checkout-reintroduced)"
+printf '\n# repository: akaitigo/argocd-reference-atlas\n' >>"$subject_checkout/.github/workflows/verify.yml"
+expect_reject subject-checkout-reintroduced "$subject_checkout"
+
+subject_contract="$(make_fixture subject-contract-tamper)"
+jq '.release_status = "published"' "$subject_contract/contracts/argocd-source-checkpoint.v1.json" >"$subject_contract/contracts/argocd-source-checkpoint.v1.json.tmp"
+mv "$subject_contract/contracts/argocd-source-checkpoint.v1.json.tmp" "$subject_contract/contracts/argocd-source-checkpoint.v1.json"
+expect_reject subject-contract-tamper "$subject_contract"
+
+subject_report="$(make_fixture subject-report-tamper)"
+jq '.evidence_dependency = "current-gate-passed"' "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json" >"$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json.tmp"
+mv "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json.tmp" "$subject_report/evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
+expect_reject subject-report-tamper "$subject_report"
+
+subject_validator="$(make_fixture subject-validator-relaxed)"
+printf '\n# Subject checkpoint validation bypass attempt\n' >>"$subject_validator/scripts/verify-subject-source-checkpoint.py"
+expect_reject subject-validator-relaxed "$subject_validator"
+
 signers="$(make_fixture signer-set-added)"
 printf '\n84075783+akaitigo@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC5bLjqFx6gthYsQdVO+1uVOV2Xwfo4++2f1wzfEAV1n\n' >>"$signers/keys/owner-attestation-signers"
 cp "$signers/keys/owner-attestation-signers" "$signers/evidence/admission/technology-atlas-skills-rollout/inputs/profile/owner-attestation-signers"
@@ -94,4 +115,4 @@ path.write_text(path.read_text().replace("run: make verify-public-ci", "run: mak
 PY
 expect_reject workflow-bypass "$workflow"
 
-echo "Public CI attestation negative fixture合格: signature/report/push/repo.yaml/platform/decision/operation set/source checkpoint/private checkout/signer set/validator/workflow driftを拒否"
+echo "Public CI attestation negative fixture合格: signature/report/push/repo.yaml/platform/decision/operation set/authority checkpoint/Subject checkpoint/private checkout/signer set/validator/workflow driftを拒否"

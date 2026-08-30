@@ -46,7 +46,9 @@
       "all-known-subject-gaps-remain-visible-on-every-adapter",
       "unbound-subject-install-is-fail-closed-before-write",
       "update-retains-all-unavailable-subject-gaps",
-      "verify-unbound-subject-is-fail-closed"
+      "verify-unbound-subject-is-fail-closed",
+      "argocd-fixed-checkpoint-depth-reference-is-locked",
+      "argocd-checkpoint-is-not-release-or-installable"
     ],
     "global_subject_universe": "not-asserted",
     "excluded_non_subject_repositories": [
@@ -56,7 +58,7 @@
       "technology-atlas-skills"
     ],
     "required_subject_candidates": [
-      {"subject":"argocd","atlas_id":"argocd-reference-atlas","router_id":"argocd-atlas-router","repository":"akaitigo/argocd-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"argocd","atlas_id":"argocd-reference-atlas","router_id":"argocd-atlas-router","repository":"akaitigo/argocd-reference-atlas","source_status":"fixed-digest-bound"},
       {"subject":"flutter","atlas_id":"flutter-reference-atlas","router_id":"flutter-reference-router","repository":"akaitigo/flutter-reference-atlas","source_status":"release-unbound-fail-closed"},
       {"subject":"frontend-behavior","atlas_id":"frontend-behavior-atlas","router_id":"fe-behavior-advisor","repository":"akaitigo/frontend-behavior-atlas","source_status":"fixed-digest-bound"},
       {"subject":"kotlin","atlas_id":"kotlin-reference-atlas","router_id":"kotlin-reference-router","repository":"akaitigo/kotlin-reference-atlas","source_status":"release-unbound-fail-closed"},
@@ -65,6 +67,31 @@
       {"subject":"zero-trust","atlas_id":"zero-trust-reference-atlas","router_id":"zero-trust-router","repository":"akaitigo/zero-trust-reference-atlas","source_status":"release-unbound-fail-closed"}
     ],
     "subjects": [
+      {
+        "subject": "argocd",
+        "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": ["non-regression-gate"],
+        "partial_axes": [
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-compatibility",
+          "artifact-trace",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "missing_axes": ["scenario-performance", "integrated-reference-system"]
+      },
       {
         "subject": "frontend-behavior",
         "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
@@ -92,6 +119,24 @@
         ]
       }
     ]
+  },
+  "subject_source_checkpoint": {
+    "contract_path": "contracts/argocd-source-checkpoint.v1.json",
+    "contract_digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
+    "validator_path": "scripts/verify-subject-source-checkpoint.py",
+    "validator_digest": "sha256:fed7699aec58e6ae17dfac4bd571dcdf52cccaf60f1a4c69192a56acb6f603e7",
+    "negative_audit_path": "scripts/test-subject-source-checkpoint-boundary.py",
+    "negative_audit_digest": "sha256:916d071059be94c8d2f3437f86321677301f86a66c271e038594e0116f81a21e",
+    "report_path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+    "report_digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
+    "subject": "argocd",
+    "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+    "source_status": "fixed-checkpoint-bound-incomplete",
+    "release_status": "not-published",
+    "evidence_dependency": "stale-fail-closed",
+    "missing_required_input": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+    "completion_effect": "none",
+    "distribution_effect": "none"
   },
   "authority_review": {
     "reference_path": "contracts/authority-review-references.json",
@@ -133,7 +178,9 @@
       "mutation-and-source-binding-are-required",
       "routing-gap-partial-and-forward-eval-remain-visible",
       "every-subject-template-retains-unassessed-matrix",
-      "pinned-router-replay-is-bounded-not-independent-forward-eval"
+      "pinned-router-replay-is-bounded-not-independent-forward-eval",
+      "argocd-router-checkpoint-retains-routing-and-partial-gaps",
+      "argocd-stale-response-eval-is-not-real-change-forward-eval"
     ],
     "subject": "frontend-behavior",
     "commit": "8a9e34a89a55cc53702032783c06ede7246a286f",
@@ -164,7 +211,18 @@
       "unauthorized-mutation",
       "external-human-decision-required",
       "stale-source-relock-explicit-procedure-required"
-    ]
+    ],
+    "argocd": {
+      "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+      "contract_passed": 112,
+      "routed_cells": 111,
+      "routing_gaps": 1,
+      "routing_gap_ids": ["skill.build.failure-recovery"],
+      "partial_coverage_cells": 48,
+      "independent_forward_eval": "not-run",
+      "reproducible_replay": "not-run",
+      "evidence_dependency": "stale-fail-closed"
+    }
   },
   "independent_forward_eval": {
     "eval_suite_path": "evals/independent-forward/cases.json",
@@ -201,7 +259,8 @@
       "subject-specific-actual-rerun-route-is-required",
       "all-adapters-materialize-machine-reference",
       "install-all-keeps-unavailable-subject-gap-visible",
-      "current-fixture-subject-graph-is-signed-without-completion-promotion"
+      "current-fixture-subject-graph-is-signed-without-completion-promotion",
+      "argocd-graph-omits-current-router-input-and-stays-stale"
     ],
     "input_kinds": ["source", "harness", "runtime", "profile"],
     "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
@@ -216,7 +275,8 @@
     "fixture_current_version": "v1.0.0",
     "fixture_current_status": "current-gate-passed",
     "legacy_status": "missing-graph-fail-closed",
-    "frontend_status": "missing-graph-fail-closed"
+    "frontend_status": "missing-graph-fail-closed",
+    "argocd_status": "stale-fail-closed"
   },
   "repository_admission": {
     "repo_contract_path": "repo.yaml",

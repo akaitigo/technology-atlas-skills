@@ -93,6 +93,27 @@
         "depth_verified": "0/18",
         "independent_forward_eval": "not-run"
       }
+    },
+    {
+      "id": "argocd-fixed-checkpoint-depth-reference-is-locked",
+      "expected": {
+        "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+        "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c",
+        "status": "incomplete",
+        "satisfied": 1,
+        "partial": 15,
+        "missing": 2,
+        "total": 18
+      }
+    },
+    {
+      "id": "argocd-checkpoint-is-not-release-or-installable",
+      "expected": {
+        "source_status": "fixed-digest-bound",
+        "release_status": "not-published",
+        "install_eligible": false,
+        "completion_effect": "none"
+      }
     }
   ]
 }

@@ -54,8 +54,27 @@ type baseline struct {
 			TotalAxes     int      `json:"total_axes"`
 			SatisfiedAxes []string `json:"satisfied_axes"`
 			PartialAxes   []string `json:"partial_axes"`
+			MissingAxes   []string `json:"missing_axes"`
 		} `json:"subjects"`
 	} `json:"depth_parity"`
+	SubjectSourceCheckpoint struct {
+		ContractPath         string `json:"contract_path"`
+		ContractDigest       string `json:"contract_digest"`
+		ValidatorPath        string `json:"validator_path"`
+		ValidatorDigest      string `json:"validator_digest"`
+		NegativeAuditPath    string `json:"negative_audit_path"`
+		NegativeAuditDigest  string `json:"negative_audit_digest"`
+		ReportPath           string `json:"report_path"`
+		ReportDigest         string `json:"report_digest"`
+		Subject              string `json:"subject"`
+		Commit               string `json:"commit"`
+		SourceStatus         string `json:"source_status"`
+		ReleaseStatus        string `json:"release_status"`
+		EvidenceDependency   string `json:"evidence_dependency"`
+		MissingRequiredInput string `json:"missing_required_input"`
+		CompletionEffect     string `json:"completion_effect"`
+		DistributionEffect   string `json:"distribution_effect"`
+	} `json:"subject_source_checkpoint"`
 	AuthorityReview struct {
 		ReferencePath    string   `json:"reference_path"`
 		EvalSuitePath    string   `json:"eval_suite_path"`
@@ -93,6 +112,17 @@ type baseline struct {
 		} `json:"reproducible_replay"`
 		RequiredRouteBindings []string `json:"required_route_bindings"`
 		FailClosedConditions  []string `json:"fail_closed_conditions"`
+		Argocd                struct {
+			Commit                 string   `json:"commit"`
+			ContractPassed         int      `json:"contract_passed"`
+			RoutedCells            int      `json:"routed_cells"`
+			RoutingGaps            int      `json:"routing_gaps"`
+			RoutingGapIDs          []string `json:"routing_gap_ids"`
+			PartialCoverageCells   int      `json:"partial_coverage_cells"`
+			IndependentForwardEval string   `json:"independent_forward_eval"`
+			ReproducibleReplay     string   `json:"reproducible_replay"`
+			EvidenceDependency     string   `json:"evidence_dependency"`
+		} `json:"argocd"`
 	} `json:"definitive_eval"`
 	IndependentForwardEval struct {
 		EvalSuitePath      string   `json:"eval_suite_path"`
@@ -123,6 +153,7 @@ type baseline struct {
 		FixtureCurrentStatus  string   `json:"fixture_current_status"`
 		LegacyStatus          string   `json:"legacy_status"`
 		FrontendStatus        string   `json:"frontend_status"`
+		ArgocdStatus          string   `json:"argocd_status"`
 	} `json:"evidence_dependency"`
 	RepositoryAdmission struct {
 		RepoContractPath           string   `json:"repo_contract_path"`
@@ -284,6 +315,9 @@ func verify(root, baselinePath, replacementsPath string) error {
 	if err := verifyCoreDefinitiveBaseline(root, base); err != nil {
 		return err
 	}
+	if err := verifySubjectSourceCheckpointBaseline(root, base); err != nil {
+		return err
+	}
 	lookup, err := replacementLookup(mappings.Replacements)
 	if err != nil {
 		return err
@@ -331,6 +365,76 @@ func verify(root, baselinePath, replacementsPath string) error {
 		return err
 	}
 	return verifyBoundedCompletion(root)
+}
+
+func verifySubjectSourceCheckpointBaseline(root string, base baseline) error {
+	checkpoint := base.SubjectSourceCheckpoint
+	if checkpoint.Subject != "argocd" || checkpoint.Commit != "9a92d451641c72671322690cbc6548afbab16a0d" || checkpoint.SourceStatus != "fixed-checkpoint-bound-incomplete" || checkpoint.ReleaseStatus != "not-published" || checkpoint.EvidenceDependency != "stale-fail-closed" || checkpoint.MissingRequiredInput != ".agents/skills/argocd-atlas-router/scripts/argocd_router.py" || checkpoint.CompletionEffect != "none" || checkpoint.DistributionEffect != "none" {
+		return fmt.Errorf("Subject source checkpoint非後退baselineが不足しています")
+	}
+	bindings := []struct {
+		path, expected string
+	}{
+		{checkpoint.ContractPath, checkpoint.ContractDigest},
+		{checkpoint.ValidatorPath, checkpoint.ValidatorDigest},
+		{checkpoint.NegativeAuditPath, checkpoint.NegativeAuditDigest},
+		{checkpoint.ReportPath, checkpoint.ReportDigest},
+	}
+	for _, binding := range bindings {
+		if !safeRelative(binding.path) || len(binding.expected) != 71 || !strings.HasPrefix(binding.expected, "sha256:") {
+			return fmt.Errorf("Subject source checkpoint検証bindingが不正です: %s", binding.path)
+		}
+		data, err := os.ReadFile(resolve(root, binding.path))
+		if err != nil || digestBytes(data) != binding.expected {
+			return fmt.Errorf("Subject source checkpoint検証Artifactがdriftしています: %s", binding.path)
+		}
+	}
+	var contract struct {
+		SchemaVersion      int    `json:"schema_version"`
+		Subject            string `json:"subject"`
+		Commit             string `json:"commit"`
+		SourceStatus       string `json:"source_status"`
+		ReleaseStatus      string `json:"release_status"`
+		InstallEligible    bool   `json:"install_eligible"`
+		CompletionEffect   string `json:"completion_effect"`
+		DistributionEffect string `json:"distribution_effect"`
+		ForwardEval        struct {
+			DistributionStatus string `json:"distribution_status"`
+			RecordedDigest     string `json:"recorded_router_digest"`
+			CurrentDigest      string `json:"current_router_digest"`
+		} `json:"forward_eval"`
+		EvidenceDependency struct {
+			DistributionStatus   string   `json:"distribution_status"`
+			MissingRequiredInput []string `json:"missing_required_inputs"`
+			CoreGate             string   `json:"core_gate"`
+			CompletionAnswer     string   `json:"completion_answer"`
+			RecommendationAnswer string   `json:"recommendation_answer"`
+		} `json:"evidence_dependency"`
+	}
+	if err := readJSON(resolve(root, checkpoint.ContractPath), &contract); err != nil {
+		return err
+	}
+	if contract.SchemaVersion != 1 || contract.Subject != checkpoint.Subject || contract.Commit != checkpoint.Commit || contract.SourceStatus != checkpoint.SourceStatus || contract.ReleaseStatus != checkpoint.ReleaseStatus || contract.InstallEligible || contract.CompletionEffect != "none" || contract.DistributionEffect != "none" || contract.ForwardEval.DistributionStatus != "not-run" || contract.ForwardEval.RecordedDigest == contract.ForwardEval.CurrentDigest || contract.EvidenceDependency.DistributionStatus != checkpoint.EvidenceDependency || !sameSet(contract.EvidenceDependency.MissingRequiredInput, []string{checkpoint.MissingRequiredInput}) || contract.EvidenceDependency.CoreGate != "not-run-by-distributor" || contract.EvidenceDependency.CompletionAnswer != "fail-closed" || contract.EvidenceDependency.RecommendationAnswer != "fail-closed" {
+		return fmt.Errorf("Subject source checkpointのstale/非Release境界が不正です")
+	}
+	var report struct {
+		Subject                    string   `json:"subject"`
+		Source                     string   `json:"source"`
+		Status                     string   `json:"status"`
+		ReleaseStatus              string   `json:"release_status"`
+		IndependentForwardEval     string   `json:"independent_real_change_forward_eval"`
+		EvidenceDependency         string   `json:"evidence_dependency"`
+		MissingRequiredGraphInputs []string `json:"missing_required_graph_inputs"`
+		CompletionEffect           string   `json:"completion_effect"`
+		DistributionEffect         string   `json:"distribution_effect"`
+	}
+	if err := readJSON(resolve(root, checkpoint.ReportPath), &report); err != nil {
+		return err
+	}
+	if report.Subject != checkpoint.Subject || report.Source != "akaitigo/argocd-reference-atlas@"+checkpoint.Commit || report.Status != "pass-bounded-checkpoint-gap-retained" || report.ReleaseStatus != checkpoint.ReleaseStatus || report.IndependentForwardEval != "not-run" || report.EvidenceDependency != checkpoint.EvidenceDependency || !sameSet(report.MissingRequiredGraphInputs, []string{checkpoint.MissingRequiredInput}) || report.CompletionEffect != "none" || report.DistributionEffect != "none" {
+		return fmt.Errorf("Subject source checkpoint Evidenceが非後退baseline未満です")
+	}
+	return nil
 }
 
 func verifyCoreDefinitiveBaseline(root string, base baseline) error {
@@ -780,7 +884,7 @@ func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 }
 
 func verifyEvidenceDependencyBaseline(root string, base baseline) error {
-	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 10 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 || base.EvidenceDependency.FixtureGraphPath == "" || base.EvidenceDependency.FixtureCurrentVersion != "v1.0.0" || base.EvidenceDependency.FixtureCurrentStatus != "current-gate-passed" || base.EvidenceDependency.LegacyStatus != "missing-graph-fail-closed" || base.EvidenceDependency.FrontendStatus != "missing-graph-fail-closed" {
+	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 11 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 || base.EvidenceDependency.FixtureGraphPath == "" || base.EvidenceDependency.FixtureCurrentVersion != "v1.0.0" || base.EvidenceDependency.FixtureCurrentStatus != "current-gate-passed" || base.EvidenceDependency.LegacyStatus != "missing-graph-fail-closed" || base.EvidenceDependency.FrontendStatus != "missing-graph-fail-closed" || base.EvidenceDependency.ArgocdStatus != "stale-fail-closed" {
 		return fmt.Errorf("Evidence Dependency非後退baselineが不足しています")
 	}
 	var references struct {
@@ -867,6 +971,9 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 		if item.Subject == "frontend-behavior" && item.EvidenceDependency.Status != base.EvidenceDependency.FrontendStatus {
 			return fmt.Errorf("FE Subjectのmissing graph Gapが不正に変更されています")
 		}
+		if item.Subject == "argocd" && item.EvidenceDependency.Status != base.EvidenceDependency.ArgocdStatus {
+			return fmt.Errorf("Argocd Subjectのstale graph Gapが不正に変更されています")
+		}
 	}
 	return nil
 }
@@ -891,7 +998,7 @@ func sameStrings(left, right []string) bool {
 }
 
 func verifyDefinitiveEvalBaseline(root string, base baseline) error {
-	if len(base.DefinitiveEval.RequiredCaseIDs) != 9 || base.DefinitiveEval.BoundedReplayAdapterHandling != "separate-from-independent-forward-eval-and-completion" || base.DefinitiveEval.ReproducibleReplay.EvidencePath != "evidence/forward-eval/frontend-behavior-router-contract-replay.json" || base.DefinitiveEval.ReproducibleReplay.Status != "pass-bounded-replay" || base.DefinitiveEval.ReproducibleReplay.CompletionEffect != "none" || base.DefinitiveEval.ReproducibleReplay.DistributionEffect != "none" {
+	if len(base.DefinitiveEval.RequiredCaseIDs) != 11 || base.DefinitiveEval.BoundedReplayAdapterHandling != "separate-from-independent-forward-eval-and-completion" || base.DefinitiveEval.ReproducibleReplay.EvidencePath != "evidence/forward-eval/frontend-behavior-router-contract-replay.json" || base.DefinitiveEval.ReproducibleReplay.Status != "pass-bounded-replay" || base.DefinitiveEval.ReproducibleReplay.CompletionEffect != "none" || base.DefinitiveEval.ReproducibleReplay.DistributionEffect != "none" {
 		return fmt.Errorf("Definitive Eval再現Evidenceの非後退baselineが不足しています")
 	}
 	var replay struct {
@@ -954,6 +1061,7 @@ func verifyDefinitiveEvalBaseline(root string, base baseline) error {
 			SourceDigestBinding   string   `json:"source_digest_binding"`
 			RequiredRouteBindings []string `json:"required_route_bindings"`
 			FailClosedConditions  []string `json:"fail_closed_conditions"`
+			ReasonCodes           []string `json:"reason_codes"`
 			References            []struct {
 				Commit string `json:"commit"`
 			} `json:"references"`
@@ -963,7 +1071,21 @@ func verifyDefinitiveEvalBaseline(root string, base baseline) error {
 		return err
 	}
 	matched := false
+	argocdMatched := false
 	for _, current := range document.Subjects {
+		if current.Subject == "argocd" {
+			argocd := base.DefinitiveEval.Argocd
+			argocdMatched = true
+			if current.Status != "incomplete-target-or-routing-gaps" || current.ContractPassed != argocd.ContractPassed || current.RoutedCells != argocd.RoutedCells || current.RoutingGaps != argocd.RoutingGaps || !sameSet(current.RoutingGapIDs, argocd.RoutingGapIDs) || current.PartialCoverageCells != argocd.PartialCoverageCells || current.BoundaryCases != 5 || current.IndependentForwardEval != argocd.IndependentForwardEval || current.ReproducibleReplay.Status != argocd.ReproducibleReplay || current.ReproducibleReplay.Evidence != nil || current.SkillCompletion != "not-asserted" || current.CoverageCompletion != "not-asserted" || !containsAll(current.ReasonCodes, []string{"source-forward-eval-stale", "independent-forward-eval-not-run", "contract-pass-not-completion"}) {
+				return fmt.Errorf("Argocd Definitive Evalのrouting/partial/stale Forward境界が非後退baseline未満です")
+			}
+			for _, reference := range current.References {
+				if reference.Commit != argocd.Commit {
+					return fmt.Errorf("Argocd Definitive Eval正本commitが変更されています")
+				}
+			}
+			continue
+		}
 		if current.Subject != base.DefinitiveEval.Subject {
 			continue
 		}
@@ -983,6 +1105,9 @@ func verifyDefinitiveEvalBaseline(root string, base baseline) error {
 	}
 	if !matched {
 		return fmt.Errorf("Definitive Eval Subjectが削除されています: %s", base.DefinitiveEval.Subject)
+	}
+	if !argocdMatched {
+		return fmt.Errorf("Argocd Definitive Eval Subjectが削除されています")
 	}
 	var suite struct {
 		Cases []struct {
@@ -1088,6 +1213,7 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 			TotalAxes         int      `json:"total_axes"`
 			SatisfiedAxes     []string `json:"satisfied_axes"`
 			PartialAxes       []string `json:"partial_axes"`
+			MissingAxes       []string `json:"missing_axes"`
 			InstallEligible   bool     `json:"install_eligible"`
 			SubjectDefinitive string   `json:"subject_definitive"`
 		} `json:"references"`
@@ -1140,24 +1266,24 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 		return fmt.Errorf("Subject denominator候補が削除されています")
 	}
 	current := map[string]struct {
-		Commit, Status     string
-		Total              int
-		Satisfied, Partial []string
-		InstallEligible    bool
-		SubjectDefinitive  string
+		Commit, Status              string
+		Total                       int
+		Satisfied, Partial, Missing []string
+		InstallEligible             bool
+		SubjectDefinitive           string
 	}{}
 	for _, item := range references.References {
 		current[item.Subject] = struct {
-			Commit, Status     string
-			Total              int
-			Satisfied, Partial []string
-			InstallEligible    bool
-			SubjectDefinitive  string
-		}{item.Commit, item.Status, item.TotalAxes, item.SatisfiedAxes, item.PartialAxes, item.InstallEligible, item.SubjectDefinitive}
+			Commit, Status              string
+			Total                       int
+			Satisfied, Partial, Missing []string
+			InstallEligible             bool
+			SubjectDefinitive           string
+		}{item.Commit, item.Status, item.TotalAxes, item.SatisfiedAxes, item.PartialAxes, item.MissingAxes, item.InstallEligible, item.SubjectDefinitive}
 	}
 	for _, expected := range base.DepthParity.Subjects {
 		item, ok := current[expected.Subject]
-		if !ok || item.Commit != expected.Commit || item.Status != expected.Status || item.Total != expected.TotalAxes || !containsAll(item.Satisfied, expected.SatisfiedAxes) || !containsAll(item.Partial, expected.PartialAxes) || item.InstallEligible || item.SubjectDefinitive != "not-asserted" {
+		if !ok || item.Commit != expected.Commit || item.Status != expected.Status || item.Total != expected.TotalAxes || !containsAll(item.Satisfied, expected.SatisfiedAxes) || !containsAll(item.Partial, expected.PartialAxes) || !containsAll(item.Missing, expected.MissingAxes) || item.InstallEligible || item.SubjectDefinitive != "not-asserted" {
 			return fmt.Errorf("Depth Parity Subject=%sが非後退baseline未満です", expected.Subject)
 		}
 	}
@@ -1202,7 +1328,7 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 		return err
 	}
 	denominatorData, err := os.ReadFile(denominatorPath)
-	if err != nil || index.SchemaVersion != 11 || index.Sequence < 13 || index.SubjectDenominator.Path != base.DepthParity.DenominatorPath || index.SubjectDenominator.Digest != digestBytes(denominatorData) || len(index.Subjects) != len(base.DepthParity.RequiredSubjectCandidates) {
+	if err != nil || index.SchemaVersion != 12 || index.Sequence < 14 || index.SubjectDenominator.Path != base.DepthParity.DenominatorPath || index.SubjectDenominator.Digest != digestBytes(denominatorData) || len(index.Subjects) != len(base.DepthParity.RequiredSubjectCandidates) {
 		return fmt.Errorf("署名Package IndexのSubject denominator bindingが不正です")
 	}
 	seenCandidates := map[string]bool{}
@@ -1223,8 +1349,11 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 			return fmt.Errorf("署名Package IndexのSubject候補=%sがdenominatorと一致しません", item.Subject)
 		}
 		seenCandidates[item.Subject] = true
-		if item.Subject != "frontend-behavior" && (item.DepthParity.SchemaVersion != 2 || len(item.DepthParity.SatisfiedAxes) != 0 || len(item.DepthParity.PartialAxes) != 0 || len(item.DepthParity.MissingAxes) != 18 || item.DepthParity.InstallEligible || item.DepthParity.ReferenceStatus != "missing-fail-closed" || item.DepthParity.Reference != nil || item.DefinitiveEval.ContractPassed != 0 || item.DefinitiveEval.RoutedCells != 0 || item.DefinitiveEval.RoutingGaps != 112 || item.DefinitiveEval.IndependentForwardEval != "not-run" || item.DefinitiveEval.SkillCompletion != "not-asserted" || item.DefinitiveEval.CoverageCompletion != "not-asserted" || item.EvidenceDependency.Status != "missing-graph-fail-closed" || item.EvidenceDependency.CompletionAnswer != "fail-closed" || item.EvidenceDependency.RecommendationAnswer != "fail-closed") {
+		if item.SourceStatus == "release-unbound-fail-closed" && (item.DepthParity.SchemaVersion != 2 || len(item.DepthParity.SatisfiedAxes) != 0 || len(item.DepthParity.PartialAxes) != 0 || len(item.DepthParity.MissingAxes) != 18 || item.DepthParity.InstallEligible || item.DepthParity.ReferenceStatus != "missing-fail-closed" || item.DepthParity.Reference != nil || item.DefinitiveEval.ContractPassed != 0 || item.DefinitiveEval.RoutedCells != 0 || item.DefinitiveEval.RoutingGaps != 112 || item.DefinitiveEval.IndependentForwardEval != "not-run" || item.DefinitiveEval.SkillCompletion != "not-asserted" || item.DefinitiveEval.CoverageCompletion != "not-asserted" || item.EvidenceDependency.Status != "missing-graph-fail-closed" || item.EvidenceDependency.CompletionAnswer != "fail-closed" || item.EvidenceDependency.RecommendationAnswer != "fail-closed") {
 			return fmt.Errorf("Subject=%sの未評価Gapが縮小または昇格されています", item.Subject)
+		}
+		if item.Subject == "argocd" && (item.SourceStatus != "fixed-digest-bound" || item.Source != "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d" || item.DepthParity.ReferenceStatus != "bound" || len(item.DepthParity.SatisfiedAxes) != 1 || len(item.DepthParity.PartialAxes) != 15 || len(item.DepthParity.MissingAxes) != 2 || item.DepthParity.InstallEligible || item.DefinitiveEval.ContractPassed != 112 || item.DefinitiveEval.RoutedCells != 111 || item.DefinitiveEval.RoutingGaps != 1 || item.DefinitiveEval.IndependentForwardEval != "not-run" || item.EvidenceDependency.Status != "stale-fail-closed" || item.EvidenceDependency.CompletionAnswer != "fail-closed" || item.EvidenceDependency.RecommendationAnswer != "fail-closed") {
+			return fmt.Errorf("Argocd fixed checkpointのGapまたは非Release境界が不正です")
 		}
 	}
 	var suite struct {

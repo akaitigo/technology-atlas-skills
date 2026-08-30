@@ -2,35 +2,38 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-frontend_root="$repo_root/../frontend-behavior-atlas"
 lock="$repo_root/contracts/depth-parity-references.json"
 denominator="$repo_root/contracts/subject-distribution-denominator.v1.json"
 index="$repo_root/index/packages.json"
-snapshot=""
+suite="$repo_root/evals/depth-parity/cases.json"
+snapshot_root="$(mktemp -d)"
 decision_snapshot=""
-trap 'rm -f "$snapshot" "$decision_snapshot"' EXIT
+trap 'rm -rf "$snapshot_root"; rm -f "$decision_snapshot"' EXIT
 
-subject="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .subject' "$lock")"
-commit="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .commit' "$lock")"
-path="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .path' "$lock")"
-expected_digest="$(jq -r '.references[] | select(.subject == "frontend-behavior") | .digest' "$lock")"
-[[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+jq -e '
+  (.cases | length) == 12 and ([.cases[].id] | unique | length) == 12 and
+  ([.cases[].id] | index("argocd-fixed-checkpoint-depth-reference-is-locked")) != null and
+  ([.cases[].id] | index("argocd-checkpoint-is-not-release-or-installable")) != null
+' "$suite" >/dev/null
 
-if git -C "$frontend_root" rev-parse --git-dir >/dev/null 2>&1; then
-  snapshot="$(mktemp)"
-  git -C "$frontend_root" show "$commit:$path" >"$snapshot"
-  actual_digest="sha256:$(openssl dgst -sha256 "$snapshot" | awk '{print $NF}')"
-  test "$actual_digest" = "$expected_digest"
-
-  jq -e --slurpfile lock "$lock" '
-    ($lock[0].references[] | select(.subject == "frontend-behavior")) as $expected |
-    .status == $expected.status and
-    (.axes | length) == $expected.total_axes and
-    ([.axes[] | select(.status == "satisfied") | .id] | sort) == ($expected.satisfied_axes | sort) and
-    ([.axes[] | select(.status == "partial") | .id] | sort) == ($expected.partial_axes | sort) and
-    ([.axes[] | select(.status == "missing") | .id] | sort) == ($expected.missing_axes | sort)
-  ' "$snapshot" >/dev/null
-fi
+while IFS=$'\t' read -r subject repository commit path expected_digest; do
+  [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+  source_root="$repo_root/../${repository#*/}"
+  if git -C "$source_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
+    snapshot="$snapshot_root/$subject.json"
+    git -C "$source_root" show "$commit:$path" >"$snapshot"
+    actual_digest="sha256:$(openssl dgst -sha256 "$snapshot" | awk '{print $NF}')"
+    test "$actual_digest" = "$expected_digest"
+    jq -e --arg subject "$subject" --slurpfile lock "$lock" '
+      ($lock[0].references[] | select(.subject == $subject)) as $expected |
+      .status == $expected.status and
+      (.axes | length) == $expected.total_axes and
+      ([.axes[] | select(.status == "satisfied") | .id] | sort) == ($expected.satisfied_axes | sort) and
+      ([.axes[] | select(.status == "partial") | .id] | sort) == ($expected.partial_axes | sort) and
+      ([.axes[] | select(.status == "missing") | .id] | sort) == ($expected.missing_axes | sort)
+    ' "$snapshot" >/dev/null
+  fi
+done < <(jq -r '.references[] | [.subject,.repository,.commit,.path,.digest] | @tsv' "$lock")
 
 denominator_digest="sha256:$(openssl dgst -sha256 "$denominator" | awk '{print $NF}')"
 jq -e '
@@ -59,7 +62,7 @@ fi
 
 jq -e --slurpfile lock "$lock" --slurpfile denominator "$denominator" --arg denominator_digest "$denominator_digest" '
   . as $index |
-  $index.schema_version == 11 and $index.sequence >= 13 and
+  $index.schema_version == 12 and $index.sequence >= 14 and
   $index.subject_denominator.path == "contracts/subject-distribution-denominator.v1.json" and
   $index.subject_denominator.digest == $denominator_digest and
   ($index.packages | length > 0) and
@@ -97,7 +100,7 @@ jq -e --slurpfile lock "$lock" --slurpfile denominator "$denominator" --arg deno
     $actual.definitive_eval.independent_forward_eval == "not-run" and
     $actual.definitive_eval.skill_completion == "not-asserted" and
     $actual.definitive_eval.coverage_completion == "not-asserted" and
-    $actual.evidence_dependency.status == "missing-graph-fail-closed" and
+    $actual.evidence_dependency.status == (if $candidate.subject == "argocd" then "stale-fail-closed" else "missing-graph-fail-closed" end) and
     $actual.evidence_dependency.completion_answer == "fail-closed" and
     $actual.evidence_dependency.recommendation_answer == "fail-closed" and
     (if $candidate.source_status == "release-unbound-fail-closed" then
@@ -112,9 +115,21 @@ jq -e --slurpfile lock "$lock" --slurpfile denominator "$denominator" --arg deno
       $actual.definitive_eval.routed_cells == 0 and
       $actual.definitive_eval.routing_gaps == 112
     else
-      $actual.depth_parity.reference_status == "bound"
+      $actual.depth_parity.reference_status == "bound" and
+      ($actual.source | startswith($candidate.repository + "@")) and
+      (($actual.source | split("@")[-1]) | test("^[0-9a-f]{40}$"))
     end)
-  ))
+  )) and
+  ($index.subjects[] | select(.subject == "argocd") |
+    .depth_parity.satisfied_axes == ["non-regression-gate"] and
+    (.depth_parity.partial_axes | length) == 15 and (.depth_parity.missing_axes | length) == 2 and
+    .definitive_eval.contract_passed == 112 and .definitive_eval.routed_cells == 111 and .definitive_eval.routing_gaps == 1 and
+    .definitive_eval.routing_gap_ids == ["skill.build.failure-recovery"] and
+    .definitive_eval.partial_coverage_cells == 48 and .definitive_eval.independent_forward_eval == "not-run" and
+    .evidence_dependency.status == "stale-fail-closed") and
+  ($index.subjects[] | select(.subject == "frontend-behavior") |
+    .source == "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f" and
+    .depth_parity.reference.commit == "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45")
 ' "$index" >/dev/null
 
 jq -e '
@@ -130,4 +145,4 @@ fixture_digest="$(jq -r '.reference.digest' "$repo_root/fixtures/fixture-router-
 actual_fixture_digest="sha256:$(git -C "$repo_root" show "$fixture_commit:$fixture_path" | openssl dgst -sha256 | awk '{print $NF}')"
 test "$actual_fixture_digest" = "$fixture_digest"
 
-echo "Depth Parity監査済み: 既知Subject候補7、unbound 6は0/18と0/112、$subject=$commit は1/18・112 partial・routing gap 2、全候補install対象外"
+echo "Depth Parity監査済み: 既知Subject候補7、fixed 2/unbound 5、Argocd=1/18・111/1・stale、FE=1/18・110/2、全候補install対象外"

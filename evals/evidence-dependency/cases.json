@@ -12,6 +12,7 @@
     {"id":"subject-specific-actual-rerun-route-is-required","status":"required","assertions":["subject-id","atlas-id","procedure","authorization","commands","final-core-gate"]},
     {"id":"all-adapters-materialize-machine-reference","status":"required","assertions":["codex","claude-code","cursor","generic-agent-skills","signed-index-binding","rerun-resource"]},
     {"id":"install-all-keeps-unavailable-subject-gap-visible","status":"required","assertions":["unavailable-subject","depth-gap","routing-gap","forward-eval-not-run","evidence-dependency-fail-closed"]},
-    {"id":"current-fixture-subject-graph-is-signed-without-completion-promotion","status":"required","assertions":["actual-e2e-rerun","core-gate-passed","signed-index-graph-digest","legacy-package-missing-retained","frontend-missing-retained","completion-fail-closed"]}
+    {"id":"current-fixture-subject-graph-is-signed-without-completion-promotion","status":"required","assertions":["actual-e2e-rerun","core-gate-passed","signed-index-graph-digest","legacy-package-missing-retained","frontend-missing-retained","completion-fail-closed"]},
+    {"id":"argocd-graph-omits-current-router-input-and-stays-stale","status":"required","assertions":["fixed-source-graph-digest","router-input-required","router-input-missing","forward-router-digest-mismatch","core-gate-not-run-by-distributor","completion-fail-closed","recommendation-fail-closed"]}
   ]
 }

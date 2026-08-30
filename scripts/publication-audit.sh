@@ -54,7 +54,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 11 and .sequence >= 13 and
+  .schema_version == 12 and .sequence >= 14 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -121,6 +121,31 @@ jq -e '
     and .definitive_eval.coverage_completion == "not-asserted"
     and .evidence_dependency.status == "missing-graph-fail-closed"
     and .evidence_dependency.rerun_route.status == "actual-rerun-required"
+  )) and
+  (.subjects | any(
+    .subject == "argocd" and
+    .source == "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d" and
+    .source_status == "fixed-digest-bound" and
+    .depth_parity.status == "incomplete" and
+    .depth_parity.total_axes == 18 and
+    (.depth_parity.satisfied_axes | length) == 1 and
+    (.depth_parity.partial_axes | length) == 15 and
+    (.depth_parity.missing_axes | length) == 2 and
+    .depth_parity.reference_status == "bound" and
+    .depth_parity.install_eligible == false and
+    .depth_parity.subject_definitive == "not-asserted" and
+    .definitive_eval.contract_passed == 112 and
+    .definitive_eval.routed_cells == 111 and
+    .definitive_eval.routing_gaps == 1 and
+    .definitive_eval.routing_gap_ids == ["skill.build.failure-recovery"] and
+    .definitive_eval.partial_coverage_cells == 48 and
+    .definitive_eval.independent_forward_eval == "not-run" and
+    .definitive_eval.skill_completion == "not-asserted" and
+    .definitive_eval.coverage_completion == "not-asserted" and
+    .evidence_dependency.status == "stale-fail-closed" and
+    .evidence_dependency.completion_answer == "fail-closed" and
+    .evidence_dependency.recommendation_answer == "fail-closed" and
+    .evidence_dependency.rerun_route.status == "actual-rerun-required"
   ))
 ' index/packages.json >/dev/null
 
@@ -132,11 +157,14 @@ jq -e '
 ./scripts/definitive-eval-audit.sh
 ./scripts/forward-eval-replay-audit.sh
 ./scripts/independent-forward-eval-audit.sh
+python3 ./scripts/test-subject-source-checkpoint-boundary.py
 case "${ATLAS_ADMISSION_MODE:-local-live}" in
   local-live)
+    python3 ./scripts/verify-subject-source-checkpoint.py --root . --mode live --source-root ../argocd-reference-atlas
     ./scripts/repo-admission-audit.sh
     ;;
   public-attestation)
+    python3 ./scripts/verify-subject-source-checkpoint.py --root . --mode tracked
     ./scripts/repo-admission-public-ci-audit.sh
     ;;
   *)
@@ -164,6 +192,7 @@ jq -e '
   and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .gates.repository_admission == "pass-no-completion-effect"
+  and .gates.subject_source_checkpoint == "pass-bounded-checkpoint-gap-retained"
   and .gates.core_definitive_v2 == "pass-contract-locked-gap-retained"
   and .gates.dco_range == "pass-new-commit-range"
   and .repository_admission.status == "pass"
@@ -181,14 +210,15 @@ jq -e '
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 11
-  and .evidence_dependency.package_index_sequence == 13
+  and .evidence_dependency.package_index_schema == 12
+  and .evidence_dependency.package_index_sequence == 14
   and .evidence_dependency.profiles_total == 9
   and .evidence_dependency.current_gate_passed == 1
-  and .evidence_dependency.missing_graph_fail_closed == 8
+  and .evidence_dependency.missing_graph_fail_closed == 7
+  and .evidence_dependency.stale_fail_closed == 1
   and .evidence_dependency.subject_candidates_total == 7
-  and .evidence_dependency.source_release_unbound == 6
-  and .evidence_dependency.depth_reference_missing == 6
+  and .evidence_dependency.source_release_unbound == 5
+  and .evidence_dependency.depth_reference_missing == 5
   and .evidence_dependency.completion_answer == "fail-closed-when-not-current"
   and .evidence_dependency.recommendation_answer == "fail-closed-when-not-current"
   and .evidence_dependency.independent_forward_eval.fixture_routing == "pass-isolated-fixture"
@@ -199,6 +229,11 @@ jq -e '
   and .evidence_dependency.independent_forward_eval.frontend_routing_gaps == 2
   and .evidence_dependency.independent_forward_eval.frontend_routing_gap_ids == ["skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"]
   and .evidence_dependency.independent_forward_eval.frontend_partial_coverage_cells == 112
+  and .evidence_dependency.independent_forward_eval.argocd == "not-run"
+  and .evidence_dependency.independent_forward_eval.argocd_routing_gaps == 1
+  and .evidence_dependency.independent_forward_eval.argocd_routing_gap_ids == ["skill.build.failure-recovery"]
+  and .evidence_dependency.independent_forward_eval.argocd_partial_coverage_cells == 48
+  and .evidence_dependency.independent_forward_eval.argocd_evidence_dependency == "stale-fail-closed"
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 

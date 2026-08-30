@@ -75,6 +75,27 @@
         "independent_agent_forward_eval": "not-run",
         "completion_effect": "none"
       }
+    },
+    {
+      "id": "argocd-router-checkpoint-retains-routing-and-partial-gaps",
+      "expected": {
+        "contract_passed": 112,
+        "routed_cells": 111,
+        "routing_gaps": 1,
+        "routing_gap_ids": ["skill.build.failure-recovery"],
+        "partial_coverage_cells": 48,
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted"
+      }
+    },
+    {
+      "id": "argocd-stale-response-eval-is-not-real-change-forward-eval",
+      "expected": {
+        "source_reported_result": "pass-10-of-10-independent-routing-responses",
+        "distribution_status": "not-run",
+        "reason": "stale-router-digest-mismatch-and-no-real-change-external-oracle-proof",
+        "completion_effect": "none"
+      }
     }
   ]
 }

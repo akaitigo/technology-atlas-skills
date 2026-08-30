@@ -5,6 +5,7 @@
   "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
   "repository": "engineering-platform",
   "schema_version": 1,
+  "source_mode": "fixed-commit-git-snapshot",
   "version": "dev",
   "worktree_clean": true
 }

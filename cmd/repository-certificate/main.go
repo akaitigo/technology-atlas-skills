@@ -31,48 +31,54 @@ func run(root, sourceCommit, issuedAt string) error {
 		return err
 	}
 	artifacts := map[string]string{
-		"fixture_completion_certificate":   "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
-		"package_index":                    "index/packages.json",
-		"package_index_signature":          "index/packages.json.sig",
-		"evidence_manifest":                "evidence/manifest.json",
-		"sbom":                             "sbom.spdx.json",
-		"self_audit":                       "docs/SELF_AUDIT.md",
-		"non_regression_baseline":          "contracts/non-regression-baseline.v1.json",
-		"replacement_mappings":             "migrations/non-regression-replacements.json",
-		"editorial_policy":                 "docs/EDITORIAL_POLICY.md",
-		"depth_parity_references":          "contracts/depth-parity-references.json",
-		"subject_distribution_denominator": "contracts/subject-distribution-denominator.v1.json",
-		"depth_parity_eval":                "evals/depth-parity/cases.json",
-		"depth_parity_policy":              "docs/DEPTH_PARITY.md",
-		"repository_release_lock":          "contracts/repository-release.lock.json",
-		"authority_review_references":      "contracts/authority-review-references.json",
-		"authority_review_eval":            "evals/authority-review/cases.json",
-		"authority_review_policy":          "docs/AUTHORITY_REVIEW_ROUTING.md",
-		"definitive_eval_references":       "contracts/definitive-eval-references.json",
-		"definitive_eval_suite":            "evals/definitive-routing/cases.json",
-		"definitive_eval_policy":           "docs/DEFINITIVE_EVAL_ROUTING.md",
-		"forward_eval_replay":              "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
-		"independent_forward_eval":         "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
-		"independent_forward_graph":        "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
-		"independent_forward_suite":        "evals/independent-forward/cases.json",
-		"evidence_dependency_references":   "contracts/evidence-dependency-references.json",
-		"evidence_dependency_suite":        "evals/evidence-dependency/cases.json",
-		"evidence_dependency_policy":       "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
-		"repository_contract":              "repo.yaml",
-		"repository_admission_summary":     "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
-		"repository_admission_graph":       "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
-		"repository_rollout_binding":       "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
-		"repository_public_attestation":    "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
-		"repository_public_signature":      "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
-		"repository_public_signers":        "keys/owner-attestation-signers",
-		"fixture_subject_graph":            "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
-		"core_definitive_lock":             "contracts/core-definitive-v2.lock.json",
-		"core_definitive_eval":             "evals/definitive-gate-v2-preparation/cases.json",
-		"core_definitive_verifier":         "scripts/verify-core-definitive-v2.py",
-		"dco_range_audit":                  "scripts/dco-range-audit.sh",
-		"dco_range_negative_audit":         "scripts/test-dco-range-audit.sh",
-		"public_attestation_verifier":      "scripts/verify-public-ci-attestation.py",
-		"public_workflow":                  ".github/workflows/verify.yml",
+		"fixture_completion_certificate":    "fixtures/fixture-router-atlas/evidence/completion-certificate.json",
+		"package_index":                     "index/packages.json",
+		"package_index_signature":           "index/packages.json.sig",
+		"evidence_manifest":                 "evidence/manifest.json",
+		"sbom":                              "sbom.spdx.json",
+		"self_audit":                        "docs/SELF_AUDIT.md",
+		"non_regression_baseline":           "contracts/non-regression-baseline.v1.json",
+		"replacement_mappings":              "migrations/non-regression-replacements.json",
+		"editorial_policy":                  "docs/EDITORIAL_POLICY.md",
+		"depth_parity_references":           "contracts/depth-parity-references.json",
+		"subject_distribution_denominator":  "contracts/subject-distribution-denominator.v1.json",
+		"depth_parity_eval":                 "evals/depth-parity/cases.json",
+		"depth_parity_policy":               "docs/DEPTH_PARITY.md",
+		"repository_release_lock":           "contracts/repository-release.lock.json",
+		"authority_review_references":       "contracts/authority-review-references.json",
+		"authority_review_eval":             "evals/authority-review/cases.json",
+		"authority_review_policy":           "docs/AUTHORITY_REVIEW_ROUTING.md",
+		"definitive_eval_references":        "contracts/definitive-eval-references.json",
+		"definitive_eval_suite":             "evals/definitive-routing/cases.json",
+		"definitive_eval_policy":            "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"forward_eval_replay":               "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+		"independent_forward_eval":          "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"independent_forward_graph":         "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"independent_forward_suite":         "evals/independent-forward/cases.json",
+		"evidence_dependency_references":    "contracts/evidence-dependency-references.json",
+		"evidence_dependency_suite":         "evals/evidence-dependency/cases.json",
+		"evidence_dependency_policy":        "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
+		"repository_contract":               "repo.yaml",
+		"repository_admission_summary":      "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"repository_admission_graph":        "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
+		"repository_rollout_binding":        "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
+		"repository_public_attestation":     "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
+		"repository_public_signature":       "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
+		"repository_public_signers":         "keys/owner-attestation-signers",
+		"fixture_subject_graph":             "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+		"core_definitive_lock":              "contracts/core-definitive-v2.lock.json",
+		"core_definitive_eval":              "evals/definitive-gate-v2-preparation/cases.json",
+		"core_definitive_verifier":          "scripts/verify-core-definitive-v2.py",
+		"dco_range_audit":                   "scripts/dco-range-audit.sh",
+		"dco_range_negative_audit":          "scripts/test-dco-range-audit.sh",
+		"public_attestation_verifier":       "scripts/verify-public-ci-attestation.py",
+		"public_workflow":                   ".github/workflows/verify.yml",
+		"argocd_source_checkpoint":          "contracts/argocd-source-checkpoint.v1.json",
+		"argocd_checkpoint_report":          "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+		"subject_checkpoint_verifier":       "scripts/verify-subject-source-checkpoint.py",
+		"subject_checkpoint_negative_audit": "scripts/test-subject-source-checkpoint-boundary.py",
+		"repository_admission_generator":    "scripts/generate-repo-admission-evidence.py",
+		"publication_audit":                 "scripts/publication-audit.sh",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -132,17 +138,18 @@ func run(root, sourceCommit, issuedAt string) error {
 			"core_audit": "pass", "subject_generation": "pass", "agent_skill_validation": "pass",
 			"adapter_e2e": "pass", "semantic_eval": "12/12", "supply_chain": "pass",
 			"rights": "pass", "failure_recovery": "pass", "uninstall_cleanup": "pass", "dco": "pass",
-			"non_regression_baseline":  "pass",
-			"neutral_language":         "pass",
-			"depth_parity":             "pass",
-			"authority_review":         "pass",
-			"definitive_eval":          "pass-contract-only-not-completion",
-			"forward_eval_replay":      "pass-bounded-not-independent",
-			"independent_forward_eval": "pass-isolated-fixture-not-subject-completion",
-			"evidence_dependency":      "pass-fail-closed",
-			"repository_admission":     "pass-no-completion-effect",
-			"core_definitive_v2":       "pass-contract-locked-gap-retained",
-			"dco_range":                "pass-new-commit-range",
+			"non_regression_baseline":   "pass",
+			"neutral_language":          "pass",
+			"depth_parity":              "pass",
+			"authority_review":          "pass",
+			"definitive_eval":           "pass-contract-only-not-completion",
+			"forward_eval_replay":       "pass-bounded-not-independent",
+			"independent_forward_eval":  "pass-isolated-fixture-not-subject-completion",
+			"evidence_dependency":       "pass-fail-closed",
+			"repository_admission":      "pass-no-completion-effect",
+			"subject_source_checkpoint": "pass-bounded-checkpoint-gap-retained",
+			"core_definitive_v2":        "pass-contract-locked-gap-retained",
+			"dco_range":                 "pass-new-commit-range",
 		},
 		"evidence_dependency":            evidenceDependency,
 		"repository_admission":           repositoryAdmission,
@@ -241,7 +248,7 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 			return nil, err
 		}
 	}
-	fixtureV1, fixtureLegacy, frontend := false, false, false
+	fixtureV1, fixtureLegacy, frontend, argocd := false, false, false, false
 	for _, entry := range index.Packages {
 		if entry.Version == "v1.0.0" {
 			proof := entry.DefinitiveEval.IndependentForwardProof
@@ -252,12 +259,15 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 		}
 	}
 	for _, entry := range index.Subjects {
+		if entry.Subject == "argocd" {
+			argocd = entry.SourceStatus == "fixed-digest-bound" && entry.DepthParity.ReferenceStatus == "bound" && entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 1 && sameStringSet(entry.DefinitiveEval.RoutingGapIDs, []string{"skill.build.failure-recovery"}) && entry.DefinitiveEval.PartialCoverageCells == 48 && entry.EvidenceDependency.Status == "stale-fail-closed"
+		}
 		if entry.Subject == "frontend-behavior" {
 			frontend = entry.DefinitiveEval.IndependentForwardEval == "not-run" && entry.DefinitiveEval.RoutingGaps == 2 && sameStringSet(entry.DefinitiveEval.RoutingGapIDs, []string{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"}) && entry.DefinitiveEval.PartialCoverageCells == 112
 		}
 	}
-	if !fixtureV1 || !fixtureLegacy || !frontend {
-		return nil, fmt.Errorf("独立Forward EvalのFixture限定結果またはFE Gap境界が不正です")
+	if !fixtureV1 || !fixtureLegacy || !frontend || !argocd {
+		return nil, fmt.Errorf("独立Forward EvalのFixture限定結果、FE GapまたはArgocd stale境界が不正です")
 	}
 	return map[string]any{
 		"binding": "signed-package-index", "contract_state": "main-final", "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
@@ -272,6 +282,11 @@ func evidenceDependencyBinding(path string) (map[string]any, error) {
 			"frontend_behavior": "not-run", "frontend_routing_gaps": 2,
 			"frontend_routing_gap_ids":        []string{"skill.operate.foundations-mechanics", "skill.troubleshoot.foundations-mechanics"},
 			"frontend_partial_coverage_cells": 112,
+			"argocd":                          "not-run",
+			"argocd_routing_gaps":             1,
+			"argocd_routing_gap_ids":          []string{"skill.build.failure-recovery"},
+			"argocd_partial_coverage_cells":   48,
+			"argocd_evidence_dependency":      "stale-fail-closed",
 		},
 	}, nil
 }

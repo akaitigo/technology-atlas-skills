@@ -2,6 +2,52 @@
   "schema_version": 1,
   "references": [
     {
+      "subject": "argocd",
+      "atlas_id": "argocd-reference-atlas",
+      "repository": "akaitigo/argocd-reference-atlas",
+      "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+      "path": "definitive/argocd-depth-parity.json",
+      "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c",
+      "status": "incomplete",
+      "total_axes": 18,
+      "satisfied_axes": [
+        "non-regression-gate"
+      ],
+      "partial_axes": [
+        "authority-body-digestion",
+        "surface-atomic-behavior-variant",
+        "real-runtime-lab",
+        "scenario-normal",
+        "scenario-boundary",
+        "scenario-refusal",
+        "scenario-failure",
+        "scenario-recovery",
+        "scenario-migration",
+        "scenario-operations",
+        "scenario-security",
+        "scenario-compatibility",
+        "artifact-trace",
+        "skill-eval",
+        "rights-provenance"
+      ],
+      "missing_axes": [
+        "scenario-performance",
+        "integrated-reference-system"
+      ],
+      "routing_mode": "satisfied-only",
+      "install_eligible": false,
+      "subject_definitive": "not-asserted",
+      "reason_codes": [
+        "depth-reference-incomplete",
+        "15-depth-axes-partial",
+        "2-depth-axes-missing",
+        "artifact-not-published",
+        "fixed-checkpoint-not-release",
+        "router-forward-binding-stale",
+        "evidence-graph-router-input-missing"
+      ]
+    },
+    {
       "subject": "frontend-behavior",
       "atlas_id": "frontend-behavior-atlas",
       "repository": "akaitigo/frontend-behavior-atlas",

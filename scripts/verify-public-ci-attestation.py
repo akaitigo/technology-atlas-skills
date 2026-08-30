@@ -85,6 +85,39 @@ def main() -> None:
         if trust_boundary.get(identifier) != expected:
             fail(f"public CI trust boundary drift: {identifier}")
 
+    subject_contract_path = root / "contracts/argocd-source-checkpoint.v1.json"
+    subject_validator_path = root / "scripts/verify-subject-source-checkpoint.py"
+    subject_report_path = root / "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
+    subject_contract = load(subject_contract_path)
+    subject_report = load(subject_report_path)
+    expected_subject_checkpoint = {
+        "subject": "argocd",
+        "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+        "status": "fixed-checkpoint-bound-incomplete",
+        "release_status": "not-published",
+        "evidence_dependency": "stale-fail-closed",
+        "contract": {"path": "contracts/argocd-source-checkpoint.v1.json", "digest": digest(subject_contract_path)},
+        "validator": {"path": "scripts/verify-subject-source-checkpoint.py", "digest": digest(subject_validator_path)},
+        "report": {"path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json", "digest": digest(subject_report_path)},
+        "local_source_verification": "required-not-replaced",
+        "public_source_checkout": "not-requested",
+        "completion_effect": "none",
+        "distribution_effect": "none",
+    }
+    if attestation.get("subject_source_checkpoint") != expected_subject_checkpoint:
+        fail("Subject source checkpoint attestation drift")
+    if (
+        subject_contract.get("commit") != expected_subject_checkpoint["commit"]
+        or subject_contract.get("release_status") != "not-published"
+        or subject_contract.get("install_eligible") is not False
+        or subject_contract.get("completion_effect") != "none"
+        or subject_contract.get("distribution_effect") != "none"
+        or subject_report.get("status") != "pass-bounded-checkpoint-gap-retained"
+        or subject_report.get("evidence_dependency") != "stale-fail-closed"
+        or subject_report.get("independent_real_change_forward_eval") != "not-run"
+    ):
+        fail("Subject source checkpoint bounded boundary drift")
+
     binding = load(bundle / "inputs/harness/repoctl-binding.json")
     if binding.get("schema_version") != 1 or binding.get("repository") != "engineering-platform" or binding.get("version") != "dev":
         fail("platform binding identity mismatch")
@@ -166,7 +199,9 @@ def main() -> None:
     workflow = (root / expected_trust_paths["workflow"]).read_text(encoding="utf-8")
     forbidden_workflow_fragments = (
         "akaitigo/engineering-platform",
+        "akaitigo/argocd-reference-atlas",
         "Checkout locked public engineering platform",
+        "Checkout subject source",
         "path: engineering-platform",
         "repoctl repo validate",
     )

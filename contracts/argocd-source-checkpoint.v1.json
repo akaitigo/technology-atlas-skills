@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "subject": "argocd",
+  "atlas_id": "argocd-reference-atlas",
+  "repository": "akaitigo/argocd-reference-atlas",
+  "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+  "source_status": "fixed-checkpoint-bound-incomplete",
+  "release_status": "not-published",
+  "install_eligible": false,
+  "checkpoint_verification": {
+    "cryptographic_signature": "verified-ed25519",
+    "dco": "present",
+    "remote_ref": "refs/heads/feat/definitive-core-v2",
+    "remote_ref_at_observation": "9a92d451641c72671322690cbc6548afbab16a0d",
+    "observed_at": "2026-08-30T18:49:34Z",
+    "same_sha_ci": "success",
+    "ci_run_id": 33327023613,
+    "ci_workflow": "atlas-validate",
+    "ci_event": "pull_request",
+    "ci_url": "https://github.com/akaitigo/argocd-reference-atlas/actions/runs/33327023613"
+  },
+  "artifacts": [
+    {
+      "role": "router-skill",
+      "path": ".agents/skills/argocd-atlas-router/SKILL.md",
+      "digest": "sha256:015ed2f3499f39ab073e51aaaee8f62be09728c006e246c3010989af3788850f",
+      "size_bytes": 8425
+    },
+    {
+      "role": "router-implementation",
+      "path": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+      "digest": "sha256:2ae1fcd329c82ca10065801ab5bd3ecdc730fdbccd0b04f592205263d3317a29",
+      "size_bytes": 12544
+    },
+    {
+      "role": "mastery-contract",
+      "path": ".agents/skills/argocd-atlas-router/references/mastery-contract.json",
+      "digest": "sha256:b41270a27c93af32f1beeda60a537ee52cef8c4790a60eb1d669360eb8bcb9a5",
+      "size_bytes": 21690
+    },
+    {
+      "role": "depth-parity",
+      "path": "definitive/argocd-depth-parity.json",
+      "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c",
+      "size_bytes": 22947
+    },
+    {
+      "role": "definitive-skill-eval",
+      "path": "evals/argocd-atlas-router.definitive-skill-eval.json",
+      "digest": "sha256:47c6dbd8909ae6289b5a0e9977b2052fe5c42142c1e5cc593665133cc3eab20f",
+      "size_bytes": 651459
+    },
+    {
+      "role": "independent-routing-response-eval",
+      "path": "evals/argocd-atlas-router.definitive-forward-eval.json",
+      "digest": "sha256:be1084bd4008137f6a71d2a765f101e57da302f8e5fa772aebb904a53286b9a3",
+      "size_bytes": 19263
+    },
+    {
+      "role": "evidence-dependency-graph",
+      "path": "evidence/dependency-graph.json",
+      "digest": "sha256:7461edc09ccc1cc8f1fe574ee588fa4fa3c9dfec2c47a541ea51405b737a2293",
+      "size_bytes": 12896010
+    },
+    {
+      "role": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:1b6bcd93726b72059dfb1a910adced176b35b775f895033f699e0fa3e31e2b45",
+      "size_bytes": 497352
+    },
+    {
+      "role": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:ae2725ec6a040e3362868c996e2613a82ad654172e6c915491f4a22f750ca5ae",
+      "size_bytes": 3019261
+    }
+  ],
+  "depth_parity": {
+    "status": "incomplete",
+    "reference_role": "depth-parity",
+    "total_axes": 18,
+    "satisfied_axes": [
+      "non-regression-gate"
+    ],
+    "partial_axes": [
+      "authority-body-digestion",
+      "surface-atomic-behavior-variant",
+      "real-runtime-lab",
+      "scenario-normal",
+      "scenario-boundary",
+      "scenario-refusal",
+      "scenario-failure",
+      "scenario-recovery",
+      "scenario-migration",
+      "scenario-operations",
+      "scenario-security",
+      "scenario-compatibility",
+      "artifact-trace",
+      "skill-eval",
+      "rights-provenance"
+    ],
+    "missing_axes": [
+      "scenario-performance",
+      "integrated-reference-system"
+    ],
+    "subject_definitive": "not-asserted"
+  },
+  "definitive_eval": {
+    "status": "incomplete-target-or-routing-gaps",
+    "matrix_cells": 112,
+    "contract_passed": 112,
+    "routed_cells": 111,
+    "routing_gaps": 1,
+    "routing_gap_ids": [
+      "skill.build.failure-recovery"
+    ],
+    "covered_cells": 64,
+    "partial_coverage_cells": 48,
+    "source_boundary_cases": 7,
+    "required_fail_closed_boundaries": 5,
+    "skill_completion": "not-asserted",
+    "coverage_completion": "not-asserted"
+  },
+  "forward_eval": {
+    "source_reported_result": "pass-10-of-10-independent-routing-responses",
+    "distribution_status": "not-run",
+    "reason": "stale-router-digest-mismatch-and-no-real-change-external-oracle-proof",
+    "recorded_router_digest": "sha256:f0ce056718e57e28f0b23ab5655d14e76aa935d8410793af8ed9c8684c9adc33",
+    "current_router_digest": "sha256:2ae1fcd329c82ca10065801ab5bd3ecdc730fdbccd0b04f592205263d3317a29",
+    "actual_change": false,
+    "external_oracle": false,
+    "failure_retained": "not-demonstrated"
+  },
+  "evidence_dependency": {
+    "source_graph_declared_status": "current",
+    "distribution_status": "stale-fail-closed",
+    "graph_role": "evidence-dependency-graph",
+    "required_router_input": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+    "missing_required_inputs": [
+      ".agents/skills/argocd-atlas-router/scripts/argocd_router.py"
+    ],
+    "completion_answer": "fail-closed",
+    "recommendation_answer": "fail-closed",
+    "core_gate": "not-run-by-distributor",
+    "actual_rerun_required": true
+  },
+  "verification_boundary": {
+    "local_source_verification": "required-not-replaced",
+    "public_ci_source_checkout": "not-requested",
+    "public_ci_verification": "signed-record-and-tracked-digests-only",
+    "authorization_effect": "none"
+  },
+  "completion_effect": "none",
+  "distribution_effect": "none"
+}

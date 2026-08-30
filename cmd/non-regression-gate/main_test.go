@@ -67,25 +67,25 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 		{
 			name: "matrix-pass-as-skill-complete", path: "contracts/definitive-eval-references.json", message: "非完成境界",
 			mutate: func(document map[string]any) {
-				document["subjects"].([]any)[0].(map[string]any)["skill_completion"] = "complete"
+				document["subjects"].([]any)[1].(map[string]any)["skill_completion"] = "complete"
 			},
 		},
 		{
 			name: "routing-gap-hidden", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
 			mutate: func(document map[string]any) {
-				document["subjects"].([]any)[0].(map[string]any)["routing_gaps"] = float64(0)
+				document["subjects"].([]any)[1].(map[string]any)["routing_gaps"] = float64(0)
 			},
 		},
 		{
 			name: "routing-gap-id-hidden", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
 			mutate: func(document map[string]any) {
-				document["subjects"].([]any)[0].(map[string]any)["routing_gap_ids"] = []any{"skill.operate.foundations-mechanics"}
+				document["subjects"].([]any)[1].(map[string]any)["routing_gap_ids"] = []any{"skill.operate.foundations-mechanics"}
 			},
 		},
 		{
 			name: "forward-eval-fabricated", path: "contracts/definitive-eval-references.json", message: "非後退baseline未満",
 			mutate: func(document map[string]any) {
-				document["subjects"].([]any)[0].(map[string]any)["independent_forward_eval"] = "pass"
+				document["subjects"].([]any)[1].(map[string]any)["independent_forward_eval"] = "pass"
 			},
 		},
 		{
@@ -116,7 +116,19 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 		{
 			name: "subject-source-unbound-hidden", path: "contracts/subject-distribution-denominator.v1.json", message: "削除または置換",
 			mutate: func(document map[string]any) {
-				document["subjects"].([]any)[0].(map[string]any)["source_status"] = "fixed-digest-bound"
+				document["subjects"].([]any)[1].(map[string]any)["source_status"] = "fixed-digest-bound"
+			},
+		},
+		{
+			name: "argocd-checkpoint-release-promoted", path: "contracts/argocd-source-checkpoint.v1.json", message: "検証Artifactがdrift",
+			mutate: func(document map[string]any) {
+				document["release_status"] = "published"
+			},
+		},
+		{
+			name: "argocd-checkpoint-stale-gap-erased", path: "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json", message: "検証Artifactがdrift",
+			mutate: func(document map[string]any) {
+				document["evidence_dependency"] = "current-gate-passed"
 			},
 		},
 		{
@@ -128,7 +140,7 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 		{
 			name: "missing-depth-reference-fabricated", path: "index/packages.json", message: "未評価Gapが縮小または昇格",
 			mutate: func(document map[string]any) {
-				depth := document["subjects"].([]any)[0].(map[string]any)["depth_parity"].(map[string]any)
+				depth := document["subjects"].([]any)[1].(map[string]any)["depth_parity"].(map[string]any)
 				depth["reference"] = map[string]any{"repository": "fabricated", "commit": strings.Repeat("0", 40), "path": "missing.json", "digest": "sha256:" + strings.Repeat("0", 64)}
 			},
 		},
@@ -299,6 +311,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"contracts/authority-review-references.json",
 		"contracts/definitive-eval-references.json",
 		"contracts/evidence-dependency-references.json",
+		"contracts/argocd-source-checkpoint.v1.json",
 		"migrations/non-regression-replacements.json",
 		"evals/cases.json",
 		"evals/depth-parity/cases.json",
@@ -313,6 +326,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/before.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/after.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
 		"fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 		"repo.yaml",
 		".github/workflows/verify.yml",
@@ -320,6 +334,8 @@ func copyInputs(t *testing.T, repository string) string {
 		"scripts/repo-admission-audit.sh",
 		"scripts/repo-admission-public-ci-audit.sh",
 		"scripts/verify-public-ci-attestation.py",
+		"scripts/verify-subject-source-checkpoint.py",
+		"scripts/test-subject-source-checkpoint-boundary.py",
 		"scripts/test-public-ci-attestation-boundary.sh",
 		"scripts/dco-range-audit.sh",
 		"scripts/test-dco-range-audit.sh",

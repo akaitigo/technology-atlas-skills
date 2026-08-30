@@ -2,6 +2,118 @@
   "schema_version": 1,
   "subjects": [
     {
+      "subject": "argocd",
+      "atlas_id": "argocd-reference-atlas",
+      "schema_version": 1,
+      "status": "incomplete-target-or-routing-gaps",
+      "semantic_scope": "fixed-checkpoint-router-contract-stale-forward-eval",
+      "outcome_count": 8,
+      "surface_count": 14,
+      "matrix_cells": 112,
+      "contract_passed": 112,
+      "routed_cells": 111,
+      "routing_gaps": 1,
+      "routing_gap_ids": [
+        "skill.build.failure-recovery"
+      ],
+      "partial_coverage_cells": 48,
+      "boundary_cases": 5,
+      "boundary_passed": 5,
+      "independent_forward_eval": "not-run",
+      "reproducible_replay": {
+        "status": "not-run",
+        "evaluation_class": "none",
+        "independent_agent_forward_eval": "not-run",
+        "completion_effect": "none",
+        "distribution_effect": "none"
+      },
+      "skill_completion": "not-asserted",
+      "coverage_completion": "not-asserted",
+      "distribution_decision": "not-derived-from-contract-pass",
+      "mutation_authorization": "explicit-authorization-required-for-mutation",
+      "source_digest_binding": "required",
+      "required_route_bindings": [
+        "target",
+        "variant",
+        "authority",
+        "runtime-evidence"
+      ],
+      "fail_closed_conditions": [
+        "ambiguous-no-match",
+        "unknown-no-match",
+        "unauthorized-mutation",
+        "external-human-decision-required",
+        "stale-source-relock-explicit-procedure-required"
+      ],
+      "outcome_ids": [
+        "understand",
+        "choose",
+        "build",
+        "verify",
+        "operate",
+        "troubleshoot",
+        "evolve",
+        "delegate"
+      ],
+      "surface_ids": [
+        "orientation-scope",
+        "foundations-mechanics",
+        "architecture-design",
+        "implementation-construction",
+        "testing-verification",
+        "failure-recovery",
+        "operations-observability",
+        "security-privacy-safety",
+        "performance-capacity-cost",
+        "compatibility-integration",
+        "migration-evolution-deprecation",
+        "decision-comparison",
+        "provenance-rights",
+        "agent-skill"
+      ],
+      "reason_codes": [
+        "contract-pass-not-completion",
+        "1-mastery-routing-gap",
+        "48-partial-coverage-cells",
+        "22-open-required-targets",
+        "source-forward-eval-stale",
+        "independent-forward-eval-not-run",
+        "artifact-not-published"
+      ],
+      "references": [
+        {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": "evals/argocd-atlas-router.definitive-skill-eval.json",
+          "digest": "sha256:47c6dbd8909ae6289b5a0e9977b2052fe5c42142c1e5cc593665133cc3eab20f"
+        },
+        {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": ".agents/skills/argocd-atlas-router/references/mastery-contract.json",
+          "digest": "sha256:b41270a27c93af32f1beeda60a537ee52cef8c4790a60eb1d669360eb8bcb9a5"
+        },
+        {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+          "digest": "sha256:2ae1fcd329c82ca10065801ab5bd3ecdc730fdbccd0b04f592205263d3317a29"
+        },
+        {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": ".agents/skills/argocd-atlas-router/SKILL.md",
+          "digest": "sha256:015ed2f3499f39ab073e51aaaee8f62be09728c006e246c3010989af3788850f"
+        },
+        {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": "evals/argocd-atlas-router.definitive-forward-eval.json",
+          "digest": "sha256:be1084bd4008137f6a71d2a765f101e57da302f8e5fa772aebb904a53286b9a3"
+        }
+      ]
+    },
+    {
       "subject": "frontend-behavior",
       "atlas_id": "frontend-behavior-atlas",
       "schema_version": 1,

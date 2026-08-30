@@ -113,7 +113,7 @@ func verifyRepositoryCertificate(root string) error {
 	semantics, semanticsOK := certificate["completion_semantics"].(map[string]any)
 	gates, gatesOK := certificate["gates"].(map[string]any)
 	admission, admissionOK := certificate["repository_admission"].(map[string]any)
-	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "blocked-existing-repositories-denied" || admission["workspace_write"] != "allowed" || admission["push"] != "allowed" || admission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
+	if !semanticsOK || semantics["subject_release"] != "bounded-complete" || semantics["subject_definitive"] != "not-asserted" || semantics["core_v2_definitive_gate"] != "main-final" || !gatesOK || gates["core_definitive_v2"] != "pass-contract-locked-gap-retained" || gates["dco_range"] != "pass-new-commit-range" || gates["repository_admission"] != "pass-no-completion-effect" || gates["subject_source_checkpoint"] != "pass-bounded-checkpoint-gap-retained" || !admissionOK || admission["status"] != "pass" || admission["fleet_write"] != "blocked-existing-repositories-denied" || admission["workspace_write"] != "allowed" || admission["push"] != "allowed" || admission["push_checkpoint_status"] != "source-authority-checkpoints-verified" || admission["repo_validate"] != "ok" || admission["completion_effect"] != "none" || admission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository Certificateのadmission境界が不正です")
 	}
 	publicAdmission, publicAdmissionOK := certificate["repository_admission_public_ci"].(map[string]any)
@@ -146,7 +146,8 @@ func verifyRepositoryCertificate(root string) error {
 	dependency, ok := certificate["evidence_dependency"].(map[string]any)
 	forward, forwardOK := dependency["independent_forward_eval"].(map[string]any)
 	gapIDs, gapIDsOK := forward["frontend_routing_gap_ids"].([]any)
-	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(11) || dependency["package_index_sequence"] != float64(13) || dependency["profiles_total"] != float64(9) || dependency["current_gate_passed"] != float64(1) || dependency["missing_graph_fail_closed"] != float64(8) || dependency["stale_fail_closed"] != float64(0) || dependency["subject_candidates_total"] != float64(7) || dependency["source_release_unbound"] != float64(6) || dependency["depth_reference_missing"] != float64(6) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || !forwardOK || forward["fixture_routing"] != "pass-isolated-fixture" || forward["scope"] != "repository-isolated-fixture-only" || forward["completion_effect"] != "none" || forward["distribution_effect"] != "none" || forward["frontend_behavior"] != "not-run" || forward["frontend_routing_gaps"] != float64(2) || !gapIDsOK || len(gapIDs) != 2 || gapIDs[0] != "skill.operate.foundations-mechanics" || gapIDs[1] != "skill.troubleshoot.foundations-mechanics" || forward["frontend_partial_coverage_cells"] != float64(112) {
+	argocdGapIDs, argocdGapIDsOK := forward["argocd_routing_gap_ids"].([]any)
+	if !ok || dependency["binding"] != "signed-package-index" || dependency["contract_state"] != "main-final" || dependency["core_commit"] != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" || dependency["package_index_schema"] != float64(12) || dependency["package_index_sequence"] != float64(14) || dependency["profiles_total"] != float64(9) || dependency["current_gate_passed"] != float64(1) || dependency["missing_graph_fail_closed"] != float64(7) || dependency["stale_fail_closed"] != float64(1) || dependency["subject_candidates_total"] != float64(7) || dependency["source_release_unbound"] != float64(5) || dependency["depth_reference_missing"] != float64(5) || dependency["completion_answer"] != "fail-closed-when-not-current" || dependency["recommendation_answer"] != "fail-closed-when-not-current" || dependency["subject_definitive"] != "not-asserted" || dependency["skill_completion"] != "not-asserted" || !forwardOK || forward["fixture_routing"] != "pass-isolated-fixture" || forward["scope"] != "repository-isolated-fixture-only" || forward["completion_effect"] != "none" || forward["distribution_effect"] != "none" || forward["frontend_behavior"] != "not-run" || forward["frontend_routing_gaps"] != float64(2) || !gapIDsOK || len(gapIDs) != 2 || gapIDs[0] != "skill.operate.foundations-mechanics" || gapIDs[1] != "skill.troubleshoot.foundations-mechanics" || forward["frontend_partial_coverage_cells"] != float64(112) || forward["argocd"] != "not-run" || forward["argocd_routing_gaps"] != float64(1) || !argocdGapIDsOK || len(argocdGapIDs) != 1 || argocdGapIDs[0] != "skill.build.failure-recovery" || forward["argocd_partial_coverage_cells"] != float64(48) || forward["argocd_evidence_dependency"] != "stale-fail-closed" {
 		return fmt.Errorf("Repository CertificateのEvidence Dependency bindingまたは非完成境界が不正です")
 	}
 	digests, ok := certificate["artifact_digests"].(map[string]any)
@@ -160,35 +161,41 @@ func verifyRepositoryCertificate(root string) error {
 		"non_regression_baseline": "contracts/non-regression-baseline.v1.json", "replacement_mappings": "migrations/non-regression-replacements.json",
 		"editorial_policy": "docs/EDITORIAL_POLICY.md", "depth_parity_references": "contracts/depth-parity-references.json", "subject_distribution_denominator": "contracts/subject-distribution-denominator.v1.json",
 		"depth_parity_eval": "evals/depth-parity/cases.json", "depth_parity_policy": "docs/DEPTH_PARITY.md",
-		"repository_release_lock":        "contracts/repository-release.lock.json",
-		"authority_review_references":    "contracts/authority-review-references.json",
-		"authority_review_eval":          "evals/authority-review/cases.json",
-		"authority_review_policy":        "docs/AUTHORITY_REVIEW_ROUTING.md",
-		"definitive_eval_references":     "contracts/definitive-eval-references.json",
-		"definitive_eval_suite":          "evals/definitive-routing/cases.json",
-		"definitive_eval_policy":         "docs/DEFINITIVE_EVAL_ROUTING.md",
-		"forward_eval_replay":            "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
-		"independent_forward_eval":       "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
-		"independent_forward_graph":      "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
-		"independent_forward_suite":      "evals/independent-forward/cases.json",
-		"repository_contract":            "repo.yaml",
-		"repository_admission_summary":   "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
-		"repository_admission_graph":     "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
-		"repository_rollout_binding":     "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
-		"repository_public_attestation":  "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
-		"repository_public_signature":    "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
-		"repository_public_signers":      "keys/owner-attestation-signers",
-		"fixture_subject_graph":          "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
-		"core_definitive_lock":           "contracts/core-definitive-v2.lock.json",
-		"core_definitive_eval":           "evals/definitive-gate-v2-preparation/cases.json",
-		"core_definitive_verifier":       "scripts/verify-core-definitive-v2.py",
-		"dco_range_audit":                "scripts/dco-range-audit.sh",
-		"dco_range_negative_audit":       "scripts/test-dco-range-audit.sh",
-		"public_attestation_verifier":    "scripts/verify-public-ci-attestation.py",
-		"public_workflow":                ".github/workflows/verify.yml",
-		"evidence_dependency_references": "contracts/evidence-dependency-references.json",
-		"evidence_dependency_suite":      "evals/evidence-dependency/cases.json",
-		"evidence_dependency_policy":     "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
+		"repository_release_lock":           "contracts/repository-release.lock.json",
+		"authority_review_references":       "contracts/authority-review-references.json",
+		"authority_review_eval":             "evals/authority-review/cases.json",
+		"authority_review_policy":           "docs/AUTHORITY_REVIEW_ROUTING.md",
+		"definitive_eval_references":        "contracts/definitive-eval-references.json",
+		"definitive_eval_suite":             "evals/definitive-routing/cases.json",
+		"definitive_eval_policy":            "docs/DEFINITIVE_EVAL_ROUTING.md",
+		"forward_eval_replay":               "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+		"independent_forward_eval":          "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+		"independent_forward_graph":         "evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"independent_forward_suite":         "evals/independent-forward/cases.json",
+		"repository_contract":               "repo.yaml",
+		"repository_admission_summary":      "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"repository_admission_graph":        "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
+		"repository_rollout_binding":        "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
+		"repository_public_attestation":     "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
+		"repository_public_signature":       "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
+		"repository_public_signers":         "keys/owner-attestation-signers",
+		"fixture_subject_graph":             "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+		"core_definitive_lock":              "contracts/core-definitive-v2.lock.json",
+		"core_definitive_eval":              "evals/definitive-gate-v2-preparation/cases.json",
+		"core_definitive_verifier":          "scripts/verify-core-definitive-v2.py",
+		"dco_range_audit":                   "scripts/dco-range-audit.sh",
+		"dco_range_negative_audit":          "scripts/test-dco-range-audit.sh",
+		"public_attestation_verifier":       "scripts/verify-public-ci-attestation.py",
+		"public_workflow":                   ".github/workflows/verify.yml",
+		"argocd_source_checkpoint":          "contracts/argocd-source-checkpoint.v1.json",
+		"argocd_checkpoint_report":          "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json",
+		"subject_checkpoint_verifier":       "scripts/verify-subject-source-checkpoint.py",
+		"subject_checkpoint_negative_audit": "scripts/test-subject-source-checkpoint-boundary.py",
+		"repository_admission_generator":    "scripts/generate-repo-admission-evidence.py",
+		"publication_audit":                 "scripts/publication-audit.sh",
+		"evidence_dependency_references":    "contracts/evidence-dependency-references.json",
+		"evidence_dependency_suite":         "evals/evidence-dependency/cases.json",
+		"evidence_dependency_policy":        "docs/EVIDENCE_DEPENDENCY_ROUTING.md",
 	}
 	for id, relative := range artifacts {
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(relative)))

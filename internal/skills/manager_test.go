@@ -348,7 +348,7 @@ func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
 			t.Fatalf("install --allがSubject Gap %sを表示しません: %s", subject, output.String())
 		}
 	}
-	for _, expected := range []string{"depth=0/18", "source_status=release-unbound-fail-closed", "reference_status=missing-fail-closed", "depth=1/18", "source_status=fixed-digest-bound", "reference_status=bound", "core_definitive_gate=v2-main-final", "routing=110/2", "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
+	for _, expected := range []string{"depth=0/18", "source_status=release-unbound-fail-closed", "reference_status=missing-fail-closed", "depth=1/18", "source_status=fixed-digest-bound", "reference_status=bound", "core_definitive_gate=v2-main-final", "routing=111/1", "gap_ids=skill.build.failure-recovery", "routing=110/2", "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=stale-fail-closed", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
 		if !strings.Contains(output.String(), expected) {
 			t.Fatalf("install --allがGap %qを表示しません: %s", expected, output.String())
 		}
@@ -357,7 +357,7 @@ func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
 
 func TestUnboundSubjectInstallFailsBeforeFilesystemMutation(t *testing.T) {
 	repositoryRoot := findRepositoryRoot(t)
-	for _, subject := range []string{"argocd", "flutter", "kotlin", "postgresql", "rabbitmq", "zero-trust"} {
+	for _, subject := range []string{"flutter", "kotlin", "postgresql", "rabbitmq", "zero-trust"} {
 		t.Run(subject, func(t *testing.T) {
 			root := t.TempDir()
 			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "codex",
@@ -387,9 +387,47 @@ func TestUpdateAndVerifyKeepUnboundSubjectGapVisible(t *testing.T) {
 			t.Fatalf("updateがSubject Gap %sを表示しません: %s", subject, output.String())
 		}
 	}
-	err := manager.Verify("argocd")
+	err := manager.Verify("flutter")
 	if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "release-unbound-fail-closed") || !strings.Contains(err.Error(), "Depth Parity=0/18") || !strings.Contains(err.Error(), "forward_eval=not-run") {
 		t.Fatalf("verifyが未導入SubjectのGap境界を返しません: %v", err)
+	}
+}
+
+func TestArgocdFixedCheckpointRemainsUnavailableAndStale(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: adapter,
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			for _, expected := range []string{"argocd", "1/18", "fixed-digest-bound", "111/1", "48", "skill.build.failure-recovery", "not-run", "stale-fail-closed", "fail-closed/fail-closed", "fixed-checkpoint-not-release", "router-forward-binding-stale", "evidence-graph-router-input-missing"} {
+				if !strings.Contains(output.String(), expected) {
+					t.Fatalf("listにArgocd固定checkpoint境界%qがありません: %s", expected, output.String())
+				}
+			}
+			output.Reset()
+			err := manager.Install("argocd", "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "source_status=fixed-digest-bound") || !strings.Contains(err.Error(), "reference_status=bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=111/1") || !strings.Contains(err.Error(), "partial=48") || !strings.Contains(err.Error(), "gap_ids=skill.build.failure-recovery") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "evidence_dependency=stale-fail-closed") || !strings.Contains(err.Error(), "answers=fail-closed/fail-closed") {
+				t.Fatalf("Argocd固定checkpointが完全なfail-closed境界で拒否されませんでした: %v", err)
+			}
+			if _, statErr := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(statErr) {
+				t.Fatal("Argocd固定checkpointがFilesystemを変更しました")
+			}
+			if err := manager.Update(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), "導入対象外保持: subject=argocd") || !strings.Contains(output.String(), "evidence_dependency=stale-fail-closed") {
+				t.Fatalf("updateがArgocd stale境界を保持しません: %s", output.String())
+			}
+			err = manager.Verify("argocd")
+			if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "fixed-digest-bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=111/1") || !strings.Contains(err.Error(), "stale-fail-closed") {
+				t.Fatalf("verifyがArgocd固定checkpointのGap境界を返しません: %v", err)
+			}
+		})
 	}
 }
 
@@ -402,7 +440,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 9 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 11 {
 		t.Fatalf("Definitive Routing Evalが不正です: %v", err)
 	}
 	index, err := LoadVerifiedIndex(filepath.Join(repositoryRoot, "index", "packages.json"), filepath.Join(repositoryRoot, "keys", "trusted.json"))
@@ -450,7 +488,7 @@ func TestFrontendDepthParityEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 10 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 12 {
 		t.Fatalf("Depth Parity Evalが不正です: %v", err)
 	}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {

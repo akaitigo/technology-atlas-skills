@@ -30,6 +30,10 @@ var requiredFrontendRoutingGapIDs = []string{
 	"skill.troubleshoot.foundations-mechanics",
 }
 
+var requiredArgocdRoutingGapIDs = []string{
+	"skill.build.failure-recovery",
+}
+
 var requiredFailClosedConditions = []string{
 	"ambiguous-no-match",
 	"unknown-no-match",
@@ -112,6 +116,10 @@ func (profile DefinitiveEval) Validate() error {
 		if profile.SemanticScope != "deterministic-router-contract-not-independent-agent-forward-eval" || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || !sameStringSet(profile.RoutingGapIDs, requiredFrontendRoutingGapIDs) || profile.PartialCoverageCells != 112 || profile.BoundaryPassed != 5 || len(profile.References) < 5 {
 			return fmt.Errorf("FE Definitive Evalの112/112、110/2、partial 112境界が不正です")
 		}
+	case "incomplete-target-or-routing-gaps":
+		if profile.SemanticScope != "fixed-checkpoint-router-contract-stale-forward-eval" || profile.ContractPassed != 112 || profile.RoutedCells != 111 || profile.RoutingGaps != 1 || !sameStringSet(profile.RoutingGapIDs, requiredArgocdRoutingGapIDs) || profile.PartialCoverageCells != 48 || profile.BoundaryPassed != 5 || len(profile.References) < 5 || !stringSliceContains(profile.ReasonCodes, "source-forward-eval-stale") || !stringSliceContains(profile.ReasonCodes, "independent-forward-eval-not-run") {
+			return fmt.Errorf("固定Argocd checkpointの112/112、111/1、partial 48、stale Forward境界が不正です")
+		}
 	default:
 		return fmt.Errorf("Definitive Eval statusが不正です: %s", profile.Status)
 	}
@@ -166,6 +174,13 @@ func definitiveRoutingLabel(profile *DefinitiveEval) string {
 		return "-"
 	}
 	return fmt.Sprintf("%d/%d", profile.RoutedCells, profile.RoutingGaps)
+}
+
+func definitivePartialLabel(profile *DefinitiveEval) string {
+	if profile == nil {
+		return "-"
+	}
+	return fmt.Sprintf("%d", profile.PartialCoverageCells)
 }
 
 func definitiveGapIDsLabel(profile *DefinitiveEval) string {

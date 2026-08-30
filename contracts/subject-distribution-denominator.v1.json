@@ -44,7 +44,7 @@
       "atlas_id": "argocd-reference-atlas",
       "router_id": "argocd-atlas-router",
       "repository": "akaitigo/argocd-reference-atlas",
-      "source_status": "release-unbound-fail-closed"
+      "source_status": "fixed-digest-bound"
     },
     {
       "subject": "flutter",

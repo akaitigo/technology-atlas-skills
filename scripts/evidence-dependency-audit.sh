@@ -8,6 +8,8 @@ suite="$repo_root/evals/evidence-dependency/cases.json"
 core_root="$repo_root/../reference-atlas-core"
 commit=$(jq -r '.core_commit' "$lock")
 
+python3 "$repo_root/scripts/verify-subject-source-checkpoint.py" --root "$repo_root" --mode tracked >/dev/null
+
 jq -e '
   .schema_version == 1 and .contract_state == "main-final" and
   .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
@@ -18,15 +20,16 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 11 and .sequence == 13 and
+  .schema_version == 12 and .sequence == 14 and
   ([.packages[], .subjects[]] | length) == 9 and
   ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "current-gate-passed")) | length) == 1 and
-  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "missing-graph-fail-closed")) | length) == 8 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "missing-graph-fail-closed")) | length) == 7 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "stale-fail-closed")) | length) == 1 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
     .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
-    (.evidence_dependency.status == "missing-graph-fail-closed" or .evidence_dependency.status == "current-gate-passed") and
+    (.evidence_dependency.status == "missing-graph-fail-closed" or .evidence_dependency.status == "stale-fail-closed" or .evidence_dependency.status == "current-gate-passed") and
     .evidence_dependency.completion_answer == "fail-closed" and
     .evidence_dependency.recommendation_answer == "fail-closed" and
     .evidence_dependency.rerun_route.status == "actual-rerun-required" and
@@ -34,6 +37,17 @@ jq -e '
     .evidence_dependency.rerun_route.authorization == "host-and-user-approval-required" and
     .evidence_dependency.rerun_route.commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"
   ))
+' "$index" >/dev/null
+
+jq -e '
+  (.subjects[] | select(.subject == "argocd") |
+    .source == "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d" and
+    .evidence_dependency.status == "stale-fail-closed" and
+    (.evidence_dependency.graph == null) and
+    .evidence_dependency.completion_answer == "fail-closed" and
+    .evidence_dependency.recommendation_answer == "fail-closed" and
+    (.evidence_dependency.rerun_route.commands | index("make skill-definitive-eval")) != null and
+    .definitive_eval.independent_forward_eval == "not-run")
 ' "$index" >/dev/null
 
 fixture_graph="$repo_root/fixtures/fixture-router-atlas/evidence/dependency-graph.json"
@@ -66,7 +80,7 @@ jq -e '
 jq -e '.packages | all(.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun"))' "$index" >/dev/null
 jq -e '.packages | all((.evidence_dependency.rerun_route.commands | index("./scripts/independent-forward-eval-audit.sh")) != null)' "$index" >/dev/null
 
-jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 10 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
+jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 11 and ([.cases[].status] | all(. == "required")) and ([.cases[].id] | index("argocd-graph-omits-current-router-input-and-stays-stale")) != null' "$suite" >/dev/null
 
 if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   while IFS=$'\t' read -r item_path expected_digest expected_size; do
@@ -82,4 +96,4 @@ if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   (cd "$snapshot_root" && GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$repo_root/fixtures/fixture-router-atlas" --gate evidence-dependency)
 fi
 
-printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、missing=8、全回答fail-closed、実再実行Route、機械可読Evalを保持"
+printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、Argocd stale=1、missing=7、全回答fail-closed、実再実行Route、機械可読Evalを保持"
