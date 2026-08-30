@@ -151,7 +151,7 @@ jq -e '
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 8
+  and .evidence_dependency.package_index_schema == 9
   and .evidence_dependency.package_index_sequence == 10
   and .evidence_dependency.profiles_total == 3
   and .evidence_dependency.current_gate_passed == 0
