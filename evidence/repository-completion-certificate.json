@@ -1,16 +1,16 @@
 {
   "artifact_digests": {
     "authority_review_eval": "sha256:cbd92b0fd35bdf84b3b08dc48eb9628e614520898931d8ef8389ab0c66b36a09",
-    "authority_review_policy": "sha256:42903884ba69e55021f24097171a92d9bdeded612298c293b46fd6b8572da5d7",
+    "authority_review_policy": "sha256:496e480757c32ac058747272f6eb884766d81c671c2c850b7d6fc1496daeca10",
     "authority_review_references": "sha256:53e62cc39c46a19a84999b240ebd5adb3c7e4bb515cb9d51d0ffd58ec59c44a3",
-    "definitive_eval_policy": "sha256:f3bb7edb81765f4cb2364337119b1382e0f4fe6d79a18b9f8830f017cff2ab40",
-    "definitive_eval_references": "sha256:dd6d03d6b47a683c96aa3c76f742569999973ad4813292d09f2d8644bf9ce229",
-    "definitive_eval_suite": "sha256:0c03dc4f2205c1d6bb4ae06b66e769a995b76d0dbf7fb6e0e427e7ebe482a571",
+    "definitive_eval_policy": "sha256:ab12a4a410945b19f8038eb6fdb7be4a7f93cbec1567312aef81abcd62d13bb4",
+    "definitive_eval_references": "sha256:52496fb41399b1902213bcc032cc41631c28b0cee3ee3171fd3a9cb6fc8e8310",
+    "definitive_eval_suite": "sha256:940d3a5367e1aedcc66b108be03e2f5595f0065602fafccfd3389db86cb70155",
     "depth_parity_eval": "sha256:8f6bf2d64b2e957c77c7e33cf04051b728ad3598305104a9a3e22891967ecad9",
-    "depth_parity_policy": "sha256:5d135af477133aba50b5a93940af1f08f99ab234bf83d30b147abe147b7a7d27",
+    "depth_parity_policy": "sha256:4bc939e357071f7e15dd14baa4ab9a8569b84cf18f5ffc735f657bccd826cbec",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
-    "evidence_dependency_policy": "sha256:36daeb1508b80041d46cc18dd81f5dd7071ffaf37964ee9eeb31dac1234dce50",
+    "evidence_dependency_policy": "sha256:5f1af648ced517179d726d682ab26d923d885891678f3e4e4a06e1ed9ce449f9",
     "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
     "evidence_dependency_suite": "sha256:7c81c3d1b560e88dbc3f35f1181f5763cae0d2349f6d266a36f7df2f81f15ffd",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
@@ -19,11 +19,11 @@
     "independent_forward_eval": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
     "independent_forward_graph": "sha256:6c7d546aeec62a6d96a440c8e902c813d7c777ca463b43ec567411bb30bf60d0",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:5dd6bf30ed6487d57940a0002f4a2d2217ced292bf732799480bfaf108742312",
-    "package_index": "sha256:33c112f9bbec56cf393ca68c84c3c10cc2406e24053c32e0981631105540c8d3",
-    "package_index_signature": "sha256:07c29ee195b633adf4905c9c9dde0dbb41b71e78746b6e74dbfd16fccaa3b393",
+    "non_regression_baseline": "sha256:89fbf02bb3ac88c1f1adbdc756e6968b4caf14b2bf50257fcb0d07c9da81c885",
+    "package_index": "sha256:3c1e41ef938133cd782c91f232ef8b3835b4ac2d6c6ec716e9b32ff73d638b75",
+    "package_index_signature": "sha256:ab61a29a02b076cee0084a329ba585d917aa5a6e8882f7ec7d502c9c57af1b6f",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_release_lock": "sha256:c31774fd715c2093a3b0d4cc6ff1940ec74f054a9ae0ff347d61ab78abcc90a0",
+    "repository_release_lock": "sha256:3d86bd76593958394fe466a7c55dd26d36a46ecc65520878aafd08c54de6c60d",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
     "self_audit": "sha256:2df7cc4a2806a9206c86c427ccdbc3e733ef96fa49d74dd44de7d21b7a88d67e"
   },
@@ -48,12 +48,16 @@
       "fixture_routing": "pass-isolated-fixture",
       "frontend_behavior": "not-run",
       "frontend_partial_coverage_cells": 112,
+      "frontend_routing_gap_ids": [
+        "skill.operate.foundations-mechanics",
+        "skill.troubleshoot.foundations-mechanics"
+      ],
       "frontend_routing_gaps": 2,
       "scope": "repository-isolated-fixture-only"
     },
     "missing_graph_fail_closed": 3,
-    "package_index_schema": 8,
-    "package_index_sequence": 9,
+    "package_index_schema": 9,
+    "package_index_sequence": 10,
     "profiles_total": 3,
     "recommendation_answer": "fail-closed-when-not-current",
     "skill_completion": "not-asserted",
@@ -88,9 +92,9 @@
   "repository": "technology-atlas-skills",
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:630a5eef9a81f5de2381d9574708d8c91adf22af6f6e9b9479be2225c2ceb3fb",
+    "digest": "sha256:a076e8e9e0c303e03ba06f7476573cc76e0ddb169ae103cc23b0a6c3034d0e19",
     "type": "payload-sha256"
   },
-  "source_commit": "8b44f86db4a7ac2ec73dfaf1fee7eb14118d8905",
+  "source_commit": "d1ec99c844baff2f021a7afffe18f68ecd7a2763",
   "status": "local-complete"
 }
