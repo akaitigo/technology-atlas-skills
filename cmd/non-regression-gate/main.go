@@ -99,21 +99,26 @@ type baseline struct {
 		FrontendStatus        string   `json:"frontend_status"`
 	} `json:"evidence_dependency"`
 	RepositoryAdmission struct {
-		RepoContractPath      string `json:"repo_contract_path"`
-		EvidencePath          string `json:"evidence_path"`
-		GraphPath             string `json:"graph_path"`
-		GeneratorPath         string `json:"generator_path"`
-		AuditPath             string `json:"audit_path"`
-		PublicAuditPath       string `json:"public_audit_path"`
-		PublicAttestationPath string `json:"public_attestation_path"`
-		PublicSignersPath     string `json:"public_signers_path"`
-		PublicCIBoundary      string `json:"public_ci_boundary"`
-		DecisionDigest        string `json:"decision_digest"`
-		FleetWrite            string `json:"fleet_write"`
-		WorkspaceWrite        string `json:"workspace_write"`
-		RepoValidate          string `json:"repo_validate"`
-		CompletionEffect      string `json:"completion_effect"`
-		DistributionGapEffect string `json:"distribution_gap_effect"`
+		RepoContractPath       string `json:"repo_contract_path"`
+		EvidencePath           string `json:"evidence_path"`
+		GraphPath              string `json:"graph_path"`
+		GeneratorPath          string `json:"generator_path"`
+		AuditPath              string `json:"audit_path"`
+		PublicAuditPath        string `json:"public_audit_path"`
+		PublicVerifierPath     string `json:"public_verifier_path"`
+		PublicNegativePath     string `json:"public_negative_audit_path"`
+		PublicAttestationPath  string `json:"public_attestation_path"`
+		PublicSignersPath      string `json:"public_signers_path"`
+		PublicCIBoundary       string `json:"public_ci_boundary"`
+		PublicVerification     string `json:"public_ci_verification_mode"`
+		PublicPlatformCheckout string `json:"public_platform_checkout"`
+		PublicLiveRepoValidate string `json:"public_live_repo_validate"`
+		DecisionDigest         string `json:"decision_digest"`
+		FleetWrite             string `json:"fleet_write"`
+		WorkspaceWrite         string `json:"workspace_write"`
+		RepoValidate           string `json:"repo_validate"`
+		CompletionEffect       string `json:"completion_effect"`
+		DistributionGapEffect  string `json:"distribution_gap_effect"`
 	} `json:"repository_admission"`
 	Skills []struct {
 		ID       string   `json:"id"`
@@ -287,10 +292,10 @@ func verify(root, baselinePath, replacementsPath string) error {
 
 func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	contract := base.RepositoryAdmission
-	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
+	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
 		return fmt.Errorf("Repository admission非後退baselineが不足しています")
 	}
-	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicSignersPath} {
+	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicVerifierPath, contract.PublicNegativePath, contract.PublicSignersPath} {
 		if !safeRelative(relative) {
 			return fmt.Errorf("Repository admission再実行Pathが不正です: %s", relative)
 		}
@@ -360,16 +365,23 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		return fmt.Errorf("Repository admission public attestation Pathが不正です")
 	}
 	var attestation struct {
-		DecisionDigest        string `json:"decision_digest"`
+		DecisionDigest     string `json:"decision_digest"`
+		RepositoryContract struct {
+			Path   string `json:"path"`
+			Digest string `json:"digest"`
+		} `json:"repository_contract"`
 		CompletionEffect      string `json:"completion_effect"`
 		DistributionGapEffect string `json:"distribution_gap_effect"`
 		AuthorizationEffect   string `json:"authorization_effect"`
 		PublicCIBoundary      struct {
 			PrivateSourceAvailability string `json:"private_source_availability"`
 			LiveOwnerDecisionRecheck  string `json:"live_owner_decision_recheck"`
+			LiveRepoValidate          string `json:"live_repo_validate"`
 			SyntheticApproval         string `json:"synthetic_approval"`
 			PrivateCheckout           string `json:"private_checkout"`
+			PublicPlatformCheckout    string `json:"public_platform_checkout"`
 			GitHubSecret              string `json:"github_secret"`
+			VerificationMode          string `json:"verification_mode"`
 			Conclusion                string `json:"conclusion"`
 		} `json:"public_ci_boundary"`
 	}
@@ -377,8 +389,22 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 		return fmt.Errorf("Repository admission public attestationを検証できません: %w", err)
 	}
 	boundary := attestation.PublicCIBoundary
-	if attestation.DecisionDigest != contract.DecisionDigest || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.GitHubSecret != "not-required" || boundary.Conclusion != contract.PublicCIBoundary {
+	repoData, repoErr := os.ReadFile(resolve(root, contract.RepoContractPath))
+	if repoErr != nil || attestation.DecisionDigest != contract.DecisionDigest || attestation.RepositoryContract.Path != contract.RepoContractPath || attestation.RepositoryContract.Digest != digestBytes(repoData) || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.LiveRepoValidate != contract.PublicLiveRepoValidate || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.PublicPlatformCheckout != contract.PublicPlatformCheckout || boundary.GitHubSecret != "not-required" || boundary.VerificationMode != contract.PublicVerification || boundary.Conclusion != contract.PublicCIBoundary {
 		return fmt.Errorf("Repository admission public CI権限境界が縮小または偽装されています")
+	}
+	workflowData, err := os.ReadFile(resolve(root, ".github/workflows/verify.yml"))
+	if err != nil {
+		return fmt.Errorf("public CI workflowを検証できません: %w", err)
+	}
+	workflow := string(workflowData)
+	for _, forbidden := range []string{"akaitigo/engineering-platform", "Checkout locked public engineering platform", "path: engineering-platform", "repoctl repo validate"} {
+		if strings.Contains(workflow, forbidden) {
+			return fmt.Errorf("Repository admission public CIがprivate/platform checkoutまたはlive repoctlを再導入しています")
+		}
+	}
+	if !strings.Contains(workflow, "make verify-public-ci") || !strings.Contains(workflow, "ATLAS_ADMISSION_MODE: public-attestation") {
+		return fmt.Errorf("Repository admission public CI attestation入口がありません")
 	}
 	if _, err := os.Stat(resolve(root, contract.PublicAttestationPath+".sig")); err != nil {
 		return fmt.Errorf("Repository admission public attestation署名がありません")

@@ -43,6 +43,8 @@ Definitive Routing Suiteは`evals/definitive-routing/cases.json`を使います�
 
 `make independent-forward-eval-audit`は`fixture-routing`だけを対象とした独立Agent Runを検証します。fresh contextのAgentには隔離Project、Materialize済みSkill、固定Atlas Release、許可Pathだけを渡し、oracle、採点case、期待解は渡しません。外部oracleは変更前2/5 failと変更後5/5 pass、`app/router.py`だけの実変更、保護Path不変、Coverage gap保持、mutation承認拒否を判定します。失敗Artifactを保持し、Core `072d7ca...`のEvidence Dependency Graph Gateをbundle単位で再実行します。この結果のScopeはRepository内Fixtureだけであり、Frontend Behaviorの`independent_forward_eval: not-run`、routing gap 2、partial 112、human decision 0を変更しません。
 
+`make repo-admission-public-ci-negative-audit`は公開CIのattestation-only境界を検証します。正常系は署名、platform exact commit／source digest、`repo.yaml` digest、local-live report digestだけを追跡済み入力から照合し、negative fixtureは署名改ざん、platform digest改ざん、report digest改ざん、`repo.yaml` drift、engineering-platform／private checkout再導入を拒否します。live owner decisionとlive `repoctl repo validate`はローカル`make verify`だけが実行します。
+
 Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の9 required caseを使います。Core正式main固定、4 input kind、stale／missing回答拒否、digest-only拒否、required Evidence／Proof／Closure保持、Subject固有rerun resourceと権限境界、4 Adapter materialization、`install --all` Gap表示を別々に評価します。これはSubject graphの`current-gate-passed`を主張するEvalではありません。
 
 ## Case形式

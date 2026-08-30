@@ -20,20 +20,20 @@
     "independent_forward_eval": "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65",
     "independent_forward_graph": "sha256:a7bb46314556482c93436a1bb436ea0f5763f34aedea43735216be4a1594b1b9",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:2b21a1fb4d4c75e7114bb83a61f15ce2b7364455ee5845e6dbc921f39aea2115",
+    "non_regression_baseline": "sha256:db90d8a3dd9ca2e91bb2cb451e896d95597095445dc6f493de6dda842ac6c858",
     "package_index": "sha256:3f9d94cbbeec9c0cf9f8fb1725fb93fe20d85d1a6955e5dc33439fad48ca9dcb",
     "package_index_signature": "sha256:b16d585981158109eda9e982797a5c73911c287d17fed1ddc56adf23a548f0b7",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_admission_graph": "sha256:fdd25873d16e1dfa2cb8dfaacb1ae99eeb5ed74c8fe0d255279de4b2cf8f6bb0",
+    "repository_admission_graph": "sha256:e7cc06822707ca67cf9f2a93c668886e1a793d5d4a85ed47764b4751970c8870",
     "repository_admission_summary": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
     "repository_contract": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
-    "repository_public_attestation": "sha256:52d193c358d30f7a3ab891afaa42b1ebb0dfd63ee8ee824b8db812a1d326fb54",
-    "repository_public_signature": "sha256:af04b183be10a878dcd65e8b8af5d1c60ff6bcb1345845fd53b06160984593e2",
+    "repository_public_attestation": "sha256:a038f15ce5ce3b5985b7f8e94b44f0def3441b1cebd3d8dc68aa027db1f82d2b",
+    "repository_public_signature": "sha256:7d42740c81bd9e17896bdf539ccc07bdc023aec973947486b11bfd2720e0d30c",
     "repository_public_signers": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
     "repository_release_lock": "sha256:5e9e3a38b624dd9c69a2089f7a5fb0ec5da7b236c3cbfc909ca9a93d08d82298",
     "repository_rollout_binding": "sha256:e199c59478981956c0eac2b90c6928e5beec71b3db1a43fe00f274a86dd6d653",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:4fe0ab4ff054564c846b61318933ee628850aec53f7875909913d485def820a4"
+    "self_audit": "sha256:1e1b980af9deaf433286249f16606854ab74e87643df057ec18cba4601c94b7f"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -118,7 +118,7 @@
     "workspace_write": "allowed"
   },
   "repository_admission_public_ci": {
-    "attested_at": "2026-08-30T15:46:17Z",
+    "attested_at": "2026-08-30T16:20:28Z",
     "authorization_effect": "none",
     "completion_effect": "none",
     "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
@@ -141,9 +141,12 @@
       "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
       "github_secret": "not-required",
       "live_owner_decision_recheck": "local-gate-required-not-replaced",
+      "live_repo_validate": "local-gate-required-not-replaced",
       "private_checkout": "not-requested",
       "private_source_availability": "not-authorized-in-public-ci",
-      "synthetic_approval": "forbidden"
+      "public_platform_checkout": "not-requested",
+      "synthetic_approval": "forbidden",
+      "verification_mode": "signed-attestation-and-recorded-digests-only"
     },
     "public_harness": {
       "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
@@ -151,6 +154,10 @@
       "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
       "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
       "repository": "engineering-platform"
+    },
+    "repository_contract": {
+      "digest": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
+      "path": "repo.yaml"
     },
     "repository_id": "technology-atlas-skills",
     "schema_version": 1,
@@ -161,7 +168,7 @@
   },
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:1324f774092fd4a2b0e15eea4feddae91088d19b5fb301d8e6c411a5c36993d1",
+    "digest": "sha256:30276afbd15e17b5adb79bed21fccbb2fdc9c162fb94a09801134269670be065",
     "type": "payload-sha256"
   },
   "source_commit": "976800b03720bfbc420efc55ab4e1d0c1cd1140e",

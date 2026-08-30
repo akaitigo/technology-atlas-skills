@@ -23,7 +23,7 @@
 - Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
 - Fixture Subject Graph: `fixture-router-atlas` v1.0の実E2E/Core runを26 output、4 input kind、6 Scenario Proof、Closure Planへ束縛し、署名Indexではcurrent 1／missing 2を保持する。旧v0.9とFEのmissing状態、全Completion／推奨fail-closedを維持する。
 - Repository admission: `repo.yaml`と承認済みrollout decision digestをrepoctlの実行結果へ結び、fleet-write／workspace-write／contract validationと専用Evidence Dependency Graphを再検証する。admission passをSubject Completionや公開許可へ昇格しない。
-- Public CI authority boundary: 公開engineering-platformを記録済みexact commit／digestで取得し、ローカルowner decision結果の署名attestationを検証する。private control-planeのlive再検証はローカル必須Gateとして保持し、synthetic approval、private checkout、GitHub Secretを代替にしない。
+- Public CI authority boundary: engineering-platform／private control-planeをcheckoutせず、ローカルowner decision結果、platform exact commit／source digest、`repo.yaml` digest、local-live report digestの署名attestationだけを検証する。live owner decisionとlive `repoctl repo validate`はローカル必須Gateとして保持し、synthetic approval、private／platform checkout、GitHub Secretを代替にしない。negative fixtureは署名、platform digest、report digest、`repo.yaml`、checkout再導入を拒否する。
 
 ## 意図的な非主張
 

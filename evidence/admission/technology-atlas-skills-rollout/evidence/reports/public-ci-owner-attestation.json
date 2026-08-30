@@ -1,5 +1,5 @@
 {
-  "attested_at": "2026-08-30T15:46:17Z",
+  "attested_at": "2026-08-30T16:20:28Z",
   "authorization_effect": "none",
   "completion_effect": "none",
   "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
@@ -22,9 +22,12 @@
     "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
     "github_secret": "not-required",
     "live_owner_decision_recheck": "local-gate-required-not-replaced",
+    "live_repo_validate": "local-gate-required-not-replaced",
     "private_checkout": "not-requested",
     "private_source_availability": "not-authorized-in-public-ci",
-    "synthetic_approval": "forbidden"
+    "public_platform_checkout": "not-requested",
+    "synthetic_approval": "forbidden",
+    "verification_mode": "signed-attestation-and-recorded-digests-only"
   },
   "public_harness": {
     "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
@@ -32,6 +35,10 @@
     "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
     "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
     "repository": "engineering-platform"
+  },
+  "repository_contract": {
+    "digest": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
+    "path": "repo.yaml"
   },
   "repository_id": "technology-atlas-skills",
   "schema_version": 1,

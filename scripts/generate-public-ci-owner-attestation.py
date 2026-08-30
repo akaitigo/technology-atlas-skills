@@ -36,6 +36,7 @@ def main() -> None:
         "id": "technology-atlas-skills-public-ci-owner-attestation-001",
         "attested_at": args.attested_at,
         "repository_id": "technology-atlas-skills",
+        "repository_contract": {"path": "repo.yaml", "digest": digest((root / "repo.yaml").read_bytes())},
         "decision_id": profile["decision_id"],
         "decision_digest": profile["decision_digest"],
         "local_live_gate": {
@@ -55,9 +56,12 @@ def main() -> None:
         "public_ci_boundary": {
             "private_source_availability": "not-authorized-in-public-ci",
             "live_owner_decision_recheck": "local-gate-required-not-replaced",
+            "live_repo_validate": "local-gate-required-not-replaced",
             "synthetic_approval": "forbidden",
             "private_checkout": "not-requested",
+            "public_platform_checkout": "not-requested",
             "github_secret": "not-required",
+            "verification_mode": "signed-attestation-and-recorded-digests-only",
             "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
         },
         "completion_effect": "none",

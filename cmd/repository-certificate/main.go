@@ -90,7 +90,7 @@ func run(root, sourceCommit, issuedAt string) error {
 		return err
 	}
 	boundary, boundaryOK := publicAttestation["public_ci_boundary"].(map[string]any)
-	if !boundaryOK || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
+	if !boundaryOK || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["live_repo_validate"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["private_checkout"] != "not-requested" || boundary["public_platform_checkout"] != "not-requested" || boundary["github_secret"] != "not-required" || boundary["verification_mode"] != "signed-attestation-and-recorded-digests-only" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
 		return fmt.Errorf("Repository admission public CI権限境界が不正です")
 	}
 	payload := map[string]any{

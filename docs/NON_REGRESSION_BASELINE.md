@@ -14,6 +14,8 @@ Repository admissionについては、`repo.yaml`のclassification、lifecycle�
 
 Evidence DependencyについてはCore正式main、4 input kind、2 structure、4禁止操作、Completion／推奨回答fail-closed、全Adapter machine reference、Subject固有rerun resource、`install --all`の未発行Subject Gap表示を10 caseで固定します。Fixture v1.0のcurrent Subject graphと、旧v0.9／FEのmissing graphを別状態として固定し、rerun resourceの権限境界、Gap表示、caseの削除・集約・optional化を拒否します。
 
+Public CI admissionは署名attestationと追跡済みdigestだけを検証し、engineering-platform／private control-plane checkoutとlive `repoctl`を禁止します。platform exact commit／entrypoint・admission・contract digest、`repo.yaml` digest、local-live report digest、local-only Gate非代替をbaselineへ固定し、checkoutや権限代替の再導入を拒否します。
+
 ## 禁止する回避
 
 - Coverage不足を`excluded`、`infeasible`、`optional`、`out-of-scope`等へ変更し、Routing対象外またはScope外として閉じること。

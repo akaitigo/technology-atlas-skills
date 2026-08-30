@@ -37,17 +37,6 @@ jobs:
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
-      - name: Read repository admission platform commit
-        id: platform-lock
-        working-directory: technology-atlas-skills
-        shell: bash
-        run: |
-          set -euo pipefail
-          binding="evidence/admission/technology-atlas-skills-rollout/inputs/harness/repoctl-binding.json"
-          commit="$(jq -r '.commit' "$binding")"
-          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
-
       - name: Checkout locked Core
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -55,15 +44,6 @@ jobs:
           ref: ${{ steps.core-lock.outputs.commit }}
           fetch-depth: 0
           path: reference-atlas-core
-          persist-credentials: false
-
-      - name: Checkout locked public engineering platform
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          repository: akaitigo/engineering-platform
-          ref: ${{ steps.platform-lock.outputs.commit }}
-          fetch-depth: 0
-          path: engineering-platform
           persist-credentials: false
 
       - name: Set up pinned Go

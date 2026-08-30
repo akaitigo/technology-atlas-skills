@@ -70,9 +70,14 @@ ssh-keygen -Y verify -f "$bundle/inputs/profile/owner-attestation-signers" -I "$
 jq -e '
   .public_ci_boundary.private_source_availability == "not-authorized-in-public-ci" and
   .public_ci_boundary.live_owner_decision_recheck == "local-gate-required-not-replaced" and
+  .public_ci_boundary.live_repo_validate == "local-gate-required-not-replaced" and
   .public_ci_boundary.synthetic_approval == "forbidden" and
+  .public_ci_boundary.private_checkout == "not-requested" and
+  .public_ci_boundary.public_platform_checkout == "not-requested" and
+  .public_ci_boundary.verification_mode == "signed-attestation-and-recorded-digests-only" and
   .completion_effect == "none" and .distribution_gap_effect == "none" and .authorization_effect == "none"
 ' "$attestation" >/dev/null
+python3 "$repo_root/scripts/verify-public-ci-attestation.py" --root "$repo_root" --bundle "$bundle"
 
 git -C "$core_root" cat-file -e "$core_commit^{commit}"
 mkdir -p "$temp_root/core"

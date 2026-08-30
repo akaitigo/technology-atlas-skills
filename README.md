@@ -4,7 +4,7 @@
 
 固定されたSubject Atlas Releaseを、知識を複製せずAgent Skillへ段階的にRouteする配布基盤です。利用者向け文書とCLIメッセージは日本語、機械識別子は英語を正本とします。
 
-公開正本は[akaitigo/technology-atlas-skills](https://github.com/akaitigo/technology-atlas-skills)の`main`です。GitHub Actionsは固定Action SHA、Core lock commit、公開engineering-platform commitを使い、秘密情報なし・`contents: read`で公開再現可能なGateを実行します。private control-planeのlive owner decisionは公開CIへ持ち込まず、ローカル必須Gateの結果を署名・digest束縛したattestationだけを検証します。
+公開正本は[akaitigo/technology-atlas-skills](https://github.com/akaitigo/technology-atlas-skills)の`main`です。GitHub Actionsは固定Action SHAとCore lock commitを使い、秘密情報なし・`contents: read`で公開再現可能なGateを実行します。公開CIはengineering-platformやprivate control-planeをcheckoutせず、ローカル必須Gateの結果、固定platform commit／source digest、`repo.yaml`、report digestを束縛した署名attestationだけをfail closed検証します。
 
 本Repositoryは`reference-atlas-core`の`docs/SKILL_CONTRACT.md`、Mastery Contract v1、Schemaを正本とし、Core commitは`contracts/core.lock.json`に固定します。
 
@@ -53,7 +53,7 @@ make publication-audit
 
 Workspace admissionの正本は`repo.yaml`です。`make repo-admission-audit`は承認済みrollout decisionのdigest、repoctl binding、fleet-write／workspace-write admission、contract validation、Core Evidence Dependency Graphを再検証します。
 
-`make verify-public-ci`はprivate control-planeを取得できない公開runner向けです。公開engineering-platformを記録済みexact commitで検証し、署名付きowner attestationと公開可能なEvidence digestを照合します。この入口はlive owner decisionを再検証したとは主張せず、synthetic approval、private checkout、GitHub Secretによる権限代替を禁止します。ローカルの`make verify`と`make repo-admission-audit`は削除・skipされません。
+`make verify-public-ci`はprivate control-planeとengineering-platformを取得しない公開runner向けです。署名付きowner attestationから記録済みplatform exact commit、entrypoint／admission／contract source digest、`repo.yaml` digest、fleet／workspace／repo-validate／summary report digestを照合します。この入口はlive owner decisionやlive `repoctl repo validate`を再検証したとは主張せず、synthetic approval、private／platform checkout、GitHub Secretによる権限代替を禁止します。署名、各digest、`repo.yaml`、checkout非再導入はnegative fixtureでも拒否します。ローカルの`make verify`と`make repo-admission-audit`はlive `repoctl`必須のままです。
 
 Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
 
