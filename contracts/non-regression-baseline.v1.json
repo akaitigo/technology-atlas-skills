@@ -145,7 +145,8 @@
       "proof-and-closure-structure-cannot-shrink",
       "subject-specific-actual-rerun-route-is-required",
       "all-adapters-materialize-machine-reference",
-      "install-all-keeps-unavailable-subject-gap-visible"
+      "install-all-keeps-unavailable-subject-gap-visible",
+      "current-fixture-subject-graph-is-signed-without-completion-promotion"
     ],
     "input_kinds": ["source", "harness", "runtime", "profile"],
     "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
@@ -155,7 +156,12 @@
       "shrink-scenario-proof-structure",
       "shrink-scenario-closure-plan"
     ],
-    "fail_closed_outputs": ["completion-answer", "recommendation-answer"]
+    "fail_closed_outputs": ["completion-answer", "recommendation-answer"],
+    "fixture_graph_path": "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+    "fixture_current_version": "v1.0.0",
+    "fixture_current_status": "current-gate-passed",
+    "legacy_status": "missing-graph-fail-closed",
+    "frontend_status": "missing-graph-fail-closed"
   },
   "repository_admission": {
     "repo_contract_path": "repo.yaml",
@@ -163,6 +169,10 @@
     "graph_path": "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
     "generator_path": "scripts/generate-repo-admission-evidence.py",
     "audit_path": "scripts/repo-admission-audit.sh",
+    "public_audit_path": "scripts/repo-admission-public-ci-audit.sh",
+    "public_attestation_path": "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
+    "public_signers_path": "keys/owner-attestation-signers",
+    "public_ci_boundary": "recorded-owner-attestation-valid-not-live-authority-recheck",
     "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
     "fleet_write": "allowed",
     "workspace_write": "allowed",

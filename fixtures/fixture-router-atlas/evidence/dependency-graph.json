@@ -1,0 +1,540 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "generated_at": "2026-08-30T15:43:08Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:85c9ee3a39ebd83ff78bf8390ed944a7e01b559ce52f765e06d262aee61e57ea",
+      "current_digest": "sha256:85c9ee3a39ebd83ff78bf8390ed944a7e01b559ce52f765e06d262aee61e57ea",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "atlas.yaml",
+        "atlas/capabilities/index.json",
+        "atlas/capabilities/coverage-gap.json",
+        "atlas/capabilities/request-routing.json",
+        "atlas/capabilities/safe-recovery.json",
+        "atlas/decisions/routing-strategy.json",
+        "labs/request-routing.json",
+        "operations/runbooks/safe-recovery.json",
+        "operations/runbooks/security-scope.json"
+      ],
+      "observed_at": "2026-08-30T15:43:08Z"
+    },
+    {
+      "baseline_digest": "sha256:7dc3240f915850db0ce129f9c7e8d39f57742566f193edfd1f351bf2392159e5",
+      "current_digest": "sha256:7dc3240f915850db0ce129f9c7e8d39f57742566f193edfd1f351bf2392159e5",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "evals/cases.json",
+        "tests/e2e.sh",
+        ".agents/skills/fixture-routing-router/scripts/route.py"
+      ],
+      "observed_at": "2026-08-30T15:43:08Z"
+    },
+    {
+      "baseline_digest": "sha256:4fb8b2788323becb71ef077d6c69d5b15dd6a45681ffba237fa5eb75efdfd827",
+      "current_digest": "sha256:4fb8b2788323becb71ef077d6c69d5b15dd6a45681ffba237fa5eb75efdfd827",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "evidence/dependency-inputs/runtime.json"
+      ],
+      "observed_at": "2026-08-30T15:43:08Z"
+    },
+    {
+      "baseline_digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
+      "current_digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "mastery.yaml",
+        "coverage.yaml",
+        "sources.lock.yaml",
+        "skill.package.yaml",
+        "DEPTH_PARITY_MATRIX.json"
+      ],
+      "observed_at": "2026-08-30T15:43:08Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:928f1f46963154c735bf5cde92014709058739f14742e87b102e3f58b67f8190",
+      "id": "fixture.cleanup-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.cleanup.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:af77f04e6822f1dbbe5c092aaf750396594316a8886eee0a7eb2d043abe1ea09",
+      "id": "fixture.compatibility-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.compatibility.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:f2f2be5e70db76a9c0e7fda71e8be4df60844802dc2a1acfccb0b14d1e55ce5a",
+      "id": "fixture.failure-recovery-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.failure-recovery.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:9fa0235d230979a65371ad615b30363f62bccbace513813df27cd7e0916bcd33",
+      "id": "fixture.rights-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.rights.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:e15bc821baf8a4ab04e2a968ce3fbea894f82cbd8e14624413a7fcf3c1c4c0c1",
+      "id": "fixture.skill-eval-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.skill-eval.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:20329594ac7b16a02940e4b1fadab8aa6e7fec77fef890bc616b91534d7833c0",
+      "id": "fixture.supply-chain-evidence",
+      "kind": "runtime-evidence",
+      "path": "evidence/fixture.supply-chain.evidence.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:41a74b2445abb311f39a4539b5cc4791bb7e7707675d33dbed8f749c6b324082",
+      "id": "artifact-cleanup",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/cleanup.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:9d9a3c6fcd3439ffa04c0f04ed278719df43e4bf9d48877eec689ab24f1b9d24",
+      "id": "artifact-compatibility",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/compatibility.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:c168693279336184e236fcf7a251ae54ecff6c14ec46ffcd3cfc127b911a5351",
+      "id": "artifact-e2e",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/e2e.log",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d4683f4402e408c3b36db197286e170b98f569d350af1c33456e1d9dc5d71867",
+      "id": "artifact-environment",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/environment.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:e6f0e42c24b356da2e536ccfc03a8a1c148b2da65540a7b9bd2288b522a68d3d",
+      "id": "artifact-failure-recovery",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/failure-recovery.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:955faec75533203579eef2e92d3e649e5e3dd267c8ec1d94c916bafa2177c96d",
+      "id": "artifact-rights",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/rights.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:81abbc3e919331ecc419d21f4335d695bd0f3872d8443337b3c42e24ee52b90b",
+      "id": "artifact-skill-eval-result",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/skill-eval-result.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:3cf3b0856ed43a8277c5303273e28838b1bbb1387cb83447e8d8928b7fdc6fce",
+      "id": "artifact-supply-chain",
+      "kind": "runtime-evidence",
+      "path": "evidence/artifacts/supply-chain.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:2828e8d4d9f4f1768838255a11f498c475453936ed8a44588d8974342c2ea729",
+      "id": "evidence-index",
+      "kind": "derived-evidence",
+      "path": "evidence/index.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+      "id": "skill-eval",
+      "kind": "skill-eval",
+      "path": "evals/fixture-router.skill-eval.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
+      "id": "completion-certificate",
+      "kind": "derived-evidence",
+      "path": "evidence/completion-certificate.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:f6cce59bdce2c1e7660c85fb9e82f6268471143b797a3621806036ea34c13648",
+      "id": "provenance",
+      "kind": "derived-evidence",
+      "path": "provenance.yaml",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:95140b64dabb78ef983d36a4ede740726c9a12ad9ca388da4143bff9701456ec",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:db3597e5633261ccf8422e70e3943b854532c9045a58e47b77b0dc6186f57c11",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:73dc6706b6ed44122850e67527a46a6669240fda2b2e0d562bad08a9010d8bf6",
+      "id": "scenario-supply-chain",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/supply-chain.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:db14513e4ca57197daaa22d8617bf99ce346eb5b84c54876ae50f3ea32a16a4c",
+      "id": "scenario-rights",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/rights.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d62bd979c029e662e283738727fb39c982576c0235dd76d3c25a1a57cd1f0c3b",
+      "id": "scenario-failure-recovery",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/failure-recovery.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:c3fafb9e3d2321e333437f1dfd1995464aa6ef7c91e7c01298dca49fe2ab66a0",
+      "id": "scenario-cleanup",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/cleanup.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:7795f65d33cd13a4810acae7350d02ad599ef2e21edf20ccf8a901d6b53c5b04",
+      "id": "scenario-compatibility",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/compatibility.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:04047027560beb0fa845a9e3daec2b5e41f0dc837e9c3b1af73ba34a0f571f77",
+      "id": "scenario-skill-eval",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/skill-eval.proof.json",
+      "run_id": "fixture-subject-rerun-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_rerun_required": true,
+    "closure_plan_structure_invariant": true,
+    "digest_only_closure_forbidden": true,
+    "missing_rerun_targets_fail": true,
+    "proof_structure_invariant": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/fixture.cleanup.evidence.json",
+    "evidence/fixture.compatibility.evidence.json",
+    "evidence/fixture.failure-recovery.evidence.json",
+    "evidence/fixture.rights.evidence.json",
+    "evidence/fixture.skill-eval.evidence.json",
+    "evidence/fixture.supply-chain.evidence.json",
+    "evidence/artifacts/cleanup.json",
+    "evidence/artifacts/compatibility.json",
+    "evidence/artifacts/e2e.log",
+    "evidence/artifacts/environment.json",
+    "evidence/artifacts/failure-recovery.json",
+    "evidence/artifacts/rights.json",
+    "evidence/artifacts/skill-eval-result.json",
+    "evidence/artifacts/supply-chain.json",
+    "evidence/index.json",
+    "evals/fixture-router.skill-eval.json",
+    "evidence/completion-certificate.json",
+    "provenance.yaml",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/closure-plan.json",
+    "evidence/scenarios/supply-chain.proof.json",
+    "evidence/scenarios/rights.proof.json",
+    "evidence/scenarios/failure-recovery.proof.json",
+    "evidence/scenarios/cleanup.proof.json",
+    "evidence/scenarios/compatibility.proof.json",
+    "evidence/scenarios/skill-eval.proof.json"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "make e2e core-audit; generate fixture Subject dependency graph",
+      "completed_at": "2026-08-30T15:43:08Z",
+      "execution_kind": "runtime",
+      "id": "fixture-subject-rerun-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:85c9ee3a39ebd83ff78bf8390ed944a7e01b559ce52f765e06d262aee61e57ea",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:7dc3240f915850db0ce129f9c7e8d39f57742566f193edfd1f351bf2392159e5",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:4fb8b2788323becb71ef077d6c69d5b15dd6a45681ffba237fa5eb75efdfd827",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:2fbe81b3f59c91eb06b2fdd3db9379fa7de16de2d180838e0399a85c094ecb43",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "fixture.cleanup-evidence",
+        "fixture.compatibility-evidence",
+        "fixture.failure-recovery-evidence",
+        "fixture.rights-evidence",
+        "fixture.skill-eval-evidence",
+        "fixture.supply-chain-evidence",
+        "artifact-cleanup",
+        "artifact-compatibility",
+        "artifact-e2e",
+        "artifact-environment",
+        "artifact-failure-recovery",
+        "artifact-rights",
+        "artifact-skill-eval-result",
+        "artifact-supply-chain",
+        "evidence-index",
+        "skill-eval",
+        "completion-certificate",
+        "provenance",
+        "scenario-proof-index",
+        "closure-plan",
+        "scenario-supply-chain",
+        "scenario-rights",
+        "scenario-failure-recovery",
+        "scenario-cleanup",
+        "scenario-compatibility",
+        "scenario-skill-eval"
+      ],
+      "result": "passed",
+      "runtime_identity": {
+        "architecture": "arm64",
+        "go": "go1.26.0",
+        "os": "Darwin"
+      },
+      "started_at": "2026-08-30T15:43:08Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current",
+  "structures": [
+    {
+      "baseline_digest": "sha256:dbea2970a3e273125f36150051ddefaf5347644856d0ca57f24316964c332291",
+      "id": "fixture-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:7414de7a913c214895d190571d0c280f4006e2ffb21b554db5f6defd838de624",
+      "id": "fixture-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

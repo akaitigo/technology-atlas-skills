@@ -120,6 +120,9 @@ def main() -> None:
         "allowed_operations": ["localWorkspaceWrite", "featureBranch", "dcoCommit"],
         "forbidden_operations": ["forcePush", "historyRewrite", "paidServices", "productionOrSharedEnvironment", "authorityHumanReview", "baselineReduction", "publicationPublic", "cloudWrite"],
     })
+    signer_source = root / "keys/owner-attestation-signers"
+    signer_target = output / "inputs/profile/owner-attestation-signers"
+    signer_target.write_bytes(signer_source.read_bytes())
 
     result_paths = {}
     for name, value in results.items():
@@ -172,6 +175,15 @@ def main() -> None:
         ("scenario-proof", "scenario-proof", "evidence/scenarios/admission.proof.json"),
         ("closure-plan", "closure-plan", "evidence/scenarios/closure-plan.json"),
     ]
+    attestation_path = output / "evidence/reports/public-ci-owner-attestation.json"
+    signature_path = output / "evidence/reports/public-ci-owner-attestation.json.sig"
+    if attestation_path.exists() != signature_path.exists():
+        raise SystemExit("public CI owner attestation and signature must exist together")
+    if attestation_path.exists():
+        output_specs.extend([
+            ("public-ci-owner-attestation", "derived-evidence", "evidence/reports/public-ci-owner-attestation.json"),
+            ("public-ci-owner-attestation-signature", "derived-evidence", "evidence/reports/public-ci-owner-attestation.json.sig"),
+        ])
     output_ids = [item[0] for item in output_specs]
     outputs = [{
         "id": item_id, "kind": kind, "path": path, "digest": digest((output / path).read_bytes()),
@@ -184,7 +196,7 @@ def main() -> None:
         "inputs": inputs, "outputs": outputs,
         "runs": [{
             "id": "repo-admission-run-001", "execution_kind": "runtime",
-            "command": "repoctl fleet-write admission; workspace-write admission; repo validate",
+            "command": "repoctl fleet-write admission; workspace-write admission; repo validate; verify signed public CI owner attestation",
             "started_at": now, "completed_at": now, "result": "passed", "attempts": 1,
             "runtime_identity": {"repoctl": "dev", "os": platform.system(), "architecture": platform.machine()},
             "input_bindings": [{"input_id": item["id"], "digest": item["current_digest"]} for item in inputs],

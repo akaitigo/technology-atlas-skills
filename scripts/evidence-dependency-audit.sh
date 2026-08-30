@@ -18,12 +18,12 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 9 and .sequence == 10 and
+  .schema_version == 9 and .sequence == 11 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
     .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
-    .evidence_dependency.status == "missing-graph-fail-closed" and
+    (.evidence_dependency.status == "missing-graph-fail-closed" or .evidence_dependency.status == "current-gate-passed") and
     .evidence_dependency.completion_answer == "fail-closed" and
     .evidence_dependency.recommendation_answer == "fail-closed" and
     .evidence_dependency.rerun_route.status == "actual-rerun-required" and
@@ -31,6 +31,23 @@ jq -e '
     .evidence_dependency.rerun_route.authorization == "host-and-user-approval-required" and
     .evidence_dependency.rerun_route.commands[-1] == "atlas audit <subject-atlas-directory> --gate evidence-dependency"
   ))
+' "$index" >/dev/null
+
+fixture_graph="$repo_root/fixtures/fixture-router-atlas/evidence/dependency-graph.json"
+fixture_graph_digest="sha256:$(shasum -a 256 "$fixture_graph" | awk '{print $1}')"
+jq -e --arg digest "$fixture_graph_digest" '
+  (.packages[] | select(.version == "v1.0.0") |
+    .evidence_dependency.status == "current-gate-passed" and
+    .evidence_dependency.graph.path == "fixtures/fixture-router-atlas/evidence/dependency-graph.json" and
+    .evidence_dependency.graph.digest == $digest and
+    .evidence_dependency.completion_answer == "fail-closed" and
+    .evidence_dependency.recommendation_answer == "fail-closed") and
+  (.packages[] | select(.version == "v0.9.0") |
+    .evidence_dependency.status == "missing-graph-fail-closed" and
+    (.evidence_dependency.graph == null)) and
+  (.subjects[] | select(.subject == "frontend-behavior") |
+    .evidence_dependency.status == "missing-graph-fail-closed" and
+    .definitive_eval.independent_forward_eval == "not-run")
 ' "$index" >/dev/null
 
 jq -e '
@@ -46,7 +63,7 @@ jq -e '
 jq -e '.packages | all(.compatibility | to_entries | all(.value.evidence_dependency_handling == "fail-closed-and-route-actual-rerun"))' "$index" >/dev/null
 jq -e '.packages | all((.evidence_dependency.rerun_route.commands | index("./scripts/independent-forward-eval-audit.sh")) != null)' "$index" >/dev/null
 
-jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 9 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
+jq -e '.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and (.cases | length) == 10 and ([.cases[].status] | all(. == "required"))' "$suite" >/dev/null
 
 if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   while IFS=$'\t' read -r item_path expected_digest expected_size; do
@@ -59,12 +76,7 @@ if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   snapshot_root=$(mktemp -d)
   trap 'rm -rf "$snapshot_root"' EXIT
   git -C "$core_root" archive "$commit" | tar -x -C "$snapshot_root"
-  gate_log="$snapshot_root/missing-graph-gate.log"
-  if (cd "$snapshot_root" && GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$repo_root/fixtures/fixture-router-atlas" --gate evidence-dependency) >"$gate_log" 2>&1; then
-    echo "missing graphをCore gateが受理しました" >&2
-    exit 1
-  fi
-  grep -q 'dependency-graph.json' "$gate_log"
+  (cd "$snapshot_root" && GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$repo_root/fixtures/fixture-router-atlas" --gate evidence-dependency)
 fi
 
-printf '%s\n' "Evidence Dependency監査合格: Core main固定、全Subject fail-closed、実再実行Route、機械可読Evalを保持"
+printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、missing=2、全回答fail-closed、実再実行Route、機械可読Evalを保持"

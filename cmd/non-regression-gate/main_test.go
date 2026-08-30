@@ -163,6 +163,19 @@ func TestNonRegressionGateRejectsRepositoryAdmissionRelaxation(t *testing.T) {
 	}
 }
 
+func TestNonRegressionGateRejectsPublicCIAuthoritySubstitution(t *testing.T) {
+	repository := repositoryRoot(t)
+	root := copyInputs(t, repository)
+	path := filepath.Join(root, "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json")
+	mutateJSON(t, path, func(document map[string]any) {
+		document["public_ci_boundary"].(map[string]any)["synthetic_approval"] = "allowed"
+	})
+	err := verify(root, "contracts/non-regression-baseline.v1.json", "migrations/non-regression-replacements.json")
+	if err == nil || !strings.Contains(err.Error(), "public CI権限境界") {
+		t.Fatalf("public CIによるprivate authority代替が拒否されませんでした: %v", err)
+	}
+}
+
 func TestNonRegressionGateRejectsCaseAggregationAndRequiredEvidenceRemoval(t *testing.T) {
 	repository := repositoryRoot(t)
 
@@ -239,11 +252,16 @@ func copyInputs(t *testing.T, repository string) string {
 		"evals/independent-forward/cases.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
 		"evidence/forward-eval/fixture-routing-independent-agent/evidence/dependency-graph.json",
+		"fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 		"repo.yaml",
 		"scripts/generate-repo-admission-evidence.py",
 		"scripts/repo-admission-audit.sh",
+		"scripts/repo-admission-public-ci-audit.sh",
+		"keys/owner-attestation-signers",
 		"evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
 		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
+		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
+		"evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
 		"evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
 		"index/packages.json",
 		"fixtures/fixture-router-atlas/mastery.yaml",

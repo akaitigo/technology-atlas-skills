@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "tamper-rejection",
+  "id": "fixture-supply-chain-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/supply-chain.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.supply-chain",
+  "target_set": "fixture-routing-v1"
+}

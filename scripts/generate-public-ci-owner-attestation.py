@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Create a public-safe binding to a locally verified private owner decision."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def digest(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--attested-at", required=True)
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    bundle = root / "evidence/admission/technology-atlas-skills-rollout"
+    reports = bundle / "evidence/reports"
+    summary = json.loads((reports / "summary.json").read_text(encoding="utf-8"))
+    profile = json.loads((bundle / "inputs/profile/rollout-binding.json").read_text(encoding="utf-8"))
+    harness = json.loads((bundle / "inputs/harness/repoctl-binding.json").read_text(encoding="utf-8"))
+    if summary["status"] != "pass" or summary["completion_effect"] != "none" or summary["distribution_gap_effect"] != "none":
+        raise SystemExit("local admission summary is not a bounded pass")
+
+    report_bindings = {}
+    for name in ("fleet-write.json", "workspace-write.json", "repo-validate.json", "summary.json"):
+        report_bindings[name] = digest((reports / name).read_bytes())
+    document = {
+        "schema_version": 1,
+        "id": "technology-atlas-skills-public-ci-owner-attestation-001",
+        "attested_at": args.attested_at,
+        "repository_id": "technology-atlas-skills",
+        "decision_id": profile["decision_id"],
+        "decision_digest": profile["decision_digest"],
+        "local_live_gate": {
+            "status": "passed-on-owner-managed-host",
+            "fleet_write": summary["fleet_write"],
+            "workspace_write": summary["workspace_write"],
+            "repo_validate": summary["repo_validate"],
+            "report_digests": report_bindings,
+        },
+        "public_harness": {
+            "repository": harness["repository"],
+            "commit": harness["commit"],
+            "entrypoint_digest": harness["entrypoint_digest"],
+            "admission_source_digest": harness["admission_source_digest"],
+            "contract_source_digest": harness["contract_source_digest"],
+        },
+        "public_ci_boundary": {
+            "private_source_availability": "not-authorized-in-public-ci",
+            "live_owner_decision_recheck": "local-gate-required-not-replaced",
+            "synthetic_approval": "forbidden",
+            "private_checkout": "not-requested",
+            "github_secret": "not-required",
+            "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
+        },
+        "completion_effect": "none",
+        "distribution_gap_effect": "none",
+        "authorization_effect": "none",
+        "signature": {"namespace": "atlas-owner-attestation", "principal": "84075783+akaitigo@users.noreply.github.com"},
+    }
+    destination = reports / "public-ci-owner-attestation.json"
+    destination.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print(destination)
+
+
+if __name__ == "__main__":
+    main()

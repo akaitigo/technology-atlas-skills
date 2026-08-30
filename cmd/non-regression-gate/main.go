@@ -81,15 +81,20 @@ type baseline struct {
 		DistributionEffect string   `json:"distribution_effect"`
 	} `json:"independent_forward_eval"`
 	EvidenceDependency struct {
-		ReferencePath      string   `json:"reference_path"`
-		EvalSuitePath      string   `json:"eval_suite_path"`
-		CoreCommit         string   `json:"core_commit"`
-		AdapterHandling    string   `json:"adapter_handling"`
-		RequiredCaseIDs    []string `json:"required_case_ids"`
-		InputKinds         []string `json:"input_kinds"`
-		RequiredStructures []string `json:"required_structures"`
-		ForbiddenActions   []string `json:"forbidden_actions"`
-		FailClosedOutputs  []string `json:"fail_closed_outputs"`
+		ReferencePath         string   `json:"reference_path"`
+		EvalSuitePath         string   `json:"eval_suite_path"`
+		CoreCommit            string   `json:"core_commit"`
+		AdapterHandling       string   `json:"adapter_handling"`
+		RequiredCaseIDs       []string `json:"required_case_ids"`
+		InputKinds            []string `json:"input_kinds"`
+		RequiredStructures    []string `json:"required_structures"`
+		ForbiddenActions      []string `json:"forbidden_actions"`
+		FailClosedOutputs     []string `json:"fail_closed_outputs"`
+		FixtureGraphPath      string   `json:"fixture_graph_path"`
+		FixtureCurrentVersion string   `json:"fixture_current_version"`
+		FixtureCurrentStatus  string   `json:"fixture_current_status"`
+		LegacyStatus          string   `json:"legacy_status"`
+		FrontendStatus        string   `json:"frontend_status"`
 	} `json:"evidence_dependency"`
 	RepositoryAdmission struct {
 		RepoContractPath      string `json:"repo_contract_path"`
@@ -97,6 +102,10 @@ type baseline struct {
 		GraphPath             string `json:"graph_path"`
 		GeneratorPath         string `json:"generator_path"`
 		AuditPath             string `json:"audit_path"`
+		PublicAuditPath       string `json:"public_audit_path"`
+		PublicAttestationPath string `json:"public_attestation_path"`
+		PublicSignersPath     string `json:"public_signers_path"`
+		PublicCIBoundary      string `json:"public_ci_boundary"`
 		DecisionDigest        string `json:"decision_digest"`
 		FleetWrite            string `json:"fleet_write"`
 		WorkspaceWrite        string `json:"workspace_write"`
@@ -276,10 +285,10 @@ func verify(root, baselinePath, replacementsPath string) error {
 
 func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	contract := base.RepositoryAdmission
-	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
+	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "allowed" || contract.WorkspaceWrite != "allowed" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") {
 		return fmt.Errorf("Repository admission非後退baselineが不足しています")
 	}
-	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath} {
+	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicSignersPath} {
 		if !safeRelative(relative) {
 			return fmt.Errorf("Repository admission再実行Pathが不正です: %s", relative)
 		}
@@ -336,7 +345,7 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	if err := readJSON(resolve(root, contract.GraphPath), &graph); err != nil {
 		return err
 	}
-	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 7 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 7 || len(graph.Structures) != 2 {
+	if graph.Status != "current" || len(graph.Inputs) != 4 || len(graph.Outputs) != 9 || len(graph.Runs) != 1 || len(graph.RequiredOutputs) != 9 || len(graph.Structures) != 2 {
 		return fmt.Errorf("Repository admission Evidence Dependency Graphが縮小またはstaleです")
 	}
 	var profile struct {
@@ -344,6 +353,33 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	}
 	if err := readJSON(resolve(root, "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json"), &profile); err != nil || profile.DecisionDigest != contract.DecisionDigest {
 		return fmt.Errorf("Repository admission owner decision bindingが一致しません")
+	}
+	if !safeRelative(contract.PublicAttestationPath) {
+		return fmt.Errorf("Repository admission public attestation Pathが不正です")
+	}
+	var attestation struct {
+		DecisionDigest        string `json:"decision_digest"`
+		CompletionEffect      string `json:"completion_effect"`
+		DistributionGapEffect string `json:"distribution_gap_effect"`
+		AuthorizationEffect   string `json:"authorization_effect"`
+		PublicCIBoundary      struct {
+			PrivateSourceAvailability string `json:"private_source_availability"`
+			LiveOwnerDecisionRecheck  string `json:"live_owner_decision_recheck"`
+			SyntheticApproval         string `json:"synthetic_approval"`
+			PrivateCheckout           string `json:"private_checkout"`
+			GitHubSecret              string `json:"github_secret"`
+			Conclusion                string `json:"conclusion"`
+		} `json:"public_ci_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.PublicAttestationPath), &attestation); err != nil {
+		return fmt.Errorf("Repository admission public attestationを検証できません: %w", err)
+	}
+	boundary := attestation.PublicCIBoundary
+	if attestation.DecisionDigest != contract.DecisionDigest || attestation.CompletionEffect != "none" || attestation.DistributionGapEffect != "none" || attestation.AuthorizationEffect != "none" || boundary.PrivateSourceAvailability != "not-authorized-in-public-ci" || boundary.LiveOwnerDecisionRecheck != "local-gate-required-not-replaced" || boundary.SyntheticApproval != "forbidden" || boundary.PrivateCheckout != "not-requested" || boundary.GitHubSecret != "not-required" || boundary.Conclusion != contract.PublicCIBoundary {
+		return fmt.Errorf("Repository admission public CI権限境界が縮小または偽装されています")
+	}
+	if _, err := os.Stat(resolve(root, contract.PublicAttestationPath+".sig")); err != nil {
+		return fmt.Errorf("Repository admission public attestation署名がありません")
 	}
 	return nil
 }
@@ -493,7 +529,7 @@ func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 }
 
 func verifyEvidenceDependencyBaseline(root string, base baseline) error {
-	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 9 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 {
+	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 10 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 || base.EvidenceDependency.FixtureGraphPath == "" || base.EvidenceDependency.FixtureCurrentVersion != "v1.0.0" || base.EvidenceDependency.FixtureCurrentStatus != "current-gate-passed" || base.EvidenceDependency.LegacyStatus != "missing-graph-fail-closed" || base.EvidenceDependency.FrontendStatus != "missing-graph-fail-closed" {
 		return fmt.Errorf("Evidence Dependency非後退baselineが不足しています")
 	}
 	var references struct {
@@ -532,16 +568,41 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 	}
 	var index struct {
 		Packages []struct {
+			Version            string `json:"version"`
+			EvidenceDependency struct {
+				Status               string `json:"status"`
+				CompletionAnswer     string `json:"completion_answer"`
+				RecommendationAnswer string `json:"recommendation_answer"`
+				Graph                *struct {
+					Path   string `json:"path"`
+					Digest string `json:"digest"`
+				} `json:"graph"`
+			} `json:"evidence_dependency"`
 			Compatibility map[string]struct {
 				EvidenceDependencyHandling string `json:"evidence_dependency_handling"`
 				BoundedReplayHandling      string `json:"bounded_replay_handling"`
 			} `json:"compatibility"`
 		} `json:"packages"`
+		Subjects []struct {
+			Subject            string `json:"subject"`
+			EvidenceDependency struct {
+				Status string `json:"status"`
+			} `json:"evidence_dependency"`
+		} `json:"subjects"`
 	}
 	if err := readJSON(resolve(root, "index/packages.json"), &index); err != nil {
 		return err
 	}
 	for _, item := range index.Packages {
+		if item.Version == base.EvidenceDependency.FixtureCurrentVersion {
+			graphData, err := os.ReadFile(resolve(root, base.EvidenceDependency.FixtureGraphPath))
+			if err != nil || item.EvidenceDependency.Status != base.EvidenceDependency.FixtureCurrentStatus || item.EvidenceDependency.Graph == nil || item.EvidenceDependency.Graph.Path != base.EvidenceDependency.FixtureGraphPath || item.EvidenceDependency.Graph.Digest != digestBytes(graphData) || item.EvidenceDependency.CompletionAnswer != "fail-closed" || item.EvidenceDependency.RecommendationAnswer != "fail-closed" {
+				return fmt.Errorf("Fixture Subject current graphの署名bindingまたは非完成境界が不正です")
+			}
+		}
+		if item.Version == "v0.9.0" && (item.EvidenceDependency.Status != base.EvidenceDependency.LegacyStatus || item.EvidenceDependency.Graph != nil) {
+			return fmt.Errorf("旧Packageのmissing graph履歴が不正に変更されています")
+		}
 		for adapter, compatibility := range item.Compatibility {
 			if compatibility.EvidenceDependencyHandling != base.EvidenceDependency.AdapterHandling {
 				return fmt.Errorf("%s AdapterのEvidence Dependency処理が非後退baseline未満です", adapter)
@@ -549,6 +610,11 @@ func verifyEvidenceDependencyBaseline(root string, base baseline) error {
 			if compatibility.BoundedReplayHandling != base.DefinitiveEval.BoundedReplayAdapterHandling {
 				return fmt.Errorf("%s Adapterのbounded replay処理が非後退baseline未満です", adapter)
 			}
+		}
+	}
+	for _, item := range index.Subjects {
+		if item.Subject == "frontend-behavior" && item.EvidenceDependency.Status != base.EvidenceDependency.FrontendStatus {
+			return fmt.Errorf("FE Subjectのmissing graph Gapが不正に変更されています")
 		}
 	}
 	return nil

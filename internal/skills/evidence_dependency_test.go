@@ -51,3 +51,23 @@ func TestEvidenceDependencyRejectsRerunWithoutAuthorization(t *testing.T) {
 		t.Fatal("Hostと利用者の承認境界がないrerun routeが受理されました")
 	}
 }
+
+func TestCurrentEvidenceDependencyRequiresGraphBinding(t *testing.T) {
+	profile := validEvidenceDependencyProfile()
+	profile.Status = "current-gate-passed"
+	if err := profile.Validate("fixture-routing", "fixture-router-atlas"); err == nil {
+		t.Fatal("graph bindingなしのcurrent statusが受理されました")
+	}
+	profile.Graph = &ArtifactProof{Path: "fixtures/fixture-router-atlas/evidence/dependency-graph.json", Digest: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+	if err := profile.Validate("fixture-routing", "fixture-router-atlas"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestMissingEvidenceDependencyRejectsCurrentGraphBinding(t *testing.T) {
+	profile := validEvidenceDependencyProfile()
+	profile.Graph = &ArtifactProof{Path: "fixtures/fixture-router-atlas/evidence/dependency-graph.json", Digest: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+	if err := profile.Validate("fixture-routing", "fixture-router-atlas"); err == nil {
+		t.Fatal("missing statusにcurrent graph bindingが受理されました")
+	}
+}

@@ -130,7 +130,19 @@ jq -e '
 ./scripts/definitive-eval-audit.sh
 ./scripts/forward-eval-replay-audit.sh
 ./scripts/independent-forward-eval-audit.sh
-./scripts/repo-admission-audit.sh
+case "${ATLAS_ADMISSION_MODE:-local-live}" in
+  local-live)
+    ./scripts/repo-admission-audit.sh
+    ;;
+  public-attestation)
+    ./scripts/repo-admission-public-ci-audit.sh
+    ;;
+  *)
+    echo "不正なRepository admission監査modeです: ${ATLAS_ADMISSION_MODE}" >&2
+    exit 1
+    ;;
+esac
+./scripts/fixture-subject-evidence-dependency-audit.sh
 ./scripts/evidence-dependency-audit.sh
 GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$repo_root"
 ./scripts/neutral-language-audit.sh
@@ -160,10 +172,10 @@ jq -e '
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
   and .evidence_dependency.package_index_schema == 9
-  and .evidence_dependency.package_index_sequence == 10
+  and .evidence_dependency.package_index_sequence == 11
   and .evidence_dependency.profiles_total == 3
-  and .evidence_dependency.current_gate_passed == 0
-  and .evidence_dependency.missing_graph_fail_closed == 3
+  and .evidence_dependency.current_gate_passed == 1
+  and .evidence_dependency.missing_graph_fail_closed == 2
   and .evidence_dependency.completion_answer == "fail-closed-when-not-current"
   and .evidence_dependency.recommendation_answer == "fail-closed-when-not-current"
   and .evidence_dependency.independent_forward_eval.fixture_routing == "pass-isolated-fixture"
@@ -177,4 +189,4 @@ jq -e '
 ' evidence/repository-completion-certificate.json >/dev/null
 test -z "$(git status --porcelain)"
 
-echo "公開監査済み: DCO、bounded Completion、Depth Parity、Authority Review、Definitive Eval、Evidence Dependency、legacy v1履歴、tracked files、archives"
+echo "公開監査済み: admission=${ATLAS_ADMISSION_MODE:-local-live}、DCO、bounded Completion、Depth Parity、Authority Review、Definitive Eval、Evidence Dependency、legacy v1履歴、tracked files、archives"

@@ -54,6 +54,7 @@ type EvidenceDependency struct {
 	ForbiddenActions     []string                 `json:"forbidden_actions"`
 	CompletionAnswer     string                   `json:"completion_answer"`
 	RecommendationAnswer string                   `json:"recommendation_answer"`
+	Graph                *ArtifactProof           `json:"graph,omitempty"`
 	RerunRoute           EvidenceRerunRoute       `json:"rerun_route"`
 	References           []DepthReference         `json:"references"`
 }

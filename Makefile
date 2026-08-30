@@ -1,4 +1,4 @@
-.PHONY: build test fixture e2e subject-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify clean
+.PHONY: build test fixture e2e subject-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit repo-admission-public-ci-audit evidence-dependency-audit skill-validate legacy-v1-audit non-regression-gate language-audit certificate publication-audit verify verify-public-ci clean
 
 build:
 	mkdir -p bin
@@ -15,6 +15,9 @@ e2e: fixture
 
 core-audit:
 	./scripts/core-audit.sh
+
+fixture-subject-evidence-dependency-audit: e2e core-audit
+	./scripts/fixture-subject-evidence-dependency-audit.sh
 
 depth-parity-audit:
 	./scripts/depth-parity-audit.sh
@@ -33,6 +36,9 @@ independent-forward-eval-audit:
 
 repo-admission-audit:
 	./scripts/repo-admission-audit.sh
+
+repo-admission-public-ci-audit:
+	./scripts/repo-admission-public-ci-audit.sh
 
 evidence-dependency-audit:
 	./scripts/evidence-dependency-audit.sh
@@ -59,7 +65,10 @@ subject-validate: build
 publication-audit:
 	./scripts/publication-audit.sh
 
-verify: test e2e subject-validate skill-validate core-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+verify: test e2e subject-validate skill-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
+	./scripts/verify-evidence.sh
+
+verify-public-ci: test e2e subject-validate skill-validate core-audit fixture-subject-evidence-dependency-audit depth-parity-audit authority-review-audit definitive-eval-audit forward-eval-replay-audit independent-forward-eval-audit repo-admission-public-ci-audit evidence-dependency-audit legacy-v1-audit non-regression-gate language-audit
 	./scripts/verify-evidence.sh
 
 clean:

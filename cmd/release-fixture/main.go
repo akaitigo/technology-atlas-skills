@@ -126,12 +126,21 @@ func run(root string) error {
 			}
 			definitive.ReasonCodes = []string{"matrix-contract-not-assessed", "isolated-fixture-forward-eval-not-subject-completion", "contract-pass-not-completion"}
 		}
+		evidenceDependency := skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})
+		if version == "v1.0.0" {
+			graphPath := "fixtures/fixture-router-atlas/evidence/dependency-graph.json"
+			graphData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(graphPath)))
+			if err != nil {
+				return fmt.Errorf("Fixture Subject Evidence Dependency Graphがありません: %w", err)
+			}
+			evidenceDependency = skills.NewCurrentEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}, graphPath, digest(graphData))
+		}
 		packages = append(packages, skills.PackageEntry{
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
 			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(definitive),
-			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})),
+			EvidenceDependency: evidenceDependencyProfile(evidenceDependency),
 			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
@@ -143,7 +152,7 @@ func run(root string) error {
 	}
 	index := skills.PackageIndex{
 		SchemaVersion: 9,
-		Sequence:      10,
+		Sequence:      11,
 		GeneratedAt:   fixedTime,
 		ExpiresAt:     "2099-12-31T23:59:59Z",
 		Subjects:      depthSubjects,

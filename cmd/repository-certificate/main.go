@@ -61,6 +61,10 @@ func run(root, sourceCommit, issuedAt string) error {
 		"repository_admission_summary":   "evidence/admission/technology-atlas-skills-rollout/evidence/reports/summary.json",
 		"repository_admission_graph":     "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json",
 		"repository_rollout_binding":     "evidence/admission/technology-atlas-skills-rollout/inputs/profile/rollout-binding.json",
+		"repository_public_attestation":  "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json",
+		"repository_public_signature":    "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json.sig",
+		"repository_public_signers":      "keys/owner-attestation-signers",
+		"fixture_subject_graph":          "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
 	}
 	digests := map[string]string{}
 	for id, relative := range artifacts {
@@ -80,6 +84,14 @@ func run(root, sourceCommit, issuedAt string) error {
 	}
 	if repositoryAdmission["status"] != "pass" || repositoryAdmission["fleet_write"] != "allowed" || repositoryAdmission["workspace_write"] != "allowed" || repositoryAdmission["repo_validate"] != "ok" || repositoryAdmission["completion_effect"] != "none" || repositoryAdmission["distribution_gap_effect"] != "none" {
 		return fmt.Errorf("Repository admission Evidenceが不正です")
+	}
+	var publicAttestation map[string]any
+	if err := readJSON(filepath.Join(root, "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json"), &publicAttestation); err != nil {
+		return err
+	}
+	boundary, boundaryOK := publicAttestation["public_ci_boundary"].(map[string]any)
+	if !boundaryOK || boundary["private_source_availability"] != "not-authorized-in-public-ci" || boundary["live_owner_decision_recheck"] != "local-gate-required-not-replaced" || boundary["synthetic_approval"] != "forbidden" || boundary["conclusion"] != "recorded-owner-attestation-valid-not-live-authority-recheck" || publicAttestation["completion_effect"] != "none" || publicAttestation["distribution_gap_effect"] != "none" || publicAttestation["authorization_effect"] != "none" {
+		return fmt.Errorf("Repository admission public CI権限境界が不正です")
 	}
 	payload := map[string]any{
 		"schema_version": 1, "repository": "technology-atlas-skills", "status": "local-complete",
@@ -103,10 +115,11 @@ func run(root, sourceCommit, issuedAt string) error {
 			"evidence_dependency":      "pass-fail-closed",
 			"repository_admission":     "pass-no-completion-effect",
 		},
-		"evidence_dependency":  evidenceDependency,
-		"repository_admission": repositoryAdmission,
-		"artifact_digests":     digests,
-		"publication":          map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
+		"evidence_dependency":            evidenceDependency,
+		"repository_admission":           repositoryAdmission,
+		"repository_admission_public_ci": publicAttestation,
+		"artifact_digests":               digests,
+		"publication":                    map[string]any{"local_completion": "pass", "github_publication": "not-required-for-local-completion"},
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {

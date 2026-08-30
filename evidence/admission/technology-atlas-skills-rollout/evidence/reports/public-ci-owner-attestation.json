@@ -1,0 +1,42 @@
+{
+  "attested_at": "2026-08-30T15:46:17Z",
+  "authorization_effect": "none",
+  "completion_effect": "none",
+  "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
+  "decision_id": "atlas-rollout-authorization",
+  "distribution_gap_effect": "none",
+  "id": "technology-atlas-skills-public-ci-owner-attestation-001",
+  "local_live_gate": {
+    "fleet_write": "allowed",
+    "repo_validate": "ok",
+    "report_digests": {
+      "fleet-write.json": "sha256:68695636a820f68d6810f8e08894e24b2c9b64e213c9174d76a807b1a4abf1a9",
+      "repo-validate.json": "sha256:d6fe5523022147ea55c4d5545c13359d220e3df729871342b5830076a7196120",
+      "summary.json": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
+      "workspace-write.json": "sha256:d7b170b900e117d73a54b8f9ec151499d4ae61e5eecb2a830600ad758182873b"
+    },
+    "status": "passed-on-owner-managed-host",
+    "workspace_write": "allowed"
+  },
+  "public_ci_boundary": {
+    "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
+    "github_secret": "not-required",
+    "live_owner_decision_recheck": "local-gate-required-not-replaced",
+    "private_checkout": "not-requested",
+    "private_source_availability": "not-authorized-in-public-ci",
+    "synthetic_approval": "forbidden"
+  },
+  "public_harness": {
+    "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
+    "commit": "9436175392e9a94ad039e92f22659fbe8da5e161",
+    "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
+    "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
+    "repository": "engineering-platform"
+  },
+  "repository_id": "technology-atlas-skills",
+  "schema_version": 1,
+  "signature": {
+    "namespace": "atlas-owner-attestation",
+    "principal": "84075783+akaitigo@users.noreply.github.com"
+  }
+}

@@ -12,6 +12,7 @@ temp_root="$(mktemp -d)"
 trap 'rm -rf "$temp_root"' EXIT
 
 cmp "$repo_root/repo.yaml" "$bundle/inputs/source/repo.yaml"
+cmp "$repo_root/keys/owner-attestation-signers" "$bundle/inputs/profile/owner-attestation-signers"
 
 jq -e '
   .schema_version == 1 and .repository == "engineering-platform" and .version == "dev" and
@@ -55,13 +56,23 @@ jq -e '
 ' "$bundle/evidence/reports/summary.json" >/dev/null
 
 jq -e '
-  .status == "current" and (.inputs | length) == 4 and (.outputs | length) == 7 and (.runs | length) == 1 and
+  .status == "current" and (.inputs | length) == 4 and (.outputs | length) == 9 and (.runs | length) == 1 and
   ([.inputs[].kind] | sort) == (["source","harness","runtime","profile"] | sort) and
   .policy.transitive_staleness == true and .policy.digest_only_closure_forbidden == true and
   .policy.actual_rerun_required == true and .policy.missing_rerun_targets_fail == true and
   .policy.proof_structure_invariant == true and .policy.closure_plan_structure_invariant == true and
-  (.required_outputs | length) == 7 and (.structures | length) == 2
+  (.required_outputs | length) == 9 and (.structures | length) == 2
 ' "$bundle/evidence/dependency-graph.json" >/dev/null
+
+attestation="$bundle/evidence/reports/public-ci-owner-attestation.json"
+principal="$(jq -r .signature.principal "$attestation")"
+ssh-keygen -Y verify -f "$bundle/inputs/profile/owner-attestation-signers" -I "$principal" -n atlas-owner-attestation -s "$attestation.sig" <"$attestation" >/dev/null
+jq -e '
+  .public_ci_boundary.private_source_availability == "not-authorized-in-public-ci" and
+  .public_ci_boundary.live_owner_decision_recheck == "local-gate-required-not-replaced" and
+  .public_ci_boundary.synthetic_approval == "forbidden" and
+  .completion_effect == "none" and .distribution_gap_effect == "none" and .authorization_effect == "none"
+' "$attestation" >/dev/null
 
 git -C "$core_root" cat-file -e "$core_commit^{commit}"
 mkdir -p "$temp_root/core"
@@ -72,4 +83,4 @@ git -C "$core_root" archive "$core_commit" | tar -x -C "$temp_root/core"
   GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$bundle" --gate evidence-dependency
 )
 
-echo "Repository admission監査済み: fleet-write=allowed workspace-write=allowed contract=valid graph=current completion-effect=none"
+echo "Repository admission監査済み: fleet-write=allowed workspace-write=allowed contract=valid graph=current public-attestation=signed completion-effect=none"

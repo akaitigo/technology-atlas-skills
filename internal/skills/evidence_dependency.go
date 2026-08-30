@@ -40,6 +40,13 @@ func NewUnassessedEvidenceDependency(subject, atlasID, procedure string, command
 	}
 }
 
+func NewCurrentEvidenceDependency(subject, atlasID, procedure string, commands []string, graphPath, graphDigest string) EvidenceDependency {
+	profile := NewUnassessedEvidenceDependency(subject, atlasID, procedure, commands)
+	profile.Status = "current-gate-passed"
+	profile.Graph = &ArtifactProof{Path: graphPath, Digest: graphDigest}
+	return profile
+}
+
 func (profile EvidenceDependency) Validate(subject, atlasID string) error {
 	if profile.SchemaVersion != 1 || profile.ContractState != "main-final" || profile.CoreCommit != evidenceDependencyCoreCommit || profile.GateCommand != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
 		return fmt.Errorf("Evidence DependencyのCore commit pinまたはgate commandが不正です")
@@ -59,6 +66,13 @@ func (profile EvidenceDependency) Validate(subject, atlasID string) error {
 	}
 	if profile.Status != "current-gate-passed" && (profile.CompletionAnswer != "fail-closed" || profile.RecommendationAnswer != "fail-closed") {
 		return fmt.Errorf("stale/missing rerun targetでCompletionまたは推奨回答を許可できません")
+	}
+	if profile.Status == "current-gate-passed" {
+		if profile.Graph == nil || !safePackageRelative(profile.Graph.Path) || !sha256Pattern.MatchString(profile.Graph.Digest) {
+			return fmt.Errorf("current Evidence DependencyにCore gate済みgraph bindingがありません")
+		}
+	} else if profile.Graph != nil {
+		return fmt.Errorf("missing/stale Evidence Dependencyへcurrent graphを表示できません")
 	}
 	if len(profile.References) != 3 {
 		return fmt.Errorf("Evidence Dependency固定参照が不足しています")
@@ -98,10 +112,18 @@ func evidenceDependencyWarningLines(profile *EvidenceDependency) []string {
 	}
 	return []string{
 		fmt.Sprintf("Evidence Dependency: %s", profile.Status),
+		fmt.Sprintf("Evidence Dependency graph: %s", evidenceDependencyGraphLabel(profile)),
 		fmt.Sprintf("Completion answer / recommendation answer: %s / %s", profile.CompletionAnswer, profile.RecommendationAnswer),
 		fmt.Sprintf("実再実行手順: %s", profile.RerunRoute.Procedure),
 		fmt.Sprintf("Core gate: %s (commit %s)", profile.GateCommand, profile.CoreCommit),
 	}
+}
+
+func evidenceDependencyGraphLabel(profile *EvidenceDependency) string {
+	if profile == nil || profile.Graph == nil {
+		return "not-bound"
+	}
+	return profile.Graph.Path
 }
 
 func materializeEvidenceDependencyOverlay(staging string, profile *EvidenceDependency) error {

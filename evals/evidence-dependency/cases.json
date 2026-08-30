@@ -11,6 +11,7 @@
     {"id":"proof-and-closure-structure-cannot-shrink","status":"required","assertions":["proof-structure-invariant","closure-plan-structure-invariant"]},
     {"id":"subject-specific-actual-rerun-route-is-required","status":"required","assertions":["subject-id","atlas-id","procedure","authorization","commands","final-core-gate"]},
     {"id":"all-adapters-materialize-machine-reference","status":"required","assertions":["codex","claude-code","cursor","generic-agent-skills","signed-index-binding","rerun-resource"]},
-    {"id":"install-all-keeps-unavailable-subject-gap-visible","status":"required","assertions":["unavailable-subject","depth-gap","routing-gap","forward-eval-not-run","evidence-dependency-fail-closed"]}
+    {"id":"install-all-keeps-unavailable-subject-gap-visible","status":"required","assertions":["unavailable-subject","depth-gap","routing-gap","forward-eval-not-run","evidence-dependency-fail-closed"]},
+    {"id":"current-fixture-subject-graph-is-signed-without-completion-promotion","status":"required","assertions":["actual-e2e-rerun","core-gate-passed","signed-index-graph-digest","legacy-package-missing-retained","frontend-missing-retained","completion-fail-closed"]}
   ]
 }

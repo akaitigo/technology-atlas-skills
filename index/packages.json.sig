@@ -1,5 +1,5 @@
 {
   "key_id": "fixture-release-key-v1",
   "algorithm": "ed25519",
-  "signature": "09ffTZnrCFIIPr1gRZkc/99U8GMpQr8Uo+N5X4QvxIpLZzXww+GoQEy515P5ei02VJtCw079dKXNoZOjjVHeCA=="
+  "signature": "syyBKY3cqWKSOIhxjOybUWpTBm5Ld/VkY1GC+OvXfuOJ3Hm6uSh9MmUOyHHjz050uU2FlyWU8hLM9dZdnZb+AQ=="
 }

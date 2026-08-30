@@ -10,26 +10,30 @@
     "depth_parity_policy": "sha256:4bc939e357071f7e15dd14baa4ab9a8569b84cf18f5ffc735f657bccd826cbec",
     "depth_parity_references": "sha256:538e1bf5c8289ac0645f9548670aa29f5e3ad9110eef73cb9fb71a6edcfde927",
     "editorial_policy": "sha256:589a5f6e2dfae7a64e1d52966e76a2d5894c84bd4861fb6be1e27afd27627bfa",
-    "evidence_dependency_policy": "sha256:328d9a65c882182a01a0bd5cef19cb95648aa014be0bbb3e4baf945471809f6f",
+    "evidence_dependency_policy": "sha256:c6472b0958cd19b514be5b9b1c4e744f6beaf2325ae07532924c754034edfd2e",
     "evidence_dependency_references": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
-    "evidence_dependency_suite": "sha256:7c81c3d1b560e88dbc3f35f1181f5763cae0d2349f6d266a36f7df2f81f15ffd",
+    "evidence_dependency_suite": "sha256:ff82422bb2469fed560b197f11dbaf783a7ed5cd9a234ae5e117e0e6b4ec7bb3",
     "evidence_manifest": "sha256:ce635ece42052200633c7e3db8ebcdae5b557ea0c2beb5f53e3674d9b17f999e",
     "fixture_completion_certificate": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
+    "fixture_subject_graph": "sha256:0461d71010f6e5255ce539e39ce15a4684e83908fc6b419adf37d778a2cee9a7",
     "forward_eval_replay": "sha256:9af1df6f1db6d9525666d9feff20b7aa4c7edaa2675befac98c79e3077b30500",
     "independent_forward_eval": "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a",
     "independent_forward_graph": "sha256:6c7d546aeec62a6d96a440c8e902c813d7c777ca463b43ec567411bb30bf60d0",
     "independent_forward_suite": "sha256:09080a07195bb30f4cf497ca09d36b2464abf1bc0bece43f162f9ef361a76e95",
-    "non_regression_baseline": "sha256:e176deb397aa95a6c2198981d3123a890a3772da18e6601cb30cd8bf44c28026",
-    "package_index": "sha256:3c1e41ef938133cd782c91f232ef8b3835b4ac2d6c6ec716e9b32ff73d638b75",
-    "package_index_signature": "sha256:ab61a29a02b076cee0084a329ba585d917aa5a6e8882f7ec7d502c9c57af1b6f",
+    "non_regression_baseline": "sha256:2caa92fd4ffbbec28a71757c229f78590482dd5b3cf80c0043630cd6e573e697",
+    "package_index": "sha256:ca75a5a85a25125e517ea5798accbe3ee0c9c5b1255c25f258692dcb24a8aa36",
+    "package_index_signature": "sha256:b4726f4980dcfda13482234d5f5b070a9877b3065b79c061f3a79cb7b198c00f",
     "replacement_mappings": "sha256:5f1885b14f56f71b0d5422b097adf9e13b63476877b490739297b4a608bc82f9",
-    "repository_admission_graph": "sha256:b21d9f845198545719aadb7214ad49f846f7c2cbe15c4c70b94462e764991d2e",
+    "repository_admission_graph": "sha256:fdd25873d16e1dfa2cb8dfaacb1ae99eeb5ed74c8fe0d255279de4b2cf8f6bb0",
     "repository_admission_summary": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
     "repository_contract": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
+    "repository_public_attestation": "sha256:52d193c358d30f7a3ab891afaa42b1ebb0dfd63ee8ee824b8db812a1d326fb54",
+    "repository_public_signature": "sha256:af04b183be10a878dcd65e8b8af5d1c60ff6bcb1345845fd53b06160984593e2",
+    "repository_public_signers": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
     "repository_release_lock": "sha256:5e9e3a38b624dd9c69a2089f7a5fb0ec5da7b236c3cbfc909ca9a93d08d82298",
     "repository_rollout_binding": "sha256:e199c59478981956c0eac2b90c6928e5beec71b3db1a43fe00f274a86dd6d653",
     "sbom": "sha256:6e75c8447c2d33d0debdaec45bb9431e8ac5e75368a2095af3dad2676b6be58a",
-    "self_audit": "sha256:7841768a1f7a16ee902da3943b6c08ec3af14c24cc2affe95ac73eb281d0077a"
+    "self_audit": "sha256:d69790e5451d718c9bd9a8b059f0b829169245b919eca2101f61889a21a92f83"
   },
   "completion_semantics": {
     "core_v2_definitive_gate": "pending",
@@ -45,7 +49,7 @@
     "completion_answer": "fail-closed-when-not-current",
     "contract_state": "main-final",
     "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
-    "current_gate_passed": 0,
+    "current_gate_passed": 1,
     "independent_forward_eval": {
       "completion_effect": "none",
       "distribution_effect": "none",
@@ -59,9 +63,9 @@
       "frontend_routing_gaps": 2,
       "scope": "repository-isolated-fixture-only"
     },
-    "missing_graph_fail_closed": 3,
+    "missing_graph_fail_closed": 2,
     "package_index_schema": 9,
-    "package_index_sequence": 10,
+    "package_index_sequence": 11,
     "profiles_total": 3,
     "recommendation_answer": "fail-closed-when-not-current",
     "skill_completion": "not-asserted",
@@ -113,9 +117,51 @@
     "status": "pass",
     "workspace_write": "allowed"
   },
+  "repository_admission_public_ci": {
+    "attested_at": "2026-08-30T15:46:17Z",
+    "authorization_effect": "none",
+    "completion_effect": "none",
+    "decision_digest": "sha256:bb8ecec5312f5b1bc4fdbd1ed65023cf053d0cbf929c6a49db6db811396779eb",
+    "decision_id": "atlas-rollout-authorization",
+    "distribution_gap_effect": "none",
+    "id": "technology-atlas-skills-public-ci-owner-attestation-001",
+    "local_live_gate": {
+      "fleet_write": "allowed",
+      "repo_validate": "ok",
+      "report_digests": {
+        "fleet-write.json": "sha256:68695636a820f68d6810f8e08894e24b2c9b64e213c9174d76a807b1a4abf1a9",
+        "repo-validate.json": "sha256:d6fe5523022147ea55c4d5545c13359d220e3df729871342b5830076a7196120",
+        "summary.json": "sha256:a29931c00c1671a89b151f1b14e86b37b7fbd78022442a337202ae6023f7e5a7",
+        "workspace-write.json": "sha256:d7b170b900e117d73a54b8f9ec151499d4ae61e5eecb2a830600ad758182873b"
+      },
+      "status": "passed-on-owner-managed-host",
+      "workspace_write": "allowed"
+    },
+    "public_ci_boundary": {
+      "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
+      "github_secret": "not-required",
+      "live_owner_decision_recheck": "local-gate-required-not-replaced",
+      "private_checkout": "not-requested",
+      "private_source_availability": "not-authorized-in-public-ci",
+      "synthetic_approval": "forbidden"
+    },
+    "public_harness": {
+      "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
+      "commit": "9436175392e9a94ad039e92f22659fbe8da5e161",
+      "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
+      "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
+      "repository": "engineering-platform"
+    },
+    "repository_id": "technology-atlas-skills",
+    "schema_version": 1,
+    "signature": {
+      "namespace": "atlas-owner-attestation",
+      "principal": "84075783+akaitigo@users.noreply.github.com"
+    }
+  },
   "schema_version": 1,
   "signature": {
-    "digest": "sha256:85420f41a77bedcfd882af4edf7058c51bbaabaebe3b7dbf83e8099550457a55",
+    "digest": "sha256:f0bc4749c35db13ac66f9702a3d8b31cd1e4f8c009d97544cf571baa9ef274d8",
     "type": "payload-sha256"
   },
   "source_commit": "976800b03720bfbc420efc55ab4e1d0c1cd1140e",
