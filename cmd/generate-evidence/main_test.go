@@ -60,3 +60,18 @@ func TestStableE2ELogPreservesLegacyReleaseFixtureObservation(t *testing.T) {
 		t.Fatalf("stableE2ELog() mismatch\nwant: %q\n got: %q", want, got)
 	}
 }
+
+func TestStableE2ELogKeepsDistributorSubjectGapsOutOfCoreV1Evidence(t *testing.T) {
+	input := strings.Join([]string{
+		"argocd\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\tv2-main-final\t0/18",
+		"導入対象外保持: subject=argocd source_status=release-unbound-fail-closed",
+		"エラー: 導入対象外です: subject=argocd Depth Parity=0/18",
+		"エラー: 検証対象は未導入で配布Gapを保持しています: 導入対象外です: subject=argocd",
+		"adapter-pass:codex",
+		"",
+	}, "\n")
+	want := "adapter-pass:codex\n"
+	if got := stableE2ELog(input); got != want {
+		t.Fatalf("distributor v11 GapがCore v1 Evidenceへ混入しました\nwant: %q\n got: %q", want, got)
+	}
+}

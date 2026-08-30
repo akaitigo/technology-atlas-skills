@@ -159,13 +159,19 @@ func run(root string) error {
 			},
 		})
 	}
+	denominatorPath := "contracts/subject-distribution-denominator.v1.json"
+	denominatorData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(denominatorPath)))
+	if err != nil {
+		return err
+	}
 	index := skills.PackageIndex{
-		SchemaVersion: 10,
-		Sequence:      12,
-		GeneratedAt:   fixedTime,
-		ExpiresAt:     "2099-12-31T23:59:59Z",
-		Subjects:      depthSubjects,
-		Packages:      packages,
+		SchemaVersion:      11,
+		Sequence:           13,
+		GeneratedAt:        fixedTime,
+		ExpiresAt:          "2099-12-31T23:59:59Z",
+		SubjectDenominator: &skills.ArtifactProof{Path: denominatorPath, Digest: digest(denominatorData)},
+		Subjects:           depthSubjects,
+		Packages:           packages,
 	}
 	indexPath := filepath.Join(root, "index", "packages.json")
 	indexData, err := json.MarshalIndent(index, "", "  ")
@@ -330,11 +336,11 @@ func fixtureDepthParity(root string) (skills.DepthParity, error) {
 }
 
 func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
-	data, err := os.ReadFile(filepath.Join(root, "contracts", "depth-parity-references.json"))
+	referenceData, err := os.ReadFile(filepath.Join(root, "contracts", "depth-parity-references.json"))
 	if err != nil {
 		return nil, err
 	}
-	var document struct {
+	var references struct {
 		References []struct {
 			Subject           string   `json:"subject"`
 			AtlasID           string   `json:"atlas_id"`
@@ -353,23 +359,87 @@ func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
 			ReasonCodes       []string `json:"reason_codes"`
 		} `json:"references"`
 	}
-	if err := json.Unmarshal(data, &document); err != nil {
+	if err := json.Unmarshal(referenceData, &references); err != nil {
 		return nil, err
 	}
-	entries := make([]skills.SubjectEntry, 0, len(document.References))
-	for _, item := range document.References {
-		profile := skills.DepthParity{
-			SchemaVersion: 1, Status: item.Status, TotalAxes: item.TotalAxes,
-			SatisfiedAxes: item.SatisfiedAxes, PartialAxes: item.PartialAxes, MissingAxes: item.MissingAxes,
-			RoutingMode: item.RoutingMode, InstallEligible: item.InstallEligible,
-			SubjectDefinitive: item.SubjectDefinitive, ReasonCodes: item.ReasonCodes,
-			Reference: skills.DepthReference{Repository: item.Repository, Commit: item.Commit, Path: item.Path, Digest: item.Digest},
+	bySubject := make(map[string]struct {
+		Subject           string
+		AtlasID           string
+		Repository        string
+		Commit            string
+		Path              string
+		Digest            string
+		Status            string
+		RoutingMode       string
+		SubjectDefinitive string
+		TotalAxes         int
+		SatisfiedAxes     []string
+		PartialAxes       []string
+		MissingAxes       []string
+		InstallEligible   bool
+		ReasonCodes       []string
+	}, len(references.References))
+	for _, item := range references.References {
+		bySubject[item.Subject] = struct {
+			Subject           string
+			AtlasID           string
+			Repository        string
+			Commit            string
+			Path              string
+			Digest            string
+			Status            string
+			RoutingMode       string
+			SubjectDefinitive string
+			TotalAxes         int
+			SatisfiedAxes     []string
+			PartialAxes       []string
+			MissingAxes       []string
+			InstallEligible   bool
+			ReasonCodes       []string
+		}{item.Subject, item.AtlasID, item.Repository, item.Commit, item.Path, item.Digest, item.Status, item.RoutingMode, item.SubjectDefinitive, item.TotalAxes, item.SatisfiedAxes, item.PartialAxes, item.MissingAxes, item.InstallEligible, item.ReasonCodes}
+	}
+	denominatorData, err := os.ReadFile(filepath.Join(root, "contracts", "subject-distribution-denominator.v1.json"))
+	if err != nil {
+		return nil, err
+	}
+	var denominator struct {
+		RequiredDepthAxes []string `json:"required_depth_axes"`
+		Subjects          []struct {
+			Subject      string `json:"subject"`
+			AtlasID      string `json:"atlas_id"`
+			RouterID     string `json:"router_id"`
+			Repository   string `json:"repository"`
+			SourceStatus string `json:"source_status"`
+		} `json:"subjects"`
+	}
+	if err := json.Unmarshal(denominatorData, &denominator); err != nil {
+		return nil, err
+	}
+	entries := make([]skills.SubjectEntry, 0, len(denominator.Subjects))
+	for _, candidate := range denominator.Subjects {
+		profile := skills.DepthParity{SchemaVersion: 2, Status: "incomplete", TotalAxes: len(denominator.RequiredDepthAxes), SatisfiedAxes: []string{}, PartialAxes: []string{}, MissingAxes: append([]string{}, denominator.RequiredDepthAxes...), RoutingMode: "satisfied-only", InstallEligible: false, SubjectDefinitive: "not-asserted", ReferenceStatus: "missing-fail-closed", ReasonCodes: []string{"depth-reference-missing", "18-depth-axes-unassessed", "artifact-not-published", "source-release-unbound"}}
+		source := candidate.Repository
+		if item, ok := bySubject[candidate.Subject]; ok {
+			if item.AtlasID != candidate.AtlasID || item.Repository != candidate.Repository {
+				return nil, fmt.Errorf("%sのSubject denominatorとDepth Referenceが一致しません", candidate.Subject)
+			}
+			profile = skills.DepthParity{
+				SchemaVersion: 2, Status: item.Status, TotalAxes: item.TotalAxes,
+				SatisfiedAxes: item.SatisfiedAxes, PartialAxes: item.PartialAxes, MissingAxes: item.MissingAxes,
+				RoutingMode: item.RoutingMode, InstallEligible: item.InstallEligible,
+				SubjectDefinitive: item.SubjectDefinitive, ReasonCodes: item.ReasonCodes, ReferenceStatus: "bound",
+				Reference: &skills.DepthReference{Repository: item.Repository, Commit: item.Commit, Path: item.Path, Digest: item.Digest},
+			}
+			source = item.Repository + "@" + item.Commit
 		}
 		if err := profile.Validate(); err != nil {
-			return nil, fmt.Errorf("%sのDepth Referenceが不正です: %w", item.Subject, err)
+			return nil, fmt.Errorf("%sのDepth Referenceが不正です: %w", candidate.Subject, err)
 		}
-		entries = append(entries, skills.SubjectEntry{Subject: item.Subject, AtlasID: item.AtlasID,
-			Source: item.Repository + "@" + item.Commit, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
+		entries = append(entries, skills.SubjectEntry{Subject: candidate.Subject, AtlasID: candidate.AtlasID, RouterID: candidate.RouterID,
+			Source: source, SourceStatus: candidate.SourceStatus, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
+	}
+	if len(bySubject) != 1 || len(entries) != 7 {
+		return nil, fmt.Errorf("Subject denominatorまたは固定Depth Reference件数が不正です")
 	}
 	return entries, nil
 }

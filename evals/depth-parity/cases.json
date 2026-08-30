@@ -38,6 +38,61 @@
         "install_eligible": true,
         "subject_definitive": "not-asserted"
       }
+    },
+    {
+      "id": "subject-denominator-is-signed-and-bounded",
+      "expected": {
+        "known_subject_candidates": 7,
+        "global_subject_universe": "not-asserted",
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "missing-depth-reference-has-no-fabricated-binding",
+      "expected": {
+        "reference_status": "missing-fail-closed",
+        "reference": "absent",
+        "satisfied": 0,
+        "partial": 0,
+        "missing": 18
+      }
+    },
+    {
+      "id": "all-known-subject-gaps-remain-visible-on-every-adapter",
+      "expected_subjects": [
+        "argocd",
+        "flutter",
+        "frontend-behavior",
+        "kotlin",
+        "postgresql",
+        "rabbitmq",
+        "zero-trust"
+      ]
+    },
+    {
+      "id": "unbound-subject-install-is-fail-closed-before-write",
+      "expected": {
+        "source_status": "release-unbound-fail-closed",
+        "definitive_routing": "0/112",
+        "independent_forward_eval": "not-run",
+        "evidence_dependency": "missing-graph-fail-closed"
+      }
+    },
+    {
+      "id": "update-retains-all-unavailable-subject-gaps",
+      "expected": {
+        "known_subject_candidates": 7,
+        "gap_output": "required"
+      }
+    },
+    {
+      "id": "verify-unbound-subject-is-fail-closed",
+      "expected": {
+        "installed": false,
+        "source_status": "release-unbound-fail-closed",
+        "depth_verified": "0/18",
+        "independent_forward_eval": "not-run"
+      }
     }
   ]
 }

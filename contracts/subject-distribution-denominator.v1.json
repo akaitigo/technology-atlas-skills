@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "catalog_scope": "owner-authorized-existing-subject-atlas-repositories",
+  "global_subject_universe": "not-asserted",
+  "completion_effect": "none",
+  "authority": {
+    "repository": "akaitigo/engineering-control-plane",
+    "commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+    "path": "decisions/0005-atlas-github-workflow-rollout-authorization.yaml",
+    "digest": "sha256:ce5d9f2040ce5082d2d4562975f5234698b1b77ecbb5ff1d559cc67fc9dbd21e"
+  },
+  "selection": {
+    "rule": "named repositories with a Subject-scoped Router; control-plane, interoperability, Core, and this distributor remain outside this Subject denominator",
+    "excluded_repositories": [
+      "atlas-interoperability-lab",
+      "executable-technology-atlas",
+      "reference-atlas-core",
+      "technology-atlas-skills"
+    ]
+  },
+  "required_depth_axes": [
+    "non-regression-gate",
+    "authority-body-digestion",
+    "surface-atomic-behavior-variant",
+    "real-runtime-lab",
+    "scenario-normal",
+    "scenario-boundary",
+    "scenario-refusal",
+    "scenario-failure",
+    "scenario-recovery",
+    "scenario-migration",
+    "scenario-operations",
+    "scenario-security",
+    "scenario-performance",
+    "scenario-compatibility",
+    "artifact-trace",
+    "integrated-reference-system",
+    "skill-eval",
+    "rights-provenance"
+  ],
+  "subjects": [
+    {
+      "subject": "argocd",
+      "atlas_id": "argocd-reference-atlas",
+      "router_id": "argocd-atlas-router",
+      "repository": "akaitigo/argocd-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    },
+    {
+      "subject": "flutter",
+      "atlas_id": "flutter-reference-atlas",
+      "router_id": "flutter-reference-router",
+      "repository": "akaitigo/flutter-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    },
+    {
+      "subject": "frontend-behavior",
+      "atlas_id": "frontend-behavior-atlas",
+      "router_id": "fe-behavior-advisor",
+      "repository": "akaitigo/frontend-behavior-atlas",
+      "source_status": "fixed-digest-bound"
+    },
+    {
+      "subject": "kotlin",
+      "atlas_id": "kotlin-reference-atlas",
+      "router_id": "kotlin-reference-router",
+      "repository": "akaitigo/kotlin-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    },
+    {
+      "subject": "postgresql",
+      "atlas_id": "postgresql-reference-atlas",
+      "router_id": "postgresql-atlas",
+      "repository": "akaitigo/postgresql-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    },
+    {
+      "subject": "rabbitmq",
+      "atlas_id": "rabbitmq-reference-atlas",
+      "router_id": "rabbitmq-reference-router",
+      "repository": "akaitigo/rabbitmq-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    },
+    {
+      "subject": "zero-trust",
+      "atlas_id": "zero-trust-reference-atlas",
+      "router_id": "zero-trust-router",
+      "repository": "akaitigo/zero-trust-reference-atlas",
+      "source_status": "release-unbound-fail-closed"
+    }
+  ]
+}

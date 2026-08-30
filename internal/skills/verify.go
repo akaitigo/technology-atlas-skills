@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"time"
 )
 
@@ -100,7 +101,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion < 1 || index.SchemaVersion > 10 || index.Sequence < 1 {
+	if index.SchemaVersion < 1 || index.SchemaVersion > 11 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -109,6 +110,9 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	}
 	seen := map[string]bool{}
 	routers := map[string]string{}
+	if index.SchemaVersion >= 11 && (index.SubjectDenominator == nil || index.SubjectDenominator.Path != "contracts/subject-distribution-denominator.v1.json" || !sha256Pattern.MatchString(index.SubjectDenominator.Digest)) {
+		return PackageIndex{}, fmt.Errorf("Subject denominator bindingがありません")
+	}
 	for position := range index.Subjects {
 		entry := &index.Subjects[position]
 		if index.SchemaVersion < 3 {
@@ -116,6 +120,28 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		}
 		if err := validateID(entry.Subject); err != nil || validateID(entry.AtlasID) != nil || entry.Source == "" || entry.DepthParity.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのDepth Parityまたは識別子が不正です", entry.Subject)
+		}
+		if index.SchemaVersion >= 11 {
+			if err := validateID(entry.RouterID); err != nil {
+				return PackageIndex{}, fmt.Errorf("Subject候補%sのrouter_idが不正です", entry.Subject)
+			}
+			switch entry.SourceStatus {
+			case "fixed-digest-bound":
+				separator := strings.LastIndex(entry.Source, "@")
+				if entry.DepthParity.ReferenceStatus != "bound" || separator < 1 || !commitPattern.MatchString(entry.Source[separator+1:]) {
+					return PackageIndex{}, fmt.Errorf("Subject候補%sのSource commit bindingが不正です", entry.Subject)
+				}
+			case "release-unbound-fail-closed":
+				if entry.DepthParity.ReferenceStatus != "missing-fail-closed" || strings.Contains(entry.Source, "@") {
+					return PackageIndex{}, fmt.Errorf("Subject候補%sの未束縛Source境界が不正です", entry.Subject)
+				}
+			default:
+				return PackageIndex{}, fmt.Errorf("Subject候補%sのsource_statusが不正です", entry.Subject)
+			}
+			if owner, ok := routers[entry.RouterID]; ok && owner != entry.Subject {
+				return PackageIndex{}, fmt.Errorf("Router IDが複数Subject候補へ割り当てられています: %s", entry.RouterID)
+			}
+			routers[entry.RouterID] = entry.Subject
 		}
 		if entry.DepthParity.InstallEligible {
 			return PackageIndex{}, fmt.Errorf("Artifactを持たないSubject候補は導入対象にできません: %s", entry.Subject)

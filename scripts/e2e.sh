@@ -21,6 +21,11 @@ grep -q $'frontend-behavior\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\
 grep -q $'false\t80/0\tread-only-proposal-only' "$e2e_log"
 grep -q $'112/112-contract-only\t110/2\tskill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics\tpass-bounded-replay\tnot-run\tnot-asserted/not-asserted' "$e2e_log"
 grep -q 'akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f' "$e2e_log"
+for candidate in argocd flutter frontend-behavior kotlin postgresql rabbitmq zero-trust; do
+  grep -q $candidate$'\t-\t-' "$e2e_log"
+done
+grep -q $'argocd\t-\t-\tcodex\tunavailable\tincomplete\tnot-asserted\tv2-main-final\t0/18\tincomplete\tfalse' "$e2e_log"
+grep -q $'0/112-contract-only\t0/112\t-\tnot-run\tnot-run\tnot-asserted/not-asserted\tmissing-graph-fail-closed\tfail-closed/fail-closed' "$e2e_log"
 if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" frontend-behavior >>"$e2e_log" 2>&1; then
   echo "incomplete Depth Subjectが導入されました" >&2
   exit 1
@@ -35,6 +40,19 @@ grep -q 'gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundati
 grep -q 'forward_eval=not-run' "$e2e_log"
 grep -q 'completion=not-asserted/not-asserted' "$e2e_log"
 grep -q 'core_definitive_gate=v2-main-final' "$e2e_log"
+test ! -e "$depth_root/skills"
+if ./bin/atlas skills install --yes --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" argocd >>"$e2e_log" 2>&1; then
+  echo "未束縛Subjectが導入されました" >&2
+  exit 1
+fi
+grep -q 'source_status=release-unbound-fail-closed' "$e2e_log"
+grep -q 'reference_status=missing-fail-closed' "$e2e_log"
+grep -q 'Depth Parity=0/18' "$e2e_log"
+if ./bin/atlas skills verify --target codex --index index/packages.json --trust-store keys/trusted.json --skill-root "$depth_root/skills" --state-root "$depth_root/state" --cache-dir "$depth_root/cache" argocd >>"$e2e_log" 2>&1; then
+  echo "未導入Subjectのverifyがfail closedになりませんでした" >&2
+  exit 1
+fi
+grep -q '検証対象は未導入で配布Gapを保持しています' "$e2e_log"
 test ! -e "$depth_root/skills"
 echo "depth-parity-install-rejected" >>"$e2e_log"
 
@@ -65,7 +83,9 @@ done
 
 all_root="$test_root/all"
 run_logged ./bin/atlas skills install --all --yes --target generic-agent-skills --index index/packages.json --trust-store keys/trusted.json --skill-root "$all_root/skills" --state-root "$all_root/state" --cache-dir "$all_root/cache"
-grep -q '導入対象外保持: subject=frontend-behavior' "$e2e_log"
+for candidate in argocd flutter frontend-behavior kotlin postgresql rabbitmq zero-trust; do
+  grep -q "導入対象外保持: subject=$candidate" "$e2e_log"
+done
 grep -q 'routing=110/2' "$e2e_log"
 grep -q 'gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics' "$e2e_log"
 grep -q 'bounded_replay=pass-bounded-replay' "$e2e_log"

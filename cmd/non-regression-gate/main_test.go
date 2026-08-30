@@ -107,6 +107,31 @@ func TestNonRegressionGateRejectsWeakening(t *testing.T) {
 				document["run_metadata"].(map[string]any)["filesystem_mtime_used"] = true
 			},
 		},
+		{
+			name: "subject-denominator-candidate-deleted", path: "contracts/subject-distribution-denominator.v1.json", message: "Subject denominator境界",
+			mutate: func(document map[string]any) {
+				document["subjects"] = document["subjects"].([]any)[1:]
+			},
+		},
+		{
+			name: "subject-source-unbound-hidden", path: "contracts/subject-distribution-denominator.v1.json", message: "削除または置換",
+			mutate: func(document map[string]any) {
+				document["subjects"].([]any)[0].(map[string]any)["source_status"] = "fixed-digest-bound"
+			},
+		},
+		{
+			name: "signed-index-subject-candidate-deleted", path: "index/packages.json", message: "Subject denominator binding",
+			mutate: func(document map[string]any) {
+				document["subjects"] = document["subjects"].([]any)[1:]
+			},
+		},
+		{
+			name: "missing-depth-reference-fabricated", path: "index/packages.json", message: "未評価Gapが縮小または昇格",
+			mutate: func(document map[string]any) {
+				depth := document["subjects"].([]any)[0].(map[string]any)["depth_parity"].(map[string]any)
+				depth["reference"] = map[string]any{"repository": "fabricated", "commit": strings.Repeat("0", 40), "path": "missing.json", "digest": "sha256:" + strings.Repeat("0", 64)}
+			},
+		},
 	}
 	for _, current := range tests {
 		t.Run(current.name, func(t *testing.T) {
@@ -270,6 +295,7 @@ func copyInputs(t *testing.T, repository string) string {
 		"contracts/non-regression-baseline.v1.json",
 		"contracts/core-definitive-v2.lock.json",
 		"contracts/depth-parity-references.json",
+		"contracts/subject-distribution-denominator.v1.json",
 		"contracts/authority-review-references.json",
 		"contracts/definitive-eval-references.json",
 		"contracts/evidence-dependency-references.json",

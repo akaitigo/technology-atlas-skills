@@ -43,6 +43,7 @@ make build
 - `evidence/`はE2E、Security、Supply Chain、Rights、Failure Recovery、Cleanupの再現可能な記録を持ちます。
 - `contracts/core.lock.json`は正本CoreのCommitと契約集合を固定し、GitHub公開可否とローカル完成判定を分離します。
 - `contracts/depth-parity-references.json`は各SubjectのDepth正本commit、Digest、実証済み／未実証軸、導入判定を固定します。
+- `contracts/subject-distribution-denominator.v1.json`はOwner Decision内の既知Subject Router候補7件を固定し、世界全体のSubject分母や完成は主張しません。
 
 ## Verification
 
@@ -62,6 +63,8 @@ Core Definitive Gate v2はCore main `072d7ca77981f51754e824d70c6d4ecd55ea67e5`�
 Coverage不足はRouting対象外やScope外にして回避せず、[非後退Baseline Gate](docs/NON_REGRESSION_BASELINE.md)が既存case、Outcome／Surface、Failure Fixture、Required Profileを保持します。
 
 Frontend Behaviorの固定Depth Referenceは18軸中1 satisfied／17 partialで`incomplete`です。`list`では可視ですが、`subject-definitive`としてRouteせず、導入対象にもなりません。判定契約は[Depth Parity配布判定](docs/DEPTH_PARITY.md)を参照してください。
+
+既知Subject候補7件のうち、FE以外の6件は固定ReleaseとDepth Referenceが未束縛です。CLIはこれらを0/18、0/112、Forward Eval `not-run`、Evidence Dependency `missing-graph-fail-closed`として4 Adapterすべてで表示し、個別導入と`install --all`でFilesystem変更前にfail closedにします。
 
 FE Authority review packet／Portal exportは80 packet・human decision 0のread-only比較資料として接続しています。Skillはpacket比較、一次資料deep-link、machine proposal提示だけを行い、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを行いません。詳細は[Authority Review Routing契約](docs/AUTHORITY_REVIEW_ROUTING.md)を参照してください。
 

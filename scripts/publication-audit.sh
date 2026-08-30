@@ -54,7 +54,7 @@ while IFS=$'\t' read -r relative expected_digest expected_size; do
 done < <(jq -r '.packages[] | [.artifact.path, .artifact.digest, (.artifact.size_bytes | tostring)] | @tsv' index/packages.json)
 
 jq -e '
-  .schema_version == 10 and .sequence >= 12 and
+  .schema_version == 11 and .sequence >= 13 and
   (.packages | all(
     .completion.scope == "bounded" and
     .completion.status == "epoch-complete" and
@@ -181,11 +181,14 @@ jq -e '
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
-  and .evidence_dependency.package_index_schema == 10
-  and .evidence_dependency.package_index_sequence == 12
-  and .evidence_dependency.profiles_total == 3
+  and .evidence_dependency.package_index_schema == 11
+  and .evidence_dependency.package_index_sequence == 13
+  and .evidence_dependency.profiles_total == 9
   and .evidence_dependency.current_gate_passed == 1
-  and .evidence_dependency.missing_graph_fail_closed == 2
+  and .evidence_dependency.missing_graph_fail_closed == 8
+  and .evidence_dependency.subject_candidates_total == 7
+  and .evidence_dependency.source_release_unbound == 6
+  and .evidence_dependency.depth_reference_missing == 6
   and .evidence_dependency.completion_answer == "fail-closed-when-not-current"
   and .evidence_dependency.recommendation_answer == "fail-closed-when-not-current"
   and .evidence_dependency.independent_forward_eval.fixture_routing == "pass-isolated-fixture"

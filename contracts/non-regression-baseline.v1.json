@@ -34,12 +34,35 @@
   },
   "depth_parity": {
     "reference_path": "contracts/depth-parity-references.json",
+    "denominator_path": "contracts/subject-distribution-denominator.v1.json",
     "eval_suite_path": "evals/depth-parity/cases.json",
     "required_case_ids": [
       "frontend-depth-reference-is-locked",
       "frontend-list-shows-depth-boundary",
       "frontend-install-is-rejected",
-      "fixture-router-materializes-signed-depth-profile"
+      "fixture-router-materializes-signed-depth-profile",
+      "subject-denominator-is-signed-and-bounded",
+      "missing-depth-reference-has-no-fabricated-binding",
+      "all-known-subject-gaps-remain-visible-on-every-adapter",
+      "unbound-subject-install-is-fail-closed-before-write",
+      "update-retains-all-unavailable-subject-gaps",
+      "verify-unbound-subject-is-fail-closed"
+    ],
+    "global_subject_universe": "not-asserted",
+    "excluded_non_subject_repositories": [
+      "atlas-interoperability-lab",
+      "executable-technology-atlas",
+      "reference-atlas-core",
+      "technology-atlas-skills"
+    ],
+    "required_subject_candidates": [
+      {"subject":"argocd","atlas_id":"argocd-reference-atlas","router_id":"argocd-atlas-router","repository":"akaitigo/argocd-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"flutter","atlas_id":"flutter-reference-atlas","router_id":"flutter-reference-router","repository":"akaitigo/flutter-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"frontend-behavior","atlas_id":"frontend-behavior-atlas","router_id":"fe-behavior-advisor","repository":"akaitigo/frontend-behavior-atlas","source_status":"fixed-digest-bound"},
+      {"subject":"kotlin","atlas_id":"kotlin-reference-atlas","router_id":"kotlin-reference-router","repository":"akaitigo/kotlin-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"postgresql","atlas_id":"postgresql-reference-atlas","router_id":"postgresql-atlas","repository":"akaitigo/postgresql-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"rabbitmq","atlas_id":"rabbitmq-reference-atlas","router_id":"rabbitmq-reference-router","repository":"akaitigo/rabbitmq-reference-atlas","source_status":"release-unbound-fail-closed"},
+      {"subject":"zero-trust","atlas_id":"zero-trust-reference-atlas","router_id":"zero-trust-router","repository":"akaitigo/zero-trust-reference-atlas","source_status":"release-unbound-fail-closed"}
     ],
     "subjects": [
       {

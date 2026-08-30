@@ -5,18 +5,21 @@ import "time"
 const StateSchemaVersion = 1
 
 type PackageIndex struct {
-	SchemaVersion int            `json:"schema_version"`
-	Sequence      int            `json:"sequence"`
-	GeneratedAt   string         `json:"generated_at"`
-	ExpiresAt     string         `json:"expires_at"`
-	Subjects      []SubjectEntry `json:"subjects"`
-	Packages      []PackageEntry `json:"packages"`
+	SchemaVersion      int            `json:"schema_version"`
+	Sequence           int            `json:"sequence"`
+	GeneratedAt        string         `json:"generated_at"`
+	ExpiresAt          string         `json:"expires_at"`
+	SubjectDenominator *ArtifactProof `json:"subject_denominator,omitempty"`
+	Subjects           []SubjectEntry `json:"subjects"`
+	Packages           []PackageEntry `json:"packages"`
 }
 
 type SubjectEntry struct {
 	Subject            string                  `json:"subject"`
 	AtlasID            string                  `json:"atlas_id"`
+	RouterID           string                  `json:"router_id,omitempty"`
 	Source             string                  `json:"source"`
+	SourceStatus       string                  `json:"source_status,omitempty"`
 	Adapters           []string                `json:"adapters"`
 	DepthParity        DepthParity             `json:"depth_parity"`
 	AuthorityReview    *AuthorityReview        `json:"authority_review,omitempty"`
@@ -168,17 +171,18 @@ type AuthorityReview struct {
 }
 
 type DepthParity struct {
-	SchemaVersion     int            `json:"schema_version"`
-	Status            string         `json:"status"`
-	TotalAxes         int            `json:"total_axes"`
-	SatisfiedAxes     []string       `json:"satisfied_axes"`
-	PartialAxes       []string       `json:"partial_axes"`
-	MissingAxes       []string       `json:"missing_axes"`
-	RoutingMode       string         `json:"routing_mode"`
-	InstallEligible   bool           `json:"install_eligible"`
-	SubjectDefinitive string         `json:"subject_definitive"`
-	ReasonCodes       []string       `json:"reason_codes"`
-	Reference         DepthReference `json:"reference"`
+	SchemaVersion     int             `json:"schema_version"`
+	Status            string          `json:"status"`
+	TotalAxes         int             `json:"total_axes"`
+	SatisfiedAxes     []string        `json:"satisfied_axes"`
+	PartialAxes       []string        `json:"partial_axes"`
+	MissingAxes       []string        `json:"missing_axes"`
+	RoutingMode       string          `json:"routing_mode"`
+	InstallEligible   bool            `json:"install_eligible"`
+	SubjectDefinitive string          `json:"subject_definitive"`
+	ReasonCodes       []string        `json:"reason_codes"`
+	ReferenceStatus   string          `json:"reference_status,omitempty"`
+	Reference         *DepthReference `json:"reference,omitempty"`
 }
 
 type DepthReference struct {

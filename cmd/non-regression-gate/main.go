@@ -34,10 +34,20 @@ type baseline struct {
 		RequiredCaseIDs        []string `json:"required_case_ids"`
 	} `json:"core_definitive"`
 	DepthParity struct {
-		ReferencePath   string   `json:"reference_path"`
-		EvalSuitePath   string   `json:"eval_suite_path"`
-		RequiredCaseIDs []string `json:"required_case_ids"`
-		Subjects        []struct {
+		ReferencePath                  string   `json:"reference_path"`
+		DenominatorPath                string   `json:"denominator_path"`
+		EvalSuitePath                  string   `json:"eval_suite_path"`
+		RequiredCaseIDs                []string `json:"required_case_ids"`
+		GlobalSubjectUniverse          string   `json:"global_subject_universe"`
+		ExcludedNonSubjectRepositories []string `json:"excluded_non_subject_repositories"`
+		RequiredSubjectCandidates      []struct {
+			Subject      string `json:"subject"`
+			AtlasID      string `json:"atlas_id"`
+			RouterID     string `json:"router_id"`
+			Repository   string `json:"repository"`
+			SourceStatus string `json:"source_status"`
+		} `json:"required_subject_candidates"`
+		Subjects []struct {
 			Subject       string   `json:"subject"`
 			Commit        string   `json:"commit"`
 			Status        string   `json:"status"`
@@ -1085,6 +1095,50 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 	if err := readJSON(resolve(root, base.DepthParity.ReferencePath), &references); err != nil {
 		return err
 	}
+	var denominator struct {
+		SchemaVersion         int    `json:"schema_version"`
+		CatalogScope          string `json:"catalog_scope"`
+		GlobalSubjectUniverse string `json:"global_subject_universe"`
+		CompletionEffect      string `json:"completion_effect"`
+		Authority             struct {
+			Repository string `json:"repository"`
+			Commit     string `json:"commit"`
+			Path       string `json:"path"`
+			Digest     string `json:"digest"`
+		} `json:"authority"`
+		Selection struct {
+			ExcludedRepositories []string `json:"excluded_repositories"`
+		} `json:"selection"`
+		RequiredDepthAxes []string `json:"required_depth_axes"`
+		Subjects          []struct {
+			Subject      string `json:"subject"`
+			AtlasID      string `json:"atlas_id"`
+			RouterID     string `json:"router_id"`
+			Repository   string `json:"repository"`
+			SourceStatus string `json:"source_status"`
+		} `json:"subjects"`
+	}
+	denominatorPath := resolve(root, base.DepthParity.DenominatorPath)
+	if err := readJSON(denominatorPath, &denominator); err != nil {
+		return err
+	}
+	if denominator.SchemaVersion != 1 || denominator.CatalogScope != "owner-authorized-existing-subject-atlas-repositories" || denominator.GlobalSubjectUniverse != base.DepthParity.GlobalSubjectUniverse || denominator.CompletionEffect != "none" || denominator.Authority.Repository != "akaitigo/engineering-control-plane" || denominator.Authority.Commit != "0a95fec141255dd50203f01207dc9ca721fc4d0c" || denominator.Authority.Path != "decisions/0005-atlas-github-workflow-rollout-authorization.yaml" || denominator.Authority.Digest != "sha256:ce5d9f2040ce5082d2d4562975f5234698b1b77ecbb5ff1d559cc67fc9dbd21e" || !sameSet(denominator.Selection.ExcludedRepositories, base.DepthParity.ExcludedNonSubjectRepositories) || len(denominator.RequiredDepthAxes) != 18 || len(denominator.Subjects) != len(base.DepthParity.RequiredSubjectCandidates) {
+		return fmt.Errorf("Subject denominator境界が非後退baseline未満です")
+	}
+	expectedCandidates := map[string]string{}
+	for _, item := range base.DepthParity.RequiredSubjectCandidates {
+		expectedCandidates[item.Subject] = strings.Join([]string{item.AtlasID, item.RouterID, item.Repository, item.SourceStatus}, "|")
+	}
+	for _, item := range denominator.Subjects {
+		expected, ok := expectedCandidates[item.Subject]
+		if !ok || expected != strings.Join([]string{item.AtlasID, item.RouterID, item.Repository, item.SourceStatus}, "|") {
+			return fmt.Errorf("Subject denominator候補=%sが削除または置換されています", item.Subject)
+		}
+		delete(expectedCandidates, item.Subject)
+	}
+	if len(expectedCandidates) != 0 {
+		return fmt.Errorf("Subject denominator候補が削除されています")
+	}
 	current := map[string]struct {
 		Commit, Status     string
 		Total              int
@@ -1105,6 +1159,72 @@ func verifyDepthParityBaseline(root string, base baseline) error {
 		item, ok := current[expected.Subject]
 		if !ok || item.Commit != expected.Commit || item.Status != expected.Status || item.Total != expected.TotalAxes || !containsAll(item.Satisfied, expected.SatisfiedAxes) || !containsAll(item.Partial, expected.PartialAxes) || item.InstallEligible || item.SubjectDefinitive != "not-asserted" {
 			return fmt.Errorf("Depth Parity Subject=%sが非後退baseline未満です", expected.Subject)
+		}
+	}
+	var index struct {
+		SchemaVersion      int `json:"schema_version"`
+		Sequence           int `json:"sequence"`
+		SubjectDenominator struct {
+			Path   string `json:"path"`
+			Digest string `json:"digest"`
+		} `json:"subject_denominator"`
+		Subjects []struct {
+			Subject      string `json:"subject"`
+			AtlasID      string `json:"atlas_id"`
+			RouterID     string `json:"router_id"`
+			Source       string `json:"source"`
+			SourceStatus string `json:"source_status"`
+			DepthParity  struct {
+				SchemaVersion   int       `json:"schema_version"`
+				SatisfiedAxes   []string  `json:"satisfied_axes"`
+				PartialAxes     []string  `json:"partial_axes"`
+				MissingAxes     []string  `json:"missing_axes"`
+				InstallEligible bool      `json:"install_eligible"`
+				ReferenceStatus string    `json:"reference_status"`
+				Reference       *struct{} `json:"reference"`
+			} `json:"depth_parity"`
+			DefinitiveEval struct {
+				ContractPassed         int    `json:"contract_passed"`
+				RoutedCells            int    `json:"routed_cells"`
+				RoutingGaps            int    `json:"routing_gaps"`
+				IndependentForwardEval string `json:"independent_forward_eval"`
+				SkillCompletion        string `json:"skill_completion"`
+				CoverageCompletion     string `json:"coverage_completion"`
+			} `json:"definitive_eval"`
+			EvidenceDependency struct {
+				Status               string `json:"status"`
+				CompletionAnswer     string `json:"completion_answer"`
+				RecommendationAnswer string `json:"recommendation_answer"`
+			} `json:"evidence_dependency"`
+		} `json:"subjects"`
+	}
+	if err := readJSON(resolve(root, "index/packages.json"), &index); err != nil {
+		return err
+	}
+	denominatorData, err := os.ReadFile(denominatorPath)
+	if err != nil || index.SchemaVersion != 11 || index.Sequence < 13 || index.SubjectDenominator.Path != base.DepthParity.DenominatorPath || index.SubjectDenominator.Digest != digestBytes(denominatorData) || len(index.Subjects) != len(base.DepthParity.RequiredSubjectCandidates) {
+		return fmt.Errorf("署名Package IndexのSubject denominator bindingが不正です")
+	}
+	seenCandidates := map[string]bool{}
+	for _, item := range index.Subjects {
+		expected, ok := func() (string, bool) {
+			for _, candidate := range base.DepthParity.RequiredSubjectCandidates {
+				if candidate.Subject == item.Subject {
+					return strings.Join([]string{candidate.AtlasID, candidate.RouterID, candidate.Repository, candidate.SourceStatus}, "|"), true
+				}
+			}
+			return "", false
+		}()
+		actualRepository := item.Source
+		if separator := strings.Index(actualRepository, "@"); separator >= 0 {
+			actualRepository = actualRepository[:separator]
+		}
+		if !ok || seenCandidates[item.Subject] || expected != strings.Join([]string{item.AtlasID, item.RouterID, actualRepository, item.SourceStatus}, "|") {
+			return fmt.Errorf("署名Package IndexのSubject候補=%sがdenominatorと一致しません", item.Subject)
+		}
+		seenCandidates[item.Subject] = true
+		if item.Subject != "frontend-behavior" && (item.DepthParity.SchemaVersion != 2 || len(item.DepthParity.SatisfiedAxes) != 0 || len(item.DepthParity.PartialAxes) != 0 || len(item.DepthParity.MissingAxes) != 18 || item.DepthParity.InstallEligible || item.DepthParity.ReferenceStatus != "missing-fail-closed" || item.DepthParity.Reference != nil || item.DefinitiveEval.ContractPassed != 0 || item.DefinitiveEval.RoutedCells != 0 || item.DefinitiveEval.RoutingGaps != 112 || item.DefinitiveEval.IndependentForwardEval != "not-run" || item.DefinitiveEval.SkillCompletion != "not-asserted" || item.DefinitiveEval.CoverageCompletion != "not-asserted" || item.EvidenceDependency.Status != "missing-graph-fail-closed" || item.EvidenceDependency.CompletionAnswer != "fail-closed" || item.EvidenceDependency.RecommendationAnswer != "fail-closed") {
+			return fmt.Errorf("Subject=%sの未評価Gapが縮小または昇格されています", item.Subject)
 		}
 	}
 	var suite struct {

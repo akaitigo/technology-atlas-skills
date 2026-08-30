@@ -237,7 +237,8 @@ func stableE2ELog(text string) string {
 		// Depth Parity is a distributor v3 gate. Keep its CLI observations in the
 		// repository Eval, not in the immutable Core v1 Subject evidence chain.
 		if strings.HasPrefix(line, "SUBJECT\tVERSION\t") || strings.HasPrefix(line, "fixture-routing\t") || strings.HasPrefix(line, "frontend-behavior\t") ||
-			strings.HasPrefix(line, "エラー: 導入対象外です: subject=frontend-behavior") || line == "depth-parity-install-rejected" ||
+			strings.Contains(line, "\t-\t-\t") && strings.Contains(line, "\tunavailable\tincomplete\t") ||
+			strings.HasPrefix(line, "エラー: 導入対象外です: subject=") || strings.HasPrefix(line, "エラー: 検証対象は未導入で配布Gapを保持しています: 導入対象外です: subject=") || line == "depth-parity-install-rejected" ||
 			strings.HasPrefix(line, "導入対象外保持: subject=") ||
 			strings.HasPrefix(line, "Depth Parity: ") || strings.HasPrefix(line, "Depth Routing: ") || strings.HasPrefix(line, "Depth Install Eligible: ") ||
 			strings.HasPrefix(line, "Depth理由[") || strings.HasPrefix(line, "未実証(partial): ") || strings.HasPrefix(line, "未実証(missing): ") {

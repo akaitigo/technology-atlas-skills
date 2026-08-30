@@ -16,12 +16,12 @@
 - 回復とCleanup: State Commit故障注入、改ざんCache拒否、未承認・管理外Skill保持、Subject所有ResourceだけのUninstall Cleanup。
 - Completion意味論: Index、全CLI出力、全Adapter Routerで`bounded-complete`と`subject-definitive`を分離し、Core v2 final Profile、Core v1履歴警告、Migrationを付ける。
 - 非後退: Skill、Eval case、Outcome／Surface、Failure Fixture、Required ProfileをBaselineに固定し、Coverage不足のScope外化、case集約、skip、optional化、閾値緩和を拒否する。
-- Depth Parity: 全Packageと候補Subjectの固定Matrixを署名し、Frontend Behaviorの1/18 satisfied・17 partialを一覧表示、導入拒否、4 Adapter Evalへ接続する。
+- Depth Parity: 固定参照のある全Package／候補SubjectのMatrixと既知Subject分母を署名し、Frontend Behaviorの1/18 satisfied・17 partialを保持する。固定Depth Referenceがない6候補は偽のcommit／digestを作らず0/18、source release unbound、導入拒否として4 Adapter Evalへ接続する。
 - Authority Review: FE commitのPortal exportと80 packetを署名参照し、human decision 0、read-only proposal-only、Decision／reviewer設定／昇格／自動relock拒否をEvalへ接続する。
 - Definitive Eval: FE commitの8×14 matrixをdigest固定し、112/112 contract passと110 route／2 gap／112 partial／Forward Eval未実施を分離する。固定commit Router replayの再現Evidenceも独立Agent EvalやCompletionへ昇格させない。
 - Independent Forward provenance: 隔離Fixtureのexternal oracleがbefore／after run時刻を秒精度UTCで明示記録し、Evidence Graphのobserved／generated／started／completed時刻をそのreportへ束縛する。filesystem mtime変更後の再materializeが同一bytesになる決定性testを保持する。
 - Evidence Dependency: Core main commitをdigest固定し、4 input kind変更後の実再実行、required Evidence set、Proof/Closure構造、Completion／推奨回答のfail-closedをIndex、Router、全Adapter、Evalへ接続する。Certificateは署名済みIndex sequenceとcurrent／missing／stale件数を独立bindingし、契約合格とSubject graph合格を分離する。
-- Fixture Subject Graph: `fixture-router-atlas` v1.0の実E2E/Core runを26 output、4 input kind、6 Scenario Proof、Closure Planへ束縛し、署名Indexではcurrent 1／missing 2を保持する。旧v0.9とFEのmissing状態、全Completion／推奨fail-closedを維持する。
+- Fixture Subject Graph: `fixture-router-atlas` v1.0の実E2E/Core runを26 output、4 input kind、6 Scenario Proof、Closure Planへ束縛し、署名Indexではcurrent 1／missing 8を保持する。旧v0.9、FE、未束縛Subject 6件のmissing状態、全Completion／推奨fail-closedを維持する。
 - Repository admission: `repo.yaml`と承認済みrollout decision commit／digest、engineering-platform exact commitをrepoctlの実行結果へ結ぶ。sibling checkoutのbranch状態に依存せず、ローカルGit objectから一時git snapshotを作り、fleet-writeの既存Repository拒否、workspace-write／push（remote identity一致）許可、contract validationと専用Evidence Dependency Graphを実再検証する。Platform `340e5caf...`／Control Plane `0a95fec...`の全Gate済み暗号署名・DCO・main CI runをsource checkpointへ固定し、対象worktreeのclean条件はpush直前のlive admissionへ残す。一時snapshotは追跡成果物へ含めず、admission passをSubject Completionや新規public publication許可へ昇格しない。
 - Public CI authority boundary: engineering-platform／private control-planeをcheckoutせず、ローカルowner decision結果、platform exact commit／source digest、`repo.yaml` digest、local-live report digestの署名attestationだけを検証する。attestationはpublic validator、workflow、trusted signer set自身のpath／digest、固定操作集合、source authority checkpointも固定し、signer追加、validator緩和、workflow bypass、push操作削除を拒否する。live owner decisionとlive `repoctl repo validate`はローカル必須Gateとして保持し、synthetic approval、private／platform checkout、GitHub Secretを代替にしない。
 - DCO range: Pull Requestはbase..head、pushはbefore..shaだけを監査し、zero-beforeは`origin/main`とのmerge-base、初回で参照がなければhead単独へfail closedに限定する。`workflow_dispatch`はfetch済み`origin/main`とのmerge-baseを使い、feature／main同一HEADを検証し、default ref欠如とmerge-baseなしを拒否する。過去履歴のDCO欠如を新規rangeへ誤帰属せず、境界不正とrange内欠如をself-testで拒否する。
@@ -38,6 +38,7 @@
 - Frontend Behavior Depth Referenceは`incomplete`であり、partial 17軸を実証済み能力または導入対象として扱わない。
 - Authority review packet 80件とmachine proposalは人のDecisionではなく、human decisionは0件のままです。
 - 現行SubjectのEvidence Dependency graphは未評価または欠落として保持し、Completion回答と推奨回答をfail closedにする。Index／Artifact署名合格をEvidence Dependency gate合格へ読み替えない。
+- 既知Subject候補7件は現在のOwner Decisionに基づく限定分母であり、世界全体のSubject集合、全Repository、配布完了を意味しない。除外したcontrol-plane／Interoperability役割をCoverage外へ隠したとは扱わず、別役割として契約に列挙する。
 
 ## 再現
 

@@ -23,7 +23,7 @@ graphが`stale`、required rerun targetがmissing、実行Proofがない、現�
 
 ## 配布先
 
-Package Index schema v10は各PackageとArtifact未発行Subjectに`evidence_dependency` profileとCore v2 final Profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`、`references/evidence-dependency-rerun.json`、`references/core-definitive-v2.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
+Package Index schema v11は各PackageとArtifact未発行Subjectに`evidence_dependency` profileとCore v2 final Profileを必須化します。Installerは署名検証後、Codex、Claude Code、Cursor、generic Agent Skillsの全Targetへ`references/evidence-dependency.json`、`references/evidence-dependency-rerun.json`、`references/core-definitive-v2.json`をMaterializeし、`SKILL.md`へ同じ境界を追記します。新規生成PackageはTarget非依存の`references/evidence-dependency-contract.json`を含みます。各AdapterのCompatibilityは`fail-closed-and-route-actual-rerun`を署名対象にします。
 
 独立Agent Fixture Evalは専用bundleのCore Evidence Dependency Graphが`current`であることを要求します。ただしbundle単位のcurrentをSubject全体のgraphとして扱いません。`fixture-router-atlas` v1.0は別途、実E2EとCore監査から生成した26 outputのSubject Graphを署名Indexへ束縛します。旧v0.9とFE Subjectのmissing graphは履歴・Gapとして残し、v1.0もbounded Completionと未評価112-cellを理由にCompletion／推奨回答をfail closedのまま維持します。
 

@@ -111,7 +111,7 @@ func (manager *Manager) List() error {
 		}
 		return entries[i].Subject < entries[j].Subject
 	})
-	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tCORE_DEFINITIVE_GATE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tREVIEW_PACKETS/HUMAN_DECISIONS\tREVIEW_MODE\tMATRIX_CONTRACT_ONLY\tROUTED/GAPS\tROUTING_GAP_IDS\tBOUNDED_REPLAY\tFORWARD_EVAL\tSKILL/COVERAGE_COMPLETION\tEVIDENCE_DEPENDENCY\tCOMPLETION/RECOMMENDATION_ANSWER\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE")
+	fmt.Fprintln(manager.Out, "SUBJECT\tVERSION\tATLAS_RELEASE\tTARGET\tSUPPORT\tCOMPLETION\tSUBJECT_DEFINITIVE\tCORE_DEFINITIVE_GATE\tDEPTH_VERIFIED\tDEPTH_STATUS\tINSTALL_ELIGIBLE\tREVIEW_PACKETS/HUMAN_DECISIONS\tREVIEW_MODE\tMATRIX_CONTRACT_ONLY\tROUTED/GAPS\tROUTING_GAP_IDS\tBOUNDED_REPLAY\tFORWARD_EVAL\tSKILL/COVERAGE_COMPLETION\tEVIDENCE_DEPENDENCY\tCOMPLETION/RECOMMENDATION_ANSWER\tWARNINGS\tINSTALLED\tCONFLICT\tSOURCE\tROUTER\tSOURCE_STATUS")
 	for _, entry := range entries {
 		if !adapterSupported(entry, manager.Target) {
 			continue
@@ -125,7 +125,7 @@ func (manager *Manager) List() error {
 		if entry.AuthorityReview != nil {
 			reviewMode = entry.AuthorityReview.Mode
 		}
-		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, coreDefinitiveLabel(entry.CoreDefinitive), depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, authorityReviewLabel(entry.AuthorityReview), reviewMode, definitiveContractLabel(entry.DefinitiveEval), definitiveRoutingLabel(entry.DefinitiveEval), definitiveGapIDsLabel(entry.DefinitiveEval), definitiveReplayLabel(entry.DefinitiveEval), definitiveForwardLabel(entry.DefinitiveEval), definitiveCompletionLabel(entry.DefinitiveEval), evidenceDependencyLabel(entry.EvidenceDependency), evidenceDependencyAnswerLabel(entry.EvidenceDependency), strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source)
+		fmt.Fprintf(manager.Out, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", entry.Subject, entry.Version, entry.AtlasRelease, manager.Target, entry.Compatibility[manager.Target].SupportLevel, completionLabel(entry.Completion), entry.Completion.SubjectDefinitive, coreDefinitiveLabel(entry.CoreDefinitive), depthLabel(entry.DepthParity), entry.DepthParity.Status, entry.DepthParity.InstallEligible, authorityReviewLabel(entry.AuthorityReview), reviewMode, definitiveContractLabel(entry.DefinitiveEval), definitiveRoutingLabel(entry.DefinitiveEval), definitiveGapIDsLabel(entry.DefinitiveEval), definitiveReplayLabel(entry.DefinitiveEval), definitiveForwardLabel(entry.DefinitiveEval), definitiveCompletionLabel(entry.DefinitiveEval), evidenceDependencyLabel(entry.EvidenceDependency), evidenceDependencyAnswerLabel(entry.EvidenceDependency), strings.Join(entry.Completion.WarningCodes, ","), installed, conflict, entry.Source, entry.RouterID, "artifact-release-bound")
 	}
 	for _, subject := range index.Subjects {
 		if !stringSliceContains(subject.Adapters, manager.Target) {
@@ -135,7 +135,7 @@ func (manager *Manager) List() error {
 		if subject.AuthorityReview != nil {
 			reviewMode = subject.AuthorityReview.Mode
 		}
-		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t-\tnone\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, coreDefinitiveLabel(subject.CoreDefinitive), depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, authorityReviewLabel(subject.AuthorityReview), reviewMode, definitiveContractLabel(subject.DefinitiveEval), definitiveRoutingLabel(subject.DefinitiveEval), definitiveGapIDsLabel(subject.DefinitiveEval), definitiveReplayLabel(subject.DefinitiveEval), definitiveForwardLabel(subject.DefinitiveEval), definitiveCompletionLabel(subject.DefinitiveEval), evidenceDependencyLabel(subject.EvidenceDependency), evidenceDependencyAnswerLabel(subject.EvidenceDependency), strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source)
+		fmt.Fprintf(manager.Out, "%s\t-\t-\t%s\tunavailable\tincomplete\t%s\t%s\t%s\t%s\t%t\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t-\tnone\t%s\t%s\t%s\n", subject.Subject, manager.Target, subject.DepthParity.SubjectDefinitive, coreDefinitiveLabel(subject.CoreDefinitive), depthLabel(subject.DepthParity), subject.DepthParity.Status, subject.DepthParity.InstallEligible, authorityReviewLabel(subject.AuthorityReview), reviewMode, definitiveContractLabel(subject.DefinitiveEval), definitiveRoutingLabel(subject.DefinitiveEval), definitiveGapIDsLabel(subject.DefinitiveEval), definitiveReplayLabel(subject.DefinitiveEval), definitiveForwardLabel(subject.DefinitiveEval), definitiveCompletionLabel(subject.DefinitiveEval), evidenceDependencyLabel(subject.EvidenceDependency), evidenceDependencyAnswerLabel(subject.EvidenceDependency), strings.Join(subject.DepthParity.ReasonCodes, ","), subject.Source, subject.RouterID, subject.SourceStatus)
 	}
 	return nil
 }
@@ -178,7 +178,7 @@ func selectPackage(index PackageIndex, subject, version, target string) (Package
 	if len(candidates) == 0 {
 		for _, candidate := range index.Subjects {
 			if candidate.Subject == subject && stringSliceContains(candidate.Adapters, target) {
-				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s Depth Parity=%s status=%s install_eligible=%t core_definitive_gate=%s authority_review=%s definitive_eval=%s routing=%s gap_ids=%s bounded_replay=%s forward_eval=%s completion=%s evidence_dependency=%s answers=%s rerun=%s reasons=%s", subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, coreDefinitiveLabel(candidate.CoreDefinitive), authorityReviewLabel(candidate.AuthorityReview), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveGapIDsLabel(candidate.DefinitiveEval), definitiveReplayLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), definitiveCompletionLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency), strings.Join(candidate.DepthParity.ReasonCodes, ","))
+				return PackageEntry{}, fmt.Errorf("導入対象外です: subject=%s router=%s source_status=%s Depth Parity=%s reference_status=%s status=%s install_eligible=%t core_definitive_gate=%s authority_review=%s definitive_eval=%s routing=%s gap_ids=%s bounded_replay=%s forward_eval=%s completion=%s evidence_dependency=%s answers=%s rerun=%s reasons=%s", subject, candidate.RouterID, candidate.SourceStatus, depthLabel(candidate.DepthParity), candidate.DepthParity.ReferenceStatus, candidate.DepthParity.Status, candidate.DepthParity.InstallEligible, coreDefinitiveLabel(candidate.CoreDefinitive), authorityReviewLabel(candidate.AuthorityReview), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveGapIDsLabel(candidate.DefinitiveEval), definitiveReplayLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), definitiveCompletionLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency), strings.Join(candidate.DepthParity.ReasonCodes, ","))
 			}
 		}
 		return PackageEntry{}, fmt.Errorf("対応Packageがありません: subject=%s version=%s target=%s", subject, version, target)
@@ -259,8 +259,7 @@ func (manager *Manager) InstallAll() error {
 			if !stringSliceContains(candidate.Adapters, manager.Target) {
 				continue
 			}
-			fmt.Fprintf(manager.Out, "導入対象外保持: subject=%s depth=%s status=%s core_definitive_gate=%s definitive_eval=%s routing=%s gap_ids=%s bounded_replay=%s forward_eval=%s evidence_dependency=%s answers=%s rerun=%s\n",
-				candidate.Subject, depthLabel(candidate.DepthParity), candidate.DepthParity.Status, coreDefinitiveLabel(candidate.CoreDefinitive), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveGapIDsLabel(candidate.DefinitiveEval), definitiveReplayLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency))
+			manager.printCandidateRetention(candidate)
 		}
 		return nil
 	})
@@ -298,7 +297,19 @@ func (manager *Manager) updateUnlocked() error {
 			return err
 		}
 	}
+	candidates := append([]SubjectEntry(nil), index.Subjects...)
+	sort.Slice(candidates, func(i, j int) bool { return candidates[i].Subject < candidates[j].Subject })
+	for _, candidate := range candidates {
+		if stringSliceContains(candidate.Adapters, manager.Target) {
+			manager.printCandidateRetention(candidate)
+		}
+	}
 	return nil
+}
+
+func (manager *Manager) printCandidateRetention(candidate SubjectEntry) {
+	fmt.Fprintf(manager.Out, "導入対象外保持: subject=%s router=%s source_status=%s depth=%s reference_status=%s status=%s core_definitive_gate=%s definitive_eval=%s routing=%s gap_ids=%s bounded_replay=%s forward_eval=%s evidence_dependency=%s answers=%s rerun=%s\n",
+		candidate.Subject, candidate.RouterID, candidate.SourceStatus, depthLabel(candidate.DepthParity), candidate.DepthParity.ReferenceStatus, candidate.DepthParity.Status, coreDefinitiveLabel(candidate.CoreDefinitive), definitiveContractLabel(candidate.DefinitiveEval), definitiveRoutingLabel(candidate.DefinitiveEval), definitiveGapIDsLabel(candidate.DefinitiveEval), definitiveReplayLabel(candidate.DefinitiveEval), definitiveForwardLabel(candidate.DefinitiveEval), evidenceDependencyLabel(candidate.EvidenceDependency), evidenceDependencyAnswerLabel(candidate.EvidenceDependency), evidenceDependencyRerunLabel(candidate.EvidenceDependency))
 }
 
 func (manager *Manager) installEntry(entry PackageEntry, indexSequence int, store StateStore, state State, action string) error {
@@ -567,6 +578,11 @@ func (manager *Manager) verifyUnlocked(subject string) error {
 		verified++
 	}
 	if verified == 0 {
+		if subject != "" {
+			if _, candidateErr := selectPackage(index, subject, "", manager.Target); candidateErr != nil && strings.Contains(candidateErr.Error(), "導入対象外です") {
+				return fmt.Errorf("検証対象は未導入で配布Gapを保持しています: %w", candidateErr)
+			}
+		}
 		return fmt.Errorf("検証対象のInstallがありません")
 	}
 	return nil

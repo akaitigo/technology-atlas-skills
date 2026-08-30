@@ -18,7 +18,10 @@ jq -e '
 ' "$lock" >/dev/null
 
 jq -e '
-  .schema_version == 10 and .sequence == 12 and
+  .schema_version == 11 and .sequence == 13 and
+  ([.packages[], .subjects[]] | length) == 9 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "current-gate-passed")) | length) == 1 and
+  ([.packages[], .subjects[]] | map(select(.evidence_dependency.status == "missing-graph-fail-closed")) | length) == 8 and
   ([.packages[], .subjects[]] | all(
     .evidence_dependency.schema_version == 1 and
     .evidence_dependency.contract_state == "main-final" and
@@ -79,4 +82,4 @@ if git -C "$core_root" cat-file -e "$commit^{commit}" 2>/dev/null; then
   (cd "$snapshot_root" && GOCACHE="$repo_root/.cache/core-go-build" go run ./cmd/atlas audit "$repo_root/fixtures/fixture-router-atlas" --gate evidence-dependency)
 fi
 
-printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、missing=2、全回答fail-closed、実再実行Route、機械可読Evalを保持"
+printf '%s\n' "Evidence Dependency監査合格: Core main固定、Fixture current=1、missing=8、全回答fail-closed、実再実行Route、機械可読Evalを保持"
