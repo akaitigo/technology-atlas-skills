@@ -1,0 +1,46 @@
+{
+  "atlas_id": "fixture-router-atlas",
+  "denominator": {
+    "completed_rows": 6,
+    "required_rows": 6
+  },
+  "files": [
+    {
+      "id": "supply-chain",
+      "path": "evidence/scenarios/supply-chain.proof.json",
+      "pattern_id": "security",
+      "scenario": "tamper-rejection"
+    },
+    {
+      "id": "rights",
+      "path": "evidence/scenarios/rights.proof.json",
+      "pattern_id": "rights",
+      "scenario": "redistribution-review"
+    },
+    {
+      "id": "failure-recovery",
+      "path": "evidence/scenarios/failure-recovery.proof.json",
+      "pattern_id": "recovery",
+      "scenario": "rollback-after-failure"
+    },
+    {
+      "id": "cleanup",
+      "path": "evidence/scenarios/cleanup.proof.json",
+      "pattern_id": "recovery",
+      "scenario": "uninstall-cleanup"
+    },
+    {
+      "id": "compatibility",
+      "path": "evidence/scenarios/compatibility.proof.json",
+      "pattern_id": "compatibility",
+      "scenario": "four-adapter-install"
+    },
+    {
+      "id": "skill-eval",
+      "path": "evidence/scenarios/skill-eval.proof.json",
+      "pattern_id": "routing",
+      "scenario": "router-semantic-eval"
+    }
+  ],
+  "id": "fixture-routing-scenario-proof-index"
+}

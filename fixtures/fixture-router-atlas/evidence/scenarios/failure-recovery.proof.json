@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "rollback-after-failure",
+  "id": "fixture-failure-recovery-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/failure-recovery.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.failure-recovery",
+  "target_set": "fixture-routing-v1"
+}

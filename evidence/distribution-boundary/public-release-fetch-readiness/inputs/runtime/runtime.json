@@ -1,0 +1,9 @@
+{
+  "architecture": "arm64",
+  "execution_kind": "network-free-contract-preflight",
+  "external_write_performed": false,
+  "github_release_fetch": "not-run",
+  "network_accessed": false,
+  "os": "Darwin",
+  "schema_version": 1
+}

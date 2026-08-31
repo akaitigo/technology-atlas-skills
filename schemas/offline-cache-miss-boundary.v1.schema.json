@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/offline-cache-miss-boundary.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "scope", "status", "adapter_denominator", "implementation_path", "probe_path", "required_operation", "required_failure", "required_non_mutation", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "offline-cache-miss-runtime-boundary-001"},
+    "scope": {"const": "repository-external-real-cli-safety-boundary"},
+    "status": {"const": "current-safety-only"},
+    "adapter_denominator": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["codex", "claude-code", "cursor", "generic-agent-skills"]}},
+    "implementation_path": {"const": "internal/skills/artifact.go"},
+    "probe_path": {"const": "scripts/run-offline-cache-miss-boundary.py"},
+    "required_operation": {"const": "install-subject-offline-empty-cache"},
+    "required_failure": {"const": "offline-cache-miss-before-source-or-network-fetch"},
+    "required_non_mutation": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string"}},
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["behavior_scope", "offline_cache_miss_rejected", "source_fallback", "network_accessed", "vendor_agent_runtime", "public_release_fetch", "real_subject_package_distribution", "authorization_effect", "distribution_effect", "completion_effect", "distribution_complete"],
+      "properties": {
+        "behavior_scope": {"const": "repository-external-real-cli-probe"},
+        "offline_cache_miss_rejected": {"const": true},
+        "source_fallback": {"const": "forbidden-not-attempted"},
+        "network_accessed": {"const": false},
+        "vendor_agent_runtime": {"const": "not-run"},
+        "public_release_fetch": {"const": "not-run"},
+        "real_subject_package_distribution": {"const": "not-run"},
+        "authorization_effect": {"const": "none"},
+        "distribution_effect": {"const": "none"},
+        "completion_effect": {"const": "none"},
+        "distribution_complete": {"const": false}
+      }
+    }
+  }
+}

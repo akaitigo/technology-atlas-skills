@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "cursor-discovery-remediation-readiness-001",
+  "scope": "pre-change-staleness-and-rerun-boundary",
+  "status": "heavy-rerun-required-before-gap-closure",
+  "current_source": {
+    "path": "internal/skills/conflicts.go",
+    "digest": "sha256:33b1fa14de2b7e5db010c4cbc7d9071be8966e275f22ae4f75577227df5239d7",
+    "state": "project-compatibility-paths-missing"
+  },
+  "affected_evidence": {
+    "path": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json",
+    "digest": "sha256:9c433c5629f461fa42eab7ce4f8e451c083741b6049e1e2320bcf2384cebeb1e",
+    "current_state": "current-for-pre-fix-source",
+    "state_after_source_change": "stale-rerun-required"
+  },
+  "required_project_conflict_paths": [
+    ".agents/skills/{skill_id}",
+    ".cursor/skills/{skill_id}",
+    ".claude/skills/{skill_id}",
+    ".codex/skills/{skill_id}"
+  ],
+  "implemented_project_conflict_paths": [
+    ".agents/skills/{skill_id}",
+    ".cursor/skills/{skill_id}"
+  ],
+  "pending_project_conflict_paths": [
+    ".claude/skills/{skill_id}",
+    ".codex/skills/{skill_id}"
+  ],
+  "atomic_closure_sequence": [
+    "add-both-cursor-project-compatibility-roots-to-conflict-scan",
+    "run-real-cli-negative-for-each-compatibility-root",
+    "build-real-cli-from-current-source",
+    "regenerate-fixed-offline-distribution-evidence",
+    "run-core-evidence-dependency-gate"
+  ],
+  "heavy_rerun": {
+    "status": "prohibited-current-session-not-run",
+    "minimum_free_disk": "2GiB",
+    "docker_required": false,
+    "commands": [
+      "mkdir -p .tmp && GOCACHE=$PWD/.cache/go-build go build -trimpath -o $PWD/.tmp/atlas ./cmd/atlas",
+      "python3 scripts/generate-distribution-boundary-evidence.py --root $PWD --atlas-bin $PWD/.tmp/atlas --source-commit 937f6031cd147ee11024d44351ceaaf16e0066ef --observed-at <explicit-utc> --out $PWD/evidence/distribution-boundary/signed-offline-lifecycle --refresh-existing",
+      "make distribution-boundary-audit evidence-dependency-audit"
+    ],
+    "expected_artifacts": [
+      "evidence/reports/codex.json",
+      "evidence/reports/claude-code.json",
+      "evidence/reports/cursor.json",
+      "evidence/reports/generic-agent-skills.json",
+      "evidence/reports/summary.json",
+      "evidence/dependency-graph.json"
+    ]
+  },
+  "claim_boundary": {
+    "source_fix_applied": false,
+    "fixed_offline_evidence_refreshed": false,
+    "adapter_compatibility_complete": false,
+    "public_release_fetch": "not-run",
+    "production_trust_store": "not-provided",
+    "real_subject_package_distribution": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "atlas_id": "fixture-router-atlas",
+  "atlas_release": "v1.0.0",
+  "certificate_digest": "sha256:a0d905d530c1ce73612909f3eee3dd4f1f0bf8f52b30517dbd46af0ece427e1a",
+  "authority_lock_digest": "sha256:a5cf4bf795ad715ca577c87681dfd569a7af3995e4338b9713f1fd1cdb0ae1e0",
+  "evidence_set_digest": "sha256:2e96c0c3fa5eaceeb35ac79adf54584c423bfa3f056b4385f866829764bdc8d2",
+  "skill_eval_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
+  "route_index_digests": {
+    "capability": "sha256:008df0c2f421b040b4417020d95c171c68e874460ae239a5519a5aa22e18ab11",
+    "decision": "sha256:71b173c8e384a77c006c12d7079ad3d08870a132485e7eebc377863ad0c6e73d",
+    "evidence": "sha256:53d09022709b753ce9ec3903d363a7e161c9f714dbfa7412ceda930f28eb1f6f",
+    "lab": "sha256:5fc4d079e33d8f5f103bce467eae34a39fe20a837fa5662cf8b4c5508f03fdab",
+    "runbook": "sha256:18b5fc4a5915447306bd7b5b0250689e199d5f08940d8162d8e32d2d10e275d6"
+  }
+}

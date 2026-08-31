@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "suite_id": "offline-cache-miss-runtime-boundary-v1",
+  "cases": [
+    {"id": "codex-offline-empty-cache-rejected", "status": "required"},
+    {"id": "claude-code-offline-empty-cache-rejected", "status": "required"},
+    {"id": "cursor-offline-empty-cache-rejected", "status": "required"},
+    {"id": "generic-agent-skills-offline-empty-cache-rejected", "status": "required"},
+    {"id": "offline-cache-miss-precedes-source-or-network-fetch", "status": "required"},
+    {"id": "offline-cache-miss-preserves-skill-state-and-cache-content", "status": "required"},
+    {"id": "offline-cache-miss-probe-has-no-authorization-distribution-or-completion-effect", "status": "required"}
+  ]
+}

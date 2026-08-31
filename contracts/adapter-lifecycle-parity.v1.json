@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "four-adapter-lifecycle-contract-parity-001",
+  "scope": "static-distribution-contract-only",
+  "adapter_schema_path": "schemas/adapter-manifest.v1.schema.json",
+  "cli_implementation_path": "cmd/atlas/main.go",
+  "manager_implementation_path": "internal/skills/manager.go",
+  "adapters": [
+    {
+      "id": "codex",
+      "manifest_path": "adapters/codex/adapter.json",
+      "packaged_manifest_path": "packages/fixture-routing/v1.0.0/adapters/codex/adapter.json",
+      "support_level": "native",
+      "requires_explicit_root": false,
+      "preferred_project_path": ".agents/skills/{skill_id}"
+    },
+    {
+      "id": "claude-code",
+      "manifest_path": "adapters/claude-code/adapter.json",
+      "packaged_manifest_path": "packages/fixture-routing/v1.0.0/adapters/claude-code/adapter.json",
+      "support_level": "native",
+      "requires_explicit_root": false,
+      "preferred_project_path": ".claude/skills/{skill_id}"
+    },
+    {
+      "id": "cursor",
+      "manifest_path": "adapters/cursor/adapter.json",
+      "packaged_manifest_path": "packages/fixture-routing/v1.0.0/adapters/cursor/adapter.json",
+      "support_level": "native",
+      "requires_explicit_root": false,
+      "preferred_project_path": ".agents/skills/{skill_id}"
+    },
+    {
+      "id": "generic-agent-skills",
+      "manifest_path": "adapters/generic-agent-skills/adapter.json",
+      "packaged_manifest_path": "packages/fixture-routing/v1.0.0/adapters/generic-agent-skills/adapter.json",
+      "support_level": "conditional",
+      "requires_explicit_root": true,
+      "preferred_project_path": ".agents/skills/{skill_id}"
+    }
+  ],
+  "required_cli_operations": ["list", "install-subject", "install-all", "install-target-selection", "update", "verify", "rollback", "uninstall"],
+  "required_safety_invariants": [
+    "explicit-approval-before-mutation",
+    "atomic-install-per-subject",
+    "unmanaged-conflict-fail-closed",
+    "modified-managed-tree-fail-closed",
+    "offline-network-fallback-forbidden",
+    "rollback-retains-last-verified-tree-on-failure",
+    "uninstall-preserves-unmanaged-content",
+    "transaction-residue-cleanup"
+  ],
+  "required_adapter_invariants": [
+    "manifest-schema-v1",
+    "source-and-packaged-manifest-byte-parity",
+    "skill-id-placeholder-in-install-root",
+    "cursor-compatibility-path-conflict-check",
+    "generic-user-install-requires-explicit-root",
+    "skill-does-not-bypass-host-authorization"
+  ],
+  "substitution_policy": {
+    "fixture_key_for_production_trust": "forbidden",
+    "tracked_archive_for_public_release": "forbidden",
+    "local_cache_for_public_release": "forbidden",
+    "synthetic_receipt_for_live_distribution": "forbidden"
+  },
+  "claim_boundary": {
+    "schema_and_static_contract": "verified",
+    "actual_fixture_cli_lifecycle": "separate-evidence-only",
+    "public_release_fetch": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

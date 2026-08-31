@@ -1,0 +1,10 @@
+{
+  "architecture": "arm64",
+  "authority_human_decisions": 0,
+  "execution_class": "repository-isolated-fixture",
+  "external_write_performed": false,
+  "go_version": "go1.26.0",
+  "network_required": false,
+  "os": "Darwin",
+  "schema_version": 1
+}

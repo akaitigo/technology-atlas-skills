@@ -1,0 +1,106 @@
+{
+  "atlas_binary_digest": "sha256:c89847372a560efd18d3325298ab8a3a4c57113019971ba0dfc622cde6ceb0cd",
+  "files": [
+    {
+      "digest": "sha256:8bed4fa30b63a37ebdb841a3c9c9cf9a07ef41ff9fed9b8909cbfd83726f93c1",
+      "path": "cmd/atlas/main.go"
+    },
+    {
+      "digest": "sha256:a573414a51a9a27c785ec06f87b4cc295fe28f8388ad7fe28a76536aa99e7ce5",
+      "path": "go.mod"
+    },
+    {
+      "digest": "sha256:3f8f6a8ac1048ed9b6cb66a4e2795ff956d52fd447239c67eed83943fa91ac35",
+      "path": "go.sum"
+    },
+    {
+      "digest": "sha256:2330c3b43f3c30b3f5b188ec911b705da126c4e9817db210f3ce3361e7e0e20f",
+      "path": "internal/skills/archive.go"
+    },
+    {
+      "digest": "sha256:36466bc43d88b716b3f25d43791a7e1c1b68d873cb9b69352a4758e381040c6a",
+      "path": "internal/skills/artifact.go"
+    },
+    {
+      "digest": "sha256:4ef61af242b21b0f9faff9af7419e18b6687e2265df7e5017b5e336318cf1285",
+      "path": "internal/skills/authority_review.go"
+    },
+    {
+      "digest": "sha256:7b5ac09207bcc53c8bba274ce8efe6ad5478139e9fe144e21ff32ba4f64cc412",
+      "path": "internal/skills/authority_review_test.go"
+    },
+    {
+      "digest": "sha256:6d137314e7271294a3c93b79474b335c133334b086d9049cca852ffa3ab4d2c1",
+      "path": "internal/skills/binding.go"
+    },
+    {
+      "digest": "sha256:b46d85d11cd09e0de7c082ea4d7ca210b9dbf1fc9f4186eb41bd42932febf666",
+      "path": "internal/skills/completion.go"
+    },
+    {
+      "digest": "sha256:18fb567afef6ab25161ef8ba8780e666e9517dda10c4edf3037d92f7b4f580ce",
+      "path": "internal/skills/completion_test.go"
+    },
+    {
+      "digest": "sha256:33b1fa14de2b7e5db010c4cbc7d9071be8966e275f22ae4f75577227df5239d7",
+      "path": "internal/skills/conflicts.go"
+    },
+    {
+      "digest": "sha256:c8fecef5c96a69bc91aa78e0de2c2c48f726c87a993b4f385f7cb91dee14a96a",
+      "path": "internal/skills/core_definitive.go"
+    },
+    {
+      "digest": "sha256:f96be9382aef9e8053c091e54e913b56a2ec3b456085548e0c965ecba3243242",
+      "path": "internal/skills/definitive_eval.go"
+    },
+    {
+      "digest": "sha256:8a1dd09f520e1ac2123780b148ab93b9e98449a37b0559e7dc4c77b5b5462fe0",
+      "path": "internal/skills/definitive_eval_test.go"
+    },
+    {
+      "digest": "sha256:3d143c1af4587b330d37d96a352f5c136e8666cf3b8e575f5791908a1955c71d",
+      "path": "internal/skills/depth.go"
+    },
+    {
+      "digest": "sha256:af8acb60bf3a5855f3c02eb009a1cb3f64014c48a4bb8431e8210fb97965e5c0",
+      "path": "internal/skills/depth_test.go"
+    },
+    {
+      "digest": "sha256:fa5b458847750b596ba557a16038efe36763a7a105067582ac44fc6e469bd117",
+      "path": "internal/skills/evidence_dependency.go"
+    },
+    {
+      "digest": "sha256:e1ff9ff519b54ba0bfd2d0df04479fdda057740051d26064e3c8c7b4987d754e",
+      "path": "internal/skills/evidence_dependency_test.go"
+    },
+    {
+      "digest": "sha256:41805c076e9659448b6aa708f65649faeb7e6d17bb9936f381d5bfe11aa1bfa6",
+      "path": "internal/skills/manager.go"
+    },
+    {
+      "digest": "sha256:588c91c53dbdfc0a8c9e083d6a860f53faa91760b6af853699f770a4e8fbc9f2",
+      "path": "internal/skills/manager_test.go"
+    },
+    {
+      "digest": "sha256:ddbaa5d23ca6d44a1802ae0d007ae156f6420fb11bc1cc07019d4b27bfcc3d39",
+      "path": "internal/skills/model.go"
+    },
+    {
+      "digest": "sha256:3cf9ae85be073271cf512029552fa1239f5e46c56b91876c93b436b743b534d6",
+      "path": "internal/skills/paths.go"
+    },
+    {
+      "digest": "sha256:9391c97c8d6fde17ebe38a63311fe0a005f1d1e650c9cdac832dd93c578dd7c0",
+      "path": "internal/skills/state.go"
+    },
+    {
+      "digest": "sha256:897059aad401b5c5a4a9bb73f6e94ff1cc498cf010761e11420ac47876f5ba0d",
+      "path": "internal/skills/state_lock.go"
+    },
+    {
+      "digest": "sha256:79a4860acc0a3a562590179d71bcfbd385a6a84d451eff2f782a5d08e8990cd1",
+      "path": "internal/skills/verify.go"
+    }
+  ],
+  "schema_version": 1
+}

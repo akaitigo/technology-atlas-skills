@@ -221,13 +221,25 @@ func stableE2ELog(text string) string {
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/release-fixture") {
 			line = "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/release-fixture\t[no test files]"
 		}
+		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/repository-certificate") {
+			line = "?   \tgithub.com/akaitigo/technology-atlas-skills/cmd/repository-certificate\t[no test files]"
+		}
 		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/non-regression-gate") {
+			continue
+		}
+		// Independent Forward Eval is retained in its own dependency-bound
+		// bundle. Its harness packages did not exist in the immutable Core v1
+		// Subject run, so do not rewrite that historical log when they are added.
+		if strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/cmd/independent-forward-oracle") ||
+			strings.Contains(line, "github.com/akaitigo/technology-atlas-skills/evidence/forward-eval/fixture-routing-independent-agent/inputs/harness") {
 			continue
 		}
 		// Depth Parity is a distributor v3 gate. Keep its CLI observations in the
 		// repository Eval, not in the immutable Core v1 Subject evidence chain.
 		if strings.HasPrefix(line, "SUBJECT\tVERSION\t") || strings.HasPrefix(line, "fixture-routing\t") || strings.HasPrefix(line, "frontend-behavior\t") ||
-			strings.HasPrefix(line, "エラー: 導入対象外です: subject=frontend-behavior") || line == "depth-parity-install-rejected" ||
+			strings.Contains(line, "\t-\t-\t") && strings.Contains(line, "\tunavailable\tincomplete\t") ||
+			strings.HasPrefix(line, "エラー: 導入対象外です: subject=") || strings.HasPrefix(line, "エラー: 検証対象は未導入で配布Gapを保持しています: 導入対象外です: subject=") || line == "depth-parity-install-rejected" ||
+			strings.HasPrefix(line, "導入対象外保持: subject=") ||
 			strings.HasPrefix(line, "Depth Parity: ") || strings.HasPrefix(line, "Depth Routing: ") || strings.HasPrefix(line, "Depth Install Eligible: ") ||
 			strings.HasPrefix(line, "Depth理由[") || strings.HasPrefix(line, "未実証(partial): ") || strings.HasPrefix(line, "未実証(missing): ") {
 			continue
@@ -241,6 +253,8 @@ func stableE2ELog(text string) string {
 		// Definitive Evalはdistributor v5の契約であり、固定Core v1 Subject
 		// Evidenceへ新しい意味をback-portしない。
 		if strings.HasPrefix(line, "Definitive Eval contract: ") || strings.HasPrefix(line, "Definitive Routing: ") ||
+			strings.HasPrefix(line, "Definitive Gap IDs: ") ||
+			strings.HasPrefix(line, "Bounded Router replay: ") ||
 			strings.HasPrefix(line, "Skill completion: ") || strings.HasPrefix(line, "Coverage completion: ") ||
 			strings.HasPrefix(line, "Independent Agent Forward Eval: ") || strings.HasPrefix(line, "配布判定: ") {
 			continue
@@ -248,7 +262,7 @@ func stableE2ELog(text string) string {
 		// Evidence Dependencyはdistributor v6の契約であり、固定Core v1
 		// Subject Evidenceへ新しい意味をback-portしない。
 		if strings.HasPrefix(line, "Evidence Dependency: ") || strings.HasPrefix(line, "Completion answer / recommendation answer: ") ||
-			strings.HasPrefix(line, "実再実行手順: ") || strings.HasPrefix(line, "Core gate: ") {
+			strings.HasPrefix(line, "Evidence Dependency graph: ") || strings.HasPrefix(line, "実再実行手順: ") || strings.HasPrefix(line, "Core gate: ") {
 			continue
 		}
 		line = volatileDigest.ReplaceAllString(line, "<verified-sha256>")

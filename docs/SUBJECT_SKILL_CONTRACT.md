@@ -2,7 +2,7 @@
 
 ## 正本と境界
 
-正本は`contracts/core.lock.json`が固定する`reference-atlas-core` v1のSkill Contract、Mastery、Schemaです。本配布基盤はAtlasの技術知識を複製せず、固定EpochのCompletion Gateを通過した一つのSubject Atlas Releaseにつき一つのRouter Skillを生成します。Core v1の`complete`は`bounded/epoch-complete`であり、`subject-definitive`ではありません。利用者向け説明は日本語、Atlas、Subject、Router、Capabilityなどの機械識別子は英語kebab-caseです。
+正本は`contracts/core.lock.json`と`contracts/core-definitive-v2.lock.json`が固定する`reference-atlas-core`正式main `072d7ca77981f51754e824d70c6d4ecd55ea67e5`のSkill Contract、Mastery、Schema、Definitive Gate v2です。本配布基盤はAtlasの技術知識を複製せず、固定EpochのCompletion Gateを通過した一つのSubject Atlas Releaseにつき一つのRouter Skillを生成します。履歴上のCore v1 `complete`は`bounded-complete`であり、`subject-definitive`ではありません。利用者向け説明は日本語、Atlas、Subject、Router、Capabilityなどの機械識別子は英語kebab-caseです。
 
 ## 生成入力
 
@@ -39,11 +39,15 @@
 
 各Reference RecordはID、固定`atlas://<atlas-id>/<release>/<path>`、元RecordのSHA-256、Record間Route IDだけを持ちます。解説本文、Manual、一般知識は含めません。空Categoryも空Indexとして明示し、存在しない機能を生成しません。`release.binding.json`はCompletion Certificate、Authority Lock、Evidence Set、Skill Eval、5 Route IndexのDigestを束縛し、同じ内容をPortable Referenceへ含めます。
 
-InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`、Depth Parity Profileを`references/depth-parity.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界とsatisfied軸だけをRouteする境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
+InstallerはArtifact検証後、IndexのCompletion Profileを`references/distribution-completion.json`、Depth Parity Profileを`references/depth-parity.json`、Core v2 final Profileを`references/core-definitive-v2.json`としてMaterializeし、Routerへ`subject-definitive`と表現しない境界とsatisfied軸だけをRouteする境界を追加します。この配布Overlayは元PackageやCertificateを変更せず、旧bytesは`contracts/legacy-v1.lock.json`とGit履歴で検証します。
 
 SubjectがAuthority Review Profileを持つ場合、Installerは`references/authority-review.json`もMaterializeします。Routerはpacket比較、一次資料deep-link、machine proposal提示に限定され、Decision代行、reviewer自動設定、human-reviewed昇格、stale candidateによる自動relockを拒否します。
 
 全Subject Skill templateは`references/definitive-eval-contract.json`に8 Outcome × 14 Surfaceの112 cellを保持します。未評価cellは`unassessed`であり、実Target、Variant、Authority、Runtime Evidenceのdigest bindingがそろうまで実証済みにしません。Installerは署名済み`definitive_eval`を`references/definitive-eval.json`へMaterializeします。contract passはSkill完成、Coverage完成、配布可否へ昇格せず、routing gap、partial、独立Agent Forward Eval未実施を残します。
+
+`definitive_eval.reproducible_replay`は固定commit Harnessのbounded再実行を独立欄で保持します。`pass-bounded-replay`でも`independent_agent_forward_eval`は`not-run`のままで、Completion／配布効果は`none`です。Evidence pathとdigestが欠けるpass、またはbounded replayからCompletionを導くProfileは受理しません。
+
+`independent_forward_eval: pass-isolated-fixture`は、fresh-context Agentの実変更、Agentへ非公開の外部oracle、変更前failure Artifact、許可Path限定、専用Evidence Dependency Graphがすべて揃う場合だけ受理します。ScopeはEvidenceに記録された隔離Fixtureへ限定し、8×14 matrix、他Subject、Completion、配布判定へ外挿しません。
 
 全Subject Skill templateは`references/evidence-dependency-contract.json`も保持します。正本はCore main commit `072d7ca77981f51754e824d70c6d4ecd55ea67e5`です。Source、Harness、Runtime、Profile変更後はSubject固有の実再実行手順へRouteし、Core `atlas audit <subject-atlas-directory> --gate evidence-dependency`を実行します。stale、missing rerun target、実行Proof不足ではCompletion回答と推奨回答をfail closedにします。digestのみの更新、required Evidence setの縮小、Scenario Proof/Closure Plan構造の縮小は禁止します。
 

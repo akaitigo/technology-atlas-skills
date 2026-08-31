@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "offline-cache-miss-runtime-boundary-001",
+  "scope": "repository-external-real-cli-safety-boundary",
+  "status": "current-safety-only",
+  "adapter_denominator": ["codex", "claude-code", "cursor", "generic-agent-skills"],
+  "implementation_path": "internal/skills/artifact.go",
+  "probe_path": "scripts/run-offline-cache-miss-boundary.py",
+  "required_operation": "install-subject-offline-empty-cache",
+  "required_failure": "offline-cache-miss-before-source-or-network-fetch",
+  "required_non_mutation": ["managed-skill-tree", "installer-state-record", "artifact-cache-content"],
+  "claim_boundary": {
+    "behavior_scope": "repository-external-real-cli-probe",
+    "offline_cache_miss_rejected": true,
+    "source_fallback": "forbidden-not-attempted",
+    "network_accessed": false,
+    "vendor_agent_runtime": "not-run",
+    "public_release_fetch": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

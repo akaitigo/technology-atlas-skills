@@ -1,0 +1,12 @@
+schemaVersion: 1
+id: technology-atlas-skills
+classification: platform
+lifecycle: active
+sensitivity: public
+hostClass: managed-development-mac
+commands:
+  verify: make verify
+externalWrites:
+  github: allowed
+  cloud: denied
+  existingRepositories: denied

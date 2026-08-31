@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/publication-candidate-tree.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "scope",
+    "status",
+    "required_materialization",
+    "forbidden_substitutions",
+    "required_safety_checks",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "const": "publication-candidate-tree-001" },
+    "scope": { "const": "pre-commit-exact-candidate-tree-publication-audit" },
+    "status": { "const": "current-pre-commit-gate" },
+    "required_materialization": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "forbidden_substitutions": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "required_safety_checks": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tracked_and_untracked_candidate_bound",
+        "dirty_live_root_reused_directly",
+        "publication_content_scan",
+        "commit_required_after_candidate_audit",
+        "authorization_effect",
+        "distribution_effect",
+        "completion_effect"
+      ],
+      "properties": {
+        "tracked_and_untracked_candidate_bound": { "const": true },
+        "dirty_live_root_reused_directly": { "const": "forbidden" },
+        "publication_content_scan": { "const": "candidate-root-only" },
+        "commit_required_after_candidate_audit": { "const": true },
+        "authorization_effect": { "const": "none" },
+        "distribution_effect": { "const": "none" },
+        "completion_effect": { "const": "none" }
+      }
+    }
+  }
+}

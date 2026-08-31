@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/generic-explicit-root-boundary.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "scope", "status", "target", "adapter_denominator", "manifest_path", "implementation_path", "probe_path", "required_commands", "required_failure", "required_non_mutation", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "generic-explicit-root-runtime-boundary-001"},
+    "scope": {"const": "repository-external-real-cli-safety-boundary"},
+    "status": {"const": "current-safety-only"},
+    "target": {"const": "generic-agent-skills"},
+    "adapter_denominator": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["codex", "claude-code", "cursor", "generic-agent-skills"]}},
+    "manifest_path": {"const": "adapters/generic-agent-skills/adapter.json"},
+    "implementation_path": {"const": "internal/skills/paths.go"},
+    "probe_path": {"const": "scripts/run-generic-explicit-root-boundary.py"},
+    "required_commands": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "items": {"type": "string"}},
+    "required_failure": {"const": "explicit-skill-root-required-before-index-state-cache-or-skill-mutation"},
+    "required_non_mutation": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["behavior_scope", "generic_explicit_root_enforced", "vendor_agent_runtime", "public_release_fetch", "real_subject_package_distribution", "authorization_effect", "distribution_effect", "completion_effect", "distribution_complete"],
+      "properties": {
+        "behavior_scope": {"const": "repository-external-real-cli-probe"},
+        "generic_explicit_root_enforced": {"const": true},
+        "vendor_agent_runtime": {"const": "not-run"},
+        "public_release_fetch": {"const": "not-run"},
+        "real_subject_package_distribution": {"const": "not-run"},
+        "authorization_effect": {"const": "none"},
+        "distribution_effect": {"const": "none"},
+        "completion_effect": {"const": "none"},
+        "distribution_complete": {"const": false}
+      }
+    }
+  }
+}

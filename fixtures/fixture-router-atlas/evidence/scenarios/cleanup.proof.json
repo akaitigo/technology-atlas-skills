@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "uninstall-cleanup",
+  "id": "fixture-cleanup-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/cleanup.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.cleanup",
+  "target_set": "fixture-routing-v1"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "four-adapter-vendor-agent-runtime-preflight-001",
+  "scope": "vendor-agent-runtime-preflight-only",
+  "closure_row": "vendor-agent-runtime",
+  "status": "not-run",
+  "required_preconditions": [
+    "public-release-fetch-live-evidence-current",
+    "real-subject-package-lifecycle-live-evidence-current",
+    "repository-external-isolated-install-roots",
+    "repository-external-evidence-output",
+    "owner-managed-vendor-runtimes-available",
+    "authority-boundary-contract-current"
+  ],
+  "adapters": [
+    {
+      "id": "codex",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "claude-code",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "cursor",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "generic-agent-skills",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": true
+    }
+  ],
+  "required_output_files": [
+    "vendor-agent-runtime/evidence/reports/live-summary.json",
+    "vendor-agent-runtime/evidence/reports/codex-runtime-observation.json",
+    "vendor-agent-runtime/evidence/reports/claude-code-runtime-observation.json",
+    "vendor-agent-runtime/evidence/reports/cursor-runtime-observation.json",
+    "vendor-agent-runtime/evidence/reports/generic-agent-skills-runtime-observation.json",
+    "vendor-agent-runtime/evidence/reports/authority-boundary.json",
+    "vendor-agent-runtime/evidence/dependency-graph.json",
+    "vendor-agent-runtime/evidence/scenarios/vendor-agent-runtime.proof.json"
+  ],
+  "required_evidence_assertions": [
+    "four-adapter-runtime-observations-use-real-vendor-processes",
+    "repository-external-install-roots-remain-isolated",
+    "authority-boundary-report-retains-machine-proposal-only",
+    "human-decision-count-remains-zero",
+    "runtime-evidence-output-remains-repository-external"
+  ],
+  "forbidden_substitutions": [
+    "fixture-vendor-runtime",
+    "local-stub-runtime-as-vendor-runtime",
+    "tracked-runtime-transcript-as-live-observation",
+    "cached-runtime-observation-as-live-evidence",
+    "synthetic-authority-boundary-receipt",
+    "bounded-fixture-runtime-probe-as-vendor-runtime"
+  ],
+  "claim_boundary": {
+    "public_release_fetch": "upstream-precondition-required-not-replaced",
+    "real_subject_package_distribution": "upstream-precondition-required-not-replaced",
+    "vendor_agent_runtime": "not-run",
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

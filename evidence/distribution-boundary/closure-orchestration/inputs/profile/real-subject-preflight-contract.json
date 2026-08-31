@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "four-adapter-real-subject-package-lifecycle-preflight-001",
+  "scope": "real-subject-package-distribution-preflight-only",
+  "closure_row": "real-subject-package-lifecycle",
+  "status": "not-run",
+  "required_preconditions": [
+    "public-release-fetch-live-evidence-current",
+    "real-subject-id-from-owner-approved-release-input",
+    "real-subject-source-checkpoint-current",
+    "real-subject-evidence-dependency-current-gate-passed",
+    "repository-external-isolated-install-roots",
+    "repository-external-evidence-output"
+  ],
+  "adapters": [
+    {
+      "id": "codex",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "claude-code",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "cursor",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": false
+    },
+    {
+      "id": "generic-agent-skills",
+      "root_kind": "repository-external-isolated-install-root",
+      "explicit_root": true
+    }
+  ],
+  "required_operation_sequence": [
+    "install",
+    "verify",
+    "update",
+    "offline-cache-tamper-rejection",
+    "rollback",
+    "uninstall-cleanup"
+  ],
+  "required_output_files": [
+    "real-subject-package-lifecycle/evidence/reports/live-summary.json",
+    "real-subject-package-lifecycle/evidence/reports/adapter-codex-lifecycle.json",
+    "real-subject-package-lifecycle/evidence/reports/adapter-claude-code-lifecycle.json",
+    "real-subject-package-lifecycle/evidence/reports/adapter-cursor-lifecycle.json",
+    "real-subject-package-lifecycle/evidence/reports/adapter-generic-agent-skills-lifecycle.json",
+    "real-subject-package-lifecycle/evidence/reports/offline-cache-tamper-rejection.json",
+    "real-subject-package-lifecycle/evidence/reports/rollback-retains-last-verified-tree.json",
+    "real-subject-package-lifecycle/evidence/reports/uninstall-cleanup-isolation.json",
+    "real-subject-package-lifecycle/evidence/dependency-graph.json",
+    "real-subject-package-lifecycle/evidence/scenarios/real-subject-package-lifecycle.proof.json"
+  ],
+  "required_evidence_assertions": [
+    "signed-index-and-subject-artifact-digests-match-before-mutation",
+    "four-adapter-install-roots-remain-repository-external",
+    "offline-cache-tamper-rejected-before-managed-tree-change",
+    "rollback-retains-last-verified-tree-on-failure",
+    "uninstall-cleanup-removes-managed-subject-only"
+  ],
+  "forbidden_substitutions": [
+    "fixture-subject-package",
+    "fixture-signing-key-as-production-trust",
+    "tracked-archive-as-real-subject-package",
+    "local-cache-as-real-download",
+    "synthetic-receipt",
+    "bounded-fixture-cli-lifecycle-as-real-subject-distribution"
+  ],
+  "claim_boundary": {
+    "public_release_fetch": "upstream-precondition-required-not-replaced",
+    "real_subject_package_distribution": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

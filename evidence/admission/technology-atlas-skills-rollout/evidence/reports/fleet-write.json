@@ -1,0 +1,24 @@
+{
+  "command": "admission evaluate",
+  "data": {
+    "allowed": false,
+    "contractValidated": true,
+    "decisionSource": "bootstrap-policy",
+    "githubRemoteMatched": false,
+    "operation": "fleet-write",
+    "reason": "fleet write requires approved migration, unblocked rollout, and existingRepositories permission",
+    "repositoryId": "engineering-control-plane",
+    "requiredChecks": [
+      "local-content-inventory",
+      "existing-verification-preserved",
+      "capability-gates-passed",
+      "owner-rollout-approval",
+      "clean-worktree",
+      "exact-github-remote",
+      "contract-absent-for-onboarding",
+      "pull-request-plan"
+    ]
+  },
+  "schemaVersion": 1,
+  "status": "blocked"
+}

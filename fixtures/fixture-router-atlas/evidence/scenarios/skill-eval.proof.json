@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "router-semantic-eval",
+  "id": "fixture-skill-eval-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/skill-eval-result.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.skill-route",
+  "target_set": "fixture-routing-v1"
+}

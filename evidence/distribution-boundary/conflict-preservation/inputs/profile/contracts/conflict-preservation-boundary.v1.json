@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "four-adapter-conflict-preservation-001",
+  "scope": "fixture-operation-safety-only-not-distribution-completion",
+  "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"],
+  "required_scenarios": [
+    "unmanaged-existing-skill-install-rejected-even-with-yes",
+    "managed-modified-tree-verify-rejected",
+    "managed-modified-tree-update-rejected-even-with-yes",
+    "managed-modified-tree-rollback-rejected-even-with-yes",
+    "managed-modified-tree-uninstall-rejected-even-with-yes"
+  ],
+  "preservation_policy": {
+    "existing_tree_bytes": "unchanged",
+    "managed_state": "retained-on-rejection",
+    "transaction_residue": "absent",
+    "yes_flag": "approval-only-never-conflict-override",
+    "repository_external_roots": "required",
+    "network_access": "forbidden"
+  },
+  "claim_boundary": {
+    "fixture_key_scope": "fixture-e2e-only-not-production-release",
+    "real_subject_package_distribution": "not-run",
+    "public_release_fetch": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

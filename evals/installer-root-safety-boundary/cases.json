@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "suite_id": "installer-root-safety-boundary-v1",
+  "cases": [
+    {"id": "filesystem-root-is-rejected-as-skill-root", "status": "required"},
+    {"id": "filesystem-root-is-rejected-as-state-root", "status": "required"},
+    {"id": "filesystem-root-is-rejected-as-cache-directory", "status": "required"},
+    {"id": "root-rejection-precedes-index-state-cache-or-skill-mutation", "status": "required"},
+    {"id": "exact-shared-root-acceptance-is-retained-as-known-gap", "status": "required"},
+    {"id": "symlink-alias-root-acceptance-is-retained-as-known-gap", "status": "required"},
+    {"id": "root-safety-gap-does-not-promote-runtime-distribution-or-completion", "status": "required"}
+  ]
+}

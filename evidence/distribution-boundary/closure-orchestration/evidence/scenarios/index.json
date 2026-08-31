@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "id": "closure-orchestration",
+      "path": "evidence/scenarios/orchestration.proof.json",
+      "status": "current-gaps-retained"
+    }
+  ],
+  "id": "distribution-closure-orchestration-index"
+}

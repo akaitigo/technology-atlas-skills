@@ -32,6 +32,7 @@ jq -e '
   .mutation_authorization == "explicit-authorization-required-for-mutation" and
   .source_digest_binding == "required" and
   .independent_forward_eval == "not-run" and
+  .reproducible_replay == {"status":"not-run","independent_agent_forward_eval":"not-run","completion_effect":"none","distribution_effect":"none"} and
   .skill_completion == "not-asserted" and .coverage_completion == "not-asserted" and
   .distribution_decision == "not-derived-from-contract-pass"
 ' "$package_root/portable/references/definitive-eval-contract.json" >/dev/null
@@ -39,7 +40,8 @@ jq -e '
   .schema_version == 1 and .contract_state == "main-final" and
   .core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5" and
   .trigger_input_kinds == ["source","harness","runtime","profile"] and
-  .fail_closed_outputs == ["completion-answer","recommendation-answer"]
+  .fail_closed_outputs == ["completion-answer","recommendation-answer"] and
+  .rerun_route_requirement.resource == "references/evidence-dependency-rerun.json"
 ' "$package_root/portable/references/evidence-dependency-contract.json" >/dev/null
 grep -q 'Matrix contract passはRouter契約適合であり、Skill完成、Coverage完成、配布可否ではない' "$package_root/portable/SKILL.md"
 

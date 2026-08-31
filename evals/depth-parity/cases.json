@@ -38,6 +38,104 @@
         "install_eligible": true,
         "subject_definitive": "not-asserted"
       }
+    },
+    {
+      "id": "subject-denominator-is-signed-and-bounded",
+      "expected": {
+        "known_subject_candidates": 7,
+        "global_subject_universe": "not-asserted",
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "missing-depth-reference-has-no-fabricated-binding",
+      "expected": {
+        "reference_status": "missing-fail-closed",
+        "reference": "absent",
+        "satisfied": 0,
+        "partial": 0,
+        "missing": 18
+      }
+    },
+    {
+      "id": "all-known-subject-gaps-remain-visible-on-every-adapter",
+      "expected_subjects": [
+        "argocd",
+        "flutter",
+        "frontend-behavior",
+        "kotlin",
+        "postgresql",
+        "rabbitmq",
+        "zero-trust"
+      ]
+    },
+    {
+      "id": "unbound-subject-install-is-fail-closed-before-write",
+      "expected": {
+        "source_status": "release-unbound-fail-closed",
+        "definitive_routing": "0/112",
+        "independent_forward_eval": "not-run",
+        "evidence_dependency": "missing-graph-fail-closed"
+      }
+    },
+    {
+      "id": "update-retains-all-unavailable-subject-gaps",
+      "expected": {
+        "known_subject_candidates": 7,
+        "gap_output": "required"
+      }
+    },
+    {
+      "id": "verify-unbound-subject-is-fail-closed",
+      "expected": {
+        "installed": false,
+        "source_status": "release-unbound-fail-closed",
+        "depth_verified": "0/18",
+        "independent_forward_eval": "not-run"
+      }
+    },
+    {
+      "id": "argocd-fixed-checkpoint-depth-reference-is-locked",
+      "expected": {
+        "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+        "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c",
+        "status": "incomplete",
+        "satisfied": 1,
+        "partial": 15,
+        "missing": 2,
+        "total": 18
+      }
+    },
+    {
+      "id": "argocd-checkpoint-is-not-release-or-installable",
+      "expected": {
+        "source_status": "fixed-digest-bound",
+        "release_status": "not-published",
+        "install_eligible": false,
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "rabbitmq-fixed-checkpoint-depth-reference-is-locked",
+      "expected": {
+        "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+        "digest": "sha256:3d87ff7ce68e1c299e920e1feb698c449517076c9515c5a5e7cd501ed005fbcb",
+        "status": "incomplete",
+        "satisfied": 1,
+        "partial": 14,
+        "missing": 3,
+        "total": 18,
+        "total_gaps": 4225
+      }
+    },
+    {
+      "id": "rabbitmq-checkpoint-is-not-release-or-installable",
+      "expected": {
+        "source_status": "fixed-digest-bound",
+        "release_status": "not-published",
+        "install_eligible": false,
+        "completion_effect": "none"
+      }
     }
   ]
 }

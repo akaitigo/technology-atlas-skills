@@ -15,7 +15,7 @@ const depthOverlayMarker = "<!-- atlas-depth-parity-v1 -->"
 var commitPattern = regexp.MustCompile(`^[a-f0-9]{40}$`)
 
 func (profile DepthParity) Validate() error {
-	if profile.SchemaVersion != 1 {
+	if profile.SchemaVersion != 1 && profile.SchemaVersion != 2 {
 		return fmt.Errorf("Depth Parity schema_versionが不正です")
 	}
 	if profile.Status != "satisfied" && profile.Status != "incomplete" {
@@ -27,8 +27,23 @@ func (profile DepthParity) Validate() error {
 	if profile.RoutingMode != "satisfied-only" || profile.SubjectDefinitive != subjectDefinitiveNotAsserted {
 		return fmt.Errorf("Depth ParityのRoutingまたはsubject_definitive境界が不正です")
 	}
-	if profile.Reference.Repository == "" || !commitPattern.MatchString(profile.Reference.Commit) || !safePackageRelative(profile.Reference.Path) || !sha256Pattern.MatchString(profile.Reference.Digest) {
-		return fmt.Errorf("Depth Parity正本参照が不正です")
+	if profile.SchemaVersion == 1 {
+		if profile.ReferenceStatus != "" || !validDepthReference(profile.Reference) {
+			return fmt.Errorf("Depth Parity正本参照が不正です")
+		}
+	} else {
+		switch profile.ReferenceStatus {
+		case "bound":
+			if !validDepthReference(profile.Reference) {
+				return fmt.Errorf("Depth Parity正本参照が不正です")
+			}
+		case "missing-fail-closed":
+			if profile.Reference != nil || profile.Status != "incomplete" || profile.InstallEligible || len(profile.SatisfiedAxes) != 0 || len(profile.PartialAxes) != 0 || len(profile.MissingAxes) != profile.TotalAxes || !containsString(profile.ReasonCodes, "depth-reference-missing") {
+				return fmt.Errorf("Depth Parity欠落参照のfail-closed境界が不正です")
+			}
+		default:
+			return fmt.Errorf("Depth Parity reference_statusが不正です: %s", profile.ReferenceStatus)
+		}
 	}
 	seen := map[string]bool{}
 	for _, group := range [][]string{profile.SatisfiedAxes, profile.PartialAxes, profile.MissingAxes} {
@@ -54,12 +69,25 @@ func (profile DepthParity) Validate() error {
 	return nil
 }
 
+func validDepthReference(reference *DepthReference) bool {
+	return reference != nil && reference.Repository != "" && commitPattern.MatchString(reference.Commit) && safePackageRelative(reference.Path) && sha256Pattern.MatchString(reference.Digest)
+}
+
+func containsString(values []string, expected string) bool {
+	for _, value := range values {
+		if value == expected {
+			return true
+		}
+	}
+	return false
+}
+
 func legacyUnknownDepthParity() DepthParity {
 	return DepthParity{SchemaVersion: 1, Status: "incomplete", TotalAxes: 1,
 		PartialAxes: []string{"legacy-depth-parity-unknown"}, RoutingMode: "satisfied-only",
 		InstallEligible: false, SubjectDefinitive: subjectDefinitiveNotAsserted,
 		ReasonCodes: []string{"legacy-index-without-depth-parity"},
-		Reference:   DepthReference{Repository: "legacy-index", Commit: strings.Repeat("0", 40), Path: "depth-parity-unavailable.json", Digest: "sha256:" + strings.Repeat("0", 64)}}
+		Reference:   &DepthReference{Repository: "legacy-index", Commit: strings.Repeat("0", 40), Path: "depth-parity-unavailable.json", Digest: "sha256:" + strings.Repeat("0", 64)}}
 }
 
 func depthLabel(profile DepthParity) string {

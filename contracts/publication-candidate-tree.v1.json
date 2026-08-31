@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "publication-candidate-tree-001",
+  "scope": "pre-commit-exact-candidate-tree-publication-audit",
+  "status": "current-pre-commit-gate",
+  "required_materialization": [
+    "tracked-current-filesystem-content",
+    "untracked-nonignored-current-filesystem-content",
+    "tracked-deletions-preserved-as-absent",
+    "candidate-root-outside-live-repository",
+    "temporary-clean-git-root",
+    "recorded-source-and-candidate-manifests-match-current-derivation"
+  ],
+  "forbidden_substitutions": [
+    "dirty-live-root-direct-publication-scan",
+    "index-only-write-tree-without-untracked-files",
+    "candidate-root-inside-live-repository",
+    "source-drift-after-manifest",
+    "synthetic-secret-scan-bypass",
+    "absolute-user-path-whitelist"
+  ],
+  "required_safety_checks": [
+    "secret-pattern-scan",
+    "private-pattern-scan",
+    "sensitive-filename-scan",
+    "symlink-rejection",
+    "archive-content-scan",
+    "index-archive-digest-and-size-binding"
+  ],
+  "claim_boundary": {
+    "tracked_and_untracked_candidate_bound": true,
+    "dirty_live_root_reused_directly": "forbidden",
+    "publication_content_scan": "candidate-root-only",
+    "commit_required_after_candidate_audit": true,
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none"
+  }
+}

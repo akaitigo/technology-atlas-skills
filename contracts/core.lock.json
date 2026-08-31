@@ -2,9 +2,15 @@
   "schema_version": 1,
   "repository": "reference-atlas-core",
   "branch": "main",
-  "commit": "b32f6afe888e2e07eef0e2e016f6f7d139582159",
+  "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+  "contract_state": "main-final",
+  "definitive_gate_version": 2,
   "contracts": [
     "docs/SKILL_CONTRACT.md",
+    "docs/COMPLETION_MODEL.md",
+    "docs/MIGRATION_DEFINITIVE_V2.md",
+    "docs/FE_DEFINITIVE_SKILL_ROUTER_REFERENCE.md",
+    "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
     "docs/MIGRATION_MASTERY_V1.md",
     "schemas/atlas.schema.json",
     "schemas/coverage.schema.json",
@@ -16,6 +22,19 @@
     "schemas/skill-eval.schema.json",
     "schemas/provenance.schema.json",
     "schemas/third-party.schema.json",
-    "schemas/completion-certificate.schema.json"
+    "schemas/completion-certificate.schema.json",
+    "schemas/definitive.schema.json",
+    "schemas/definitive-certificate.schema.json",
+    "schemas/definitive-skill-router.schema.json",
+    "schemas/definitive-skill-eval.schema.json",
+    "schemas/depth-parity.schema.json",
+    "schemas/evidence-dependency-graph.schema.json",
+    "schemas/non-regression-baseline.schema.json",
+    "schemas/scenario-closure-plan.schema.json",
+    "schemas/scenario-proof-index.schema.json",
+    "schemas/scenario-proof-row.schema.json",
+    "migrations/definitive-v2.yaml",
+    "baselines/main-b32f6af.definitive-v2.non-regression-baseline.json",
+    "baselines/main-b32f6af.evidence-dependency-v1.non-regression-baseline.json"
   ]
 }

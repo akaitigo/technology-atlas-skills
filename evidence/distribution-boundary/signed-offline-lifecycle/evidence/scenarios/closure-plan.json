@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "distribution_gap_zero": false,
+    "subject_definitive": "not-asserted"
+  },
+  "completed_tranches": [
+    {
+      "commit_policy": "full-gate-signed-dco",
+      "id": "signed-offline-lifecycle-001",
+      "pattern_rows": 1,
+      "risk_rank": 1,
+      "row_ids": [
+        "signed-offline-lifecycle"
+      ],
+      "scenario": "signed-fixture-real-cli-lifecycle",
+      "variant_runs": 4
+    }
+  ],
+  "id": "technology-atlas-skills-distribution-closure-plan",
+  "policy": {
+    "completion_promotion": "forbidden",
+    "failure_retention": "required",
+    "maximum_rows_per_tranche": 1
+  },
+  "rows": [
+    {
+      "id": "public-release-fetch",
+      "status": "not-run"
+    },
+    {
+      "id": "real-subject-package-lifecycle",
+      "status": "not-run"
+    },
+    {
+      "id": "vendor-agent-runtime",
+      "status": "not-run"
+    }
+  ],
+  "scope": "distribution-boundary",
+  "tranches": []
+}

@@ -1,0 +1,9 @@
+{
+  "agent_runtime": "codex-fresh-context-subagent",
+  "architecture": "arm64",
+  "network_policy": "forbidden-by-eval-prompt",
+  "os": "Darwin",
+  "python": "3.9.6",
+  "task_name": "fixture_forward_agent",
+  "workspace": "isolated-copy"
+}

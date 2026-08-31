@@ -1,0 +1,15 @@
+{
+  "atlas_id": "technology-atlas-skills-public-release-fetch-readiness",
+  "denominator": {
+    "completed_rows": 0,
+    "required_rows": 1
+  },
+  "files": [
+    {
+      "id": "public-release-fetch",
+      "path": "evidence/scenarios/public-release-fetch-readiness.proof.json",
+      "status": "preflight-only-live-not-run"
+    }
+  ],
+  "id": "public-release-fetch-readiness-proof-index"
+}

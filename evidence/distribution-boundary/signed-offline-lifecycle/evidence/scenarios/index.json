@@ -1,0 +1,16 @@
+{
+  "atlas_id": "technology-atlas-skills-distribution-boundary",
+  "denominator": {
+    "completed_rows": 1,
+    "required_rows": 1
+  },
+  "files": [
+    {
+      "id": "signed-offline-lifecycle",
+      "path": "evidence/scenarios/signed-offline-lifecycle.proof.json",
+      "pattern_id": "distribution-transaction",
+      "scenario": "signed-offline-lifecycle"
+    }
+  ],
+  "id": "distribution-boundary-proof-index"
+}

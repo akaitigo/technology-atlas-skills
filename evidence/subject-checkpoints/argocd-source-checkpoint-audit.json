@@ -1,0 +1,23 @@
+{
+  "atlas_id": "argocd-reference-atlas",
+  "completion_effect": "none",
+  "contract": {
+    "digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
+    "path": "contracts/argocd-source-checkpoint.v1.json"
+  },
+  "definitive_routing": "111/1",
+  "depth_parity": "1/18-incomplete",
+  "distribution_effect": "none",
+  "evidence_dependency": "stale-fail-closed",
+  "id": "argocd-source-checkpoint-audit-001",
+  "independent_real_change_forward_eval": "not-run",
+  "missing_required_graph_inputs": [
+    ".agents/skills/argocd-atlas-router/scripts/argocd_router.py"
+  ],
+  "observed_at": "2026-08-30T18:49:34Z",
+  "release_status": "not-published",
+  "schema_version": 1,
+  "source": "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d",
+  "status": "pass-bounded-checkpoint-gap-retained",
+  "subject": "argocd"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "technology-atlas-skills-distribution-closure-plan-v1",
+  "scope": "distribution-closure-orchestration",
+  "status": "incomplete-live-and-real-distribution-gaps",
+  "core_root_inputs": {
+    "repository": "akaitigo/reference-atlas-core",
+    "branch": "main",
+    "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+    "contract_state": "main-final",
+    "binding_status": "tracked-locks-bound-live-core-rerun-separate",
+    "locks": ["contracts/core.lock.json", "contracts/core-definitive-v2.lock.json", "contracts/evidence-dependency-references.json"],
+    "completion_effect": "none"
+  },
+  "supporting_tranches": [
+    {"id": "signed-offline-lifecycle", "status": "bounded-fixture-evidence-current", "graph": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json", "completion_effect": "none"},
+    {"id": "conflict-preservation", "status": "transaction-safety-evidence-current", "graph": "evidence/distribution-boundary/conflict-preservation/evidence/dependency-graph.json", "completion_effect": "none"},
+    {"id": "adapter-lifecycle-parity", "status": "static-contract-current", "contract": "contracts/adapter-lifecycle-parity.v1.json", "completion_effect": "none"},
+    {"id": "uninstall-cleanup-isolation", "status": "targeted-filesystem-safety-current", "contract": "contracts/uninstall-cleanup-isolation.v1.json", "completion_effect": "none"},
+    {"id": "generic-explicit-root-boundary", "status": "targeted-cli-safety-current", "contract": "contracts/generic-explicit-root-boundary.v1.json", "completion_effect": "none"},
+    {"id": "installer-root-safety-boundary", "status": "filesystem-root-rejected-overlap-gaps-reproduced-incomplete", "contract": "contracts/installer-root-safety-boundary.v1.json", "completion_effect": "none"},
+    {"id": "offline-cache-miss-boundary", "status": "targeted-cli-safety-current", "contract": "contracts/offline-cache-miss-boundary.v1.json", "completion_effect": "none"},
+    {"id": "cursor-discovery-remediation-readiness", "status": "heavy-rerun-required-before-gap-closure", "contract": "contracts/cursor-discovery-remediation-readiness.v1.json", "completion_effect": "none"},
+    {"id": "repository-admission-mode-separation", "status": "local-live-required-public-attestation-bounded", "graph": "evidence/admission/technology-atlas-skills-rollout/evidence/dependency-graph.json", "attestation": "evidence/admission/technology-atlas-skills-rollout/evidence/reports/public-ci-owner-attestation.json", "completion_effect": "none"},
+    {"id": "index-sequence-anti-rollback", "status": "targeted-real-cli-current", "contract": "contracts/index-sequence-anti-rollback.v1.json", "completion_effect": "none"}
+  ],
+  "closure_rows": [
+    {"id": "adapter-discovery-conflict-coverage", "status": "known-gap-reproduced-incomplete", "contract": "contracts/adapter-discovery-conflict-gap.v1.json"},
+    {"id": "public-release-fetch", "status": "live-inputs-not-provided", "readiness": "pass-boundary-only-live-not-run", "decision_packet": "contracts/public-release-fetch-decision-packet.v1.json"},
+    {"id": "real-subject-package-lifecycle", "status": "not-run", "preflight_contract": "contracts/real-subject-package-lifecycle-preflight.v1.json"},
+    {"id": "vendor-agent-runtime", "status": "not-run", "preflight_contract": "contracts/vendor-agent-runtime-preflight.v1.json"}
+  ],
+  "required_live_inputs": ["immutable-release-tag", "exact-target-commit", "published-release-id", "production-trust-store", "real-subject", "evidence-output"],
+  "required_release_bindings": ["signed-package-index", "detached-index-signature", "real-subject-package-artifacts"],
+  "required_runtime_requirements": ["repository-external-isolated-install-roots"],
+  "required_e2e_outputs": [
+    {
+      "id": "public-release-fetch",
+      "status": "live-inputs-not-provided",
+      "output_root_binding": "evidence-output",
+      "required_files": [
+        "public-release-fetch/evidence/reports/live-summary.json",
+        "public-release-fetch/evidence/reports/release-metadata.json",
+        "public-release-fetch/evidence/reports/release-assets.json",
+        "public-release-fetch/evidence/reports/index-signature-verification.json",
+        "public-release-fetch/evidence/reports/subject-artifact-verification.json",
+        "public-release-fetch/evidence/reports/managed-cleanup-probe.json",
+        "public-release-fetch/evidence/dependency-graph.json",
+        "public-release-fetch/evidence/scenarios/public-release-fetch-live.proof.json"
+      ]
+    },
+    {
+      "id": "real-subject-package-lifecycle",
+      "status": "not-run",
+      "output_root_binding": "evidence-output",
+      "required_files": [
+        "real-subject-package-lifecycle/evidence/reports/live-summary.json",
+        "real-subject-package-lifecycle/evidence/reports/adapter-codex-lifecycle.json",
+        "real-subject-package-lifecycle/evidence/reports/adapter-claude-code-lifecycle.json",
+        "real-subject-package-lifecycle/evidence/reports/adapter-cursor-lifecycle.json",
+        "real-subject-package-lifecycle/evidence/reports/adapter-generic-agent-skills-lifecycle.json",
+        "real-subject-package-lifecycle/evidence/reports/offline-cache-tamper-rejection.json",
+        "real-subject-package-lifecycle/evidence/reports/rollback-retains-last-verified-tree.json",
+        "real-subject-package-lifecycle/evidence/reports/uninstall-cleanup-isolation.json",
+        "real-subject-package-lifecycle/evidence/dependency-graph.json",
+        "real-subject-package-lifecycle/evidence/scenarios/real-subject-package-lifecycle.proof.json"
+      ]
+    },
+    {
+      "id": "vendor-agent-runtime",
+      "status": "not-run",
+      "output_root_binding": "evidence-output",
+      "required_files": [
+        "vendor-agent-runtime/evidence/reports/live-summary.json",
+        "vendor-agent-runtime/evidence/reports/codex-runtime-observation.json",
+        "vendor-agent-runtime/evidence/reports/claude-code-runtime-observation.json",
+        "vendor-agent-runtime/evidence/reports/cursor-runtime-observation.json",
+        "vendor-agent-runtime/evidence/reports/generic-agent-skills-runtime-observation.json",
+        "vendor-agent-runtime/evidence/reports/authority-boundary.json",
+        "vendor-agent-runtime/evidence/dependency-graph.json",
+        "vendor-agent-runtime/evidence/scenarios/vendor-agent-runtime.proof.json"
+      ]
+    }
+  ],
+  "forbidden_substitutions": ["fixture-signing-key", "tracked-archive", "local-cache", "synthetic-receipt"],
+  "claim_boundary": {
+    "distribution_gap_zero": false,
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none"
+  }
+}

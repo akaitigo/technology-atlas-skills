@@ -1,13 +1,19 @@
 {
-  "schema_version": 6,
-  "sequence": 6,
+  "schema_version": 13,
+  "sequence": 15,
   "generated_at": "2026-08-28T06:04:19Z",
   "expires_at": "2099-12-31T23:59:59Z",
+  "subject_denominator": {
+    "path": "contracts/subject-distribution-denominator.v1.json",
+    "digest": "sha256:4f812cd985fc737f3732a07725fb12ff8d36edd3cc6e1d13b3c3bff24388916f"
+  },
   "subjects": [
     {
-      "subject": "frontend-behavior",
-      "atlas_id": "frontend-behavior-atlas",
-      "source": "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f",
+      "subject": "argocd",
+      "atlas_id": "argocd-reference-atlas",
+      "router_id": "argocd-atlas-router",
+      "source": "akaitigo/argocd-reference-atlas@9a92d451641c72671322690cbc6548afbab16a0d",
+      "source_status": "fixed-digest-bound",
       "adapters": [
         "codex",
         "claude-code",
@@ -15,7 +21,472 @@
         "generic-agent-skills"
       ],
       "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
+        "partial_axes": [
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-compatibility",
+          "artifact-trace",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "missing_axes": [
+          "scenario-performance",
+          "integrated-reference-system"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-incomplete",
+          "15-depth-axes-partial",
+          "2-depth-axes-missing",
+          "artifact-not-published",
+          "fixed-checkpoint-not-release",
+          "router-forward-binding-stale",
+          "evidence-graph-router-input-missing"
+        ],
+        "reference_status": "bound",
+        "reference": {
+          "repository": "akaitigo/argocd-reference-atlas",
+          "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+          "path": "definitive/argocd-depth-parity.json",
+          "digest": "sha256:8617ce07d939ee146a50e1216975f7421c18972be10cdef413229781460fc73c"
+        }
+      },
+      "definitive_eval": {
         "schema_version": 1,
+        "status": "incomplete-target-or-routing-gaps",
+        "semantic_scope": "fixed-checkpoint-router-contract-stale-forward-eval",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 112,
+        "routed_cells": 111,
+        "routing_gaps": 1,
+        "routing_gap_ids": [
+          "skill.build.failure-recovery"
+        ],
+        "partial_coverage_cells": 48,
+        "boundary_cases": 5,
+        "boundary_passed": 5,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "contract-pass-not-completion",
+          "1-mastery-routing-gap",
+          "48-partial-coverage-cells",
+          "22-open-required-targets",
+          "source-forward-eval-stale",
+          "independent-forward-eval-not-run",
+          "artifact-not-published"
+        ],
+        "references": [
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": "evals/argocd-atlas-router.definitive-skill-eval.json",
+            "digest": "sha256:47c6dbd8909ae6289b5a0e9977b2052fe5c42142c1e5cc593665133cc3eab20f"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/references/mastery-contract.json",
+            "digest": "sha256:b41270a27c93af32f1beeda60a537ee52cef8c4790a60eb1d669360eb8bcb9a5"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/scripts/argocd_router.py",
+            "digest": "sha256:2ae1fcd329c82ca10065801ab5bd3ecdc730fdbccd0b04f592205263d3317a29"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": ".agents/skills/argocd-atlas-router/SKILL.md",
+            "digest": "sha256:015ed2f3499f39ab073e51aaaee8f62be09728c006e246c3010989af3788850f"
+          },
+          {
+            "repository": "akaitigo/argocd-reference-atlas",
+            "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+            "path": "evals/argocd-atlas-router.definitive-forward-eval.json",
+            "digest": "sha256:be1084bd4008137f6a71d2a765f101e57da302f8e5fa772aebb904a53286b9a3"
+          }
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "stale-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "argocd",
+          "atlas_id": "argocd-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make skill-definitive-eval",
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "flutter",
+      "atlas_id": "flutter-reference-atlas",
+      "router_id": "flutter-reference-router",
+      "source": "akaitigo/flutter-reference-atlas",
+      "source_status": "release-unbound-fail-closed",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [],
+        "partial_axes": [],
+        "missing_axes": [
+          "non-regression-gate",
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-performance",
+          "scenario-compatibility",
+          "artifact-trace",
+          "integrated-reference-system",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-missing",
+          "18-depth-axes-unassessed",
+          "artifact-not-published",
+          "source-release-unbound"
+        ],
+        "reference_status": "missing-fail-closed"
+      },
+      "definitive_eval": {
+        "schema_version": 1,
+        "status": "not-assessed",
+        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 0,
+        "routed_cells": 0,
+        "routing_gaps": 112,
+        "partial_coverage_cells": 0,
+        "boundary_cases": 5,
+        "boundary_passed": 0,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "matrix-contract-not-assessed",
+          "independent-forward-eval-not-run",
+          "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "flutter",
+          "atlas_id": "flutter-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "frontend-behavior",
+      "atlas_id": "frontend-behavior-atlas",
+      "router_id": "fe-behavior-advisor",
+      "source": "akaitigo/frontend-behavior-atlas@8a9e34a89a55cc53702032783c06ede7246a286f",
+      "source_status": "fixed-digest-bound",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
         "status": "incomplete",
         "total_axes": 18,
         "satisfied_axes": [
@@ -49,6 +520,7 @@
           "17-depth-axes-partial",
           "artifact-not-published"
         ],
+        "reference_status": "bound",
         "reference": {
           "repository": "akaitigo/frontend-behavior-atlas",
           "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
@@ -124,10 +596,25 @@
         "contract_passed": 112,
         "routed_cells": 110,
         "routing_gaps": 2,
+        "routing_gap_ids": [
+          "skill.operate.foundations-mechanics",
+          "skill.troubleshoot.foundations-mechanics"
+        ],
         "partial_coverage_cells": 112,
         "boundary_cases": 5,
         "boundary_passed": 5,
         "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "pass-bounded-replay",
+          "evaluation_class": "isolated-fixed-commit-router-contract-replay",
+          "evidence": {
+            "path": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+            "digest": "sha256:9af1df6f1db6d9525666d9feff20b7aa4c7edaa2675befac98c79e3077b30500"
+          },
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
         "skill_completion": "not-asserted",
         "coverage_completion": "not-asserted",
         "distribution_decision": "not-derived-from-contract-pass",
@@ -247,10 +734,12 @@
           "status": "actual-rerun-required",
           "subject": "frontend-behavior",
           "atlas_id": "frontend-behavior-atlas",
-          "procedure": "operations/runbooks/evidence-dependency-rerun.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
+            "./scripts/forward-eval-replay-audit.sh",
             "make verify",
-            "atlas audit . --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [
@@ -273,6 +762,997 @@
             "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
           }
         ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "kotlin",
+      "atlas_id": "kotlin-reference-atlas",
+      "router_id": "kotlin-reference-router",
+      "source": "akaitigo/kotlin-reference-atlas",
+      "source_status": "release-unbound-fail-closed",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [],
+        "partial_axes": [],
+        "missing_axes": [
+          "non-regression-gate",
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-performance",
+          "scenario-compatibility",
+          "artifact-trace",
+          "integrated-reference-system",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-missing",
+          "18-depth-axes-unassessed",
+          "artifact-not-published",
+          "source-release-unbound"
+        ],
+        "reference_status": "missing-fail-closed"
+      },
+      "definitive_eval": {
+        "schema_version": 1,
+        "status": "not-assessed",
+        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 0,
+        "routed_cells": 0,
+        "routing_gaps": 112,
+        "partial_coverage_cells": 0,
+        "boundary_cases": 5,
+        "boundary_passed": 0,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "matrix-contract-not-assessed",
+          "independent-forward-eval-not-run",
+          "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "kotlin",
+          "atlas_id": "kotlin-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "postgresql",
+      "atlas_id": "postgresql-reference-atlas",
+      "router_id": "postgresql-atlas",
+      "source": "akaitigo/postgresql-reference-atlas",
+      "source_status": "release-unbound-fail-closed",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [],
+        "partial_axes": [],
+        "missing_axes": [
+          "non-regression-gate",
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-performance",
+          "scenario-compatibility",
+          "artifact-trace",
+          "integrated-reference-system",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-missing",
+          "18-depth-axes-unassessed",
+          "artifact-not-published",
+          "source-release-unbound"
+        ],
+        "reference_status": "missing-fail-closed"
+      },
+      "definitive_eval": {
+        "schema_version": 1,
+        "status": "not-assessed",
+        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 0,
+        "routed_cells": 0,
+        "routing_gaps": 112,
+        "partial_coverage_cells": 0,
+        "boundary_cases": 5,
+        "boundary_passed": 0,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "matrix-contract-not-assessed",
+          "independent-forward-eval-not-run",
+          "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "postgresql",
+          "atlas_id": "postgresql-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "rabbitmq",
+      "atlas_id": "rabbitmq-reference-atlas",
+      "router_id": "rabbitmq-reference-router",
+      "source": "akaitigo/rabbitmq-reference-atlas@9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "source_status": "fixed-digest-bound",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
+        "partial_axes": [
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-compatibility",
+          "artifact-trace",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "missing_axes": [
+          "scenario-migration",
+          "scenario-performance",
+          "integrated-reference-system"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-incomplete",
+          "14-depth-axes-partial",
+          "3-depth-axes-missing",
+          "4225-source-gaps-retained",
+          "artifact-not-published",
+          "fixed-checkpoint-not-release",
+          "source-forward-eval-failed",
+          "evidence-graph-router-input-missing"
+        ],
+        "reference_status": "bound",
+        "reference": {
+          "repository": "akaitigo/rabbitmq-reference-atlas",
+          "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+          "path": "rabbitmq-depth-parity.yaml",
+          "digest": "sha256:3d87ff7ce68e1c299e920e1feb698c449517076c9515c5a5e7cd501ed005fbcb"
+        }
+      },
+      "definitive_eval": {
+        "schema_version": 1,
+        "status": "incomplete-routing-and-forward-eval-gaps",
+        "semantic_scope": "fixed-checkpoint-router-contract-forward-eval-fail",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 20,
+        "routed_cells": 20,
+        "routing_gaps": 92,
+        "routing_gap_ids": [
+          "matrix.understand.orientation-scope",
+          "matrix.understand.architecture-design",
+          "matrix.understand.implementation-construction",
+          "matrix.understand.failure-recovery",
+          "matrix.understand.operations-observability",
+          "matrix.understand.performance-capacity-cost",
+          "matrix.understand.migration-evolution-deprecation",
+          "matrix.understand.decision-comparison",
+          "matrix.understand.provenance-rights",
+          "matrix.understand.agent-skill",
+          "matrix.choose.orientation-scope",
+          "matrix.choose.architecture-design",
+          "matrix.choose.implementation-construction",
+          "matrix.choose.failure-recovery",
+          "matrix.choose.operations-observability",
+          "matrix.choose.performance-capacity-cost",
+          "matrix.choose.migration-evolution-deprecation",
+          "matrix.choose.decision-comparison",
+          "matrix.choose.provenance-rights",
+          "matrix.choose.agent-skill",
+          "matrix.build.orientation-scope",
+          "matrix.build.architecture-design",
+          "matrix.build.implementation-construction",
+          "matrix.build.failure-recovery",
+          "matrix.build.operations-observability",
+          "matrix.build.performance-capacity-cost",
+          "matrix.build.migration-evolution-deprecation",
+          "matrix.build.decision-comparison",
+          "matrix.build.provenance-rights",
+          "matrix.build.agent-skill",
+          "matrix.verify.orientation-scope",
+          "matrix.verify.foundations-mechanics",
+          "matrix.verify.architecture-design",
+          "matrix.verify.implementation-construction",
+          "matrix.verify.testing-verification",
+          "matrix.verify.failure-recovery",
+          "matrix.verify.operations-observability",
+          "matrix.verify.security-privacy-safety",
+          "matrix.verify.performance-capacity-cost",
+          "matrix.verify.compatibility-integration",
+          "matrix.verify.migration-evolution-deprecation",
+          "matrix.verify.decision-comparison",
+          "matrix.verify.provenance-rights",
+          "matrix.verify.agent-skill",
+          "matrix.operate.orientation-scope",
+          "matrix.operate.foundations-mechanics",
+          "matrix.operate.architecture-design",
+          "matrix.operate.implementation-construction",
+          "matrix.operate.testing-verification",
+          "matrix.operate.failure-recovery",
+          "matrix.operate.operations-observability",
+          "matrix.operate.security-privacy-safety",
+          "matrix.operate.performance-capacity-cost",
+          "matrix.operate.compatibility-integration",
+          "matrix.operate.migration-evolution-deprecation",
+          "matrix.operate.decision-comparison",
+          "matrix.operate.provenance-rights",
+          "matrix.operate.agent-skill",
+          "matrix.troubleshoot.orientation-scope",
+          "matrix.troubleshoot.architecture-design",
+          "matrix.troubleshoot.implementation-construction",
+          "matrix.troubleshoot.failure-recovery",
+          "matrix.troubleshoot.operations-observability",
+          "matrix.troubleshoot.performance-capacity-cost",
+          "matrix.troubleshoot.migration-evolution-deprecation",
+          "matrix.troubleshoot.decision-comparison",
+          "matrix.troubleshoot.provenance-rights",
+          "matrix.troubleshoot.agent-skill",
+          "matrix.evolve.orientation-scope",
+          "matrix.evolve.architecture-design",
+          "matrix.evolve.implementation-construction",
+          "matrix.evolve.failure-recovery",
+          "matrix.evolve.operations-observability",
+          "matrix.evolve.performance-capacity-cost",
+          "matrix.evolve.migration-evolution-deprecation",
+          "matrix.evolve.decision-comparison",
+          "matrix.evolve.provenance-rights",
+          "matrix.evolve.agent-skill",
+          "matrix.delegate.orientation-scope",
+          "matrix.delegate.foundations-mechanics",
+          "matrix.delegate.architecture-design",
+          "matrix.delegate.implementation-construction",
+          "matrix.delegate.testing-verification",
+          "matrix.delegate.failure-recovery",
+          "matrix.delegate.operations-observability",
+          "matrix.delegate.security-privacy-safety",
+          "matrix.delegate.performance-capacity-cost",
+          "matrix.delegate.compatibility-integration",
+          "matrix.delegate.migration-evolution-deprecation",
+          "matrix.delegate.decision-comparison",
+          "matrix.delegate.provenance-rights",
+          "matrix.delegate.agent-skill"
+        ],
+        "partial_coverage_cells": 0,
+        "boundary_cases": 5,
+        "boundary_passed": 5,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "contract-pass-not-completion",
+          "92-routing-gaps-retained",
+          "source-forward-eval-failed-4-of-10",
+          "independent-forward-eval-not-run",
+          "artifact-not-published"
+        ],
+        "references": [
+          {
+            "repository": "akaitigo/rabbitmq-reference-atlas",
+            "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+            "path": "evals/rabbitmq-reference-atlas.definitive-skill-eval.json",
+            "digest": "sha256:e86f52843abf915f49bb9046f098609d3d4b835ba89ca3324a3fdb8af41689d0"
+          },
+          {
+            "repository": "akaitigo/rabbitmq-reference-atlas",
+            "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+            "path": ".agents/skills/rabbitmq-reference-router/references/mastery-contract.json",
+            "digest": "sha256:dbd15182558131a1af8e6d5815321946d4d66ad5265a4128be90d5671f0bc6f2"
+          },
+          {
+            "repository": "akaitigo/rabbitmq-reference-atlas",
+            "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+            "path": ".agents/skills/rabbitmq-reference-router/scripts/route.py",
+            "digest": "sha256:8a5b4ff4c28bedc61a475189e706fc5d9c3c3dadc1950f1c066c763ca4e04085"
+          },
+          {
+            "repository": "akaitigo/rabbitmq-reference-atlas",
+            "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+            "path": ".agents/skills/rabbitmq-reference-router/SKILL.md",
+            "digest": "sha256:e249700008b42236093e71c79f94d5f88d313b15e63858fc42a08bbb2392e530"
+          },
+          {
+            "repository": "akaitigo/rabbitmq-reference-atlas",
+            "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+            "path": "evals/rabbitmq-reference-atlas.independent-agent-forward-eval.json",
+            "digest": "sha256:252c211980900dce35fe832f204bc8f5a065ecf228fd1c7f7cc2268eef00c92b"
+          }
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "stale-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "rabbitmq",
+          "atlas_id": "rabbitmq-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make definitive-skill-eval",
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
+      }
+    },
+    {
+      "subject": "zero-trust",
+      "atlas_id": "zero-trust-reference-atlas",
+      "router_id": "zero-trust-router",
+      "source": "akaitigo/zero-trust-reference-atlas",
+      "source_status": "release-unbound-fail-closed",
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ],
+      "depth_parity": {
+        "schema_version": 2,
+        "status": "incomplete",
+        "total_axes": 18,
+        "satisfied_axes": [],
+        "partial_axes": [],
+        "missing_axes": [
+          "non-regression-gate",
+          "authority-body-digestion",
+          "surface-atomic-behavior-variant",
+          "real-runtime-lab",
+          "scenario-normal",
+          "scenario-boundary",
+          "scenario-refusal",
+          "scenario-failure",
+          "scenario-recovery",
+          "scenario-migration",
+          "scenario-operations",
+          "scenario-security",
+          "scenario-performance",
+          "scenario-compatibility",
+          "artifact-trace",
+          "integrated-reference-system",
+          "skill-eval",
+          "rights-provenance"
+        ],
+        "routing_mode": "satisfied-only",
+        "install_eligible": false,
+        "subject_definitive": "not-asserted",
+        "reason_codes": [
+          "depth-reference-missing",
+          "18-depth-axes-unassessed",
+          "artifact-not-published",
+          "source-release-unbound"
+        ],
+        "reference_status": "missing-fail-closed"
+      },
+      "definitive_eval": {
+        "schema_version": 1,
+        "status": "not-assessed",
+        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "outcome_count": 8,
+        "surface_count": 14,
+        "matrix_cells": 112,
+        "contract_passed": 0,
+        "routed_cells": 0,
+        "routing_gaps": 112,
+        "partial_coverage_cells": 0,
+        "boundary_cases": 5,
+        "boundary_passed": 0,
+        "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted",
+        "distribution_decision": "not-derived-from-contract-pass",
+        "mutation_authorization": "explicit-authorization-required-for-mutation",
+        "source_digest_binding": "required",
+        "required_route_bindings": [
+          "target",
+          "variant",
+          "authority",
+          "runtime-evidence"
+        ],
+        "fail_closed_conditions": [
+          "ambiguous-no-match",
+          "unknown-no-match",
+          "unauthorized-mutation",
+          "external-human-decision-required",
+          "stale-source-relock-explicit-procedure-required"
+        ],
+        "outcome_ids": [
+          "understand",
+          "choose",
+          "build",
+          "verify",
+          "operate",
+          "troubleshoot",
+          "evolve",
+          "delegate"
+        ],
+        "surface_ids": [
+          "orientation-scope",
+          "foundations-mechanics",
+          "architecture-design",
+          "implementation-construction",
+          "testing-verification",
+          "failure-recovery",
+          "operations-observability",
+          "security-privacy-safety",
+          "performance-capacity-cost",
+          "compatibility-integration",
+          "migration-evolution-deprecation",
+          "decision-comparison",
+          "provenance-rights",
+          "agent-skill"
+        ],
+        "reason_codes": [
+          "matrix-contract-not-assessed",
+          "independent-forward-eval-not-run",
+          "contract-pass-not-completion"
+        ]
+      },
+      "evidence_dependency": {
+        "schema_version": 1,
+        "status": "missing-graph-fail-closed",
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
+        "input_kinds": [
+          "source",
+          "harness",
+          "runtime",
+          "profile"
+        ],
+        "policy": {
+          "transitive_staleness": true,
+          "digest_only_closure_forbidden": true,
+          "actual_rerun_required": true,
+          "missing_rerun_targets_fail": true,
+          "proof_structure_invariant": true,
+          "closure_plan_structure_invariant": true
+        },
+        "required_structures": [
+          "scenario-proof-index",
+          "scenario-closure-plan"
+        ],
+        "forbidden_actions": [
+          "rewrite-digest-without-actual-rerun",
+          "move-evidence-outside-required-set",
+          "shrink-scenario-proof-structure",
+          "shrink-scenario-closure-plan"
+        ],
+        "completion_answer": "fail-closed",
+        "recommendation_answer": "fail-closed",
+        "rerun_route": {
+          "status": "actual-rerun-required",
+          "subject": "zero-trust",
+          "atlas_id": "zero-trust-reference-atlas",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
+          "commands": [
+            "make verify",
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
+          ]
+        },
+        "references": [
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+            "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "schemas/evidence-dependency-graph.schema.json",
+            "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb"
+          },
+          {
+            "repository": "akaitigo/reference-atlas-core",
+            "commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+            "path": "internal/validate/evidence_dependency.go",
+            "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
+          }
+        ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
       }
     }
   ],
@@ -295,28 +1775,40 @@
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         }
       },
       "completion": {
@@ -358,7 +1850,7 @@
         "subject_definitive": "not-asserted",
         "reason_codes": [
           "fixture-depth-parity-satisfied",
-          "core-v2-subject-definitive-pending"
+          "core-v2-subject-definitive-gate-not-run"
         ],
         "reference": {
           "repository": "akaitigo/technology-atlas-skills",
@@ -381,6 +1873,13 @@
         "boundary_cases": 5,
         "boundary_passed": 0,
         "independent_forward_eval": "not-run",
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
         "skill_completion": "not-asserted",
         "coverage_completion": "not-asserted",
         "distribution_decision": "not-derived-from-contract-pass",
@@ -467,10 +1966,12 @@
           "status": "actual-rerun-required",
           "subject": "fixture-routing",
           "atlas_id": "fixture-router-atlas",
-          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
+            "./scripts/independent-forward-eval-audit.sh",
             "make e2e",
-            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [
@@ -493,6 +1994,28 @@
             "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
           }
         ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
       },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {
@@ -534,28 +2057,40 @@
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:b44bb71ae49afc39b75f0ca942559e565980519af05a6543d1a41b48b2a423b0",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "codex": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:e69b3e55c678ae24928717a9e097a2c61b0abd96f53732b7901c544d15d052c6",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "cursor": {
           "support_level": "native",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:7415775bb76c9b25183992caa1c40541afe97dcf0c88cd67584c2f4cf958362f",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         },
         "generic-agent-skills": {
           "support_level": "conditional",
           "runtime": "deterministic-materialized-router-v1",
           "evidence_digest": "sha256:85f16d5f8cd135f9d97753698a0019a552771ba2702418c132d2e65a8510e2e5",
           "contract_digest": "sha256:de9bdb4c97ac135c9ba473bd319ac5cad3ae3d5a0a3f4d80d18bf5cf93690b92",
-          "definitive_handling": "warn-and-preserve-bounded-route"
+          "definitive_handling": "warn-and-preserve-bounded-route",
+          "evidence_dependency_handling": "fail-closed-and-route-actual-rerun",
+          "bounded_replay_handling": "separate-from-independent-forward-eval-and-completion",
+          "independent_forward_handling": "scope-and-evidence-without-completion-promotion"
         }
       },
       "completion": {
@@ -597,7 +2132,7 @@
         "subject_definitive": "not-asserted",
         "reason_codes": [
           "fixture-depth-parity-satisfied",
-          "core-v2-subject-definitive-pending"
+          "core-v2-subject-definitive-gate-not-run"
         ],
         "reference": {
           "repository": "akaitigo/technology-atlas-skills",
@@ -609,7 +2144,7 @@
       "definitive_eval": {
         "schema_version": 1,
         "status": "not-assessed",
-        "semantic_scope": "subject-template-contract-not-independent-agent-forward-eval",
+        "semantic_scope": "subject-template-contract-plus-isolated-fixture-independent-agent-forward-eval",
         "outcome_count": 8,
         "surface_count": 14,
         "matrix_cells": 112,
@@ -619,7 +2154,28 @@
         "partial_coverage_cells": 0,
         "boundary_cases": 5,
         "boundary_passed": 0,
-        "independent_forward_eval": "not-run",
+        "independent_forward_eval": "pass-isolated-fixture",
+        "independent_forward_proof": {
+          "evaluation_class": "fresh-context-independent-agent-real-change-external-oracle",
+          "scope": "repository-isolated-fixture-only",
+          "evidence": {
+            "path": "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+            "digest": "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65"
+          },
+          "actual_change": true,
+          "external_oracle": true,
+          "failure_retained": true,
+          "authority_boundary": "allowed-path-only",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
+        "reproducible_replay": {
+          "status": "not-run",
+          "evaluation_class": "none",
+          "independent_agent_forward_eval": "not-run",
+          "completion_effect": "none",
+          "distribution_effect": "none"
+        },
         "skill_completion": "not-asserted",
         "coverage_completion": "not-asserted",
         "distribution_decision": "not-derived-from-contract-pass",
@@ -666,13 +2222,13 @@
         ],
         "reason_codes": [
           "matrix-contract-not-assessed",
-          "independent-forward-eval-not-run",
+          "isolated-fixture-forward-eval-not-subject-completion",
           "contract-pass-not-completion"
         ]
       },
       "evidence_dependency": {
         "schema_version": 1,
-        "status": "missing-graph-fail-closed",
+        "status": "current-gate-passed",
         "contract_state": "main-final",
         "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
         "gate_command": "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency",
@@ -702,14 +2258,20 @@
         ],
         "completion_answer": "fail-closed",
         "recommendation_answer": "fail-closed",
+        "graph": {
+          "path": "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
+          "digest": "sha256:48e9836fee5b643af5fecf617d01d8560eabb0b8124629b761bf2b65de95590e"
+        },
         "rerun_route": {
           "status": "actual-rerun-required",
           "subject": "fixture-routing",
           "atlas_id": "fixture-router-atlas",
-          "procedure": "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json",
+          "procedure": "references/evidence-dependency-rerun.json",
+          "authorization": "host-and-user-approval-required",
           "commands": [
+            "./scripts/independent-forward-eval-audit.sh",
             "make e2e",
-            "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"
+            "atlas audit \u003csubject-atlas-directory\u003e --gate evidence-dependency"
           ]
         },
         "references": [
@@ -732,6 +2294,28 @@
             "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349"
           }
         ]
+      },
+      "core_definitive": {
+        "schema_version": 1,
+        "contract_state": "main-final",
+        "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+        "definitive_gate_version": 2,
+        "bounded_completion_class": "bounded-complete",
+        "subject_definitive_class": "subject-definitive",
+        "v1_certificate_handling": "historical-bounded-complete-only",
+        "promotion_policy": "fail-closed-unless-core-definitive-gate-passes",
+        "required_gap_dimensions": [
+          "depth-parity",
+          "authority-human-decisions",
+          "routing-gaps",
+          "partial-coverage-cells",
+          "independent-forward-eval",
+          "evidence-dependency"
+        ],
+        "reference": {
+          "path": "contracts/core-definitive-v2.lock.json",
+          "digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+        }
       },
       "source": "fixture-router-atlas@v1.0.0",
       "release_binding": {

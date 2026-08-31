@@ -1,0 +1,84 @@
+name: verify
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout skills repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          path: technology-atlas-skills
+          persist-credentials: false
+
+      - name: Read Evidence Dependency Core main commit
+        id: core-lock
+        working-directory: technology-atlas-skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          commit="$(jq -r '.core_commit' contracts/evidence-dependency-references.json)"
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout locked Core
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: akaitigo/reference-atlas-core
+          ref: ${{ steps.core-lock.outputs.commit }}
+          fetch-depth: 0
+          path: reference-atlas-core
+          persist-credentials: false
+
+      - name: Set up pinned Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: "1.26.0"
+          check-latest: false
+          cache: false
+
+      - name: Verify contracts and evidence
+        working-directory: technology-atlas-skills
+        env:
+          GOTOOLCHAIN: local
+        run: make verify-public-ci
+
+      - name: Report reproducibility diff on failure
+        if: failure()
+        working-directory: technology-atlas-skills
+        run: |
+          git status --short
+          git diff --no-ext-diff -- .
+
+      - name: Audit publication closure
+        working-directory: technology-atlas-skills
+        env:
+          ATLAS_ADMISSION_MODE: public-attestation
+          ATLAS_DCO_EVENT_NAME: ${{ github.event_name }}
+          ATLAS_DCO_PR_BASE: ${{ github.event.pull_request.base.sha }}
+          ATLAS_DCO_PUSH_BEFORE: ${{ github.event.before }}
+          ATLAS_DCO_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          ATLAS_DCO_DEFAULT_REF: origin/main
+        run: ./scripts/publication-audit.sh
+
+      - name: Require deterministic regeneration
+        working-directory: technology-atlas-skills
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

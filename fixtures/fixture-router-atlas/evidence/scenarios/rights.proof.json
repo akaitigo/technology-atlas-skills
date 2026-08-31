@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "redistribution-review",
+  "id": "fixture-rights-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/rights.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.rights",
+  "target_set": "fixture-routing-v1"
+}

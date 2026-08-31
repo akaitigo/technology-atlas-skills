@@ -1,0 +1,15 @@
+{
+  "commit": "937f6031cd147ee11024d44351ceaaf16e0066ef",
+  "commit_signature": "verified",
+  "files": {
+    "index/artifacts/fixture-routing-v0.9.0.tgz": "sha256:73f8b0aa14a5a169f2863a9d20dc7416ee4a2d0e49ac0bb46f7afb115721a7fa",
+    "index/artifacts/fixture-routing-v1.0.0.tgz": "sha256:1edded01f358f3175d5b16786e583af48333fdb8be1714e7952e675f40301606",
+    "index/packages.json": "sha256:8fcd8ae0d41411aa32c38ac43175eb664588d7c0c918e8e5320e7f8549c4ae48",
+    "index/packages.json.sig": "sha256:bb40c27cb8a9ba5491c604edaffb8123a6af49ba0e4d907967ec1273c18d6943",
+    "keys/trusted.json": "sha256:aeea331400b44eaf0cd7ebcf85b01bd358afdf610554fa319b26dfde36584223"
+  },
+  "release_channel": "tracked-archive-no-github-release",
+  "remote_ancestor_verified": true,
+  "remote_ref": "origin/feature/evidence-dependency-checkpoint",
+  "repository": "akaitigo/technology-atlas-skills"
+}

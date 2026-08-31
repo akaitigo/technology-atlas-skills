@@ -57,7 +57,7 @@ jobs:
         working-directory: technology-atlas-skills
         env:
           GOTOOLCHAIN: local
-        run: make verify
+        run: make verify-public-ci
 
       - name: Report reproducibility diff on failure
         if: failure()
@@ -68,6 +68,13 @@ jobs:
 
       - name: Audit publication closure
         working-directory: technology-atlas-skills
+        env:
+          ATLAS_ADMISSION_MODE: public-attestation
+          ATLAS_DCO_EVENT_NAME: ${{ github.event_name }}
+          ATLAS_DCO_PR_BASE: ${{ github.event.pull_request.base.sha }}
+          ATLAS_DCO_PUSH_BEFORE: ${{ github.event.before }}
+          ATLAS_DCO_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          ATLAS_DCO_DEFAULT_REF: origin/main
         run: ./scripts/publication-audit.sh
 
       - name: Require deterministic regeneration

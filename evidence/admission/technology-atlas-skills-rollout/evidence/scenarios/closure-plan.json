@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "distribution_gap_zero": false,
+    "repository_id": "technology-atlas-skills"
+  },
+  "completed_tranches": [
+    {
+      "commit_policy": "full-gate-and-dco",
+      "id": "repo-admission-001",
+      "pattern_rows": 1,
+      "risk_rank": 1,
+      "row_ids": [
+        "rollout-admission"
+      ],
+      "scenario": "authorized-workspace-write",
+      "variant_runs": 4
+    }
+  ],
+  "id": "technology-atlas-skills-rollout-closure-plan",
+  "policy": {
+    "completion_promotion": "forbidden",
+    "failure_retention": "required",
+    "maximum_rows_per_tranche": 1
+  },
+  "rows": [],
+  "scope": "repository-admission-only",
+  "tranches": []
+}

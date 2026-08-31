@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/cursor-discovery-remediation-readiness.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "scope", "status", "current_source", "affected_evidence", "required_project_conflict_paths", "implemented_project_conflict_paths", "pending_project_conflict_paths", "atomic_closure_sequence", "heavy_rerun", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "cursor-discovery-remediation-readiness-001"},
+    "scope": {"const": "pre-change-staleness-and-rerun-boundary"},
+    "status": {"const": "heavy-rerun-required-before-gap-closure"},
+    "current_source": {"type": "object", "additionalProperties": false, "required": ["path", "digest", "state"], "properties": {"path": {"const": "internal/skills/conflicts.go"}, "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "state": {"const": "project-compatibility-paths-missing"}}},
+    "affected_evidence": {"type": "object", "additionalProperties": false, "required": ["path", "digest", "current_state", "state_after_source_change"], "properties": {"path": {"const": "evidence/distribution-boundary/signed-offline-lifecycle/evidence/dependency-graph.json"}, "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "current_state": {"const": "current-for-pre-fix-source"}, "state_after_source_change": {"const": "stale-rerun-required"}}},
+    "required_project_conflict_paths": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+    "implemented_project_conflict_paths": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "pending_project_conflict_paths": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "atomic_closure_sequence": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "heavy_rerun": {"type": "object", "additionalProperties": false, "required": ["status", "minimum_free_disk", "docker_required", "commands", "expected_artifacts"], "properties": {"status": {"const": "prohibited-current-session-not-run"}, "minimum_free_disk": {"const": "2GiB"}, "docker_required": {"const": false}, "commands": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}, "expected_artifacts": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"type": "string"}}}},
+    "claim_boundary": {"type": "object", "additionalProperties": false, "required": ["source_fix_applied", "fixed_offline_evidence_refreshed", "adapter_compatibility_complete", "public_release_fetch", "production_trust_store", "real_subject_package_distribution", "vendor_agent_runtime", "authorization_effect", "distribution_effect", "completion_effect", "distribution_complete"], "properties": {"source_fix_applied": {"const": false}, "fixed_offline_evidence_refreshed": {"const": false}, "adapter_compatibility_complete": {"const": false}, "public_release_fetch": {"const": "not-run"}, "production_trust_store": {"const": "not-provided"}, "real_subject_package_distribution": {"const": "not-run"}, "vendor_agent_runtime": {"const": "not-run"}, "authorization_effect": {"const": "none"}, "distribution_effect": {"const": "none"}, "completion_effect": {"const": "none"}, "distribution_complete": {"const": false}}}
+  }
+}

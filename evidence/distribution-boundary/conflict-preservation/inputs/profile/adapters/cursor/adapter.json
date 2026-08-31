@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "cursor",
+  "display_name": "Cursor",
+  "support_level": "native",
+  "discovery": {
+    "preferred_project_path": ".agents/skills/{skill_id}",
+    "project_paths": [
+      ".agents/skills/{skill_id}",
+      ".cursor/skills/{skill_id}"
+    ],
+    "preferred_user_path": "~/.agents/skills/{skill_id}",
+    "user_paths": [
+      "~/.agents/skills/{skill_id}",
+      "~/.cursor/skills/{skill_id}"
+    ],
+    "compatibility_paths": [
+      ".claude/skills/{skill_id}",
+      ".codex/skills/{skill_id}",
+      "~/.claude/skills/{skill_id}",
+      "~/.codex/skills/{skill_id}"
+    ],
+    "requires_explicit_root": false,
+    "notes_ja": [
+      "Core契約とCursor native discoveryが一致する.agents/skillsを優先する。",
+      "互換Pathは既存SkillのConflict検出対象には含めるが新規Install先には選ばない。",
+      "Remote、Cloud、WorkerへローカルUser Skillは自動転送されないためProject Skillを使用する。"
+    ]
+  },
+  "ui_metadata": {
+    "format": "skill-md-frontmatter",
+    "supported": true,
+    "fields": [
+      "name",
+      "description",
+      "paths",
+      "disable-model-invocation",
+      "icon",
+      "color",
+      "metadata"
+    ],
+    "portable": false
+  },
+  "invocation": {
+    "automatic": "supported",
+    "explicit": "supported",
+    "explicit_syntax": "/skill-id",
+    "implicit_policy_field": "disable-model-invocation",
+    "default_implicit": true
+  },
+  "tool_mapping": {
+    "read": ["Read File", "List Directory"],
+    "search": ["Grep", "Search Files", "Codebase"],
+    "execute": ["Terminal"],
+    "external_resource": ["MCP", "Web", "Fetch Rules"],
+    "user_approval": ["permission-rule", "guardrail"]
+  },
+  "sandbox": {
+    "model": "tool-toggle-and-permission-rules",
+    "skill_can_grant_permissions": "never",
+    "preapproved_tool_field": null,
+    "notes_ja": [
+      "EditorとCLIで利用可能Toolが異なり、無効化されたToolやMCPはSkillから利用できない。",
+      "CLI Permissionはglobalまたはproject configに従いSkillから変更しない。",
+      "Cloud Agentの隔離環境とNetwork可否をAdapter Evalで別に検証する。"
+    ]
+  },
+  "resource_support": {
+    "skill_md": "supported",
+    "references": "supported",
+    "scripts": "supported",
+    "assets": "supported",
+    "mcp": "native"
+  },
+  "portable_exclusions": [
+    "Cursor-only frontmatter",
+    "/skill-id invocation syntax",
+    "Cursor tool names",
+    "Custom Mode metadata",
+    "CLI permission tokens",
+    "Cloud Agent transfer behavior"
+  ],
+  "verification": {
+    "required_checks": [
+      "discover-project-skill",
+      "discover-user-skill",
+      "detect-compatibility-path-conflict",
+      "automatic-routing",
+      "explicit-routing",
+      "frontmatter-mapping",
+      "tool-mapping",
+      "permission-denial",
+      "resource-loading",
+      "cloud-project-scope"
+    ]
+  }
+}

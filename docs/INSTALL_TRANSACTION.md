@@ -12,7 +12,7 @@
 |---|---|
 | `atlas skills list` | 署名済みIndexからSubject、Version、Atlas Release、Target、Support、Completion、Subject Definitive、警告、Install状態、Conflict、Sourceを表示する |
 | `atlas skills install <subject>` | 一つのRouterを検証、Plan表示、承認後にAtomic Installする |
-| `atlas skills install --all` | 対応Targetの各Subjectを決定論的順序で導入し、各Subjectを独立Atomic Transactionにする |
+| `atlas skills install --all` | 対応Targetの各配布Packageを決定論的順序で導入し、各Subjectを独立Atomic Transactionにする。Artifact未発行SubjectはGapを表示して保持する |
 | `atlas skills install --target <adapter> <subject>` | `codex`、`claude-code`、`cursor`、`generic-agent-skills`を明示選択する |
 | `atlas skills update` | 管理StateにあるSubjectだけを最新の署名済みVersionへ更新する |
 | `atlas skills verify [subject]` | 署名済みIndex、Cache Artifact署名、Release Binding、Installed Tree Digestを非破壊で再検証する |
@@ -44,7 +44,7 @@ Target変更前に次を完了します。
 5. ArchiveのAbsolute Path、`..`、Symlink、Hardlink、Device、File数/Size上限違反を拒否する。
 6. `skill.package.yaml`とIndexの`atlas_id`、`atlas_release`、`router.id`、Adapterを照合する。
 7. Completion Certificate、Authority Lock、Evidence Set、Skill Eval、Capability／Lab／Decision／Runbook／Evidence IndexのDigestを`release.binding.json`とIndex間で照合する。
-8. IndexのCompletion Profileを検証し、Core v1は`bounded/epoch-complete`かつ`subject_definitive: not-asserted`として警告する。
+8. IndexのCore v2 final ProfileとCompletion Profileを検証し、Core v1 Releaseは`bounded-complete`かつ`subject_definitive: not-asserted`として警告する。
 9. Portable Coreへ選択Adapterと署名済みCompletion ProfileだけをOverlayし、最終Tree Digestを計算する。元ArtifactとCertificateは変更しない。
 
 Package内`scripts/`は導入時に実行しません。
@@ -57,7 +57,7 @@ CLIはCommit前に次を表示します。
 - Target Adapter、Target Directory
 - Conflict class
 - Artifact Digest、Signature Key ID
-- `bounded/epoch-complete`、Subject Definitive状態、警告Code、Migration経路
+- `bounded-complete`、Subject Definitive状態、Core Definitive Gate状態、警告Code、Migration経路
 
 Interactive実行は`y`/`yes`だけを承認として扱います。`--yes`は表示済みPlanの非対話承認であり、署名、Digest、Conflict検査を省略しません。
 
@@ -123,3 +123,7 @@ Cache File名はSubject、Version、完全なArtifact Digestから作ります�
 - Core Claim/Evidence/Skill Eval/Provenance/Certificate Gateを通す
 
 Evidenceは`source_digest`をAuthority Lock、`harness_path`と`harness_digest`を実Harness、`artifact.uri`とDigest/SizeをRepository内Artifactへ束縛します。
+
+加えて`signed-offline-lifecycle-001`は、既にpublic branchへ到達した署名commitのIndex／archiveを固定し、repository外の一時rootで4 AdapterのCLI processを実行します。Install、Verify、online Rollback、Update、Offline Rollback、改ざんCache拒否後のTree保持、Uninstall、Subject Cache／Transaction残渣CleanupをAdapter別reportへ記録し、Source／Harness／Runtime／Profileの4 input kindとCore Evidence Dependency Graphへ束縛します。
+
+この証跡の鍵は`fixture-e2e-only`で、GitHub Release取得、Vendor Agent実行、実Subject Package配布は未実施です。したがってoperation boundaryの実装確認だけを閉じ、Production distribution、Subject completion、`subject-definitive`には効果を持ちません。残件は同bundleのClosure Planで`not-run`のまま保持します。

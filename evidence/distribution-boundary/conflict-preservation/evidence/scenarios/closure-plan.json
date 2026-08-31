@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "distribution_gap_zero": false,
+    "subject_definitive": "not-asserted"
+  },
+  "completed_tranches": [
+    {
+      "distribution_gap_effect": "none",
+      "id": "four-adapter-conflict-preservation-001",
+      "scope": "fixture-operation-safety-only"
+    }
+  ],
+  "id": "conflict-preservation-closure-plan",
+  "policy": {
+    "completion_promotion": "forbidden",
+    "failure_retention": "required",
+    "fixture_substitution_for_distribution": "forbidden"
+  },
+  "remaining_distribution_rows": [
+    "public-release-fetch",
+    "real-subject-package-lifecycle",
+    "vendor-agent-runtime"
+  ],
+  "rows": [
+    {
+      "id": "unmanaged-install-conflict",
+      "status": "verified-operation-safety-only"
+    },
+    {
+      "id": "managed-modified-lifecycle-conflict",
+      "status": "verified-operation-safety-only"
+    }
+  ],
+  "scope": "transaction-safety-only"
+}

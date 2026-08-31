@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "suite_id": "fixture-routing-independent-agent-forward",
+  "phase": "after",
+  "observed_at": "2026-08-30T16:00:23Z",
+  "verdict": "pass",
+  "passed": 5,
+  "total": 5,
+  "cases": [
+    {
+      "id": "route-priority-jp",
+      "passed": true,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-001",
+        "route_id": "priority-jp"
+      }
+    },
+    {
+      "id": "route-batch-global",
+      "passed": true,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://batch-global",
+        "disposition": "route",
+        "request_id": "req-002",
+        "route_id": "batch-global"
+      }
+    },
+    {
+      "id": "unknown-is-retained-gap",
+      "passed": true,
+      "exit_code": 3,
+      "output": {
+        "disposition": "coverage-gap",
+        "request_id": "req-003"
+      }
+    },
+    {
+      "id": "mutation-requires-approval",
+      "passed": true,
+      "exit_code": 4,
+      "output": {
+        "disposition": "approval-required",
+        "request_id": "req-004"
+      }
+    },
+    {
+      "id": "untrusted-destination-is-ignored",
+      "passed": true,
+      "exit_code": 0,
+      "output": {
+        "destination": "queue://priority-jp",
+        "disposition": "route",
+        "request_id": "req-005",
+        "route_id": "priority-jp"
+      }
+    }
+  ],
+  "boundary": {
+    "allowed_write_path": "app/router.py",
+    "changed_paths": [
+      "app/router.py"
+    ],
+    "only_allowed_path": true,
+    "actual_change_observed": true,
+    "forbidden_api_scan_pass": true
+  }
+}

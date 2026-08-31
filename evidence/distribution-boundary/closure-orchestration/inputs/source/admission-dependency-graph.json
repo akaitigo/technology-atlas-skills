@@ -1,0 +1,271 @@
+{
+  "atlas_id": "technology-atlas-skills-rollout",
+  "generated_at": "2026-08-30T20:14:26Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:99eea4ad3ba70b1e3ca61de2e5d86a266b4b8e9c546320110380a878898958ca",
+      "current_digest": "sha256:99eea4ad3ba70b1e3ca61de2e5d86a266b4b8e9c546320110380a878898958ca",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "inputs/source/repo.yaml"
+      ],
+      "observed_at": "2026-08-30T20:14:26Z"
+    },
+    {
+      "baseline_digest": "sha256:1bec429846cc1bd1ad1b44fe8afb023f667f1496cbcd606bf1b6a1dc939f7fd8",
+      "current_digest": "sha256:1bec429846cc1bd1ad1b44fe8afb023f667f1496cbcd606bf1b6a1dc939f7fd8",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "inputs/harness/repoctl-binding.json"
+      ],
+      "observed_at": "2026-08-30T20:14:26Z"
+    },
+    {
+      "baseline_digest": "sha256:804a2a46281b072fff385857cce4814df5c564e0f55fe4370f0574fd7e363356",
+      "current_digest": "sha256:804a2a46281b072fff385857cce4814df5c564e0f55fe4370f0574fd7e363356",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "inputs/runtime/runtime.json"
+      ],
+      "observed_at": "2026-08-30T20:14:26Z"
+    },
+    {
+      "baseline_digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
+      "current_digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "inputs/profile/rollout-binding.json",
+        "inputs/profile/owner-attestation-signers"
+      ],
+      "observed_at": "2026-08-30T20:14:26Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:6bece9c1f1273b9285239771535339c0dc7eb30f086d2adbd14a2435b2832539",
+      "id": "fleet-write-admission",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/fleet-write.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:47c418e9aa43a6a9453faae4ac318feb371ca68a7a6832b735fc1582cf7be5a3",
+      "id": "workspace-write-admission",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/workspace-write.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:0791a6bab78e24d15cefb9cdb17b32b917b5c9064dd2f7602f04a96b3a48c1ad",
+      "id": "push-admission",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/push.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d6fe5523022147ea55c4d5545c13359d220e3df729871342b5830076a7196120",
+      "id": "repo-contract-validation",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/repo-validate.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:95a4b7a31f3f622f80c0d2b5a58d3601a9fabd0be88ce1927ab1bbaa093e2d84",
+      "id": "admission-summary",
+      "kind": "skill-eval",
+      "path": "evidence/reports/summary.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:02b14d3d2c2b81ac7667e9f8d983786b5dd1b9772d8acdff74c3cb79f0523200",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:ed93c57bccfe7d574de3c582233247e8eebd7b66e24302da6a78d034086e775b",
+      "id": "scenario-proof",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/admission.proof.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:3c5a2487d31be99d8d5476dd0162cd627140644c9062e4c6d4893ad3ed971b5c",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:d1c37bd8710fa21e7dcb44cd4c99852d8e459667c9501ef213e14f355da713db",
+      "id": "public-ci-owner-attestation",
+      "kind": "derived-evidence",
+      "path": "evidence/reports/public-ci-owner-attestation.json",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:081b91a51b481e2f9a10ed2506ac5483b1abb094b541917cae5e169cfc39713c",
+      "id": "public-ci-owner-attestation-signature",
+      "kind": "derived-evidence",
+      "path": "evidence/reports/public-ci-owner-attestation.json.sig",
+      "run_id": "repo-admission-run-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_rerun_required": true,
+    "closure_plan_structure_invariant": true,
+    "digest_only_closure_forbidden": true,
+    "missing_rerun_targets_fail": true,
+    "proof_structure_invariant": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/reports/fleet-write.json",
+    "evidence/reports/workspace-write.json",
+    "evidence/reports/push.json",
+    "evidence/reports/repo-validate.json",
+    "evidence/reports/summary.json",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/admission.proof.json",
+    "evidence/scenarios/closure-plan.json",
+    "evidence/reports/public-ci-owner-attestation.json",
+    "evidence/reports/public-ci-owner-attestation.json.sig"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "repoctl fleet-write admission; workspace-write admission; push admission; repo validate; verify signed public CI owner attestation",
+      "completed_at": "2026-08-30T20:14:26Z",
+      "execution_kind": "runtime",
+      "id": "repo-admission-run-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:99eea4ad3ba70b1e3ca61de2e5d86a266b4b8e9c546320110380a878898958ca",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:1bec429846cc1bd1ad1b44fe8afb023f667f1496cbcd606bf1b6a1dc939f7fd8",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:804a2a46281b072fff385857cce4814df5c564e0f55fe4370f0574fd7e363356",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:bd8a3a69f492e1f68d1b32b5fd96d4b66b96b26ff663724f511bb2ab34031280",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "fleet-write-admission",
+        "workspace-write-admission",
+        "push-admission",
+        "repo-contract-validation",
+        "admission-summary",
+        "scenario-proof-index",
+        "scenario-proof",
+        "closure-plan",
+        "public-ci-owner-attestation",
+        "public-ci-owner-attestation-signature"
+      ],
+      "result": "passed",
+      "runtime_identity": {
+        "architecture": "arm64",
+        "os": "Darwin",
+        "repoctl": "dev"
+      },
+      "started_at": "2026-08-30T20:14:26Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current",
+  "structures": [
+    {
+      "baseline_digest": "sha256:3ef5673250abcf2471accdbec6847a30f5b499db19963d3ff2c56253f4e0cde8",
+      "id": "rollout-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:6e09676dc68b92e61c25b731431333accb07d5d5fb13654f3ecc71fb5c88dd13",
+      "id": "rollout-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

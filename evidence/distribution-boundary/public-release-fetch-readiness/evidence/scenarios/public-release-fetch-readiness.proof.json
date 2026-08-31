@@ -1,0 +1,24 @@
+{
+  "attestation": "evidence/reports/readiness-attestation.json",
+  "authorization_effect": "none",
+  "case_ids": [
+    "owner-managed-live-command-is-not-auto-executed",
+    "owner-decision-packet-retains-six-pending-owner-inputs",
+    "production-trust-is-outside-release-assets",
+    "fixture-key-cannot-satisfy-production-trust",
+    "tracked-archive-cannot-satisfy-public-fetch",
+    "release-tag-is-bound-to-exact-target-commit",
+    "signed-index-and-isolated-runtime-roots-remain-required",
+    "release-and-assets-require-live-receipts",
+    "real-subject-fetch-probe-cannot-promote-four-adapter-lifecycle",
+    "preflight-has-no-authorization-distribution-or-completion-effect",
+    "closure-row-remains-not-run-until-live-evidence-is-current"
+  ],
+  "completion_effect": "none",
+  "distribution_effect": "none",
+  "id": "public-release-fetch-readiness-proof",
+  "result": "bounded-pass-live-not-run",
+  "scope": "preflight-only-live-fetch-not-run",
+  "signature": "evidence/reports/readiness-attestation.json.sig",
+  "target_id": "public-release-fetch"
+}

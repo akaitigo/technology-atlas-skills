@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/installer-root-safety-boundary.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "scope", "status", "implementation_path", "probe_path", "protected_root", "required_options", "required_failure", "required_non_mutation", "required_gap_observations", "closure_requirements", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "installer-root-safety-boundary-001"},
+    "scope": {"const": "repository-external-real-cli-safety-boundary"},
+    "status": {"const": "filesystem-root-rejected-overlap-gaps-reproduced-incomplete"},
+    "implementation_path": {"const": "internal/skills/paths.go"},
+    "probe_path": {"const": "scripts/run-installer-root-safety-boundary.py"},
+    "protected_root": {"const": "filesystem-root"},
+    "required_options": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"enum": ["skill-root", "state-root", "cache-dir"]}},
+    "required_failure": {"const": "reject-before-index-state-cache-or-skill-mutation"},
+    "required_non_mutation": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+    "required_gap_observations": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "closure_requirements": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["behavior_scope", "filesystem_root_rejected", "symlink_resolution", "path_overlap_detection", "source_fix_applied", "fixed_offline_evidence_refreshed", "vendor_agent_runtime", "public_release_fetch", "real_subject_package_distribution", "authorization_effect", "distribution_effect", "completion_effect", "distribution_complete"],
+      "properties": {
+        "behavior_scope": {"const": "repository-external-real-cli-probe"},
+        "filesystem_root_rejected": {"const": true},
+        "symlink_resolution": {"const": "known-gap-reproduced-incomplete"},
+        "path_overlap_detection": {"const": "known-gap-reproduced-incomplete"},
+        "source_fix_applied": {"const": false},
+        "fixed_offline_evidence_refreshed": {"const": false},
+        "vendor_agent_runtime": {"const": "not-run"},
+        "public_release_fetch": {"const": "not-run"},
+        "real_subject_package_distribution": {"const": "not-run"},
+        "authorization_effect": {"const": "none"},
+        "distribution_effect": {"const": "none"},
+        "completion_effect": {"const": "none"},
+        "distribution_complete": {"const": false}
+      }
+    }
+  }
+}

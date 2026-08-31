@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "suite": "public-release-fetch-readiness",
+  "cases": [
+    {"id": "owner-managed-live-command-is-not-auto-executed", "status": "required"},
+    {"id": "owner-decision-packet-retains-six-pending-owner-inputs", "status": "required"},
+    {"id": "production-trust-is-outside-release-assets", "status": "required"},
+    {"id": "fixture-key-cannot-satisfy-production-trust", "status": "required"},
+    {"id": "tracked-archive-cannot-satisfy-public-fetch", "status": "required"},
+    {"id": "release-tag-is-bound-to-exact-target-commit", "status": "required"},
+    {"id": "signed-index-and-isolated-runtime-roots-remain-required", "status": "required"},
+    {"id": "release-and-assets-require-live-receipts", "status": "required"},
+    {"id": "real-subject-fetch-probe-cannot-promote-four-adapter-lifecycle", "status": "required"},
+    {"id": "preflight-has-no-authorization-distribution-or-completion-effect", "status": "required"},
+    {"id": "closure-row-remains-not-run-until-live-evidence-is-current", "status": "required"}
+  ]
+}

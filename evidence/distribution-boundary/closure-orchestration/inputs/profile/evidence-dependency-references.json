@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "contract_state": "main-final",
+  "core_repository": "akaitigo/reference-atlas-core",
+  "core_commit": "072d7ca77981f51754e824d70c6d4ecd55ea67e5",
+  "gate_command": "atlas audit <subject-atlas-directory> --gate evidence-dependency",
+  "references": [
+    {
+      "path": "docs/EVIDENCE_DEPENDENCY_GRAPH.md",
+      "digest": "sha256:b5f9e255bd7b4af076c9cddd00a37ed400b56bfb9edc524652f5e7fdc9ef8bbd",
+      "size_bytes": 3637
+    },
+    {
+      "path": "schemas/evidence-dependency-graph.schema.json",
+      "digest": "sha256:dda5af8415e230d7bb8dd507886bd82507b242b7e73e6ca1dfb7a51d138ba6fb",
+      "size_bytes": 4707
+    },
+    {
+      "path": "internal/validate/evidence_dependency.go",
+      "digest": "sha256:2d71d90285f3a237c39058c3b813062115a286c5736b5e3f5dfaee59c8187349",
+      "size_bytes": 16575
+    },
+    {
+      "path": "baselines/main-b32f6af.evidence-dependency-v1.non-regression-baseline.json",
+      "digest": "sha256:7fe44be78a1730ece5413efb84ad6b9e496da432e63749781017b4bba860667e",
+      "size_bytes": 16210
+    }
+  ],
+  "input_kinds": ["source", "harness", "runtime", "profile"],
+  "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
+  "policy": {
+    "transitive_staleness": true,
+    "digest_only_closure_forbidden": true,
+    "actual_rerun_required": true,
+    "missing_rerun_targets_fail": true,
+    "proof_structure_invariant": true,
+    "closure_plan_structure_invariant": true
+  },
+  "forbidden_actions": [
+    "rewrite-digest-without-actual-rerun",
+    "move-evidence-outside-required-set",
+    "shrink-scenario-proof-structure",
+    "shrink-scenario-closure-plan"
+  ],
+  "fail_closed_outputs": ["completion-answer", "recommendation-answer"]
+}

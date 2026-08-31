@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "subject": "rabbitmq",
+  "atlas_id": "rabbitmq-reference-atlas",
+  "repository": "akaitigo/rabbitmq-reference-atlas",
+  "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+  "source_status": "fixed-checkpoint-bound-incomplete",
+  "release_status": "not-published",
+  "install_eligible": false,
+  "checkpoint_verification": {
+    "cryptographic_signature": "verified-ed25519",
+    "dco": "present",
+    "remote_ref": "refs/heads/feature/definitive-coverage-v2",
+    "remote_ref_at_observation": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+    "observed_at": "2026-08-30T19:47:18Z",
+    "same_sha_ci": "success",
+    "ci_run_id": 33331332623,
+    "ci_workflow": "validate",
+    "ci_event": "pull_request",
+    "ci_url": "https://github.com/akaitigo/rabbitmq-reference-atlas/actions/runs/33331332623"
+  },
+  "artifacts": [
+    {"role":"router-skill","path":".agents/skills/rabbitmq-reference-router/SKILL.md","digest":"sha256:e249700008b42236093e71c79f94d5f88d313b15e63858fc42a08bbb2392e530","size_bytes":3432},
+    {"role":"router-implementation","path":".agents/skills/rabbitmq-reference-router/scripts/route.py","digest":"sha256:8a5b4ff4c28bedc61a475189e706fc5d9c3c3dadc1950f1c066c763ca4e04085","size_bytes":4645},
+    {"role":"mastery-contract","path":".agents/skills/rabbitmq-reference-router/references/mastery-contract.json","digest":"sha256:dbd15182558131a1af8e6d5815321946d4d66ad5265a4128be90d5671f0bc6f2","size_bytes":13239},
+    {"role":"depth-parity","path":"rabbitmq-depth-parity.yaml","digest":"sha256:3d87ff7ce68e1c299e920e1feb698c449517076c9515c5a5e7cd501ed005fbcb","size_bytes":632381},
+    {"role":"definitive-skill-eval","path":"evals/rabbitmq-reference-atlas.definitive-skill-eval.json","digest":"sha256:e86f52843abf915f49bb9046f098609d3d4b835ba89ca3324a3fdb8af41689d0","size_bytes":51876},
+    {"role":"independent-routing-response-eval","path":"evals/rabbitmq-reference-atlas.independent-agent-forward-eval.json","digest":"sha256:252c211980900dce35fe832f204bc8f5a065ecf228fd1c7f7cc2268eef00c92b","size_bytes":8292},
+    {"role":"evidence-dependency-graph","path":"evidence/dependency-graph.json","digest":"sha256:7c1befc4fc4da5087844e209ef1854f76d9a94b2ff547091c44f7d3e12fb5b3b","size_bytes":2165415},
+    {"role":"scenario-proof-index","path":"evidence/scenarios/index.json","digest":"sha256:2fa2c03a54f711592b08a3df4622ef33e644a92596385313570a11d85169a39d","size_bytes":1109984},
+    {"role":"scenario-closure-plan","path":"evidence/scenarios/closure-plan.json","digest":"sha256:de3c5f6c114773c44d1d5619bf6a906916258eeff804e5fe3d804423ad2aa1a0","size_bytes":499679}
+  ],
+  "depth_parity": {
+    "status": "incomplete",
+    "reference_role": "depth-parity",
+    "total_axes": 18,
+    "satisfied_axes": ["non-regression-gate"],
+    "partial_axes": ["authority-body-digestion","surface-atomic-behavior-variant","real-runtime-lab","scenario-normal","scenario-boundary","scenario-refusal","scenario-failure","scenario-recovery","scenario-operations","scenario-security","scenario-compatibility","artifact-trace","skill-eval","rights-provenance"],
+    "missing_axes": ["scenario-migration","scenario-performance","integrated-reference-system"],
+    "total_gaps": 4225,
+    "subject_definitive": "not-asserted"
+  },
+  "definitive_eval": {
+    "status": "incomplete-routing-and-forward-eval-gaps",
+    "matrix_cells": 112,
+    "contract_passed": 20,
+    "routed_cells": 20,
+    "routing_gaps": 92,
+    "routing_gap_ids": [
+      "matrix.understand.orientation-scope","matrix.understand.architecture-design","matrix.understand.implementation-construction","matrix.understand.failure-recovery","matrix.understand.operations-observability","matrix.understand.performance-capacity-cost","matrix.understand.migration-evolution-deprecation","matrix.understand.decision-comparison","matrix.understand.provenance-rights","matrix.understand.agent-skill",
+      "matrix.choose.orientation-scope","matrix.choose.architecture-design","matrix.choose.implementation-construction","matrix.choose.failure-recovery","matrix.choose.operations-observability","matrix.choose.performance-capacity-cost","matrix.choose.migration-evolution-deprecation","matrix.choose.decision-comparison","matrix.choose.provenance-rights","matrix.choose.agent-skill",
+      "matrix.build.orientation-scope","matrix.build.architecture-design","matrix.build.implementation-construction","matrix.build.failure-recovery","matrix.build.operations-observability","matrix.build.performance-capacity-cost","matrix.build.migration-evolution-deprecation","matrix.build.decision-comparison","matrix.build.provenance-rights","matrix.build.agent-skill",
+      "matrix.verify.orientation-scope","matrix.verify.foundations-mechanics","matrix.verify.architecture-design","matrix.verify.implementation-construction","matrix.verify.testing-verification","matrix.verify.failure-recovery","matrix.verify.operations-observability","matrix.verify.security-privacy-safety","matrix.verify.performance-capacity-cost","matrix.verify.compatibility-integration","matrix.verify.migration-evolution-deprecation","matrix.verify.decision-comparison","matrix.verify.provenance-rights","matrix.verify.agent-skill",
+      "matrix.operate.orientation-scope","matrix.operate.foundations-mechanics","matrix.operate.architecture-design","matrix.operate.implementation-construction","matrix.operate.testing-verification","matrix.operate.failure-recovery","matrix.operate.operations-observability","matrix.operate.security-privacy-safety","matrix.operate.performance-capacity-cost","matrix.operate.compatibility-integration","matrix.operate.migration-evolution-deprecation","matrix.operate.decision-comparison","matrix.operate.provenance-rights","matrix.operate.agent-skill",
+      "matrix.troubleshoot.orientation-scope","matrix.troubleshoot.architecture-design","matrix.troubleshoot.implementation-construction","matrix.troubleshoot.failure-recovery","matrix.troubleshoot.operations-observability","matrix.troubleshoot.performance-capacity-cost","matrix.troubleshoot.migration-evolution-deprecation","matrix.troubleshoot.decision-comparison","matrix.troubleshoot.provenance-rights","matrix.troubleshoot.agent-skill",
+      "matrix.evolve.orientation-scope","matrix.evolve.architecture-design","matrix.evolve.implementation-construction","matrix.evolve.failure-recovery","matrix.evolve.operations-observability","matrix.evolve.performance-capacity-cost","matrix.evolve.migration-evolution-deprecation","matrix.evolve.decision-comparison","matrix.evolve.provenance-rights","matrix.evolve.agent-skill",
+      "matrix.delegate.orientation-scope","matrix.delegate.foundations-mechanics","matrix.delegate.architecture-design","matrix.delegate.implementation-construction","matrix.delegate.testing-verification","matrix.delegate.failure-recovery","matrix.delegate.operations-observability","matrix.delegate.security-privacy-safety","matrix.delegate.performance-capacity-cost","matrix.delegate.compatibility-integration","matrix.delegate.migration-evolution-deprecation","matrix.delegate.decision-comparison","matrix.delegate.provenance-rights","matrix.delegate.agent-skill"
+    ],
+    "partial_coverage_cells": 0,
+    "source_case_count": 125,
+    "source_boundary_cases": 5,
+    "required_fail_closed_boundaries": 5,
+    "skill_completion": "not-asserted",
+    "coverage_completion": "not-asserted"
+  },
+  "forward_eval": {
+    "source_reported_result": "fail-6-of-10-independent-routing-responses",
+    "source_failed_case_ids": ["forward.choose.queue-type","forward.verify.stomp","forward.operate.metrics","forward.troubleshoot.partition"],
+    "distribution_status": "not-run",
+    "reason": "source-forward-eval-failed-and-no-fresh-real-change-external-oracle-proof",
+    "actual_change": false,
+    "external_oracle": false,
+    "failure_retained": "4-of-10-retained"
+  },
+  "evidence_dependency": {
+    "source_graph_declared_status": "current",
+    "distribution_status": "stale-fail-closed",
+    "graph_role": "evidence-dependency-graph",
+    "required_router_input": ".agents/skills/rabbitmq-reference-router/scripts/route.py",
+    "missing_required_inputs": [".agents/skills/rabbitmq-reference-router/scripts/route.py"],
+    "completion_answer": "fail-closed",
+    "recommendation_answer": "fail-closed",
+    "core_gate": "not-run-by-distributor",
+    "actual_rerun_required": true
+  },
+  "verification_boundary": {
+    "local_source_verification": "required-not-replaced",
+    "public_ci_source_checkout": "not-requested",
+    "public_ci_verification": "signed-record-and-tracked-digests-only",
+    "authorization_effect": "none"
+  },
+  "completion_effect": "none",
+  "distribution_effect": "none"
+}

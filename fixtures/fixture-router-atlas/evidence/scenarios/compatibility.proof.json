@@ -1,0 +1,12 @@
+{
+  "behavior_scope": "four-adapter-install",
+  "id": "fixture-compatibility-proof",
+  "source_bindings": [
+    {
+      "path": "evidence/artifacts/compatibility.json",
+      "variant_id": "portable-fixture"
+    }
+  ],
+  "target_id": "fixture.compatibility",
+  "target_set": "fixture-routing-v1"
+}

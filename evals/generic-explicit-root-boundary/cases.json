@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "suite_id": "generic-explicit-root-runtime-boundary-v1",
+  "cases": [
+    {"id": "generic-list-requires-explicit-root", "status": "required"},
+    {"id": "generic-install-subject-requires-explicit-root", "status": "required"},
+    {"id": "generic-install-all-requires-explicit-root", "status": "required"},
+    {"id": "generic-update-requires-explicit-root", "status": "required"},
+    {"id": "generic-verify-requires-explicit-root", "status": "required"},
+    {"id": "generic-rollback-requires-explicit-root", "status": "required"},
+    {"id": "generic-uninstall-requires-explicit-root", "status": "required"},
+    {"id": "generic-root-rejection-precedes-home-state-cache-or-project-mutation", "status": "required"},
+    {"id": "generic-root-probe-has-no-authorization-distribution-or-completion-effect", "status": "required"}
+  ]
+}

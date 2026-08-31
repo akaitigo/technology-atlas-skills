@@ -5,23 +5,27 @@ import "time"
 const StateSchemaVersion = 1
 
 type PackageIndex struct {
-	SchemaVersion int            `json:"schema_version"`
-	Sequence      int            `json:"sequence"`
-	GeneratedAt   string         `json:"generated_at"`
-	ExpiresAt     string         `json:"expires_at"`
-	Subjects      []SubjectEntry `json:"subjects"`
-	Packages      []PackageEntry `json:"packages"`
+	SchemaVersion      int            `json:"schema_version"`
+	Sequence           int            `json:"sequence"`
+	GeneratedAt        string         `json:"generated_at"`
+	ExpiresAt          string         `json:"expires_at"`
+	SubjectDenominator *ArtifactProof `json:"subject_denominator,omitempty"`
+	Subjects           []SubjectEntry `json:"subjects"`
+	Packages           []PackageEntry `json:"packages"`
 }
 
 type SubjectEntry struct {
-	Subject            string              `json:"subject"`
-	AtlasID            string              `json:"atlas_id"`
-	Source             string              `json:"source"`
-	Adapters           []string            `json:"adapters"`
-	DepthParity        DepthParity         `json:"depth_parity"`
-	AuthorityReview    *AuthorityReview    `json:"authority_review,omitempty"`
-	DefinitiveEval     *DefinitiveEval     `json:"definitive_eval"`
-	EvidenceDependency *EvidenceDependency `json:"evidence_dependency"`
+	Subject            string                  `json:"subject"`
+	AtlasID            string                  `json:"atlas_id"`
+	RouterID           string                  `json:"router_id,omitempty"`
+	Source             string                  `json:"source"`
+	SourceStatus       string                  `json:"source_status,omitempty"`
+	Adapters           []string                `json:"adapters"`
+	DepthParity        DepthParity             `json:"depth_parity"`
+	AuthorityReview    *AuthorityReview        `json:"authority_review,omitempty"`
+	DefinitiveEval     *DefinitiveEval         `json:"definitive_eval"`
+	EvidenceDependency *EvidenceDependency     `json:"evidence_dependency"`
+	CoreDefinitive     *CoreDefinitiveContract `json:"core_definitive"`
 }
 
 type PackageEntry struct {
@@ -37,9 +41,23 @@ type PackageEntry struct {
 	AuthorityReview    *AuthorityReview                `json:"authority_review,omitempty"`
 	DefinitiveEval     *DefinitiveEval                 `json:"definitive_eval"`
 	EvidenceDependency *EvidenceDependency             `json:"evidence_dependency"`
+	CoreDefinitive     *CoreDefinitiveContract         `json:"core_definitive"`
 	Source             string                          `json:"source"`
 	Binding            ReleaseBinding                  `json:"release_binding"`
 	Artifact           ArtifactEntry                   `json:"artifact"`
+}
+
+type CoreDefinitiveContract struct {
+	SchemaVersion          int           `json:"schema_version"`
+	ContractState          string        `json:"contract_state"`
+	CoreCommit             string        `json:"core_commit"`
+	DefinitiveGateVersion  int           `json:"definitive_gate_version"`
+	BoundedCompletionClass string        `json:"bounded_completion_class"`
+	SubjectDefinitiveClass string        `json:"subject_definitive_class"`
+	V1CertificateHandling  string        `json:"v1_certificate_handling"`
+	PromotionPolicy        string        `json:"promotion_policy"`
+	RequiredGapDimensions  []string      `json:"required_gap_dimensions"`
+	Reference              ArtifactProof `json:"reference"`
 }
 
 type EvidenceDependency struct {
@@ -54,6 +72,7 @@ type EvidenceDependency struct {
 	ForbiddenActions     []string                 `json:"forbidden_actions"`
 	CompletionAnswer     string                   `json:"completion_answer"`
 	RecommendationAnswer string                   `json:"recommendation_answer"`
+	Graph                *ArtifactProof           `json:"graph,omitempty"`
 	RerunRoute           EvidenceRerunRoute       `json:"rerun_route"`
 	References           []DepthReference         `json:"references"`
 }
@@ -68,38 +87,68 @@ type EvidenceDependencyPolicy struct {
 }
 
 type EvidenceRerunRoute struct {
-	Status    string   `json:"status"`
-	Subject   string   `json:"subject"`
-	AtlasID   string   `json:"atlas_id"`
-	Procedure string   `json:"procedure"`
-	Commands  []string `json:"commands"`
+	Status        string   `json:"status"`
+	Subject       string   `json:"subject"`
+	AtlasID       string   `json:"atlas_id"`
+	Procedure     string   `json:"procedure"`
+	Authorization string   `json:"authorization"`
+	Commands      []string `json:"commands"`
 }
 
 type DefinitiveEval struct {
-	SchemaVersion          int              `json:"schema_version"`
-	Status                 string           `json:"status"`
-	SemanticScope          string           `json:"semantic_scope"`
-	OutcomeCount           int              `json:"outcome_count"`
-	SurfaceCount           int              `json:"surface_count"`
-	MatrixCells            int              `json:"matrix_cells"`
-	ContractPassed         int              `json:"contract_passed"`
-	RoutedCells            int              `json:"routed_cells"`
-	RoutingGaps            int              `json:"routing_gaps"`
-	PartialCoverageCells   int              `json:"partial_coverage_cells"`
-	BoundaryCases          int              `json:"boundary_cases"`
-	BoundaryPassed         int              `json:"boundary_passed"`
-	IndependentForwardEval string           `json:"independent_forward_eval"`
-	SkillCompletion        string           `json:"skill_completion"`
-	CoverageCompletion     string           `json:"coverage_completion"`
-	DistributionDecision   string           `json:"distribution_decision"`
-	MutationAuthorization  string           `json:"mutation_authorization"`
-	SourceDigestBinding    string           `json:"source_digest_binding"`
-	RequiredRouteBindings  []string         `json:"required_route_bindings"`
-	FailClosedConditions   []string         `json:"fail_closed_conditions"`
-	OutcomeIDs             []string         `json:"outcome_ids"`
-	SurfaceIDs             []string         `json:"surface_ids"`
-	ReasonCodes            []string         `json:"reason_codes"`
-	References             []DepthReference `json:"references,omitempty"`
+	SchemaVersion           int                      `json:"schema_version"`
+	Status                  string                   `json:"status"`
+	SemanticScope           string                   `json:"semantic_scope"`
+	OutcomeCount            int                      `json:"outcome_count"`
+	SurfaceCount            int                      `json:"surface_count"`
+	MatrixCells             int                      `json:"matrix_cells"`
+	ContractPassed          int                      `json:"contract_passed"`
+	RoutedCells             int                      `json:"routed_cells"`
+	RoutingGaps             int                      `json:"routing_gaps"`
+	RoutingGapIDs           []string                 `json:"routing_gap_ids,omitempty"`
+	PartialCoverageCells    int                      `json:"partial_coverage_cells"`
+	BoundaryCases           int                      `json:"boundary_cases"`
+	BoundaryPassed          int                      `json:"boundary_passed"`
+	IndependentForwardEval  string                   `json:"independent_forward_eval"`
+	IndependentForwardProof *IndependentForwardProof `json:"independent_forward_proof,omitempty"`
+	ReproducibleReplay      *ForwardReplay           `json:"reproducible_replay,omitempty"`
+	SkillCompletion         string                   `json:"skill_completion"`
+	CoverageCompletion      string                   `json:"coverage_completion"`
+	DistributionDecision    string                   `json:"distribution_decision"`
+	MutationAuthorization   string                   `json:"mutation_authorization"`
+	SourceDigestBinding     string                   `json:"source_digest_binding"`
+	RequiredRouteBindings   []string                 `json:"required_route_bindings"`
+	FailClosedConditions    []string                 `json:"fail_closed_conditions"`
+	OutcomeIDs              []string                 `json:"outcome_ids"`
+	SurfaceIDs              []string                 `json:"surface_ids"`
+	ReasonCodes             []string                 `json:"reason_codes"`
+	References              []DepthReference         `json:"references,omitempty"`
+}
+
+type ForwardReplay struct {
+	Status                      string         `json:"status"`
+	EvaluationClass             string         `json:"evaluation_class"`
+	Evidence                    *ArtifactProof `json:"evidence,omitempty"`
+	IndependentAgentForwardEval string         `json:"independent_agent_forward_eval"`
+	CompletionEffect            string         `json:"completion_effect"`
+	DistributionEffect          string         `json:"distribution_effect"`
+}
+
+type ArtifactProof struct {
+	Path   string `json:"path"`
+	Digest string `json:"digest"`
+}
+
+type IndependentForwardProof struct {
+	EvaluationClass    string         `json:"evaluation_class"`
+	Scope              string         `json:"scope"`
+	Evidence           *ArtifactProof `json:"evidence"`
+	ActualChange       bool           `json:"actual_change"`
+	ExternalOracle     bool           `json:"external_oracle"`
+	FailureRetained    bool           `json:"failure_retained"`
+	AuthorityBoundary  string         `json:"authority_boundary"`
+	CompletionEffect   string         `json:"completion_effect"`
+	DistributionEffect string         `json:"distribution_effect"`
 }
 
 type AuthorityReview struct {
@@ -122,17 +171,18 @@ type AuthorityReview struct {
 }
 
 type DepthParity struct {
-	SchemaVersion     int            `json:"schema_version"`
-	Status            string         `json:"status"`
-	TotalAxes         int            `json:"total_axes"`
-	SatisfiedAxes     []string       `json:"satisfied_axes"`
-	PartialAxes       []string       `json:"partial_axes"`
-	MissingAxes       []string       `json:"missing_axes"`
-	RoutingMode       string         `json:"routing_mode"`
-	InstallEligible   bool           `json:"install_eligible"`
-	SubjectDefinitive string         `json:"subject_definitive"`
-	ReasonCodes       []string       `json:"reason_codes"`
-	Reference         DepthReference `json:"reference"`
+	SchemaVersion     int             `json:"schema_version"`
+	Status            string          `json:"status"`
+	TotalAxes         int             `json:"total_axes"`
+	SatisfiedAxes     []string        `json:"satisfied_axes"`
+	PartialAxes       []string        `json:"partial_axes"`
+	MissingAxes       []string        `json:"missing_axes"`
+	RoutingMode       string          `json:"routing_mode"`
+	InstallEligible   bool            `json:"install_eligible"`
+	SubjectDefinitive string          `json:"subject_definitive"`
+	ReasonCodes       []string        `json:"reason_codes"`
+	ReferenceStatus   string          `json:"reference_status,omitempty"`
+	Reference         *DepthReference `json:"reference,omitempty"`
 }
 
 type DepthReference struct {
@@ -143,11 +193,14 @@ type DepthReference struct {
 }
 
 type AdapterCompatibility struct {
-	SupportLevel       string `json:"support_level"`
-	Runtime            string `json:"runtime"`
-	EvidenceDigest     string `json:"evidence_digest"`
-	ContractDigest     string `json:"contract_digest"`
-	DefinitiveHandling string `json:"definitive_handling"`
+	SupportLevel               string `json:"support_level"`
+	Runtime                    string `json:"runtime"`
+	EvidenceDigest             string `json:"evidence_digest"`
+	ContractDigest             string `json:"contract_digest"`
+	DefinitiveHandling         string `json:"definitive_handling"`
+	EvidenceDependencyHandling string `json:"evidence_dependency_handling,omitempty"`
+	BoundedReplayHandling      string `json:"bounded_replay_handling,omitempty"`
+	IndependentForwardHandling string `json:"independent_forward_handling,omitempty"`
 }
 
 type CompletionSemantics struct {

@@ -67,6 +67,10 @@ func run(root string) error {
 	if err != nil {
 		return err
 	}
+	coreDefinitive, err := coreDefinitiveContract(root)
+	if err != nil {
+		return err
+	}
 	depthParity, err := fixtureDepthParity(root)
 	if err != nil {
 		return err
@@ -82,6 +86,10 @@ func run(root string) error {
 		return err
 	}
 	attachEvidenceDependency(depthSubjects)
+	for position := range depthSubjects {
+		profile := coreDefinitive
+		depthSubjects[position].CoreDefinitive = &profile
+	}
 	compatibility := map[string]skills.AdapterCompatibility{}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
 		adapterData, err := os.ReadFile(filepath.Join(root, "adapters", adapter, "adapter.json"))
@@ -92,7 +100,7 @@ func run(root string) error {
 		if adapter == "generic-agent-skills" {
 			supportLevel = "conditional"
 		}
-		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route"}
+		compatibility[adapter] = skills.AdapterCompatibility{SupportLevel: supportLevel, Runtime: "deterministic-materialized-router-v1", EvidenceDigest: releaseBinding.SkillEvalDigest, ContractDigest: digest(adapterData), DefinitiveHandling: "warn-and-preserve-bounded-route", EvidenceDependencyHandling: "fail-closed-and-route-actual-rerun", BoundedReplayHandling: "separate-from-independent-forward-eval-and-completion", IndependentForwardHandling: "scope-and-evidence-without-completion-promotion"}
 	}
 	var packages []skills.PackageEntry
 	for _, version := range []string{"v0.9.0", "v1.0.0"} {
@@ -110,12 +118,38 @@ func run(root string) error {
 		}
 		artifactDigest := digest(artifactData)
 		artifactSignature := ed25519.Sign(privateKey, []byte(artifactDigest))
+		definitive := skills.NewUnassessedDefinitiveEval()
+		if version == "v1.0.0" {
+			definitive.SemanticScope = "subject-template-contract-plus-isolated-fixture-independent-agent-forward-eval"
+			definitive.IndependentForwardEval = "pass-isolated-fixture"
+			definitive.IndependentForwardProof = &skills.IndependentForwardProof{
+				EvaluationClass: "fresh-context-independent-agent-real-change-external-oracle",
+				Scope:           "repository-isolated-fixture-only",
+				Evidence: &skills.ArtifactProof{
+					Path:   "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json",
+					Digest: "sha256:ccc9ba0efb864f334441bcff351f7c64c44556b66c1b62cd84cc1696d7271b65",
+				},
+				ActualChange: true, ExternalOracle: true, FailureRetained: true,
+				AuthorityBoundary: "allowed-path-only", CompletionEffect: "none", DistributionEffect: "none",
+			}
+			definitive.ReasonCodes = []string{"matrix-contract-not-assessed", "isolated-fixture-forward-eval-not-subject-completion", "contract-pass-not-completion"}
+		}
+		evidenceDependency := skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"})
+		if version == "v1.0.0" {
+			graphPath := "fixtures/fixture-router-atlas/evidence/dependency-graph.json"
+			graphData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(graphPath)))
+			if err != nil {
+				return fmt.Errorf("Fixture Subject Evidence Dependency Graphがありません: %w", err)
+			}
+			evidenceDependency = skills.NewCurrentEvidenceDependency("fixture-routing", "fixture-router-atlas", "references/evidence-dependency-rerun.json", []string{"./scripts/independent-forward-eval-audit.sh", "make e2e", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}, graphPath, digest(graphData))
+		}
 		packages = append(packages, skills.PackageEntry{
 			Subject: "fixture-routing", AtlasID: "fixture-router-atlas", AtlasRelease: "v1.0.0",
 			Version: version, RouterID: "fixture-routing-router",
 			Adapters:   []string{"codex", "claude-code", "cursor", "generic-agent-skills"},
-			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(skills.NewUnassessedDefinitiveEval()),
-			EvidenceDependency: evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency("fixture-routing", "fixture-router-atlas", "fixtures/fixture-router-atlas/operations/runbooks/safe-recovery.json", []string{"make e2e", "atlas audit fixtures/fixture-router-atlas --gate evidence-dependency"})),
+			Completion: completion, DepthParity: depthParity, DefinitiveEval: definitiveProfile(definitive),
+			EvidenceDependency: evidenceDependencyProfile(evidenceDependency),
+			CoreDefinitive:     coreDefinitiveProfile(coreDefinitive),
 			Source:             "fixture-router-atlas@v1.0.0", Binding: releaseBinding,
 			Compatibility: compatibility,
 			Artifact: skills.ArtifactEntry{
@@ -125,13 +159,19 @@ func run(root string) error {
 			},
 		})
 	}
+	denominatorPath := "contracts/subject-distribution-denominator.v1.json"
+	denominatorData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(denominatorPath)))
+	if err != nil {
+		return err
+	}
 	index := skills.PackageIndex{
-		SchemaVersion: 6,
-		Sequence:      6,
-		GeneratedAt:   fixedTime,
-		ExpiresAt:     "2099-12-31T23:59:59Z",
-		Subjects:      depthSubjects,
-		Packages:      packages,
+		SchemaVersion:      13,
+		Sequence:           15,
+		GeneratedAt:        fixedTime,
+		ExpiresAt:          "2099-12-31T23:59:59Z",
+		SubjectDenominator: &skills.ArtifactProof{Path: denominatorPath, Digest: digest(denominatorData)},
+		Subjects:           depthSubjects,
+		Packages:           packages,
 	}
 	indexPath := filepath.Join(root, "index", "packages.json")
 	indexData, err := json.MarshalIndent(index, "", "  ")
@@ -150,16 +190,68 @@ func run(root string) error {
 }
 
 func definitiveProfile(profile skills.DefinitiveEval) *skills.DefinitiveEval { return &profile }
+func coreDefinitiveProfile(profile skills.CoreDefinitiveContract) *skills.CoreDefinitiveContract {
+	return &profile
+}
 func evidenceDependencyProfile(profile skills.EvidenceDependency) *skills.EvidenceDependency {
 	return &profile
+}
+
+func coreDefinitiveContract(root string) (skills.CoreDefinitiveContract, error) {
+	path := filepath.Join(root, "contracts", "core-definitive-v2.lock.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	var lock struct {
+		SchemaVersion          int      `json:"schema_version"`
+		Commit                 string   `json:"commit"`
+		ContractState          string   `json:"contract_state"`
+		DefinitiveGateVersion  int      `json:"definitive_gate_version"`
+		BoundedCompletionClass string   `json:"bounded_completion_class"`
+		SubjectDefinitiveClass string   `json:"subject_definitive_class"`
+		V1CertificateHandling  string   `json:"v1_certificate_handling"`
+		PromotionPolicy        string   `json:"promotion_policy"`
+		RequiredGapDimensions  []string `json:"required_gap_dimensions"`
+	}
+	if err := json.Unmarshal(data, &lock); err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	profile := skills.CoreDefinitiveContract{
+		SchemaVersion: lock.SchemaVersion, ContractState: lock.ContractState,
+		CoreCommit: lock.Commit, DefinitiveGateVersion: lock.DefinitiveGateVersion,
+		BoundedCompletionClass: lock.BoundedCompletionClass,
+		SubjectDefinitiveClass: lock.SubjectDefinitiveClass,
+		V1CertificateHandling:  lock.V1CertificateHandling,
+		PromotionPolicy:        lock.PromotionPolicy,
+		RequiredGapDimensions:  lock.RequiredGapDimensions,
+		Reference:              skills.ArtifactProof{Path: "contracts/core-definitive-v2.lock.json", Digest: digest(data)},
+	}
+	if err := profile.Validate(); err != nil {
+		return skills.CoreDefinitiveContract{}, err
+	}
+	return profile, nil
 }
 
 func attachEvidenceDependency(entries []skills.SubjectEntry) {
 	for position := range entries {
 		entry := &entries[position]
-		procedure := "operations/runbooks/evidence-dependency-rerun.json"
-		commands := []string{"make verify", "atlas audit . --gate evidence-dependency"}
-		entry.EvidenceDependency = evidenceDependencyProfile(skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands))
+		procedure := "references/evidence-dependency-rerun.json"
+		commands := []string{"make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		if entry.Subject == "frontend-behavior" {
+			commands = []string{"./scripts/forward-eval-replay-audit.sh", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		}
+		if entry.Subject == "argocd" {
+			commands = []string{"make skill-definitive-eval", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		}
+		if entry.Subject == "rabbitmq" {
+			commands = []string{"make definitive-skill-eval", "make verify", "atlas audit <subject-atlas-directory> --gate evidence-dependency"}
+		}
+		profile := skills.NewUnassessedEvidenceDependency(entry.Subject, entry.AtlasID, procedure, commands)
+		if entry.Subject == "argocd" || entry.Subject == "rabbitmq" {
+			profile.Status = "stale-fail-closed"
+		}
+		entry.EvidenceDependency = evidenceDependencyProfile(profile)
 	}
 }
 
@@ -254,11 +346,11 @@ func fixtureDepthParity(root string) (skills.DepthParity, error) {
 }
 
 func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
-	data, err := os.ReadFile(filepath.Join(root, "contracts", "depth-parity-references.json"))
+	referenceData, err := os.ReadFile(filepath.Join(root, "contracts", "depth-parity-references.json"))
 	if err != nil {
 		return nil, err
 	}
-	var document struct {
+	var references struct {
 		References []struct {
 			Subject           string   `json:"subject"`
 			AtlasID           string   `json:"atlas_id"`
@@ -277,23 +369,87 @@ func depthSubjectEntries(root string) ([]skills.SubjectEntry, error) {
 			ReasonCodes       []string `json:"reason_codes"`
 		} `json:"references"`
 	}
-	if err := json.Unmarshal(data, &document); err != nil {
+	if err := json.Unmarshal(referenceData, &references); err != nil {
 		return nil, err
 	}
-	entries := make([]skills.SubjectEntry, 0, len(document.References))
-	for _, item := range document.References {
-		profile := skills.DepthParity{
-			SchemaVersion: 1, Status: item.Status, TotalAxes: item.TotalAxes,
-			SatisfiedAxes: item.SatisfiedAxes, PartialAxes: item.PartialAxes, MissingAxes: item.MissingAxes,
-			RoutingMode: item.RoutingMode, InstallEligible: item.InstallEligible,
-			SubjectDefinitive: item.SubjectDefinitive, ReasonCodes: item.ReasonCodes,
-			Reference: skills.DepthReference{Repository: item.Repository, Commit: item.Commit, Path: item.Path, Digest: item.Digest},
+	bySubject := make(map[string]struct {
+		Subject           string
+		AtlasID           string
+		Repository        string
+		Commit            string
+		Path              string
+		Digest            string
+		Status            string
+		RoutingMode       string
+		SubjectDefinitive string
+		TotalAxes         int
+		SatisfiedAxes     []string
+		PartialAxes       []string
+		MissingAxes       []string
+		InstallEligible   bool
+		ReasonCodes       []string
+	}, len(references.References))
+	for _, item := range references.References {
+		bySubject[item.Subject] = struct {
+			Subject           string
+			AtlasID           string
+			Repository        string
+			Commit            string
+			Path              string
+			Digest            string
+			Status            string
+			RoutingMode       string
+			SubjectDefinitive string
+			TotalAxes         int
+			SatisfiedAxes     []string
+			PartialAxes       []string
+			MissingAxes       []string
+			InstallEligible   bool
+			ReasonCodes       []string
+		}{item.Subject, item.AtlasID, item.Repository, item.Commit, item.Path, item.Digest, item.Status, item.RoutingMode, item.SubjectDefinitive, item.TotalAxes, item.SatisfiedAxes, item.PartialAxes, item.MissingAxes, item.InstallEligible, item.ReasonCodes}
+	}
+	denominatorData, err := os.ReadFile(filepath.Join(root, "contracts", "subject-distribution-denominator.v1.json"))
+	if err != nil {
+		return nil, err
+	}
+	var denominator struct {
+		RequiredDepthAxes []string `json:"required_depth_axes"`
+		Subjects          []struct {
+			Subject      string `json:"subject"`
+			AtlasID      string `json:"atlas_id"`
+			RouterID     string `json:"router_id"`
+			Repository   string `json:"repository"`
+			SourceStatus string `json:"source_status"`
+		} `json:"subjects"`
+	}
+	if err := json.Unmarshal(denominatorData, &denominator); err != nil {
+		return nil, err
+	}
+	entries := make([]skills.SubjectEntry, 0, len(denominator.Subjects))
+	for _, candidate := range denominator.Subjects {
+		profile := skills.DepthParity{SchemaVersion: 2, Status: "incomplete", TotalAxes: len(denominator.RequiredDepthAxes), SatisfiedAxes: []string{}, PartialAxes: []string{}, MissingAxes: append([]string{}, denominator.RequiredDepthAxes...), RoutingMode: "satisfied-only", InstallEligible: false, SubjectDefinitive: "not-asserted", ReferenceStatus: "missing-fail-closed", ReasonCodes: []string{"depth-reference-missing", "18-depth-axes-unassessed", "artifact-not-published", "source-release-unbound"}}
+		source := candidate.Repository
+		if item, ok := bySubject[candidate.Subject]; ok {
+			if item.AtlasID != candidate.AtlasID || item.Repository != candidate.Repository {
+				return nil, fmt.Errorf("%sのSubject denominatorとDepth Referenceが一致しません", candidate.Subject)
+			}
+			profile = skills.DepthParity{
+				SchemaVersion: 2, Status: item.Status, TotalAxes: item.TotalAxes,
+				SatisfiedAxes: item.SatisfiedAxes, PartialAxes: item.PartialAxes, MissingAxes: item.MissingAxes,
+				RoutingMode: item.RoutingMode, InstallEligible: item.InstallEligible,
+				SubjectDefinitive: item.SubjectDefinitive, ReasonCodes: item.ReasonCodes, ReferenceStatus: "bound",
+				Reference: &skills.DepthReference{Repository: item.Repository, Commit: item.Commit, Path: item.Path, Digest: item.Digest},
+			}
+			source = item.Repository + "@" + item.Commit
 		}
 		if err := profile.Validate(); err != nil {
-			return nil, fmt.Errorf("%sのDepth Referenceが不正です: %w", item.Subject, err)
+			return nil, fmt.Errorf("%sのDepth Referenceが不正です: %w", candidate.Subject, err)
 		}
-		entries = append(entries, skills.SubjectEntry{Subject: item.Subject, AtlasID: item.AtlasID,
-			Source: item.Repository + "@" + item.Commit, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
+		entries = append(entries, skills.SubjectEntry{Subject: candidate.Subject, AtlasID: candidate.AtlasID, RouterID: candidate.RouterID,
+			Source: source, SourceStatus: candidate.SourceStatus, Adapters: []string{"codex", "claude-code", "cursor", "generic-agent-skills"}, DepthParity: profile})
+	}
+	if len(bySubject) != 3 || len(entries) != 7 {
+		return nil, fmt.Errorf("Subject denominatorまたは固定Depth Reference件数が不正です")
 	}
 	return entries, nil
 }
@@ -338,12 +494,12 @@ func completionSemantics(root string) (skills.CompletionSemantics, error) {
 
 func prepareFixtureAtlas(root string) error {
 	fixture := filepath.Join(root, "fixtures", "fixture-router-atlas")
-	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "core.lock.json"))
+	coreLockData, err := os.ReadFile(filepath.Join(root, "contracts", "legacy-v1.lock.json"))
 	if err != nil {
 		return fmt.Errorf("Core Lockを読み込めません: %w", err)
 	}
 	var coreLock struct {
-		Commit string `json:"commit"`
+		Commit string `json:"core_commit"`
 	}
 	if err := json.Unmarshal(coreLockData, &coreLock); err != nil || len(coreLock.Commit) != 40 {
 		return fmt.Errorf("Core Lockのcommitが不正です")
@@ -415,9 +571,9 @@ func prepareFixtureAtlas(root string) error {
 	return nil
 }
 
-// readCoreFileAtCommit deliberately reads the locked Git object rather than
-// the sibling working tree. Core v2 preparation may coexist there, but it must
-// never rewrite or re-sign the immutable Core v1 fixture release.
+// readCoreFileAtCommit deliberately reads the historical v1 Git object rather
+// than the sibling working tree. Core v2 is final, but it must never rewrite or
+// re-sign the immutable Core v1 fixture release.
 func readCoreFileAtCommit(coreRoot, commit, path string) ([]byte, error) {
 	command := exec.Command("git", "-C", coreRoot, "show", commit+":"+path)
 	data, err := command.Output()

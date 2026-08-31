@@ -21,7 +21,7 @@
   "subject_definitive": "not-asserted",
   "reason_codes": [
     "fixture-depth-parity-satisfied",
-    "core-v2-subject-definitive-pending"
+    "core-v2-subject-definitive-gate-not-run"
   ],
   "reference": {
     "repository": "akaitigo/technology-atlas-skills",

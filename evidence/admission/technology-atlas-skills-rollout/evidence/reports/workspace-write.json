@@ -1,0 +1,26 @@
+{
+  "command": "admission evaluate",
+  "data": {
+    "allowed": true,
+    "contractValidated": true,
+    "decisionSource": "repository-rollout-policy",
+    "githubRemoteMatched": false,
+    "lifecycle": "active",
+    "operation": "workspace-write",
+    "profile": "platform",
+    "reason": "repository mutation is explicitly admitted",
+    "repositoryId": "technology-atlas-skills",
+    "requiredChecks": [
+      "local-content-inventory",
+      "existing-verification-preserved",
+      "capability-gates-passed",
+      "owner-rollout-approval",
+      "clean-worktree",
+      "exact-github-remote",
+      "contract-absent-for-onboarding",
+      "pull-request-plan"
+    ]
+  },
+  "schemaVersion": 1,
+  "status": "allowed"
+}

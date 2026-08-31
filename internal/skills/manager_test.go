@@ -236,13 +236,14 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			Adapters                  []string `json:"adapters"`
 			ExpectedCompletion        string   `json:"expected_completion"`
 			ExpectedSubjectDefinitive string   `json:"expected_subject_definitive"`
+			ExpectedCoreGate          string   `json:"expected_core_gate"`
 			ExpectedWarning           string   `json:"expected_warning"`
 			ExpectedGapWarning        string   `json:"expected_gap_warning"`
 			ExpectedMigration         string   `json:"expected_migration"`
 		} `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 1 {
-		t.Fatalf("Preparation Evalが不正です: %v", err)
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 6 {
+		t.Fatalf("Core Definitive v2 integration Evalが不正です: %v", err)
 	}
 	current := suite.Cases[0]
 	for _, adapter := range current.Adapters {
@@ -257,7 +258,7 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if err := manager.List(); err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(output.String(), current.ExpectedCompletion) || !strings.Contains(output.String(), current.ExpectedSubjectDefinitive) {
+			if !strings.Contains(output.String(), current.ExpectedCompletion) || !strings.Contains(output.String(), current.ExpectedSubjectDefinitive) || !strings.Contains(output.String(), current.ExpectedCoreGate) {
 				t.Fatalf("listがCompletion境界を表示しません: %s", output.String())
 			}
 			output.Reset()
@@ -285,14 +286,30 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 			if completionLabel(profile) != current.ExpectedCompletion || profile.SubjectDefinitive != current.ExpectedSubjectDefinitive {
 				t.Fatalf("Materialize済みProfileが期待と一致しません: %+v", profile)
 			}
+			var coreDefinitive CoreDefinitiveContract
+			coreData, err := os.ReadFile(filepath.Join(skillRoot, "references", "core-definitive-v2.json"))
+			if err != nil || json.Unmarshal(coreData, &coreDefinitive) != nil || coreDefinitive.Validate() != nil || coreDefinitiveLabel(&coreDefinitive) != current.ExpectedCoreGate {
+				t.Fatalf("Materialize済みCore Definitive v2 Profileが不正です: %+v %v", coreDefinitive, err)
+			}
+			if !strings.Contains(string(skillData), coreDefinitiveMarker) || !strings.Contains(string(skillData), "matrix pass、bounded replay、隔離Fixture EvalをGap 0の代替にしません") {
+				t.Fatal("RouterがCore Definitive v2 fail-closed境界を保持しません")
+			}
 			var definitive DefinitiveEval
 			definitiveData, err := os.ReadFile(filepath.Join(skillRoot, "references", "definitive-eval.json"))
-			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "not-run" {
+			if err != nil || json.Unmarshal(definitiveData, &definitive) != nil || definitive.Validate() != nil || definitive.MatrixCells != 112 || definitive.SkillCompletion != "not-asserted" || definitive.CoverageCompletion != "not-asserted" || definitive.IndependentForwardEval != "pass-isolated-fixture" || definitive.IndependentForwardProof == nil || definitive.IndependentForwardProof.Scope != "repository-isolated-fixture-only" || definitive.IndependentForwardProof.CompletionEffect != "none" || definitive.ReproducibleReplay == nil || definitive.ReproducibleReplay.Status != "not-run" {
 				t.Fatalf("Materialize済みDefinitive Evalが不正です: %+v %v", definitive, err)
 			}
 			skillData, err = os.ReadFile(filepath.Join(skillRoot, "SKILL.md"))
 			if err != nil || !strings.Contains(string(skillData), "contract passをSkill完成、Coverage完成、配布可否として扱いません") {
 				t.Fatalf("RouterがDefinitive Eval非完成境界を持ちません: %v", err)
+			}
+			var rerun EvidenceRerunRoute
+			rerunData, err := os.ReadFile(filepath.Join(skillRoot, "references", "evidence-dependency-rerun.json"))
+			if err != nil || json.Unmarshal(rerunData, &rerun) != nil || rerun.Subject != "fixture-routing" || rerun.AtlasID != "fixture-router-atlas" || rerun.Authorization != "host-and-user-approval-required" || len(rerun.Commands) != 3 || rerun.Commands[0] != "./scripts/independent-forward-eval-audit.sh" || rerun.Commands[1] != "make e2e" || rerun.Commands[2] != "atlas audit <subject-atlas-directory> --gate evidence-dependency" {
+				t.Fatalf("Subject固有の実再実行resourceがMaterializeされません: %+v %v", rerun, err)
+			}
+			if !strings.Contains(string(skillData), "rerun commandは権限付与ではない") {
+				t.Fatal("Routerがrerun権限境界を保持しません")
 			}
 			command := exec.Command("python3", filepath.Join(skillRoot, "scripts", "route.py"), "capability", "request-routing", "--atlas-root", filepath.Join(repositoryRoot, "fixtures", "fixture-router-atlas"))
 			routeData, err := command.Output()
@@ -317,6 +334,141 @@ func TestDefinitiveGateV2PreparationEval(t *testing.T) {
 	}
 }
 
+func TestInstallAllKeepsUnavailableSubjectGapVisible(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	root := t.TempDir()
+	var output bytes.Buffer
+	manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "generic-agent-skills",
+		SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+	if err := manager.InstallAll(); err != nil {
+		t.Fatal(err)
+	}
+	for _, subject := range []string{"argocd", "flutter", "frontend-behavior", "kotlin", "postgresql", "rabbitmq", "zero-trust"} {
+		if !strings.Contains(output.String(), "導入対象外保持: subject="+subject) {
+			t.Fatalf("install --allがSubject Gap %sを表示しません: %s", subject, output.String())
+		}
+	}
+	for _, expected := range []string{"depth=0/18", "source_status=release-unbound-fail-closed", "reference_status=missing-fail-closed", "depth=1/18", "source_status=fixed-digest-bound", "reference_status=bound", "core_definitive_gate=v2-main-final", "routing=111/1", "gap_ids=skill.build.failure-recovery", "routing=110/2", "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "bounded_replay=pass-bounded-replay", "forward_eval=not-run", "evidence_dependency=stale-fail-closed", "evidence_dependency=missing-graph-fail-closed", "answers=fail-closed/fail-closed"} {
+		if !strings.Contains(output.String(), expected) {
+			t.Fatalf("install --allがGap %qを表示しません: %s", expected, output.String())
+		}
+	}
+}
+
+func TestUnboundSubjectInstallFailsBeforeFilesystemMutation(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	for _, subject := range []string{"flutter", "kotlin", "postgresql", "zero-trust"} {
+		t.Run(subject, func(t *testing.T) {
+			root := t.TempDir()
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "codex",
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &bytes.Buffer{}}
+			err := manager.Install(subject, "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "release-unbound-fail-closed") || !strings.Contains(err.Error(), "reference_status=missing-fail-closed") || !strings.Contains(err.Error(), "Depth Parity=0/18") || !strings.Contains(err.Error(), "routing=0/112") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "evidence_dependency=missing-graph-fail-closed") {
+				t.Fatalf("未束縛Subjectが完全なGap境界で拒否されませんでした: %v", err)
+			}
+			if _, statErr := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(statErr) {
+				t.Fatal("未束縛SubjectがFilesystemを変更しました")
+			}
+		})
+	}
+}
+
+func TestUpdateAndVerifyKeepUnboundSubjectGapVisible(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	root := t.TempDir()
+	var output bytes.Buffer
+	manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: "claude-code",
+		SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+	if err := manager.Update(); err != nil {
+		t.Fatal(err)
+	}
+	for _, subject := range []string{"argocd", "flutter", "frontend-behavior", "kotlin", "postgresql", "rabbitmq", "zero-trust"} {
+		if !strings.Contains(output.String(), "導入対象外保持: subject="+subject) {
+			t.Fatalf("updateがSubject Gap %sを表示しません: %s", subject, output.String())
+		}
+	}
+	err := manager.Verify("flutter")
+	if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "release-unbound-fail-closed") || !strings.Contains(err.Error(), "Depth Parity=0/18") || !strings.Contains(err.Error(), "forward_eval=not-run") {
+		t.Fatalf("verifyが未導入SubjectのGap境界を返しません: %v", err)
+	}
+}
+
+func TestArgocdFixedCheckpointRemainsUnavailableAndStale(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: adapter,
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			for _, expected := range []string{"argocd", "1/18", "fixed-digest-bound", "111/1", "48", "skill.build.failure-recovery", "not-run", "stale-fail-closed", "fail-closed/fail-closed", "fixed-checkpoint-not-release", "router-forward-binding-stale", "evidence-graph-router-input-missing"} {
+				if !strings.Contains(output.String(), expected) {
+					t.Fatalf("listにArgocd固定checkpoint境界%qがありません: %s", expected, output.String())
+				}
+			}
+			output.Reset()
+			err := manager.Install("argocd", "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "source_status=fixed-digest-bound") || !strings.Contains(err.Error(), "reference_status=bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=111/1") || !strings.Contains(err.Error(), "partial=48") || !strings.Contains(err.Error(), "gap_ids=skill.build.failure-recovery") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "evidence_dependency=stale-fail-closed") || !strings.Contains(err.Error(), "answers=fail-closed/fail-closed") {
+				t.Fatalf("Argocd固定checkpointが完全なfail-closed境界で拒否されませんでした: %v", err)
+			}
+			if _, statErr := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(statErr) {
+				t.Fatal("Argocd固定checkpointがFilesystemを変更しました")
+			}
+			if err := manager.Update(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), "導入対象外保持: subject=argocd") || !strings.Contains(output.String(), "evidence_dependency=stale-fail-closed") {
+				t.Fatalf("updateがArgocd stale境界を保持しません: %s", output.String())
+			}
+			err = manager.Verify("argocd")
+			if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "fixed-digest-bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=111/1") || !strings.Contains(err.Error(), "stale-fail-closed") {
+				t.Fatalf("verifyがArgocd固定checkpointのGap境界を返しません: %v", err)
+			}
+		})
+	}
+}
+
+func TestRabbitMQFixedCheckpointRetainsRoutingAndForwardFailures(t *testing.T) {
+	repositoryRoot := findRepositoryRoot(t)
+	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
+		t.Run(adapter, func(t *testing.T) {
+			root := t.TempDir()
+			var output bytes.Buffer
+			manager := Manager{IndexPath: filepath.Join(repositoryRoot, "index", "packages.json"), TrustStore: filepath.Join(repositoryRoot, "keys", "trusted.json"), Target: adapter,
+				SkillRoot: filepath.Join(root, "skills"), StateRoot: filepath.Join(root, "state"), CacheDir: filepath.Join(root, "cache"), Yes: true, Out: &output}
+			if err := manager.List(); err != nil {
+				t.Fatal(err)
+			}
+			for _, expected := range []string{"rabbitmq", "1/18", "fixed-digest-bound", "20/112-contract-only", "20/92", "matrix.understand.orientation-scope", "matrix.delegate.agent-skill", "not-run", "stale-fail-closed", "fail-closed/fail-closed", "source-forward-eval-failed-4-of-10", "artifact-not-published"} {
+				if !strings.Contains(output.String(), expected) {
+					t.Fatalf("listにRabbitMQ固定checkpoint境界%qがありません: %s", expected, output.String())
+				}
+			}
+			output.Reset()
+			err := manager.Install("rabbitmq", "", "eval-install")
+			if err == nil || !strings.Contains(err.Error(), "source_status=fixed-digest-bound") || !strings.Contains(err.Error(), "reference_status=bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "definitive_eval=20/112-contract-only") || !strings.Contains(err.Error(), "routing=20/92") || !strings.Contains(err.Error(), "gap_ids=matrix.understand.orientation-scope") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "evidence_dependency=stale-fail-closed") || !strings.Contains(err.Error(), "answers=fail-closed/fail-closed") {
+				t.Fatalf("RabbitMQ固定checkpointが完全なfail-closed境界で拒否されませんでした: %v", err)
+			}
+			if _, statErr := os.Stat(filepath.Join(root, "skills")); !os.IsNotExist(statErr) {
+				t.Fatal("RabbitMQ固定checkpointがFilesystemを変更しました")
+			}
+			if err := manager.Update(); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(output.String(), "導入対象外保持: subject=rabbitmq") || !strings.Contains(output.String(), "routing=20/92") || !strings.Contains(output.String(), "evidence_dependency=stale-fail-closed") {
+				t.Fatalf("updateがRabbitMQ routing/Forward/stale境界を保持しません: %s", output.String())
+			}
+			err = manager.Verify("rabbitmq")
+			if err == nil || !strings.Contains(err.Error(), "配布Gapを保持") || !strings.Contains(err.Error(), "fixed-digest-bound") || !strings.Contains(err.Error(), "Depth Parity=1/18") || !strings.Contains(err.Error(), "routing=20/92") || !strings.Contains(err.Error(), "stale-fail-closed") {
+				t.Fatalf("verifyがRabbitMQ固定checkpointのGap境界を返しません: %v", err)
+			}
+		})
+	}
+}
+
 func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	repositoryRoot := findRepositoryRoot(t)
 	data, err := os.ReadFile(filepath.Join(repositoryRoot, "evals", "definitive-routing", "cases.json"))
@@ -326,7 +478,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 8 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 13 {
 		t.Fatalf("Definitive Routing Evalが不正です: %v", err)
 	}
 	index, err := LoadVerifiedIndex(filepath.Join(repositoryRoot, "index", "packages.json"), filepath.Join(repositoryRoot, "keys", "trusted.json"))
@@ -339,7 +491,7 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 			profile = subject.DefinitiveEval
 		}
 	}
-	if profile == nil || profile.Validate() != nil || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || profile.PartialCoverageCells != 112 || profile.IndependentForwardEval != "not-run" || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" {
+	if profile == nil || profile.Validate() != nil || profile.ContractPassed != 112 || profile.RoutedCells != 110 || profile.RoutingGaps != 2 || !sameStringSet(profile.RoutingGapIDs, requiredFrontendRoutingGapIDs) || profile.PartialCoverageCells != 112 || profile.IndependentForwardEval != "not-run" || profile.ReproducibleReplay == nil || profile.ReproducibleReplay.Status != "pass-bounded-replay" || profile.ReproducibleReplay.Evidence == nil || profile.SkillCompletion != "not-asserted" || profile.CoverageCompletion != "not-asserted" {
 		t.Fatalf("FE Definitive Eval境界がIndexにありません: %+v", profile)
 	}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {
@@ -351,14 +503,14 @@ func TestFrontendDefinitiveRoutingEval(t *testing.T) {
 			if err := manager.List(); err != nil {
 				t.Fatal(err)
 			}
-			for _, expected := range []string{"112/112-contract-only", "110/2", "not-run", "not-asserted/not-asserted"} {
+			for _, expected := range []string{"112/112-contract-only", "110/2", "skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics", "pass-bounded-replay", "not-run", "not-asserted/not-asserted"} {
 				if !strings.Contains(output.String(), expected) {
 					t.Fatalf("listにDefinitive Eval境界%sがありません: %s", expected, output.String())
 				}
 			}
 			output.Reset()
 			err := manager.Install("frontend-behavior", "", "eval-install")
-			if err == nil || !strings.Contains(err.Error(), "112/112-contract-only") || !strings.Contains(err.Error(), "routing=110/2") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "completion=not-asserted/not-asserted") {
+			if err == nil || !strings.Contains(err.Error(), "112/112-contract-only") || !strings.Contains(err.Error(), "routing=110/2") || !strings.Contains(err.Error(), "gap_ids=skill.operate.foundations-mechanics,skill.troubleshoot.foundations-mechanics") || !strings.Contains(err.Error(), "bounded_replay=pass-bounded-replay") || !strings.Contains(err.Error(), "forward_eval=not-run") || !strings.Contains(err.Error(), "completion=not-asserted/not-asserted") {
 				t.Fatalf("112/112が配布対象外境界を越えました: %v", err)
 			}
 		})
@@ -374,7 +526,7 @@ func TestFrontendDepthParityEval(t *testing.T) {
 	var suite struct {
 		Cases []json.RawMessage `json:"cases"`
 	}
-	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 4 {
+	if err := json.Unmarshal(data, &suite); err != nil || len(suite.Cases) != 14 {
 		t.Fatalf("Depth Parity Evalが不正です: %v", err)
 	}
 	for _, adapter := range []string{"codex", "claude-code", "cursor", "generic-agent-skills"} {

@@ -49,6 +49,10 @@
       "expected": {
         "routed_cells": 110,
         "routing_gaps": 2,
+        "routing_gap_ids": [
+          "skill.operate.foundations-mechanics",
+          "skill.troubleshoot.foundations-mechanics"
+        ],
         "partial_coverage_cells": 112,
         "independent_forward_eval": "not-run"
       }
@@ -58,6 +62,59 @@
       "expected": {
         "matrix_cells": 112,
         "default_status": "unassessed",
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "pinned-router-replay-is-bounded-not-independent-forward-eval",
+      "expected": {
+        "evidence": "evidence/forward-eval/frontend-behavior-router-contract-replay.json",
+        "status": "pass-bounded-replay",
+        "routing_gaps": 2,
+        "partial_coverage_cells": 112,
+        "independent_agent_forward_eval": "not-run",
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "argocd-router-checkpoint-retains-routing-and-partial-gaps",
+      "expected": {
+        "contract_passed": 112,
+        "routed_cells": 111,
+        "routing_gaps": 1,
+        "routing_gap_ids": ["skill.build.failure-recovery"],
+        "partial_coverage_cells": 48,
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted"
+      }
+    },
+    {
+      "id": "argocd-stale-response-eval-is-not-real-change-forward-eval",
+      "expected": {
+        "source_reported_result": "pass-10-of-10-independent-routing-responses",
+        "distribution_status": "not-run",
+        "reason": "stale-router-digest-mismatch-and-no-real-change-external-oracle-proof",
+        "completion_effect": "none"
+      }
+    },
+    {
+      "id": "rabbitmq-router-checkpoint-retains-all-92-routing-gaps",
+      "expected": {
+        "matrix_cells": 112,
+        "contract_passed": 20,
+        "routed_cells": 20,
+        "routing_gaps": 92,
+        "routing_gap_ids": "all-source-failed-matrix-case-ids",
+        "skill_completion": "not-asserted",
+        "coverage_completion": "not-asserted"
+      }
+    },
+    {
+      "id": "rabbitmq-source-forward-fail-is-not-distribution-forward-pass",
+      "expected": {
+        "source_reported_result": "fail-6-of-10-independent-routing-responses",
+        "source_failed_cases": 4,
+        "distribution_status": "not-run",
         "completion_effect": "none"
       }
     }

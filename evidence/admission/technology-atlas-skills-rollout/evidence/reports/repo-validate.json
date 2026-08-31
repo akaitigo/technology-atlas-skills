@@ -1,0 +1,13 @@
+{
+  "command": "repo validate",
+  "data": {
+    "classification": "platform",
+    "externalWritesDenied": false,
+    "hostClass": "managed-development-mac",
+    "id": "technology-atlas-skills",
+    "lifecycle": "active",
+    "sensitivity": "public"
+  },
+  "schemaVersion": 1,
+  "status": "ok"
+}

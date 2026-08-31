@@ -1,0 +1,20 @@
+{
+  "classification": "platform",
+  "completion_effect": "none",
+  "distribution_gap_effect": "none",
+  "external_writes": {
+    "cloud": "denied",
+    "existing_repositories": "denied",
+    "github": "allowed"
+  },
+  "fleet_write": "blocked-existing-repositories-denied",
+  "id": "technology-atlas-skills-rollout-admission-001",
+  "lifecycle": "active",
+  "push": "allowed",
+  "push_checkpoint_status": "source-authority-checkpoints-verified",
+  "repo_validate": "ok",
+  "repository_id": "technology-atlas-skills",
+  "schema_version": 1,
+  "status": "pass",
+  "workspace_write": "allowed"
+}

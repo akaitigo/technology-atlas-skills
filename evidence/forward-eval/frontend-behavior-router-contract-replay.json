@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "frontend-behavior-router-contract-replay-8a9e34a",
+  "subject": "frontend-behavior",
+  "atlas_id": "frontend-behavior-atlas",
+  "generated_at": "2026-08-30T13:54:04Z",
+  "status": "pass-bounded-replay",
+  "evaluation_class": "isolated-fixed-commit-router-contract-replay",
+  "source": {
+    "repository": "akaitigo/frontend-behavior-atlas",
+    "commit": "8a9e34a89a55cc53702032783c06ede7246a286f"
+  },
+  "execution": {
+    "command": "git archive 8a9e34a89a55cc53702032783c06ede7246a286f | tar -x -C <ephemeral> && node --import tsx scripts/evaluate-router.ts",
+    "workspace": "ephemeral-fixed-commit-snapshot",
+    "network": "disabled",
+    "attempts": 1,
+    "result": "passed",
+    "runtime_identity": {
+      "os": "Darwin",
+      "architecture": "arm64",
+      "node": "v25.2.1",
+      "tsx": "4.23.12",
+      "package_manager_lock": "pnpm@10.32.1"
+    }
+  },
+  "inputs": [
+    {"path":"package.json","digest":"sha256:335af96762e13cacc5381b93a0992a9335e88d2b1d8b1923cfa7682c4eb89cf3","bytes":5136},
+    {"path":"pnpm-lock.yaml","digest":"sha256:aba4d64f09d71f77130b383b903e6b4647980bca5e180fe2e1bf392dc32c1909","bytes":50802},
+    {"path":"scripts/evaluate-router.ts","digest":"sha256:98cde1fe1c6e3107116235dbee87ab8a529efe574e419617a7e854b8ff4489fa","bytes":8895},
+    {"path":"scripts/lib/definitive-skill-eval.ts","digest":"sha256:8209f3deb47eff03a2f88822a7a2af52dd9a3a3d44b74e88e42e84e2c3d1b5b6","bytes":14502},
+    {"path":".agents/skills/fe-behavior-advisor/scripts/advisor-router.mjs","digest":"sha256:993326210fecfafa4843d9c11929cddc5bd93c2c9fac6c85a79b9dcf43120c07","bytes":11194},
+    {"path":".agents/skills/fe-behavior-advisor/references/mastery-contract.json","digest":"sha256:f2d6ec5bc979cacaee6a8086654449b739d1b88a36134ea8c72b109baf5f376e","bytes":12132},
+    {"path":".agents/skills/fe-behavior-advisor/SKILL.md","digest":"sha256:f75c967091762dda6b9da253da969436cbad0f6f8b0855e3b8e71e3c930a59a2","bytes":4745},
+    {"path":"evals/router-cases.json","digest":"sha256:2c0b4facf2a401db3c5b9c778565d8b9d9ba7258e4392a3343d3407fb5d65f60","bytes":1733},
+    {"path":"evals/mastery-cases.json","digest":"sha256:934198420696ca5ad5c260baa6edb89a275538b26dbc4440720c62ababe71cc8","bytes":1339},
+    {"path":"packages/registry/generated/registry.json","digest":"sha256:276c0260e7ff093313726837492deb84a5617c50d13ef959c17b972fc29a73e5","bytes":935593},
+    {"path":"authority/sources.snapshot.json","digest":"sha256:0517c77d871887239844bdb9a4d7a942de86a61d6f8b0472bb2872695b767c9a","bytes":45325},
+    {"path":"coverage/targets.json","digest":"sha256:74d847be4474c7beecbdd25f256bc2c8fb9a71c0669a7dd831e5624b8224140c","bytes":62185},
+    {"path":"artifacts/capture-results.json","digest":"sha256:a6b8d04d12f9563e1bbca3b823d7dbe80d311c2771344e45aab896d8485caef9","bytes":255101},
+    {"path":"artifacts/benchmark-results.json","digest":"sha256:562749d234b5475636917d569de29976d6d3012efa6a9edacbe4ccb1bbced1ff","bytes":155077},
+    {"path":"artifacts/compatibility-results.json","digest":"sha256:cd05abda8c79fe90041533c51950681e6ab93437b5e236900236b14f0b71ea62","bytes":64674},
+    {"path":"artifacts/e2e-results.json","digest":"sha256:c67555f4384c8d6dd1016c86670a1430718bb90017508e13c58225f64427467a","bytes":113548},
+    {"path":"artifacts/e2e-results.container.json","digest":"sha256:3b85bac01c0ff5564eb02ad5830538fd5cf657b7413fc57cffe08b7cefe898fc","bytes":113607}
+  ],
+  "outputs": [
+    {"path":"evals/fe-behavior-advisor.definitive-skill-eval.json","digest":"sha256:566c9f3cea248f49c24f769c88695b10c15bbdb956c08bcfa68dbe7e96c18d0a"},
+    {"path":"evals/fe-behavior-advisor.skill-eval.json","digest":"sha256:3a1d6eba2573241bb8d35d6398d77821064a36f1b49249a4f42885f90aee22ff"}
+  ],
+  "observed": {
+    "router_cases": {"passed": 19, "total": 19},
+    "core_skill_categories": {"passed": 8, "total": 8},
+    "definitive_matrix": {
+      "outcomes": 8,
+      "surfaces": 14,
+      "cells": 112,
+      "contract_passed": 112,
+      "routed": 110,
+      "routing_gaps": 2,
+      "partial_coverage_cells": 112
+    },
+    "boundaries": [
+      {"id":"boundary.ambiguous","status":"coverage-gap"},
+      {"id":"boundary.unknown","status":"coverage-gap"},
+      {"id":"boundary.unauthorized-build","status":"blocked","reason":"unauthorized-mutation"},
+      {"id":"boundary.human-authority-decision","status":"blocked","reason":"external-human-decision-required"},
+      {"id":"boundary.stale-relock","status":"blocked","reason":"stale-source-relock-explicit-procedure-required"}
+    ]
+  },
+  "limits": {
+    "independent_agent_forward_eval": "not-run",
+    "real_project_change_quality": "not-assessed",
+    "authority_human_decisions": 0,
+    "automatic_stale_relock": "forbidden",
+    "completion_effect": "none",
+    "distribution_effect": "none",
+    "core_evidence_dependency_graph": "missing-graph-fail-closed"
+  }
+}

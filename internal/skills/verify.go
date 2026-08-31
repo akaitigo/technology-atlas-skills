@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"time"
 )
 
@@ -100,7 +101,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	if err := json.Unmarshal(data, &index); err != nil {
 		return PackageIndex{}, fmt.Errorf("Package Indexが不正です: %w", err)
 	}
-	if index.SchemaVersion < 1 || index.SchemaVersion > 6 || index.Sequence < 1 {
+	if index.SchemaVersion < 1 || index.SchemaVersion > 13 || index.Sequence < 1 {
 		return PackageIndex{}, fmt.Errorf("未対応のPackage Index schema_versionです: %d", index.SchemaVersion)
 	}
 	expiresAt, err := time.Parse(time.RFC3339, index.ExpiresAt)
@@ -109,6 +110,9 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 	}
 	seen := map[string]bool{}
 	routers := map[string]string{}
+	if index.SchemaVersion >= 11 && (index.SubjectDenominator == nil || index.SubjectDenominator.Path != "contracts/subject-distribution-denominator.v1.json" || !sha256Pattern.MatchString(index.SubjectDenominator.Digest)) {
+		return PackageIndex{}, fmt.Errorf("Subject denominator bindingがありません")
+	}
 	for position := range index.Subjects {
 		entry := &index.Subjects[position]
 		if index.SchemaVersion < 3 {
@@ -116,6 +120,28 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		}
 		if err := validateID(entry.Subject); err != nil || validateID(entry.AtlasID) != nil || entry.Source == "" || entry.DepthParity.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのDepth Parityまたは識別子が不正です", entry.Subject)
+		}
+		if index.SchemaVersion >= 11 {
+			if err := validateID(entry.RouterID); err != nil {
+				return PackageIndex{}, fmt.Errorf("Subject候補%sのrouter_idが不正です", entry.Subject)
+			}
+			switch entry.SourceStatus {
+			case "fixed-digest-bound":
+				separator := strings.LastIndex(entry.Source, "@")
+				if entry.DepthParity.ReferenceStatus != "bound" || separator < 1 || !commitPattern.MatchString(entry.Source[separator+1:]) {
+					return PackageIndex{}, fmt.Errorf("Subject候補%sのSource commit bindingが不正です", entry.Subject)
+				}
+			case "release-unbound-fail-closed":
+				if entry.DepthParity.ReferenceStatus != "missing-fail-closed" || strings.Contains(entry.Source, "@") {
+					return PackageIndex{}, fmt.Errorf("Subject候補%sの未束縛Source境界が不正です", entry.Subject)
+				}
+			default:
+				return PackageIndex{}, fmt.Errorf("Subject候補%sのsource_statusが不正です", entry.Subject)
+			}
+			if owner, ok := routers[entry.RouterID]; ok && owner != entry.Subject {
+				return PackageIndex{}, fmt.Errorf("Router IDが複数Subject候補へ割り当てられています: %s", entry.RouterID)
+			}
+			routers[entry.RouterID] = entry.Subject
 		}
 		if entry.DepthParity.InstallEligible {
 			return PackageIndex{}, fmt.Errorf("Artifactを持たないSubject候補は導入対象にできません: %s", entry.Subject)
@@ -135,12 +161,18 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		} else if entry.DefinitiveEval == nil || entry.DefinitiveEval.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのDefinitive Evalが不正です", entry.Subject)
 		}
+		if index.SchemaVersion >= 7 && entry.DefinitiveEval.ReproducibleReplay == nil {
+			return PackageIndex{}, fmt.Errorf("Subject候補%sのbounded replay Profileがありません", entry.Subject)
+		}
 		if index.SchemaVersion < 6 {
 			if entry.EvidenceDependency != nil {
 				return PackageIndex{}, fmt.Errorf("schema_version %dにEvidence Dependencyは宣言できません", index.SchemaVersion)
 			}
 		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
 			return PackageIndex{}, fmt.Errorf("Subject候補%sのEvidence Dependencyが不正です", entry.Subject)
+		}
+		if index.SchemaVersion >= 10 && (entry.CoreDefinitive == nil || entry.CoreDefinitive.Validate() != nil) {
+			return PackageIndex{}, fmt.Errorf("Subject候補%sのCore Definitive v2契約が不正です", entry.Subject)
 		}
 		for _, adapter := range entry.Adapters {
 			if !supportedAdapters[adapter] {
@@ -183,12 +215,18 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 		} else if entry.DefinitiveEval == nil || entry.DefinitiveEval.Validate() != nil {
 			return PackageIndex{}, fmt.Errorf("Package %s@%sのDefinitive Evalが不正です", entry.Subject, entry.Version)
 		}
+		if index.SchemaVersion >= 7 && entry.DefinitiveEval.ReproducibleReplay == nil {
+			return PackageIndex{}, fmt.Errorf("Package %s@%sのbounded replay Profileがありません", entry.Subject, entry.Version)
+		}
 		if index.SchemaVersion < 6 {
 			if entry.EvidenceDependency != nil {
 				return PackageIndex{}, fmt.Errorf("schema_version %dにEvidence Dependencyは宣言できません", index.SchemaVersion)
 			}
 		} else if entry.EvidenceDependency == nil || entry.EvidenceDependency.Validate(entry.Subject, entry.AtlasID) != nil {
 			return PackageIndex{}, fmt.Errorf("Package %s@%sのEvidence Dependencyが不正です", entry.Subject, entry.Version)
+		}
+		if index.SchemaVersion >= 10 && (entry.CoreDefinitive == nil || entry.CoreDefinitive.Validate() != nil) {
+			return PackageIndex{}, fmt.Errorf("Package %s@%sのCore Definitive v2契約が不正です", entry.Subject, entry.Version)
 		}
 		key := entry.Subject + "@" + entry.Version
 		if seen[key] {
@@ -215,7 +253,7 @@ func LoadVerifiedIndex(path, trustStorePath string) (PackageIndex, error) {
 			}
 			seenAdapters[adapter] = true
 			compatibility, ok := entry.Compatibility[adapter]
-			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn {
+			if !ok || compatibility.Runtime == "" || !sha256Pattern.MatchString(compatibility.EvidenceDigest) || !sha256Pattern.MatchString(compatibility.ContractDigest) || compatibility.EvidenceDigest != entry.Binding.SkillEvalDigest || compatibility.SupportLevel != "native" && compatibility.SupportLevel != "conditional" || compatibility.DefinitiveHandling != definitiveHandlingWarn || index.SchemaVersion >= 6 && compatibility.EvidenceDependencyHandling != "fail-closed-and-route-actual-rerun" || index.SchemaVersion >= 7 && compatibility.BoundedReplayHandling != "separate-from-independent-forward-eval-and-completion" || index.SchemaVersion >= 8 && compatibility.IndependentForwardHandling != "scope-and-evidence-without-completion-promotion" {
 				return PackageIndex{}, fmt.Errorf("Package %sの%s Compatibility Evidenceが不正です", key, adapter)
 			}
 		}

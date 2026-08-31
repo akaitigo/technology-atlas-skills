@@ -33,6 +33,43 @@ func TestDefinitiveEvalRejectsHiddenGapOrForwardEvalClaim(t *testing.T) {
 	}
 }
 
+func TestDefinitiveEvalAcceptsOnlyBoundedIndependentFixtureProof(t *testing.T) {
+	profile := NewUnassessedDefinitiveEval()
+	profile.IndependentForwardEval = "pass-isolated-fixture"
+	profile.ReasonCodes = []string{"matrix-contract-not-assessed", "isolated-fixture-forward-eval-not-subject-completion", "contract-pass-not-completion"}
+	if err := profile.Validate(); err == nil {
+		t.Fatal("Evidenceなしの独立Agent Forward Evalが受理されました")
+	}
+	profile.IndependentForwardProof = &IndependentForwardProof{
+		EvaluationClass: "fresh-context-independent-agent-real-change-external-oracle",
+		Scope:           "repository-isolated-fixture-only",
+		Evidence:        &ArtifactProof{Path: "evidence/forward-eval/fixture-routing-independent-agent/evidence/reports/summary.json", Digest: "sha256:ef4691eb3cd45c2437a32fe07643a63a1e015c3446641ec0fd46111bef05731a"},
+		ActualChange:    true, ExternalOracle: true, FailureRetained: true,
+		AuthorityBoundary: "allowed-path-only", CompletionEffect: "none", DistributionEffect: "none",
+	}
+	if err := profile.Validate(); err != nil {
+		t.Fatalf("限定された独立Agent Fixture Evidenceが拒否されました: %v", err)
+	}
+	profile.IndependentForwardProof.CompletionEffect = "complete"
+	if err := profile.Validate(); err == nil {
+		t.Fatal("独立Agent Fixture EvalがCompletionへ昇格されました")
+	}
+}
+
+func TestDefinitiveEvalRejectsBoundedReplayPromotionOrMissingProof(t *testing.T) {
+	profile := NewUnassessedDefinitiveEval()
+	profile.ReproducibleReplay.CompletionEffect = "complete"
+	if err := profile.Validate(); err == nil {
+		t.Fatal("bounded replayがCompletionへ昇格されました")
+	}
+	profile = NewUnassessedDefinitiveEval()
+	profile.ReproducibleReplay.Status = "pass-bounded-replay"
+	profile.ReproducibleReplay.EvaluationClass = "isolated-fixed-commit-router-contract-replay"
+	if err := profile.Validate(); err == nil {
+		t.Fatal("Evidenceなしのbounded replay passが受理されました")
+	}
+}
+
 func TestDefinitiveEvalRejectsMissingFailClosedOrBinding(t *testing.T) {
 	profile := NewUnassessedDefinitiveEval()
 	profile.FailClosedConditions = profile.FailClosedConditions[:4]

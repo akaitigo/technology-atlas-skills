@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "source_commit": "e3143fad240773b4e4913d04b2ee98395efedef6",
+  "core_commit": "b32f6afe888e2e07eef0e2e016f6f7d139582159",
   "meaning": "Core v1のbounded/epoch-complete履歴。subject-definitiveを主張しない。",
   "artifacts": [
     {

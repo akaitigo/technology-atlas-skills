@@ -1,0 +1,227 @@
+{
+  "atlas_id": "technology-atlas-skills-distribution-closure-orchestration",
+  "generated_at": "2026-08-31T15:15:42Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:d0ecfb7f46a451f34d0fdffe4de18e3037c71bfd76580c004bcf87a3187a0ceb",
+      "current_digest": "sha256:d0ecfb7f46a451f34d0fdffe4de18e3037c71bfd76580c004bcf87a3187a0ceb",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "inputs/source/offline-dependency-graph.json",
+        "inputs/source/conflict-dependency-graph.json",
+        "inputs/source/readiness-dependency-graph.json",
+        "inputs/source/readiness-attestation.json",
+        "inputs/source/readiness-attestation.json.sig",
+        "inputs/source/admission-dependency-graph.json",
+        "inputs/source/admission-owner-attestation.json",
+        "inputs/source/admission-owner-attestation.json.sig",
+        "inputs/source/index-sequence-manager.go"
+      ],
+      "observed_at": "2026-08-31T15:15:42Z"
+    },
+    {
+      "baseline_digest": "sha256:92b020e515f3694e94379645f6290dacfa7a95dbba845b4938b9a367c86b9b17",
+      "current_digest": "sha256:92b020e515f3694e94379645f6290dacfa7a95dbba845b4938b9a367c86b9b17",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "inputs/harness/generator.py",
+        "inputs/harness/verifier.py",
+        "inputs/harness/adapter-discovery-gap-probe.py",
+        "inputs/harness/adapter-discovery-gap-verifier.py",
+        "inputs/harness/generic-explicit-root-probe.py",
+        "inputs/harness/generic-explicit-root-verifier.py",
+        "inputs/harness/installer-root-safety-probe.py",
+        "inputs/harness/installer-root-safety-verifier.py",
+        "inputs/harness/offline-cache-miss-probe.py",
+        "inputs/harness/offline-cache-miss-verifier.py",
+        "inputs/harness/cursor-remediation-readiness-verifier.py",
+        "inputs/harness/repo-admission-local-audit.sh",
+        "inputs/harness/repo-admission-public-ci-audit.sh",
+        "inputs/harness/public-ci-attestation-verifier.py",
+        "inputs/harness/index-sequence-anti-rollback-audit.sh",
+        "inputs/harness/index-sequence-anti-rollback-verifier.py",
+        "inputs/harness/index-sequence-fixture-builder.go"
+      ],
+      "observed_at": "2026-08-31T15:15:42Z"
+    },
+    {
+      "baseline_digest": "sha256:b56a8935449e71b2c5d546e32cbc9f71353b88f596c4a8f89e93b64335bfb1eb",
+      "current_digest": "sha256:b56a8935449e71b2c5d546e32cbc9f71353b88f596c4a8f89e93b64335bfb1eb",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "inputs/runtime/runtime.json"
+      ],
+      "observed_at": "2026-08-31T15:15:42Z"
+    },
+    {
+      "baseline_digest": "sha256:20388a776f1d1aa96c9bb199d349b92eac161501533934161e230ae40414bd7d",
+      "current_digest": "sha256:20388a776f1d1aa96c9bb199d349b92eac161501533934161e230ae40414bd7d",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "inputs/profile/closure-plan.json",
+        "inputs/profile/closure-plan-schema.json",
+        "inputs/profile/decision-packet.json",
+        "inputs/profile/readiness-contract.json",
+        "inputs/profile/readiness-schema.json",
+        "inputs/profile/real-subject-preflight-contract.json",
+        "inputs/profile/real-subject-preflight-schema.json",
+        "inputs/profile/vendor-runtime-preflight-contract.json",
+        "inputs/profile/vendor-runtime-preflight-schema.json",
+        "inputs/profile/conflict-contract.json",
+        "inputs/profile/adapter-contract.json",
+        "inputs/profile/cleanup-isolation-contract.json",
+        "inputs/profile/cleanup-isolation-schema.json",
+        "inputs/profile/cleanup-isolation-eval-cases.json",
+        "inputs/profile/adapter-discovery-gap-contract.json",
+        "inputs/profile/adapter-discovery-gap-schema.json",
+        "inputs/profile/adapter-discovery-gap-eval-cases.json",
+        "inputs/profile/generic-explicit-root-contract.json",
+        "inputs/profile/generic-explicit-root-schema.json",
+        "inputs/profile/generic-explicit-root-eval-cases.json",
+        "inputs/profile/installer-root-safety-contract.json",
+        "inputs/profile/installer-root-safety-schema.json",
+        "inputs/profile/installer-root-safety-eval-cases.json",
+        "inputs/profile/offline-cache-miss-contract.json",
+        "inputs/profile/offline-cache-miss-schema.json",
+        "inputs/profile/offline-cache-miss-eval-cases.json",
+        "inputs/profile/cursor-remediation-readiness-contract.json",
+        "inputs/profile/cursor-remediation-readiness-schema.json",
+        "inputs/profile/cursor-remediation-readiness-eval-cases.json",
+        "inputs/profile/index-sequence-anti-rollback-contract.json",
+        "inputs/profile/index-sequence-anti-rollback-schema.json",
+        "inputs/profile/index-sequence-anti-rollback-eval-cases.json",
+        "inputs/profile/eval-cases.json",
+        "inputs/profile/core.lock.json",
+        "inputs/profile/core-definitive-v2.lock.json",
+        "inputs/profile/evidence-dependency-references.json"
+      ],
+      "observed_at": "2026-08-31T15:15:42Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:1db54036020dcb2940a75ce4b9f9af0e8919b6364963967251adb956469f7179",
+      "id": "summary",
+      "kind": "derived-evidence",
+      "path": "evidence/reports/summary.json",
+      "run_id": "distribution-closure-orchestration-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:fcdd74a443bbc954438680cbebc8736d39f8b4bfe86d87cdadeaa69cbff46893",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "distribution-closure-orchestration-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:7db8cf7f300e111f57df6cab3056242a3dd0397aac1e0f831d4aeff7dfead7e8",
+      "id": "scenario-proof",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/orchestration.proof.json",
+      "run_id": "distribution-closure-orchestration-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:48373039a92895c118590d5b585d48cf3b4bc3e2ae906db40b204c566ef81834",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "distribution-closure-orchestration-run-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_live_rerun_required_for_closure": true,
+    "digest_only_closure_forbidden": true,
+    "fixture_substitution_forbidden": true,
+    "required_set_shrink_forbidden": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/reports/summary.json",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/orchestration.proof.json",
+    "evidence/scenarios/closure-plan.json"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "python3 scripts/generate-distribution-closure-orchestration.py --root . --output evidence/distribution-boundary/closure-orchestration --observed-at <explicit-utc>",
+      "completed_at": "2026-08-31T15:15:42Z",
+      "execution_kind": "network-free-closure-orchestration",
+      "id": "distribution-closure-orchestration-run-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:d0ecfb7f46a451f34d0fdffe4de18e3037c71bfd76580c004bcf87a3187a0ceb",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:92b020e515f3694e94379645f6290dacfa7a95dbba845b4938b9a367c86b9b17",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:b56a8935449e71b2c5d546e32cbc9f71353b88f596c4a8f89e93b64335bfb1eb",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:20388a776f1d1aa96c9bb199d349b92eac161501533934161e230ae40414bd7d",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "summary",
+        "scenario-proof-index",
+        "scenario-proof",
+        "closure-plan"
+      ],
+      "result": "pass-orchestration-only-gaps-retained",
+      "started_at": "2026-08-31T15:15:42Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current-orchestration-gaps-retained",
+  "structures": [
+    {
+      "baseline_digest": "sha256:fcdd74a443bbc954438680cbebc8736d39f8b4bfe86d87cdadeaa69cbff46893",
+      "id": "orchestration-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:48373039a92895c118590d5b585d48cf3b4bc3e2ae906db40b204c566ef81834",
+      "id": "orchestration-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

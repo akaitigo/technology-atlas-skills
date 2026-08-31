@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "signed-offline-lifecycle-001",
+  "source": {
+    "repository": "akaitigo/technology-atlas-skills",
+    "commit": "937f6031cd147ee11024d44351ceaaf16e0066ef",
+    "remote_ref": "origin/feature/evidence-dependency-checkpoint",
+    "release_channel": "tracked-archive-no-github-release"
+  },
+  "scope": "signed-fixture-artifact-real-cli-distribution-boundary",
+  "adapters": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "generic-agent-skills"
+  ],
+  "required_operations": [
+    "install-v1.0.0",
+    "verify-v1.0.0",
+    "rollback-v0.9.0",
+    "verify-v0.9.0",
+    "update-v1.0.0",
+    "offline-rollback-v0.9.0",
+    "offline-tamper-rejected",
+    "uninstall",
+    "subject-cache-cleanup",
+    "transaction-residue-cleanup"
+  ],
+  "artifact_policy": {
+    "index_signature": "ed25519-required",
+    "artifact_signature": "ed25519-required",
+    "artifact_digest": "sha256-required",
+    "offline_network_fallback": "forbidden",
+    "fixture_key_scope": "fixture-e2e-only-not-production-release"
+  },
+  "evidence_policy": {
+    "actual_cli_processes": true,
+    "repository_external_isolated_roots": true,
+    "filesystem_mtime_used": false,
+    "run_timestamp_source": "explicit-run-argument",
+    "failure_retention": "required",
+    "evidence_dependency": "core-main-gate-required"
+  },
+  "claim_boundary": {
+    "operation_boundary": "verified",
+    "github_release_fetch": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "subject_definitive": "not-asserted",
+    "distribution_complete": false,
+    "completion_effect": "none"
+  }
+}

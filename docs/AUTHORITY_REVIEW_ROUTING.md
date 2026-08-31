@@ -25,7 +25,7 @@ Authority reviewに関するRouterは次だけを行えます。
 
 ## 配布とEval
 
-Package Index schema v6はこの契約をFE候補Subjectの署名対象にします。将来FE Packageが導入可能になった場合、Installerは同じProfileを`references/authority-review.json`へMaterializeし、Router `SKILL.md`へ境界を追加します。
+Package Index schema v13はこの契約をFE候補Subjectの署名対象にします。将来FE Packageが導入可能になった場合、Installerは同じProfileを`references/authority-review.json`へMaterializeし、Router `SKILL.md`へ境界を追加します。
 
 現在のFE SubjectはDepth Parityが`incomplete`のため導入対象外です。Authority packetの存在や件数はDepth不足、human review不足、`subject-definitive: not-asserted`を変更しません。
 

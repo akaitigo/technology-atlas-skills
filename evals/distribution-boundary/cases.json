@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "suite": "distribution-boundary",
+  "cases": [
+    {"id": "fixed-public-commit-and-signed-index", "status": "required"},
+    {"id": "four-adapter-real-cli-lifecycle", "status": "required"},
+    {"id": "offline-cache-signature-and-digest", "status": "required"},
+    {"id": "rollback-preserves-last-verified-tree", "status": "required"},
+    {"id": "uninstall-removes-only-managed-resources", "status": "required"},
+    {"id": "evidence-dependency-binds-source-harness-runtime-profile", "status": "required"},
+    {"id": "fixture-operation-proof-does-not-promote-distribution-or-subject", "status": "required"}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "codex",
+  "display_name": "Codex",
+  "support_level": "native",
+  "discovery": {
+    "preferred_project_path": ".agents/skills/{skill_id}",
+    "project_paths": [
+      ".agents/skills/{skill_id}"
+    ],
+    "preferred_user_path": "~/.agents/skills/{skill_id}",
+    "user_paths": [
+      "~/.agents/skills/{skill_id}"
+    ],
+    "requires_explicit_root": false,
+    "notes_ja": [
+      "現行OpenAI DocsのUser Scopeである~/.agents/skillsへ解決する。",
+      "Project ScopeではCore契約の.agents/skillsを優先する。"
+    ]
+  },
+  "ui_metadata": {
+    "format": "agents/openai.yaml",
+    "supported": true,
+    "fields": [
+      "interface.display_name",
+      "interface.short_description",
+      "interface.icon_small",
+      "interface.icon_large",
+      "interface.brand_color",
+      "interface.default_prompt",
+      "dependencies.tools",
+      "policy.allow_implicit_invocation"
+    ],
+    "portable": false
+  },
+  "invocation": {
+    "automatic": "supported",
+    "explicit": "supported",
+    "explicit_syntax": "$skill-id",
+    "implicit_policy_field": "policy.allow_implicit_invocation",
+    "default_implicit": true
+  },
+  "tool_mapping": {
+    "read": ["filesystem-read", "exec-command"],
+    "search": ["text-search", "exec-command"],
+    "execute": ["exec-command"],
+    "external_resource": ["mcp-tool", "web-tool"],
+    "user_approval": ["sandbox-escalation", "interactive-confirmation"]
+  },
+  "sandbox": {
+    "model": "host-managed",
+    "skill_can_grant_permissions": "never",
+    "preapproved_tool_field": null,
+    "notes_ja": [
+      "SkillはHostのSandbox、承認、Filesystem、Network制約を上書きできない。",
+      "agents/openai.yamlのdependencies.toolsは依存宣言であり権限付与ではない。",
+      "破壊的変更と外部書込みはHostの承認境界を維持する。"
+    ]
+  },
+  "resource_support": {
+    "skill_md": "supported",
+    "references": "supported",
+    "scripts": "supported",
+    "assets": "supported",
+    "mcp": "adapter-dependent"
+  },
+  "portable_exclusions": [
+    "agents/openai.yaml",
+    "$skill-id invocation syntax",
+    "Codex tool names",
+    "Codex user path resolution",
+    "sandbox escalation semantics"
+  ],
+  "verification": {
+    "required_checks": [
+      "discover-project-skill",
+      "discover-user-skill",
+      "automatic-routing",
+      "explicit-routing",
+      "ui-metadata",
+      "tool-mapping",
+      "sandbox-denial",
+      "resource-loading"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "authority_human_decisions": 0,
+    "required_rows": 6,
+    "subject_definitive": "not-asserted"
+  },
+  "completed_tranches": [
+    {
+      "commit_policy": "full-gate-and-dco",
+      "id": "fixture-security-rights",
+      "pattern_rows": 2,
+      "risk_rank": 1,
+      "row_ids": [
+        "supply-chain",
+        "rights"
+      ],
+      "scenario": "security-and-rights",
+      "variant_runs": 2
+    },
+    {
+      "commit_policy": "full-gate-and-dco",
+      "id": "fixture-recovery-cleanup",
+      "pattern_rows": 2,
+      "risk_rank": 2,
+      "row_ids": [
+        "failure-recovery",
+        "cleanup"
+      ],
+      "scenario": "failure-and-cleanup",
+      "variant_runs": 2
+    },
+    {
+      "commit_policy": "full-gate-and-dco",
+      "id": "fixture-routing-compatibility",
+      "pattern_rows": 2,
+      "risk_rank": 3,
+      "row_ids": [
+        "compatibility",
+        "skill-eval"
+      ],
+      "scenario": "routing-and-adapters",
+      "variant_runs": 5
+    }
+  ],
+  "id": "fixture-routing-scenario-closure-plan",
+  "policy": {
+    "completion_promotion": "forbidden",
+    "failure_retention": "required",
+    "maximum_rows_per_tranche": 2
+  },
+  "rows": [],
+  "scope": "fixture-subject-evidence-only",
+  "tranches": []
+}

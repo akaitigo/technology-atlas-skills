@@ -1,0 +1,139 @@
+{
+  "attested_at": "2026-08-30T20:14:26Z",
+  "authorization_effect": "none",
+  "completion_effect": "none",
+  "decision_commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+  "decision_digest": "sha256:ce5d9f2040ce5082d2d4562975f5234698b1b77ecbb5ff1d559cc67fc9dbd21e",
+  "decision_id": "atlas-github-workflow-rollout-authorization-2026-08-31",
+  "distribution_gap_effect": "none",
+  "id": "technology-atlas-skills-public-ci-owner-attestation-001",
+  "local_live_gate": {
+    "fleet_write": "blocked-existing-repositories-denied",
+    "push": "allowed",
+    "repo_validate": "ok",
+    "report_digests": {
+      "fleet-write.json": "sha256:6bece9c1f1273b9285239771535339c0dc7eb30f086d2adbd14a2435b2832539",
+      "push.json": "sha256:0791a6bab78e24d15cefb9cdb17b32b917b5c9064dd2f7602f04a96b3a48c1ad",
+      "repo-validate.json": "sha256:d6fe5523022147ea55c4d5545c13359d220e3df729871342b5830076a7196120",
+      "summary.json": "sha256:95a4b7a31f3f622f80c0d2b5a58d3601a9fabd0be88ce1927ab1bbaa093e2d84",
+      "workspace-write.json": "sha256:47c418e9aa43a6a9453faae4ac318feb371ca68a7a6832b735fc1582cf7be5a3"
+    },
+    "status": "passed-on-owner-managed-host",
+    "workspace_write": "allowed"
+  },
+  "public_ci_boundary": {
+    "conclusion": "recorded-owner-attestation-valid-not-live-authority-recheck",
+    "github_secret": "not-required",
+    "live_owner_decision_recheck": "local-gate-required-not-replaced",
+    "live_repo_validate": "local-gate-required-not-replaced",
+    "private_checkout": "not-requested",
+    "private_source_availability": "not-authorized-in-public-ci",
+    "public_platform_checkout": "not-requested",
+    "synthetic_approval": "forbidden",
+    "verification_mode": "signed-attestation-and-recorded-digests-only"
+  },
+  "public_ci_trust_boundary": {
+    "signers": {
+      "digest": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
+      "path": "keys/owner-attestation-signers"
+    },
+    "validator": {
+      "digest": "sha256:6d2aaff797af9cd66b4567c8fa280540b098446f5bc9686f29f81e966bfa50c8",
+      "path": "scripts/verify-public-ci-attestation.py"
+    },
+    "workflow": {
+      "digest": "sha256:94996137d8bdd405941a5e5cb31b9cf39006cdff78d3a9234cbcac363f72b1a9",
+      "path": ".github/workflows/verify.yml"
+    }
+  },
+  "public_harness": {
+    "admission_source_digest": "sha256:f7411e551996dca99a75c05b821e632dc1931b20c55e582098a36b2022e60678",
+    "commit": "340e5caf08f5e12530fa63fc1ef06e3f29bbf453",
+    "contract_source_digest": "sha256:d40a36af8375e68d98e355cd763b631b18971279bfd78dd046aebac8e2379364",
+    "entrypoint_digest": "sha256:08cb0f0417135dc125ee4a83e5575b982bd727e1ab0ec31330b2aa29b3d08e70",
+    "repository": "engineering-platform"
+  },
+  "push_authority_requirements": [
+    "platform-cryptographic-signature",
+    "platform-dco",
+    "platform-ci",
+    "control-plane-cryptographic-signature",
+    "control-plane-dco",
+    "control-plane-ci"
+  ],
+  "push_authority_status": "source-authority-checkpoints-verified",
+  "repository_contract": {
+    "digest": "sha256:f763b8dbd8ec9a764daf2c0de528a00f3db070f57b220af21c54fae71fec7bdd",
+    "path": "repo.yaml"
+  },
+  "repository_id": "technology-atlas-skills",
+  "schema_version": 1,
+  "signature": {
+    "namespace": "atlas-owner-attestation",
+    "principal": "84075783+akaitigo@users.noreply.github.com"
+  },
+  "source_authority_checkpoints": {
+    "control_plane": {
+      "ci_run_id": 33326036927,
+      "commit": "0a95fec141255dd50203f01207dc9ca721fc4d0c",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    },
+    "platform": {
+      "ci_run_id": 33326031701,
+      "commit": "340e5caf08f5e12530fa63fc1ef06e3f29bbf453",
+      "cryptographic_signature": "verified",
+      "dco": "present",
+      "main_ci": "success"
+    }
+  },
+  "subject_source_checkpoints": [
+    {
+      "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
+      "completion_effect": "none",
+      "contract": {
+        "digest": "sha256:1424de483b67ded93e5e3976bd8eee0ed2cad1efbce7050d6b1a9e83646c9ce9",
+        "path": "contracts/argocd-source-checkpoint.v1.json"
+      },
+      "distribution_effect": "none",
+      "evidence_dependency": "stale-fail-closed",
+      "local_source_verification": "required-not-replaced",
+      "public_source_checkout": "not-requested",
+      "release_status": "not-published",
+      "report": {
+        "digest": "sha256:30f3284f7e0bceb3b05c03e0dd44ee3aef4312b678e21a26f5d1e0581fab6357",
+        "path": "evidence/subject-checkpoints/argocd-source-checkpoint-audit.json"
+      },
+      "status": "fixed-checkpoint-bound-incomplete",
+      "subject": "argocd",
+      "validator": {
+        "digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+        "path": "scripts/verify-subject-source-checkpoint.py"
+      }
+    },
+    {
+      "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
+      "completion_effect": "none",
+      "contract": {
+        "digest": "sha256:225a67d8cea4c8ca68c89b62113a6acdf0a24c23d5d679da8a43b300f9cdc052",
+        "path": "contracts/rabbitmq-source-checkpoint.v1.json"
+      },
+      "distribution_effect": "none",
+      "evidence_dependency": "stale-fail-closed",
+      "local_source_verification": "required-not-replaced",
+      "public_source_checkout": "not-requested",
+      "release_status": "not-published",
+      "report": {
+        "digest": "sha256:3b6e37d17b7950711f456d40408679483dbee85694ec02e4b3e3296a96ec17dd",
+        "path": "evidence/subject-checkpoints/rabbitmq-source-checkpoint-audit.json"
+      },
+      "status": "fixed-checkpoint-bound-incomplete",
+      "subject": "rabbitmq",
+      "validator": {
+        "digest": "sha256:34757325136e1710609dfad1922aa1c659d9b6c31e6d2bc2040be7c350a71ba3",
+        "path": "scripts/verify-subject-source-checkpoint.py"
+      }
+    }
+  ]
+}

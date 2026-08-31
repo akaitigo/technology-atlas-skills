@@ -1,0 +1,8 @@
+{
+  "architecture": "arm64",
+  "execution_kind": "network-free-closure-orchestration",
+  "external_write_performed": false,
+  "network_accessed": false,
+  "os": "Darwin",
+  "schema_version": 1
+}
