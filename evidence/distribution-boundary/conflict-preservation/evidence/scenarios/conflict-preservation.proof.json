@@ -1,0 +1,37 @@
+{
+  "case_ids": [
+    "unmanaged-install-conflict-preserves-user-tree",
+    "yes-does-not-override-unmanaged-conflict",
+    "modified-managed-tree-fails-verify",
+    "yes-does-not-override-update-conflict",
+    "yes-does-not-override-rollback-conflict",
+    "yes-does-not-override-uninstall-conflict",
+    "rejected-operations-retain-tree-and-state",
+    "rejected-operations-leave-no-transaction-residue",
+    "all-four-adapters-have-independent-reports",
+    "fixture-proof-has-no-completion-or-distribution-effect"
+  ],
+  "completion_effect": "none",
+  "distribution_gap_effect": "none",
+  "id": "four-adapter-conflict-preservation-proof",
+  "result": "pass-transaction-safety-only",
+  "scope": "fixture-operation-safety-only",
+  "source_bindings": [
+    {
+      "adapter": "codex",
+      "path": "evidence/reports/codex.json"
+    },
+    {
+      "adapter": "claude-code",
+      "path": "evidence/reports/claude-code.json"
+    },
+    {
+      "adapter": "cursor",
+      "path": "evidence/reports/cursor.json"
+    },
+    {
+      "adapter": "generic-agent-skills",
+      "path": "evidence/reports/generic-agent-skills.json"
+    }
+  ]
+}

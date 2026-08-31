@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/adapter-manifest.v1.schema.json",
+  "title": "Atlas Skills adapter manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "support_level",
+    "discovery",
+    "ui_metadata",
+    "invocation",
+    "tool_mapping",
+    "sandbox",
+    "resource_support",
+    "portable_exclusions",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"enum": ["codex", "claude-code", "cursor", "generic-agent-skills"]},
+    "display_name": {"type": "string", "minLength": 1},
+    "support_level": {"enum": ["native", "conditional"]},
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferred_project_path", "project_paths", "preferred_user_path", "user_paths", "requires_explicit_root", "notes_ja"],
+      "properties": {
+        "preferred_project_path": {"type": "string", "pattern": "\\{skill_id\\}"},
+        "project_paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "\\{skill_id\\}"}},
+        "preferred_user_path": {"type": ["string", "null"]},
+        "user_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\{skill_id\\}"}},
+        "compatibility_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\{skill_id\\}"}},
+        "requires_explicit_root": {"type": "boolean"},
+        "notes_ja": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "ui_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "supported", "fields", "portable"],
+      "properties": {
+        "format": {"type": "string", "minLength": 1},
+        "supported": {"const": true},
+        "fields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "portable": {"type": "boolean"}
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automatic", "explicit", "explicit_syntax", "implicit_policy_field", "default_implicit"],
+      "properties": {
+        "automatic": {"enum": ["supported", "client-dependent"]},
+        "explicit": {"enum": ["supported", "client-dependent"]},
+        "explicit_syntax": {"type": ["string", "null"]},
+        "implicit_policy_field": {"type": ["string", "null"]},
+        "default_implicit": {"type": ["boolean", "null"]}
+      }
+    },
+    "tool_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read", "search", "execute", "external_resource", "user_approval"],
+      "properties": {
+        "read": {"$ref": "#/$defs/nonEmptyStrings"},
+        "search": {"$ref": "#/$defs/nonEmptyStrings"},
+        "execute": {"$ref": "#/$defs/nonEmptyStrings"},
+        "external_resource": {"$ref": "#/$defs/nonEmptyStrings"},
+        "user_approval": {"$ref": "#/$defs/nonEmptyStrings"}
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "skill_can_grant_permissions", "preapproved_tool_field", "notes_ja"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "skill_can_grant_permissions": {"enum": ["never", "conditional"]},
+        "preapproved_tool_field": {"type": ["string", "null"]},
+        "notes_ja": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "resource_support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_md", "references", "scripts", "assets", "mcp"],
+      "properties": {
+        "skill_md": {"const": "supported"},
+        "references": {"enum": ["supported", "client-dependent"]},
+        "scripts": {"enum": ["supported", "client-dependent"]},
+        "assets": {"enum": ["supported", "client-dependent"]},
+        "mcp": {"enum": ["native", "adapter-dependent", "client-dependent"]}
+      }
+    },
+    "portable_exclusions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_checks"],
+      "properties": {"required_checks": {"$ref": "#/$defs/nonEmptyStrings"}}
+    }
+  },
+  "$defs": {
+    "nonEmptyStrings": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  }
+}

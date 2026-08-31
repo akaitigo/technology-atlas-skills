@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "four-adapter-uninstall-cleanup-isolation-001",
+  "scope": "targeted-filesystem-safety-contract-and-real-cli-probe",
+  "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"],
+  "implementation_path": "internal/skills/manager.go",
+  "behavior_test_path": "scripts/run-uninstall-cleanup-isolation.py",
+  "subject_cleanup_selectors": [
+    "cache:{subject}@",
+    "skill:.atlas-staging-{subject}-",
+    "skill-or-state:.package-work-{subject}-",
+    "skill-or-state:.atlas-transaction-{subject}",
+    "skill-or-state:.atlas-uninstall-{subject}"
+  ],
+  "required_removed_resources": [
+    "selected-subject-cache-artifacts",
+    "selected-subject-staging-directories",
+    "selected-subject-package-work-directories",
+    "selected-subject-transaction-directory",
+    "selected-subject-uninstall-directory"
+  ],
+  "required_preserved_resources": [
+    "other-subject-cache-artifacts",
+    "other-subject-transaction-residue",
+    "unrelated-user-cache-files",
+    "unrelated-user-skill-files",
+    "unrelated-user-state-files",
+    "shared-state-lock"
+  ],
+  "claim_boundary": {
+    "behavior_scope": "repository-external-real-cli-probe",
+    "public_release_fetch": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "subject_definitive": "not-asserted",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

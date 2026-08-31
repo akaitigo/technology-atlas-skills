@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/uninstall-cleanup-isolation.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "scope",
+    "adapters",
+    "implementation_path",
+    "behavior_test_path",
+    "subject_cleanup_selectors",
+    "required_removed_resources",
+    "required_preserved_resources",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "four-adapter-uninstall-cleanup-isolation-001"},
+    "scope": {"const": "targeted-filesystem-safety-contract-and-real-cli-probe"},
+    "adapters": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"enum": ["codex", "claude-code", "cursor", "generic-agent-skills"]}
+    },
+    "implementation_path": {"const": "internal/skills/manager.go"},
+    "behavior_test_path": {"const": "scripts/run-uninstall-cleanup-isolation.py"},
+    "subject_cleanup_selectors": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "required_removed_resources": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "required_preserved_resources": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "behavior_scope",
+        "public_release_fetch",
+        "real_subject_package_distribution",
+        "vendor_agent_runtime",
+        "subject_definitive",
+        "authorization_effect",
+        "distribution_effect",
+        "completion_effect",
+        "distribution_complete"
+      ],
+      "properties": {
+        "behavior_scope": {"const": "repository-external-real-cli-probe"},
+        "public_release_fetch": {"const": "not-run"},
+        "real_subject_package_distribution": {"const": "not-run"},
+        "vendor_agent_runtime": {"const": "not-run"},
+        "subject_definitive": {"const": "not-asserted"},
+        "authorization_effect": {"const": "none"},
+        "distribution_effect": {"const": "none"},
+        "completion_effect": {"const": "none"},
+        "distribution_complete": {"const": false}
+      }
+    }
+  }
+}

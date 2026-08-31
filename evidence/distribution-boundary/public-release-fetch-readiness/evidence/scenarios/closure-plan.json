@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "distribution_gap_zero": false,
+    "subject_definitive": "not-asserted"
+  },
+  "completed_tranches": [],
+  "id": "public-release-fetch-readiness-closure-plan",
+  "policy": {
+    "completion_promotion": "forbidden-without-live-evidence",
+    "failure_retention": "required",
+    "maximum_rows_per_tranche": 1
+  },
+  "rows": [
+    {
+      "id": "public-release-fetch",
+      "preflight": "pass-boundary-only",
+      "status": "not-run"
+    }
+  ],
+  "scope": "distribution-boundary"
+}

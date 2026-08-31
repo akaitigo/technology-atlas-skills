@@ -1,0 +1,28 @@
+{
+  "actual_cli_processes": true,
+  "adapter_passed": 4,
+  "adapters": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "generic-agent-skills"
+  ],
+  "authorization_effect": "none",
+  "completion_effect": "none",
+  "distribution_complete": false,
+  "distribution_effect": "none",
+  "fixture_key_scope": "fixture-e2e-only-not-production-release",
+  "id": "four-adapter-conflict-preservation-001",
+  "managed_modified_verify_update_rollback_uninstall_rejected": true,
+  "network_accessed": false,
+  "observed_at": "2026-08-31T06:35:00Z",
+  "public_release_fetch": "not-run",
+  "real_subject_package_distribution": "not-run",
+  "schema_version": 1,
+  "status": "pass-transaction-safety-only",
+  "subject_definitive": "not-asserted",
+  "temporary_roots_removed": true,
+  "unmanaged_install_preserved": true,
+  "vendor_agent_runtime": "not-run",
+  "yes_conflict_override": "forbidden-and-rejected"
+}

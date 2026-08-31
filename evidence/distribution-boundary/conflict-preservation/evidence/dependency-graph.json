@@ -1,0 +1,243 @@
+{
+  "atlas_id": "technology-atlas-skills-conflict-preservation",
+  "generated_at": "2026-08-31T06:35:00Z",
+  "inputs": [
+    {
+      "baseline_digest": "sha256:92b6ff3c59995e5e20c285501497a42f73606c19a64e62bf6c6cc23d9f6df138",
+      "current_digest": "sha256:92b6ff3c59995e5e20c285501497a42f73606c19a64e62bf6c6cc23d9f6df138",
+      "id": "source-inputs",
+      "kind": "source",
+      "members": [
+        "inputs/source/index/packages.json",
+        "inputs/source/index/packages.json.sig",
+        "inputs/source/index/artifacts/fixture-routing-v0.9.0.tgz",
+        "inputs/source/index/artifacts/fixture-routing-v1.0.0.tgz",
+        "inputs/source/keys/trusted.json"
+      ],
+      "observed_at": "2026-08-31T06:35:00Z"
+    },
+    {
+      "baseline_digest": "sha256:57c284cbb5c1d379f5c77e7c6bace282e1ddf10207e0af0f4e7704eea9ffb978",
+      "current_digest": "sha256:57c284cbb5c1d379f5c77e7c6bace282e1ddf10207e0af0f4e7704eea9ffb978",
+      "id": "harness-inputs",
+      "kind": "harness",
+      "members": [
+        "inputs/harness/generator.py",
+        "inputs/harness/verifier.py"
+      ],
+      "observed_at": "2026-08-31T06:35:00Z"
+    },
+    {
+      "baseline_digest": "sha256:5a21dbe0937b960c37cdf83b940c85343f8b2d5068c142e7752c635c744d6138",
+      "current_digest": "sha256:5a21dbe0937b960c37cdf83b940c85343f8b2d5068c142e7752c635c744d6138",
+      "id": "runtime-inputs",
+      "kind": "runtime",
+      "members": [
+        "inputs/runtime/runtime.json"
+      ],
+      "observed_at": "2026-08-31T06:35:00Z"
+    },
+    {
+      "baseline_digest": "sha256:f7a3dc7dc52f9aa182f9bc34ad4a765d421ed7b8c9debc19d16db001b48689cd",
+      "current_digest": "sha256:f7a3dc7dc52f9aa182f9bc34ad4a765d421ed7b8c9debc19d16db001b48689cd",
+      "id": "profile-inputs",
+      "kind": "profile",
+      "members": [
+        "inputs/profile/adapters/claude-code/adapter.json",
+        "inputs/profile/adapters/codex/adapter.json",
+        "inputs/profile/adapters/cursor/adapter.json",
+        "inputs/profile/adapters/generic-agent-skills/adapter.json",
+        "inputs/profile/contracts/conflict-preservation-boundary.v1.json",
+        "inputs/profile/docs/CONFLICT_PRESERVATION.md",
+        "inputs/profile/evals/conflict-preservation/cases.json"
+      ],
+      "observed_at": "2026-08-31T06:35:00Z"
+    }
+  ],
+  "outputs": [
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:2dd50ffbe20a3250d1cb7bbb66f82904d83d19567d23414d0c8ebf9bc2c33e69",
+      "id": "adapter-codex",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/codex.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:bf01fc272262fbccf490ccf6d5f3efb63155f01500f5a3737b2536acaba2b754",
+      "id": "adapter-claude-code",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/claude-code.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:872784f77ca04a6c47df1418334fcf1bdc6e21c7f962657320a961f20e486e13",
+      "id": "adapter-cursor",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/cursor.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:4e47f633bdce53a95997cfc1e2282dd1ff865ae464aa5fc0605e08d5b7dd337d",
+      "id": "adapter-generic-agent-skills",
+      "kind": "runtime-evidence",
+      "path": "evidence/reports/generic-agent-skills.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:66ff17f7d642b9a79f6b69fbc23a1840122426355ec0ee86d1aeab85048440e9",
+      "id": "summary",
+      "kind": "skill-eval",
+      "path": "evidence/reports/summary.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:7602664ae0e761e6757e90b6617db445c03725ee74359eb41a3359838c1bac20",
+      "id": "scenario-proof-index",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/index.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:13537754b7d88dd449c4f468f0651affb4847b789dd692835122112dc49cbe1b",
+      "id": "scenario-proof",
+      "kind": "scenario-proof",
+      "path": "evidence/scenarios/conflict-preservation.proof.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    },
+    {
+      "depends_on": [
+        "source-inputs",
+        "harness-inputs",
+        "runtime-inputs",
+        "profile-inputs"
+      ],
+      "digest": "sha256:31785e0790662e716f360d3af6513099e688d16f05d2ce49b4ac320860212d38",
+      "id": "closure-plan",
+      "kind": "closure-plan",
+      "path": "evidence/scenarios/closure-plan.json",
+      "run_id": "conflict-preservation-run-001",
+      "status": "current"
+    }
+  ],
+  "policy": {
+    "actual_rerun_required": true,
+    "digest_only_closure_forbidden": true,
+    "fixture_distribution_promotion_forbidden": true,
+    "required_set_cannot_shrink": true,
+    "transitive_staleness": true
+  },
+  "required_outputs": [
+    "evidence/reports/codex.json",
+    "evidence/reports/claude-code.json",
+    "evidence/reports/cursor.json",
+    "evidence/reports/generic-agent-skills.json",
+    "evidence/reports/summary.json",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/conflict-preservation.proof.json",
+    "evidence/scenarios/closure-plan.json"
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "command": "python3 scripts/generate-conflict-preservation-evidence.py --root . --output evidence/distribution-boundary/conflict-preservation --observed-at <explicit-utc>",
+      "completed_at": "2026-08-31T06:35:00Z",
+      "execution_kind": "real-cli-local-conflict-safety",
+      "id": "conflict-preservation-run-001",
+      "input_bindings": [
+        {
+          "digest": "sha256:92b6ff3c59995e5e20c285501497a42f73606c19a64e62bf6c6cc23d9f6df138",
+          "input_id": "source-inputs"
+        },
+        {
+          "digest": "sha256:57c284cbb5c1d379f5c77e7c6bace282e1ddf10207e0af0f4e7704eea9ffb978",
+          "input_id": "harness-inputs"
+        },
+        {
+          "digest": "sha256:5a21dbe0937b960c37cdf83b940c85343f8b2d5068c142e7752c635c744d6138",
+          "input_id": "runtime-inputs"
+        },
+        {
+          "digest": "sha256:f7a3dc7dc52f9aa182f9bc34ad4a765d421ed7b8c9debc19d16db001b48689cd",
+          "input_id": "profile-inputs"
+        }
+      ],
+      "output_ids": [
+        "adapter-codex",
+        "adapter-claude-code",
+        "adapter-cursor",
+        "adapter-generic-agent-skills",
+        "summary",
+        "scenario-proof-index",
+        "scenario-proof",
+        "closure-plan"
+      ],
+      "result": "pass-transaction-safety-only",
+      "started_at": "2026-08-31T06:35:00Z"
+    }
+  ],
+  "schema_version": 1,
+  "status": "current-operation-safety-only",
+  "structures": [
+    {
+      "baseline_digest": "sha256:7602664ae0e761e6757e90b6617db445c03725ee74359eb41a3359838c1bac20",
+      "id": "conflict-proof-structure",
+      "kind": "scenario-proof-index",
+      "path": "evidence/scenarios/index.json"
+    },
+    {
+      "baseline_digest": "sha256:31785e0790662e716f360d3af6513099e688d16f05d2ce49b4ac320860212d38",
+      "id": "conflict-closure-structure",
+      "kind": "scenario-closure-plan",
+      "path": "evidence/scenarios/closure-plan.json"
+    }
+  ]
+}

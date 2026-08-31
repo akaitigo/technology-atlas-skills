@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "claude-code",
+  "display_name": "Claude Code",
+  "support_level": "native",
+  "discovery": {
+    "preferred_project_path": ".claude/skills/{skill_id}",
+    "project_paths": [
+      ".claude/skills/{skill_id}"
+    ],
+    "preferred_user_path": "~/.claude/skills/{skill_id}",
+    "user_paths": [
+      "~/.claude/skills/{skill_id}"
+    ],
+    "requires_explicit_root": false,
+    "notes_ja": [
+      "Project、Personal、Enterprise、Pluginで優先順位と名前衝突規則が異なる。",
+      "Cloud SessionではローカルのPersonal Skillが自動転送されないためProject Skillを使用する。"
+    ]
+  },
+  "ui_metadata": {
+    "format": "skill-md-frontmatter",
+    "supported": true,
+    "fields": [
+      "name",
+      "description",
+      "argument-hint",
+      "disable-model-invocation",
+      "user-invocable",
+      "allowed-tools",
+      "disallowed-tools",
+      "model",
+      "context",
+      "agent",
+      "paths",
+      "metadata"
+    ],
+    "portable": false
+  },
+  "invocation": {
+    "automatic": "supported",
+    "explicit": "supported",
+    "explicit_syntax": "/skill-id",
+    "implicit_policy_field": "disable-model-invocation",
+    "default_implicit": true
+  },
+  "tool_mapping": {
+    "read": ["Read"],
+    "search": ["Grep", "Glob"],
+    "execute": ["Bash", "PowerShell"],
+    "external_resource": ["MCP"],
+    "user_approval": ["permission-prompt"]
+  },
+  "sandbox": {
+    "model": "permission-rules",
+    "skill_can_grant_permissions": "conditional",
+    "preapproved_tool_field": "allowed-tools",
+    "notes_ja": [
+      "allowed-toolsは通常のPermission Flowに従い、管理PolicyやSafe Modeを迂回しない。",
+      "Safe Modeや管理PolicyでSkill discovery自体が無効になる場合がある。",
+      "Claude固有の!command、@reference、${CLAUDE_SKILL_DIR}置換はPortable Coreで使用しない。"
+    ]
+  },
+  "resource_support": {
+    "skill_md": "supported",
+    "references": "supported",
+    "scripts": "supported",
+    "assets": "supported",
+    "mcp": "native"
+  },
+  "portable_exclusions": [
+    "Claude Code-only frontmatter",
+    "/skill-id invocation syntax",
+    "Claude tool names",
+    "!command dynamic context injection",
+    "@reference attachment syntax",
+    "${CLAUDE_*} substitutions",
+    "permission preapproval semantics"
+  ],
+  "verification": {
+    "required_checks": [
+      "discover-project-skill",
+      "discover-user-skill",
+      "automatic-routing",
+      "explicit-routing",
+      "frontmatter-mapping",
+      "tool-mapping",
+      "permission-denial",
+      "resource-loading",
+      "cloud-project-scope"
+    ]
+  }
+}

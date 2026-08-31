@@ -1,0 +1,16 @@
+{
+  "atlas_id": "technology-atlas-skills-conflict-preservation",
+  "denominator": {
+    "distribution_rows_closed": 0,
+    "observed_adapters": 4,
+    "required_adapters": 4
+  },
+  "files": [
+    {
+      "id": "conflict-preservation",
+      "path": "evidence/scenarios/conflict-preservation.proof.json",
+      "status": "pass-transaction-safety-only"
+    }
+  ],
+  "id": "conflict-preservation-proof-index"
+}

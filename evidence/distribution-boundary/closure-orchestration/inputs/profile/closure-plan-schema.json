@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/distribution-closure-plan.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "scope", "status", "core_root_inputs", "supporting_tranches", "closure_rows", "required_live_inputs", "required_release_bindings", "required_runtime_requirements", "required_e2e_outputs", "forbidden_substitutions", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "technology-atlas-skills-distribution-closure-plan-v1"},
+    "scope": {"const": "distribution-closure-orchestration"},
+    "status": {"const": "incomplete-live-and-real-distribution-gaps"},
+    "core_root_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "branch", "commit", "contract_state", "binding_status", "locks", "completion_effect"],
+      "properties": {
+        "repository": {"const": "akaitigo/reference-atlas-core"},
+        "branch": {"const": "main"},
+        "commit": {"const": "072d7ca77981f51754e824d70c6d4ecd55ea67e5"},
+        "contract_state": {"const": "main-final"},
+        "binding_status": {"const": "tracked-locks-bound-live-core-rerun-separate"},
+        "locks": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true},
+        "completion_effect": {"const": "none"}
+      }
+    },
+    "supporting_tranches": {"type": "array", "minItems": 10, "maxItems": 10, "uniqueItems": true},
+    "closure_rows": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true},
+    "required_live_inputs": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"type": "string"}},
+    "required_release_bindings": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string"}},
+    "required_runtime_requirements": {"type": "array", "minItems": 1, "maxItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "required_e2e_outputs": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "output_root_binding", "required_files"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"type": "string"},
+          "output_root_binding": {"const": "evidence-output"},
+          "required_files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "forbidden_substitutions": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distribution_gap_zero", "subject_definitive", "authorization_effect", "distribution_effect", "completion_effect"],
+      "properties": {
+        "distribution_gap_zero": {"const": false},
+        "subject_definitive": {"const": "not-asserted"},
+        "authorization_effect": {"const": "none"},
+        "distribution_effect": {"const": "none"},
+        "completion_effect": {"const": "none"}
+      }
+    }
+  }
+}

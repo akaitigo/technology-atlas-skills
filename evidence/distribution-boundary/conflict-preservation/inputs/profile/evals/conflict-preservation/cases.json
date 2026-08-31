@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "suite": "four-adapter-conflict-preservation",
+  "cases": [
+    {"id": "unmanaged-install-conflict-preserves-user-tree", "status": "required"},
+    {"id": "yes-does-not-override-unmanaged-conflict", "status": "required"},
+    {"id": "modified-managed-tree-fails-verify", "status": "required"},
+    {"id": "yes-does-not-override-update-conflict", "status": "required"},
+    {"id": "yes-does-not-override-rollback-conflict", "status": "required"},
+    {"id": "yes-does-not-override-uninstall-conflict", "status": "required"},
+    {"id": "rejected-operations-retain-tree-and-state", "status": "required"},
+    {"id": "rejected-operations-leave-no-transaction-residue", "status": "required"},
+    {"id": "all-four-adapters-have-independent-reports", "status": "required"},
+    {"id": "fixture-proof-has-no-completion-or-distribution-effect", "status": "required"}
+  ]
+}

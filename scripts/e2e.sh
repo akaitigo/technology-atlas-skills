@@ -158,7 +158,7 @@ run_logged ./bin/atlas skills verify "${tamper_common[@]}" fixture-routing
 run_logged ./bin/atlas skills uninstall --yes "${tamper_common[@]}" fixture-routing
 echo "tampered-cache-rejected" >>"$e2e_log"
 
-run_logged env GOCACHE="$repo_root/.cache/go-build" go test ./...
+run_logged env GOCACHE="$repo_root/.cache/go-build" ./scripts/go-test-packages.sh
 echo "failure-rollback-pass" >>"$e2e_log"
 echo "cleanup-pass" >>"$e2e_log"
 test -s LICENSE

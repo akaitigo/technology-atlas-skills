@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "adapter-discovery-conflict-coverage-gap-001",
+  "scope": "known-gap-reproduction-not-compatibility-pass",
+  "status": "incomplete-known-gap-reproduced",
+  "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"],
+  "cursor_manifest_path": "adapters/cursor/adapter.json",
+  "implementation_path": "internal/skills/conflicts.go",
+  "probe_path": "scripts/run-adapter-discovery-conflict-gap.py",
+  "implemented_project_conflict_paths": [
+    ".agents/skills/{skill_id}",
+    ".cursor/skills/{skill_id}"
+  ],
+  "missing_required_project_conflict_paths": [
+    ".claude/skills/{skill_id}",
+    ".codex/skills/{skill_id}"
+  ],
+  "required_remediation": [
+    "add-both-cursor-project-compatibility-roots-to-conflict-scan",
+    "run-real-cli-negative-for-each-compatibility-root",
+    "refresh-fixed-offline-distribution-evidence-after-source-change",
+    "rerun-core-evidence-dependency-gate"
+  ],
+  "claim_boundary": {
+    "probe_scope": "repository-external-real-cli-known-gap-reproduction",
+    "adapter_compatibility_complete": false,
+    "public_release_fetch": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "vendor_agent_runtime": "not-run",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

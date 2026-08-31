@@ -51,15 +51,40 @@ make build
 ```console
 make verify
 make publication-audit
+make publication-candidate-tree-audit
 ```
 
 Workspace admissionの正本は`repo.yaml`です。`make repo-admission-audit`は承認済みrollout decisionのdigest、repoctl binding、fleet-write／workspace-write／push admission（remote identity一致）、contract validation、Core Evidence Dependency Graphを再検証します。Platform `340e5caf...`とControl Plane `0a95fec...`の暗号署名・DCO・main CI成功はsource checkpointとして固定し、実際のpush可否は対象worktreeがcleanな時点のlive admissionで別途fail-closed判定します。
 
+`make verify`と`make verify-public-ci`はどちらも`publication-audit`と`verify-evidence`を含みます。`make publication-audit`はcleanな候補treeに対する公開監査、`make publication-candidate-tree-audit`はdirtyな作業中repositoryからtracked+untrackedを束縛した一時candidate rootを生成して同等のcontent監査をかける入口です。dirty live rootをそのまま公開監査対象へ渡すことはしません。commit後のclean treeでは `./scripts/publication-post-commit-replay-audit.sh --candidate-manifest /absolute/path/to/candidate-manifest.json` を使い、recorded candidate manifest と clean tree の tracked manifest 一致を確認してから `publication-audit` を再実行します。
+
 `make verify-public-ci`はprivate control-planeとengineering-platformを取得しない公開runner向けです。署名付きowner attestationから記録済みplatform exact commit、entrypoint／admission／contract source digest、`repo.yaml` digest、fleet／workspace／push／repo-validate／summary report digestを照合します。この入口はlive owner decision、live `repoctl`、有効なpush権限を再検証したとは主張せず、synthetic approval、private／platform checkout、GitHub Secretによる権限代替を禁止します。署名、各digest、`repo.yaml`、操作集合、push checkpoint、checkout非再導入はnegative fixtureでも拒否します。ローカルの`make verify`と`make repo-admission-audit`はlive `repoctl`必須のままです。
 
-Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
+Core契約監査を含む完全な再生成は`./scripts/release-fixture.sh`で行います。`make publication-audit`はDCO、Completion Certificate、追跡ファイル限定の公開情報、配布archiveのDigest／sizeを検証します。pre-commit段階では`make publication-candidate-tree-audit`がtracked deletionの不在、untracked non-ignored fileの同梱、candidate rootのrepository外配置、secret/private/archive scan、dirty live root direct scan禁止を確認します。post-commit段階では`publication-post-commit-replay-audit.sh`が保存済みcandidate manifestとclean treeの一致を確認したうえで同じ公開監査を再実行します。自己監査は`docs/SELF_AUDIT.md`、Repository証明書は`evidence/repository-completion-certificate.json`、Core準拠Subject証明書は`fixtures/fixture-router-atlas/evidence/completion-certificate.json`です。GitHub公開状態はローカル完成判定と分離します。
 
 `make distribution-boundary-audit`は固定commit `937f6031cd147ee11024d44351ceaaf16e0066ef`の署名Indexとtracked archiveについて、4 Adapterの実CLI install／verify／rollback／update／offline rollback／uninstall証跡とCore Evidence Dependency Graphを検証します。GitHub Release fetch、Vendor Agent runtime、実Subject package lifecycleは`not-run`としてClosure Planに残ります。
+
+`make public-release-fetch-readiness-audit`はClosure Plan先頭の`public-release-fetch`について、ownerが明示選択する6入力、署名済みIndexと実Subject archiveのrelease binding、repository外の隔離install root、Production Trust、Release receiptの必須条件を署名済みpreflight Evidenceとして検証します。ネットワーク取得は行わず、`authorization_effect`、`distribution_effect`、`completion_effect`はいずれも`none`、live fetchは`not-run`のままです。Closure Planは未完rowの実行出力分母も3 set / 26 filesへ固定しており、`public-release-fetch` 8 files、`real-subject-package-lifecycle` 10 files、`vendor-agent-runtime` 8 filesが揃うまで配布完了を主張しません。実行境界は[docs/PUBLIC_RELEASE_FETCH.md](docs/PUBLIC_RELEASE_FETCH.md)を参照してください。
+
+`real-subject-package-lifecycle` はまだ `not-run` ですが、[docs/REAL_SUBJECT_PACKAGE_LIFECYCLE.md](docs/REAL_SUBJECT_PACKAGE_LIFECYCLE.md) と `contracts/real-subject-package-lifecycle-preflight.v1.json` で、public release row の current化を前提にした 4 Adapter の隔離root、`install`→`verify`→`update`→`offline-cache-tamper-rejection`→`rollback`→`uninstall-cleanup`、および 10 output files を固定しています。これは preflight 契約であり、実Subject配布、Vendor runtime、Completion を主張しません。`vendor-agent-runtime` も同様に `not-run` を維持し、[docs/VENDOR_AGENT_RUNTIME_PREFLIGHT.md](docs/VENDOR_AGENT_RUNTIME_PREFLIGHT.md) と `contracts/vendor-agent-runtime-preflight.v1.json` で、4 Adapter の実vendor process観測、authority boundary、8 output files の分母だけを先に固定します。
+
+`make conflict-preservation-audit`は4 Adapterのrepository外隔離rootで実CLIを使い、管理外同名Skillと利用者変更済み管理Treeに対するinstall／verify／update／rollback／uninstall拒否を検証します。`--yes`でもConflictは上書きされず、Tree／Stateを保持します。Fixture操作安全性だけのEvidenceであり、配布GapやCompletionへの効果はありません。
+
+`make adapter-lifecycle-parity-audit`は4 Adapter manifestのSchema適合、Source／Package copy一致、8 lifecycle操作と8 safety invariantを検証します。静的契約の非後退Gateであり、Vendor runtime、Public Release取得、実Subject配布は`not-run`、権限・配布・完成効果は`none`のままです。
+
+`make uninstall-cleanup-isolation-audit`は、Uninstall Cleanupが対象SubjectのCache／Transaction残渣だけを削除し、別Subject、利用者ファイル、共有State lockを保持することをrepository外rootの実CLI probeで4 Adapterそれぞれ確認します。Filesystem安全性の証拠であり、Public Release取得、実Subject配布、Vendor runtime、Completionには効果を持ちません。
+
+`make adapter-discovery-conflict-gap-audit`は、Cursor manifestがProjectの`.claude/skills`／`.codex/skills`を互換Pathとして宣言する一方、共通Conflict scanが現状それらを走査しないGapをrepository外rootの実CLIで再現します。このGateのpassはGapの可視性と既存Tree保持だけを意味し、Adapter互換性passではありません。
+
+`make generic-explicit-root-boundary-audit`は、Generic Agent Skillsの7 CLI経路が`--skill-root`なしでfail closedとなり、隔離HOME／Project／State／Cacheを変更しないことを実CLIで確認します。Client探索やVendor runtimeの互換性証明ではありません。
+
+`make installer-root-safety-boundary-audit`は、Filesystem rootを`--skill-root`、`--state-root`、`--cache-dir`へ指定した操作を実CLIで変更前に拒否します。同時に、同一rootとsymlink aliasが現実には受理されるGapをrepository外temp rootで再現し、source fixと固定offline lifecycle再生成が未実施であることを保持します。
+
+`make index-sequence-anti-rollback-audit`は、repository外の隔離rootで、署名検証に成功するsequence 14のFixture Indexを、最大sequence 15を保持するStateへ実CLIで入力します。Skill／Cache／State／Install recordを変更せずrollbackを拒否する安全性だけを検証し、Fixture鍵をProduction Trustやlive配布の代替にしません。
+
+`make distribution-closure-orchestration-audit`は、過去のoffline lifecycle、Conflict safety、Adapter parity、Uninstall Cleanup isolation、Generic explicit-root safety、Installer root safety、Offline Cache miss safety、Cursor remediation readinessをsupporting evidenceとして参照し、Cursorの既知Conflict探索Gap、Source修正後の固定offline Evidence再実行、Public Release owner decision 6入力待ち、署名Index／実Subject archive／隔離runtime rootの必須binding、実Subject lifecycle未実施、Vendor runtime未実施を一つの正本Plan／Graphで保持します。未完 row 2 件には `real-subject-package-lifecycle-preflight` と `vendor-agent-runtime-preflight` を必須入力として束縛し、supporting evidenceのcurrentは配布完了へ昇格せず、全効果は`none`です。
+
+同Plan／GraphはCore正式main `072d7ca77981f51754e824d70c6d4ecd55ea67e5`と`core.lock`、Core Definitive lock、Evidence Dependency reference lockをProfile入力として束縛します。これはtracked lockの整合確認であり、必要なlocal Core実Gateや実Subject rerunを置き換えません。
 
 Core Definitive Gate v2はCore main `072d7ca77981f51754e824d70c6d4ecd55ea67e5`へ固定しています。旧v1 Package／Certificateは`bounded-complete`履歴としてbyte検証し、v2へ自動昇格しません。移行条件は[`docs/DEFINITIVE_GATE_V2_MIGRATION.md`](docs/DEFINITIVE_GATE_V2_MIGRATION.md)を参照してください。
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "publication-post-commit-replay-001",
+  "scope": "clean-post-commit-replay-of-recorded-publication-candidate-manifest",
+  "status": "current-clean-reaudit-gate",
+  "required_reaudit": [
+    "recorded-candidate-manifest-from-pre-commit-audit",
+    "clean-worktree-with-head",
+    "current-tracked-manifest-equals-recorded-candidate-manifest",
+    "publication-audit-runs-after-manifest-match"
+  ],
+  "forbidden_substitutions": [
+    "clean-tree-rematerialization-without-recorded-candidate-manifest",
+    "dirty-worktree-post-commit-replay",
+    "content-drift-after-pre-commit-candidate-audit",
+    "candidate-manifest-tampering"
+  ],
+  "claim_boundary": {
+    "recorded_candidate_manifest_required": true,
+    "clean_tree_reaudit_required": true,
+    "publication_audit_after_replay": true,
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none"
+  }
+}

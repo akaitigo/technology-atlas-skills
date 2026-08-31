@@ -1,0 +1,120 @@
+{
+  "attested_at": "2026-08-31T15:15:42Z",
+  "authorization_effect": "none",
+  "closure_row": "public-release-fetch",
+  "completion_effect": "none",
+  "contract": {
+    "digest": "sha256:c8fc580608492ecc5f2f658607230d9a1d4436124922db30ccfa60d6fd664211",
+    "path": "contracts/public-release-fetch-readiness.v1.json"
+  },
+  "decision_packet": {
+    "digest": "sha256:71ab6ef29c9d9a1c531ce6ef1da9b540f459b339ddf8d12aa52bf55b8aadfc1f",
+    "path": "contracts/public-release-fetch-decision-packet.v1.json",
+    "status": "pending-owner-inputs"
+  },
+  "distribution_complete": false,
+  "distribution_effect": "none",
+  "eval_suite": {
+    "digest": "sha256:71f32f96952670792f54c404fbf393b5eef833a1b8de5994c3298d7ebab18848",
+    "path": "evals/public-release-fetch-readiness/cases.json",
+    "required_cases": [
+      "owner-managed-live-command-is-not-auto-executed",
+      "owner-decision-packet-retains-six-pending-owner-inputs",
+      "production-trust-is-outside-release-assets",
+      "fixture-key-cannot-satisfy-production-trust",
+      "tracked-archive-cannot-satisfy-public-fetch",
+      "release-tag-is-bound-to-exact-target-commit",
+      "signed-index-and-isolated-runtime-roots-remain-required",
+      "release-and-assets-require-live-receipts",
+      "real-subject-fetch-probe-cannot-promote-four-adapter-lifecycle",
+      "preflight-has-no-authorization-distribution-or-completion-effect",
+      "closure-row-remains-not-run-until-live-evidence-is-current"
+    ]
+  },
+  "forbidden_substitutions": [
+    "fixture-signing-key-as-production-trust",
+    "tracked-repository-archive-as-public-release-fetch",
+    "local-cache-as-public-release-fetch",
+    "synthetic-release-or-download-receipt",
+    "draft-or-prerelease-without-explicit-profile",
+    "mutable-tag-without-exact-target-commit-binding",
+    "fixture-subject-as-real-subject-package",
+    "matrix-pass-as-distribution-completion"
+  ],
+  "id": "public-release-fetch-readiness-attestation-001",
+  "input_boundary": {
+    "owner_decision_inputs": [
+      "immutable-release-tag",
+      "exact-target-commit",
+      "published-release-id",
+      "production-trust-store",
+      "real-subject",
+      "evidence-output"
+    ],
+    "release_bindings": [
+      "signed-package-index",
+      "detached-index-signature",
+      "real-subject-package-artifacts"
+    ],
+    "runtime_requirements": [
+      "repository-external-isolated-install-roots"
+    ]
+  },
+  "observation": {
+    "external_write_performed": false,
+    "github_release_fetch": "not-run",
+    "network_accessed": false,
+    "owner_managed_live_command": "required-not-run",
+    "production_trust_store": "missing-required-live-input",
+    "real_subject_packages": "missing-required-live-input",
+    "release_asset_receipt": "missing-required-live-input",
+    "release_metadata_receipt": "missing-required-live-input"
+  },
+  "repository": "akaitigo/technology-atlas-skills",
+  "required_live_evidence": [
+    "release-metadata-receipt",
+    "release-asset-name-size-digest-receipt",
+    "index-signature-verification",
+    "artifact-signature-and-digest-verification",
+    "at-least-one-real-subject-artifact-bound-to-current-source-and-evidence-graph",
+    "isolated-real-cli-fetch-verify-and-managed-cleanup-probe",
+    "evidence-dependency-graph-current"
+  ],
+  "schema_version": 1,
+  "signature": {
+    "namespace": "atlas-distribution-readiness",
+    "principal": "84075783+akaitigo@users.noreply.github.com"
+  },
+  "status": "pass-boundary-only-live-not-run",
+  "subject_definitive": "not-asserted",
+  "trust_boundary": {
+    "generator": {
+      "digest": "sha256:527a2e841b6ef83ea296e54e4b6e480ddc91d7bcd069b09af917562fd1e07768",
+      "path": "scripts/generate-public-release-fetch-readiness.py"
+    },
+    "live_runner": {
+      "digest": "sha256:2cec3dd76ec94fa8e200838f4cb8eb1d7f906342333d9000ddb134d4ae5b323d",
+      "path": "scripts/run-public-release-fetch-evidence.sh"
+    },
+    "makefile": {
+      "digest": "sha256:512ce1d804d5dfd0e3ab3c855cae71c2c0074d8e441166c6054cd71dbdb0082b",
+      "path": "Makefile"
+    },
+    "negative_audit": {
+      "digest": "sha256:b4b7a9b35f82a4b9382ff37ebcefc95a5963c20d9e07e703c1f41b678df09e0a",
+      "path": "scripts/test-public-release-fetch-readiness.py"
+    },
+    "signers": {
+      "digest": "sha256:7cd9a948052d7f23a6105594c5472de629aecd343acbd1360b2da41510f6a8e4",
+      "path": "keys/owner-attestation-signers"
+    },
+    "validator": {
+      "digest": "sha256:ac0b33a97ddeece8a4613f5d6a4f2e6577095f9148672ff6069f4086b7bd14d1",
+      "path": "scripts/verify-public-release-fetch-readiness.py"
+    },
+    "workflow": {
+      "digest": "sha256:94996137d8bdd405941a5e5cb31b9cf39006cdff78d3a9234cbcac363f72b1a9",
+      "path": ".github/workflows/verify.yml"
+    }
+  }
+}

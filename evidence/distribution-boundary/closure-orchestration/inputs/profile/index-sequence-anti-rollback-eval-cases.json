@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "suite": "index-sequence-anti-rollback",
+  "cases": [
+    {"id": "lower-index-is-validly-signed-before-rejection", "status": "required"},
+    {"id": "persisted-highest-sequence-is-the-comparison-authority", "status": "required"},
+    {"id": "lower-sequence-is-rejected-before-skill-or-cache-mutation", "status": "required"},
+    {"id": "state-highest-sequence-and-install-records-remain-unchanged", "status": "required"},
+    {"id": "fixture-key-does-not-substitute-production-trust", "status": "required"},
+    {"id": "real-cli-probe-does-not-promote-release-runtime-distribution-or-completion", "status": "required"}
+  ]
+}

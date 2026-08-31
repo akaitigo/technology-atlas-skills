@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "suite": "uninstall-cleanup-isolation",
+  "cases": [
+    {"id": "selected-subject-cache-is-removed", "status": "required"},
+    {"id": "selected-subject-transaction-residue-is-removed", "status": "required"},
+    {"id": "other-subject-cache-is-preserved", "status": "required"},
+    {"id": "other-subject-transaction-residue-is-preserved", "status": "required"},
+    {"id": "unrelated-user-files-are-preserved", "status": "required"},
+    {"id": "shared-state-lock-is-preserved", "status": "required"},
+    {"id": "cleanup-contract-applies-to-all-four-adapters", "status": "required"},
+    {"id": "real-cli-probe-has-no-authorization-distribution-or-completion-effect", "status": "required"}
+  ]
+}

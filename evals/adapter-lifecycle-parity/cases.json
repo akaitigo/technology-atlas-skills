@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "suite": "adapter-lifecycle-contract-parity",
+  "cases": [
+    {"id": "all-four-adapter-manifests-satisfy-schema", "status": "required"},
+    {"id": "source-and-packaged-adapter-manifests-remain-identical", "status": "required"},
+    {"id": "all-required-cli-operations-remain-present", "status": "required"},
+    {"id": "all-safety-invariants-remain-required", "status": "required"},
+    {"id": "generic-user-install-remains-explicit-root-only", "status": "required"},
+    {"id": "cursor-compatibility-paths-remain-conflict-inputs", "status": "required"},
+    {"id": "skill-manifest-cannot-grant-host-authorization", "status": "required"},
+    {"id": "offline-and-live-substitutions-remain-forbidden", "status": "required"},
+    {"id": "vendor-runtime-and-real-distribution-remain-not-run", "status": "required"},
+    {"id": "contract-pass-has-no-authorization-distribution-or-completion-effect", "status": "required"}
+  ]
+}

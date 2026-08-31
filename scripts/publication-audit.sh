@@ -3,6 +3,20 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_root"
+publication_audit_digest="sha256:$(openssl dgst -sha256 scripts/publication-audit.sh | awk '{print $NF}')"
+makefile_digest="sha256:$(openssl dgst -sha256 Makefile | awk '{print $NF}')"
+publication_content_audit_digest="sha256:$(openssl dgst -sha256 scripts/publication-content-audit.sh | awk '{print $NF}')"
+publication_candidate_schema_digest="sha256:$(openssl dgst -sha256 schemas/publication-candidate-tree.v1.schema.json | awk '{print $NF}')"
+publication_candidate_contract_digest="sha256:$(openssl dgst -sha256 contracts/publication-candidate-tree.v1.json | awk '{print $NF}')"
+publication_candidate_materializer_digest="sha256:$(openssl dgst -sha256 scripts/materialize-publication-candidate-tree.py | awk '{print $NF}')"
+publication_candidate_verifier_digest="sha256:$(openssl dgst -sha256 scripts/verify-publication-candidate-tree.py | awk '{print $NF}')"
+publication_candidate_audit_digest="sha256:$(openssl dgst -sha256 scripts/publication-candidate-tree-audit.sh | awk '{print $NF}')"
+publication_candidate_negative_digest="sha256:$(openssl dgst -sha256 scripts/test-publication-candidate-tree.py | awk '{print $NF}')"
+publication_replay_schema_digest="sha256:$(openssl dgst -sha256 schemas/publication-post-commit-replay.v1.schema.json | awk '{print $NF}')"
+publication_replay_contract_digest="sha256:$(openssl dgst -sha256 contracts/publication-post-commit-replay.v1.json | awk '{print $NF}')"
+publication_replay_verifier_digest="sha256:$(openssl dgst -sha256 scripts/verify-publication-post-commit-replay.py | awk '{print $NF}')"
+publication_replay_audit_digest="sha256:$(openssl dgst -sha256 scripts/publication-post-commit-replay-audit.sh | awk '{print $NF}')"
+publication_replay_negative_digest="sha256:$(openssl dgst -sha256 scripts/test-publication-post-commit-replay.py | awk '{print $NF}')"
 
 test -z "$(git status --porcelain)"
 git rev-parse --verify HEAD >/dev/null
@@ -186,6 +200,26 @@ case "${ATLAS_ADMISSION_MODE:-local-live}" in
   public-attestation) ATLAS_DISTRIBUTION_EVIDENCE_MODE=tracked ./scripts/distribution-boundary-audit.sh ;;
 esac
 python3 ./scripts/test-distribution-boundary-evidence.py
+./scripts/public-release-fetch-readiness-audit.sh
+python3 ./scripts/test-public-release-fetch-readiness.py
+./scripts/conflict-preservation-audit.sh
+python3 ./scripts/test-conflict-preservation-evidence.py
+./scripts/adapter-lifecycle-parity-audit.sh
+python3 ./scripts/test-adapter-lifecycle-parity.py
+./scripts/uninstall-cleanup-isolation-audit.sh
+python3 ./scripts/test-uninstall-cleanup-isolation.py
+./scripts/adapter-discovery-conflict-gap-audit.sh
+python3 ./scripts/test-adapter-discovery-conflict-gap.py
+./scripts/cursor-discovery-remediation-readiness-audit.sh
+python3 ./scripts/test-cursor-discovery-remediation-readiness.py
+./scripts/generic-explicit-root-boundary-audit.sh
+python3 ./scripts/test-generic-explicit-root-boundary.py
+./scripts/installer-root-safety-boundary-audit.sh
+python3 ./scripts/test-installer-root-safety-boundary.py
+./scripts/offline-cache-miss-boundary-audit.sh
+python3 ./scripts/test-offline-cache-miss-boundary.py
+./scripts/distribution-closure-orchestration-audit.sh
+python3 ./scripts/test-distribution-closure-orchestration.py
 python3 ./scripts/test-subject-source-checkpoint-boundary.py
 case "${ATLAS_ADMISSION_MODE:-local-live}" in
   local-live)
@@ -209,7 +243,21 @@ GOCACHE="$repo_root/.cache/go-build" go run ./cmd/non-regression-gate --root "$r
 ./scripts/neutral-language-audit.sh
 ./scripts/verify-evidence.sh
 test "$(jq -r .status evidence/repository-completion-certificate.json)" = "local-complete"
-jq -e '
+jq -e \
+  --arg makefile_digest "$makefile_digest" \
+  --arg publication_audit_digest "$publication_audit_digest" \
+  --arg publication_content_audit_digest "$publication_content_audit_digest" \
+  --arg publication_candidate_schema_digest "$publication_candidate_schema_digest" \
+  --arg publication_candidate_contract_digest "$publication_candidate_contract_digest" \
+  --arg publication_candidate_materializer_digest "$publication_candidate_materializer_digest" \
+  --arg publication_candidate_verifier_digest "$publication_candidate_verifier_digest" \
+  --arg publication_candidate_audit_digest "$publication_candidate_audit_digest" \
+  --arg publication_candidate_negative_digest "$publication_candidate_negative_digest" \
+  --arg publication_replay_schema_digest "$publication_replay_schema_digest" \
+  --arg publication_replay_contract_digest "$publication_replay_contract_digest" \
+  --arg publication_replay_verifier_digest "$publication_replay_verifier_digest" \
+  --arg publication_replay_audit_digest "$publication_replay_audit_digest" \
+  --arg publication_replay_negative_digest "$publication_replay_negative_digest" '
   .completion_semantics.subject_release == "bounded-complete" and
   .completion_semantics.subject_definitive == "not-asserted" and
   .completion_semantics.core_v2_definitive_gate == "main-final" and
@@ -222,6 +270,16 @@ jq -e '
   and .gates.forward_eval_replay == "pass-bounded-not-independent"
   and .gates.independent_forward_eval == "pass-isolated-fixture-not-subject-completion"
   and .gates.distribution_boundary == "pass-real-cli-fixture-scope-gaps-retained"
+  and .gates.public_release_fetch_readiness == "pass-boundary-only-live-not-run"
+  and .gates.conflict_preservation == "pass-transaction-safety-only-no-distribution-effect"
+  and .gates.adapter_lifecycle_parity == "pass-static-contract-only-no-distribution-effect"
+  and .gates.uninstall_cleanup_isolation == "pass-targeted-filesystem-safety-no-distribution-effect"
+  and .gates.adapter_discovery_conflict_gap == "pass-known-gap-retained-no-distribution-effect"
+  and .gates.generic_explicit_root_boundary == "pass-targeted-cli-safety-no-distribution-effect"
+  and .gates.installer_root_safety_boundary == "pass-filesystem-root-reject-known-overlap-gaps-no-distribution-effect"
+  and .gates.offline_cache_miss_boundary == "pass-targeted-cli-safety-no-distribution-effect"
+  and .gates.cursor_discovery_remediation_readiness == "pass-readiness-heavy-rerun-not-run"
+  and .gates.distribution_closure_orchestration == "pass-orchestration-only-gaps-retained"
   and .gates.evidence_dependency == "pass-fail-closed"
   and .gates.repository_admission == "pass-no-completion-effect"
   and .gates.subject_source_checkpoint == "pass-bounded-checkpoint-gap-retained"
@@ -254,6 +312,182 @@ jq -e '
   and .distribution_boundary.subject_definitive == "not-asserted"
   and .distribution_boundary.distribution_complete == false
   and .distribution_boundary.completion_effect == "none"
+  and .public_release_fetch_readiness.status == "pass-boundary-only-live-not-run"
+  and .public_release_fetch_readiness.observation.network_accessed == false
+  and .public_release_fetch_readiness.observation.external_write_performed == false
+  and .public_release_fetch_readiness.observation.github_release_fetch == "not-run"
+  and .public_release_fetch_readiness.observation.owner_managed_live_command == "required-not-run"
+  and .public_release_fetch_readiness.authorization_effect == "none"
+  and .public_release_fetch_readiness.distribution_effect == "none"
+  and .public_release_fetch_readiness.completion_effect == "none"
+  and .public_release_fetch_readiness.distribution_complete == false
+  and .public_release_fetch_readiness.subject_definitive == "not-asserted"
+  and .public_release_fetch_readiness.input_boundary.owner_decision_inputs == ["immutable-release-tag","exact-target-commit","published-release-id","production-trust-store","real-subject","evidence-output"]
+  and .public_release_fetch_readiness.input_boundary.release_bindings == ["signed-package-index","detached-index-signature","real-subject-package-artifacts"]
+  and .public_release_fetch_readiness.input_boundary.runtime_requirements == ["repository-external-isolated-install-roots"]
+  and .artifact_digests.public_release_readiness_schema == "sha256:c6d6957f0db0aaea662ad82e34f76094fca0a8af1247036f5c1ff84d72d151c8"
+  and .artifact_digests.public_release_readiness_contract == "sha256:c8fc580608492ecc5f2f658607230d9a1d4436124922db30ccfa60d6fd664211"
+  and .artifact_digests.public_release_readiness_decision == "sha256:71ab6ef29c9d9a1c531ce6ef1da9b540f459b339ddf8d12aa52bf55b8aadfc1f"
+  and .artifact_digests.real_subject_preflight_schema == "sha256:595ac67ad06eb38e75d18d9307543634fd5346cf80ff24ad93a94edac034e9f1"
+  and .artifact_digests.real_subject_preflight_contract == "sha256:2e583d6b7afde87713216aabb895bb6d8c8e0ffea282eac4d7fa2c9293cdc71a"
+  and .artifact_digests.vendor_runtime_preflight_schema == "sha256:ac8ea92e3fdbe83aec77b51ad32fda18ca01e6e723d06d82574a1de14fec5524"
+  and .artifact_digests.vendor_runtime_preflight_contract == "sha256:d16fb4d1c28e1b098d9051c616cdf38f3f5baef09aba20b4c801ab3535503351"
+  and .artifact_digests.publication_candidate_schema == $publication_candidate_schema_digest
+  and .artifact_digests.publication_candidate_contract == $publication_candidate_contract_digest
+  and .artifact_digests.publication_candidate_materializer == $publication_candidate_materializer_digest
+  and .artifact_digests.publication_candidate_verifier == $publication_candidate_verifier_digest
+  and .artifact_digests.publication_content_audit == $publication_content_audit_digest
+  and .artifact_digests.publication_candidate_audit == $publication_candidate_audit_digest
+  and .artifact_digests.publication_candidate_negative == $publication_candidate_negative_digest
+  and .artifact_digests.publication_replay_schema == $publication_replay_schema_digest
+  and .artifact_digests.publication_replay_contract == $publication_replay_contract_digest
+  and .artifact_digests.publication_replay_verifier == $publication_replay_verifier_digest
+  and .artifact_digests.publication_replay_audit == $publication_replay_audit_digest
+  and .artifact_digests.publication_replay_negative == $publication_replay_negative_digest
+  and .artifact_digests.core_lock == "sha256:7ff55ab818347000fdbeded4adebde6ef4ff3510cdb7e359b631b46ebf18a456"
+  and .artifact_digests.core_definitive_lock == "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e"
+  and .artifact_digests.evidence_dependency_references == "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949"
+  and .artifact_digests.makefile == $makefile_digest
+  and .artifact_digests.publication_audit == $publication_audit_digest
+  and .conflict_preservation.status == "pass-transaction-safety-only"
+  and .conflict_preservation.adapters == ["codex","claude-code","cursor","generic-agent-skills"]
+  and .conflict_preservation.adapter_passed == 4
+  and .conflict_preservation.actual_cli_processes == true
+  and .conflict_preservation.network_accessed == false
+  and .conflict_preservation.yes_conflict_override == "forbidden-and-rejected"
+  and .conflict_preservation.public_release_fetch == "not-run"
+  and .conflict_preservation.real_subject_package_distribution == "not-run"
+  and .conflict_preservation.vendor_agent_runtime == "not-run"
+  and .conflict_preservation.subject_definitive == "not-asserted"
+  and .conflict_preservation.authorization_effect == "none"
+  and .conflict_preservation.distribution_effect == "none"
+  and .conflict_preservation.completion_effect == "none"
+  and .conflict_preservation.distribution_complete == false
+  and .adapter_lifecycle_parity.scope == "static-distribution-contract-only"
+  and [.adapter_lifecycle_parity.adapters[].id] == ["codex","claude-code","cursor","generic-agent-skills"]
+  and .adapter_lifecycle_parity.required_cli_operations == ["list","install-subject","install-all","install-target-selection","update","verify","rollback","uninstall"]
+  and .adapter_lifecycle_parity.claim_boundary.public_release_fetch == "not-run"
+  and .adapter_lifecycle_parity.claim_boundary.real_subject_package_distribution == "not-run"
+  and .adapter_lifecycle_parity.claim_boundary.vendor_agent_runtime == "not-run"
+  and .adapter_lifecycle_parity.claim_boundary.subject_definitive == "not-asserted"
+  and .adapter_lifecycle_parity.claim_boundary.authorization_effect == "none"
+  and .adapter_lifecycle_parity.claim_boundary.distribution_effect == "none"
+  and .adapter_lifecycle_parity.claim_boundary.completion_effect == "none"
+  and .adapter_lifecycle_parity.claim_boundary.distribution_complete == false
+  and .uninstall_cleanup_isolation.scope == "targeted-filesystem-safety-contract-and-real-cli-probe"
+  and .uninstall_cleanup_isolation.adapters == ["codex","claude-code","cursor","generic-agent-skills"]
+  and (.uninstall_cleanup_isolation.required_removed_resources | length) == 5
+  and (.uninstall_cleanup_isolation.required_preserved_resources | length) == 6
+  and .uninstall_cleanup_isolation.claim_boundary.behavior_scope == "repository-external-real-cli-probe"
+  and .uninstall_cleanup_isolation.claim_boundary.public_release_fetch == "not-run"
+  and .uninstall_cleanup_isolation.claim_boundary.real_subject_package_distribution == "not-run"
+  and .uninstall_cleanup_isolation.claim_boundary.vendor_agent_runtime == "not-run"
+  and .uninstall_cleanup_isolation.claim_boundary.subject_definitive == "not-asserted"
+  and .uninstall_cleanup_isolation.claim_boundary.authorization_effect == "none"
+  and .uninstall_cleanup_isolation.claim_boundary.distribution_effect == "none"
+  and .uninstall_cleanup_isolation.claim_boundary.completion_effect == "none"
+  and .uninstall_cleanup_isolation.claim_boundary.distribution_complete == false
+  and .adapter_discovery_conflict_gap.status == "incomplete-known-gap-reproduced"
+  and .adapter_discovery_conflict_gap.adapters == ["codex","claude-code","cursor","generic-agent-skills"]
+  and .adapter_discovery_conflict_gap.missing_required_project_conflict_paths == [".claude/skills/{skill_id}",".codex/skills/{skill_id}"]
+  and .adapter_discovery_conflict_gap.claim_boundary.adapter_compatibility_complete == false
+  and .adapter_discovery_conflict_gap.claim_boundary.public_release_fetch == "not-run"
+  and .adapter_discovery_conflict_gap.claim_boundary.real_subject_package_distribution == "not-run"
+  and .adapter_discovery_conflict_gap.claim_boundary.vendor_agent_runtime == "not-run"
+  and .adapter_discovery_conflict_gap.claim_boundary.authorization_effect == "none"
+  and .adapter_discovery_conflict_gap.claim_boundary.distribution_effect == "none"
+  and .adapter_discovery_conflict_gap.claim_boundary.completion_effect == "none"
+  and .adapter_discovery_conflict_gap.claim_boundary.distribution_complete == false
+  and .generic_explicit_root_boundary.status == "current-safety-only"
+  and .generic_explicit_root_boundary.target == "generic-agent-skills"
+  and .generic_explicit_root_boundary.adapter_denominator == ["codex","claude-code","cursor","generic-agent-skills"]
+  and .generic_explicit_root_boundary.required_commands == ["list","install-subject","install-all","update","verify","rollback","uninstall"]
+  and (.generic_explicit_root_boundary.required_non_mutation | length) == 4
+  and .generic_explicit_root_boundary.claim_boundary.generic_explicit_root_enforced == true
+  and .generic_explicit_root_boundary.claim_boundary.vendor_agent_runtime == "not-run"
+  and .generic_explicit_root_boundary.claim_boundary.public_release_fetch == "not-run"
+  and .generic_explicit_root_boundary.claim_boundary.real_subject_package_distribution == "not-run"
+  and .generic_explicit_root_boundary.claim_boundary.authorization_effect == "none"
+  and .generic_explicit_root_boundary.claim_boundary.distribution_effect == "none"
+  and .generic_explicit_root_boundary.claim_boundary.completion_effect == "none"
+  and .generic_explicit_root_boundary.claim_boundary.distribution_complete == false
+  and .installer_root_safety_boundary.status == "filesystem-root-rejected-overlap-gaps-reproduced-incomplete"
+  and .installer_root_safety_boundary.protected_root == "filesystem-root"
+  and .installer_root_safety_boundary.required_options == ["skill-root","state-root","cache-dir"]
+  and (.installer_root_safety_boundary.required_non_mutation | length) == 4
+  and .installer_root_safety_boundary.required_gap_observations == ["exact-shared-root-accepted","symlink-alias-root-accepted"]
+  and (.installer_root_safety_boundary.closure_requirements | length) == 5
+  and .installer_root_safety_boundary.claim_boundary.filesystem_root_rejected == true
+  and .installer_root_safety_boundary.claim_boundary.symlink_resolution == "known-gap-reproduced-incomplete"
+  and .installer_root_safety_boundary.claim_boundary.path_overlap_detection == "known-gap-reproduced-incomplete"
+  and .installer_root_safety_boundary.claim_boundary.source_fix_applied == false
+  and .installer_root_safety_boundary.claim_boundary.fixed_offline_evidence_refreshed == false
+  and .installer_root_safety_boundary.claim_boundary.vendor_agent_runtime == "not-run"
+  and .installer_root_safety_boundary.claim_boundary.public_release_fetch == "not-run"
+  and .installer_root_safety_boundary.claim_boundary.real_subject_package_distribution == "not-run"
+  and .installer_root_safety_boundary.claim_boundary.authorization_effect == "none"
+  and .installer_root_safety_boundary.claim_boundary.distribution_effect == "none"
+  and .installer_root_safety_boundary.claim_boundary.completion_effect == "none"
+  and .installer_root_safety_boundary.claim_boundary.distribution_complete == false
+  and .offline_cache_miss_boundary.status == "current-safety-only"
+  and .offline_cache_miss_boundary.adapter_denominator == ["codex","claude-code","cursor","generic-agent-skills"]
+  and (.offline_cache_miss_boundary.required_non_mutation | length) == 3
+  and .offline_cache_miss_boundary.claim_boundary.offline_cache_miss_rejected == true
+  and .offline_cache_miss_boundary.claim_boundary.source_fallback == "forbidden-not-attempted"
+  and .offline_cache_miss_boundary.claim_boundary.network_accessed == false
+  and .offline_cache_miss_boundary.claim_boundary.vendor_agent_runtime == "not-run"
+  and .offline_cache_miss_boundary.claim_boundary.public_release_fetch == "not-run"
+  and .offline_cache_miss_boundary.claim_boundary.real_subject_package_distribution == "not-run"
+  and .offline_cache_miss_boundary.claim_boundary.authorization_effect == "none"
+  and .offline_cache_miss_boundary.claim_boundary.distribution_effect == "none"
+  and .offline_cache_miss_boundary.claim_boundary.completion_effect == "none"
+  and .offline_cache_miss_boundary.claim_boundary.distribution_complete == false
+  and .cursor_discovery_remediation_readiness.status == "heavy-rerun-required-before-gap-closure"
+  and .cursor_discovery_remediation_readiness.pending_project_conflict_paths == [".claude/skills/{skill_id}",".codex/skills/{skill_id}"]
+  and .cursor_discovery_remediation_readiness.heavy_rerun.status == "prohibited-current-session-not-run"
+  and .cursor_discovery_remediation_readiness.claim_boundary.source_fix_applied == false
+  and .cursor_discovery_remediation_readiness.claim_boundary.fixed_offline_evidence_refreshed == false
+  and .cursor_discovery_remediation_readiness.claim_boundary.adapter_compatibility_complete == false
+  and .cursor_discovery_remediation_readiness.claim_boundary.production_trust_store == "not-provided"
+  and .cursor_discovery_remediation_readiness.claim_boundary.completion_effect == "none"
+  and .cursor_discovery_remediation_readiness.claim_boundary.distribution_complete == false
+  and .index_sequence_anti_rollback.status == "targeted-real-cli-current"
+  and .index_sequence_anti_rollback.current_sequence == 15
+  and .index_sequence_anti_rollback.rejected_sequence == 14
+  and (.index_sequence_anti_rollback.required_order | length) == 3
+  and (.index_sequence_anti_rollback.required_non_mutation | length) == 4
+  and .index_sequence_anti_rollback.fixture_key_scope == "fixture-e2e-only-not-production-trust"
+  and .index_sequence_anti_rollback.claim_boundary.actual_cli_process == true
+  and .index_sequence_anti_rollback.claim_boundary.production_trust_store == "not-provided"
+  and .index_sequence_anti_rollback.claim_boundary.authorization_effect == "none"
+  and .index_sequence_anti_rollback.claim_boundary.distribution_effect == "none"
+  and .index_sequence_anti_rollback.claim_boundary.completion_effect == "none"
+  and .index_sequence_anti_rollback.claim_boundary.distribution_complete == false
+  and .distribution_closure_orchestration.status == "pass-orchestration-only-gaps-retained"
+  and .distribution_closure_orchestration.supporting_tranches == 10
+  and .distribution_closure_orchestration.adapter_discovery_conflict_coverage == "known-gap-reproduced-incomplete"
+  and .distribution_closure_orchestration.generic_explicit_root_boundary == "targeted-cli-safety-current"
+  and .distribution_closure_orchestration.installer_root_safety_boundary == "filesystem-root-rejected-overlap-gaps-reproduced-incomplete"
+  and .distribution_closure_orchestration.offline_cache_miss_boundary == "targeted-cli-safety-current"
+  and .distribution_closure_orchestration.cursor_discovery_remediation_readiness == "heavy-rerun-required-before-gap-closure"
+  and .distribution_closure_orchestration.repository_admission_mode_separation == "local-live-required-public-attestation-bounded"
+  and .distribution_closure_orchestration.index_sequence_anti_rollback == "targeted-real-cli-current"
+  and .distribution_closure_orchestration.supporting_tranche_manifest_digest == "sha256:1b6307464f6b353e8b892d14778c5c8c7c8951059c4db0f4eb95ed8b9218f127"
+  and .distribution_closure_orchestration.closure_row_manifest_digest == "sha256:60b53d3d3d723393d603fc17204682cf93bd9f30742109a979e510693ab2d349"
+  and .distribution_closure_orchestration.core_root_inputs == "tracked-locks-bound-live-core-rerun-separate"
+  and .distribution_closure_orchestration.core_root_input_manifest_digest == "sha256:0a20591f93d16a6f10d18ec872b6d1ae6deb04cdd3946b013b1b9025c01b5565"
+  and .distribution_closure_orchestration.uninstall_cleanup_isolation == "targeted-filesystem-safety-current"
+  and .distribution_closure_orchestration.required_e2e_output_sets == 3
+  and .distribution_closure_orchestration.required_e2e_output_files == 26
+  and .distribution_closure_orchestration.required_e2e_output_manifest_digest == "sha256:3705cad1b56d30eae8b70f9027def259e5267b0f1456148da3708fc9b45151ba"
+  and .distribution_closure_orchestration.public_release_fetch == "live-inputs-not-provided"
+  and .distribution_closure_orchestration.real_subject_package_lifecycle == "not-run"
+  and .distribution_closure_orchestration.vendor_agent_runtime == "not-run"
+  and .distribution_closure_orchestration.distribution_gap_zero == false
+  and .distribution_closure_orchestration.subject_definitive == "not-asserted"
+  and .distribution_closure_orchestration.authorization_effect == "none"
+  and .distribution_closure_orchestration.distribution_effect == "none"
+  and .distribution_closure_orchestration.completion_effect == "none"
   and .evidence_dependency.binding == "signed-package-index"
   and .evidence_dependency.contract_state == "main-final"
   and .evidence_dependency.core_commit == "072d7ca77981f51754e824d70c6d4ecd55ea67e5"

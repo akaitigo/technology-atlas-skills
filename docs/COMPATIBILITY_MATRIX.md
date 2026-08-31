@@ -53,7 +53,7 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 ### `cursor`
 
 - `.agents/skills/`と`.cursor/skills/`のProject/User Pathをnative discoveryする。本基盤はCore契約と一致する`.agents/skills/`を新規Install先として優先する。
-- `.claude/skills/`と`.codex/skills/`も互換読込みするため、それらはConflict scan対象に含める。ただし複数Pathへの重複Installはしない。
+- `.claude/skills/`と`.codex/skills/`も互換読込みするため、本来はConflict scan対象です。ただし現行実装のProject scanには両Pathが未接続であり、[既知の未完Gap](ADAPTER_DISCOVERY_CONFLICT_GAP.md)として配布完了と互換性完成を拒否します。複数Pathへの重複Installはしません。
 - 自動選択と`/skill-id`を利用できる。`paths`、`disable-model-invocation`、`icon`、`color`はCursor専用Metadataである。
 - Editor、CLI、Cloud AgentでToolとSandboxが異なる。Read、Search、Terminal、MCPを論理CapabilityへMappingし、無効なToolを自動で有効化しない。
 - ローカルUser SkillはRemote、Cloud、Workerへ自動転送されないため、それらではProject Skillを使う。[Cursor Agent Skills](https://cursor.com/docs/skills) [Cursor CLI Permissions](https://docs.cursor.com/cli/reference/permissions)
@@ -105,6 +105,22 @@ Adapterの一致は「同じBundleを配置できる」ことを意味し、同�
 | independent forward eval | 実変更、外部oracle、failure retention、許可Pathを署名し、隔離Fixture Scope外やCompletionへ外挿しない |
 
 Package Index schema v13では全Adapterの`bounded_replay_handling`を`separate-from-independent-forward-eval-and-completion`へ、`independent_forward_handling`を`scope-and-evidence-without-completion-promotion`へ固定し、FE・Argocd・RabbitMQのrouting gap ID、partialまたはSource Forward failure、既知Subject分母、stale／missing Evidence Dependency、未束縛Source／Depth Referenceのfail-closed状態、Core v2 final Profileも署名対象にします。欠落または緩和したAdapter Compatibilityは署名検証後のIndex受理段階で拒否します。
+
+Adapter manifestの構造とlifecycle分母は`schemas/adapter-manifest.v1.schema.json`と`contracts/adapter-lifecycle-parity.v1.json`で固定します。`make adapter-lifecycle-parity-audit`は4 manifestとPackage内copyの一致、`list/install --all/install --target/update/verify/rollback/uninstall`相当の8操作、Conflict・Offline・Atomic・Cleanup境界を検証します。passは静的契約に限定され、Vendor runtime、Public Release、実Subject配布の状態は`not-run`、権限・配布・完成効果は`none`です。配布Closure側で後続に必要な実行出力は4 Adapter分母を前提に、`public-release-fetch` 8 files、`real-subject-package-lifecycle` 10 files、`vendor-agent-runtime` 8 filesの計26 filesへ固定します。実Subject row の事前条件、4 Adapter隔離root、6段の操作列、tamper / rollback / uninstall cleanup の必須観測は `contracts/real-subject-package-lifecycle-preflight.v1.json` で別に固定し、Vendor runtime row の前提、4 Adapter 実vendor process観測、authority boundary、8 output files は `contracts/vendor-agent-runtime-preflight.v1.json` で別に固定します。
+
+公開content監査はAdapter互換性そのものと分離します。`make publication-candidate-tree-audit`はdirty作業treeからtracked+untracked current contentをrepository外candidate rootへ束縛し、secret/private/archive/content監査だけを行います。ここでのpassはAdapter runtime、Public Release、実Subject lifecycle、Completionを昇格しません。
+
+Offline Cache missは`make offline-cache-miss-boundary-audit`で4 Adapterを個別に実CLI検証します。空Cacheの`install --offline`はSource／Networkへfallbackせず失敗し、Skill tree、Install record、Cache contentを保持します。この局所的安全性はAdapter vendor runtime互換、Public Release取得、実Subject配布の証拠ではありません。
+
+Package Index downgradeは`make index-sequence-anti-rollback-audit`で実CLI検証します。正しくFixture署名されたsequence 14を、最大sequence 15を保持するStateへ入力し、Adapter materialize前に拒否してSkill、Cache、State、Install recordを保持します。Fixture鍵はProduction Trustではなく、この結果はPublic Release取得、実Subject配布、Vendor runtime互換、配布完了を証明しません。
+
+Uninstallの削除範囲は`contracts/uninstall-cleanup-isolation.v1.json`で別に固定します。`make uninstall-cleanup-isolation-audit`はrepository外rootの実CLI processを4 Adapterで実行し、対象SubjectのCache／Transactionだけを削除しながら、別Subject、利用者ファイル、共有State lockを保持します。このprobeはVendor runtime互換や実Subject配布の証明ではありません。
+
+Generic Targetの暗黙User root禁止は`contracts/generic-explicit-root-boundary.v1.json`で固定します。`make generic-explicit-root-boundary-audit`は7 CLI経路が明示root不足をFilesystem変更前に拒否することを実CLIで確認しますが、Client固有の探索DirectoryやVendor runtime互換を証明しません。
+
+Installerの広域Root拒否は`contracts/installer-root-safety-boundary.v1.json`で固定します。`make installer-root-safety-boundary-audit`はskill／state／cacheのFilesystem root指定を変更前に拒否しますが、同一rootとsymlink aliasは受理される既知Gapとして実CLIで再現されます。相互重複拒否とcanonicalizeのsource fix後に、固定offline lifecycle Evidenceを実再生成するまでGapを閉じません。
+
+CursorのProject互換Path探索は`contracts/adapter-discovery-conflict-gap.v1.json`で未完状態を固定します。`make adapter-discovery-conflict-gap-audit`は欠落を実CLIで再現して既存Skillが保持されることを確認しますが、互換性passにはしません。修正には両PathのConflict scan追加、Path別negative、固定offline配布Evidenceの実再生成、Core Evidence Dependency Gateが必要です。
 
 結果は文言一致ではなくRoute選択、参照したEvidence、Observable Outcomeで判定し、`kind: compatibility`または`kind: skill-eval`のEvidenceとしてSource DigestとHarness Digestを固定します。
 

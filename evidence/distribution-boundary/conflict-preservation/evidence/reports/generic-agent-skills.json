@@ -1,0 +1,61 @@
+{
+  "adapter": "generic-agent-skills",
+  "authorization_effect": "none",
+  "completion_effect": "none",
+  "distribution_effect": "none",
+  "execution": "real-atlas-cli-process",
+  "fixture_key_scope": "fixture-e2e-only-not-production-release",
+  "managed_modified": {
+    "attempts": {
+      "rollback": {
+        "conflict_managed_modified": true,
+        "conflict_unmanaged": false,
+        "exit_code": 1,
+        "output_digest": "sha256:0f72d7c7e3eb6a26ece899a1c32a116f2be6b85b3cf1e7cd6f7905385ff2e0c3",
+        "refusal_visible": true
+      },
+      "uninstall": {
+        "conflict_managed_modified": true,
+        "conflict_unmanaged": false,
+        "exit_code": 1,
+        "output_digest": "sha256:2f6bff6219e18534ea2914bc3fb7113ba3a4b252018f9cb195d490d1777b429f",
+        "refusal_visible": true
+      },
+      "update": {
+        "conflict_managed_modified": true,
+        "conflict_unmanaged": false,
+        "exit_code": 1,
+        "output_digest": "sha256:9bef9d827168363dbd6e0dd2f7d695c03c65fadbecaa3c3d72281dd7741f3f98",
+        "refusal_visible": true
+      },
+      "verify": {
+        "conflict_managed_modified": false,
+        "conflict_unmanaged": false,
+        "exit_code": 1,
+        "output_digest": "sha256:e7e4e9ee73d9e9cfcb56156d97465df5d9e9296eb647a6517b45d41afa04e841",
+        "refusal_visible": false
+      }
+    },
+    "state_retained": true,
+    "transaction_residue": [],
+    "tree_digest_after": "sha256:7d19eef25be107c458b21ca1bdc568b62392b80ea870a9731a552cc5e44104dd",
+    "tree_digest_before": "sha256:7d19eef25be107c458b21ca1bdc568b62392b80ea870a9731a552cc5e44104dd",
+    "tree_preserved": true
+  },
+  "network_accessed": false,
+  "root_scope": "repository-external-isolated-temporary-directory",
+  "schema_version": 1,
+  "temporary_roots_removed_after_capture": true,
+  "unmanaged_install": {
+    "conflict_managed_modified": false,
+    "conflict_unmanaged": true,
+    "exit_code": 1,
+    "output_digest": "sha256:5bc82dbc9ea208fc9bea8e7934a6de9b9426d36ead0685970f8f66cce00f4976",
+    "refusal_visible": true,
+    "transaction_residue": [],
+    "tree_digest_after": "sha256:d8a9a533d2490b5a1e5b67a20cc8943b1b4c46e50d05af97de31caba50e299f6",
+    "tree_digest_before": "sha256:d8a9a533d2490b5a1e5b67a20cc8943b1b4c46e50d05af97de31caba50e299f6",
+    "tree_preserved": true
+  },
+  "verdict": "pass-transaction-safety-only"
+}

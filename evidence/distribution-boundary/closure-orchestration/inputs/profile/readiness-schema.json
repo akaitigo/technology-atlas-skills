@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/technology-atlas-skills/schemas/public-release-fetch-readiness.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "scope",
+    "repository",
+    "closure_row",
+    "status",
+    "decision_packet",
+    "live_command",
+    "required_live_inputs",
+    "required_release_bindings",
+    "required_runtime_requirements",
+    "required_live_evidence",
+    "forbidden_substitutions",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "const": "public-release-fetch-readiness-001"
+    },
+    "scope": {
+      "const": "owner-managed-public-release-fetch-preflight-only"
+    },
+    "repository": {
+      "const": "akaitigo/technology-atlas-skills"
+    },
+    "closure_row": {
+      "const": "public-release-fetch"
+    },
+    "status": {
+      "const": "live-inputs-not-provided"
+    },
+    "decision_packet": {
+      "const": "contracts/public-release-fetch-decision-packet.v1.json"
+    },
+    "live_command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_managed",
+        "automatic_execution",
+        "network_required",
+        "command"
+      ],
+      "properties": {
+        "owner_managed": {
+          "const": true
+        },
+        "automatic_execution": {
+          "const": "forbidden"
+        },
+        "network_required": {
+          "const": true
+        },
+        "command": {
+          "const": "scripts/run-public-release-fetch-evidence.sh --tag <immutable-tag> --expected-commit <40-hex-commit> --expected-release-id <positive-integer> --subject <real-subject-id> --production-trust-store <owner-managed-path> --output <repository-external-evidence-root>"
+        }
+      }
+    },
+    "required_live_inputs": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_release_bindings": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_runtime_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_live_evidence": {
+      "type": "array",
+      "minItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_substitutions": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github_release_fetch",
+        "release_assets_observed",
+        "production_trust_verified",
+        "real_subject_package_distribution",
+        "owner_managed_live_command",
+        "authorization_effect",
+        "distribution_effect",
+        "completion_effect",
+        "distribution_complete",
+        "subject_definitive"
+      ],
+      "properties": {
+        "github_release_fetch": {
+          "const": "not-run"
+        },
+        "release_assets_observed": {
+          "const": "not-run"
+        },
+        "production_trust_verified": {
+          "const": "not-run"
+        },
+        "real_subject_package_distribution": {
+          "const": "not-run"
+        },
+        "owner_managed_live_command": {
+          "const": "required-not-run"
+        },
+        "authorization_effect": {
+          "const": "none"
+        },
+        "distribution_effect": {
+          "const": "none"
+        },
+        "completion_effect": {
+          "const": "none"
+        },
+        "distribution_complete": {
+          "const": false
+        },
+        "subject_definitive": {
+          "const": "not-asserted"
+        }
+      }
+    }
+  }
+}

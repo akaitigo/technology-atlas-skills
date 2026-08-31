@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "public-release-fetch-readiness-001",
+  "scope": "owner-managed-public-release-fetch-preflight-only",
+  "repository": "akaitigo/technology-atlas-skills",
+  "closure_row": "public-release-fetch",
+  "status": "live-inputs-not-provided",
+  "decision_packet": "contracts/public-release-fetch-decision-packet.v1.json",
+  "live_command": {
+    "owner_managed": true,
+    "automatic_execution": "forbidden",
+    "network_required": true,
+    "command": "scripts/run-public-release-fetch-evidence.sh --tag <immutable-tag> --expected-commit <40-hex-commit> --expected-release-id <positive-integer> --subject <real-subject-id> --production-trust-store <owner-managed-path> --output <repository-external-evidence-root>"
+  },
+  "required_live_inputs": [
+    "immutable-release-tag",
+    "exact-target-commit",
+    "published-release-id",
+    "production-trust-store",
+    "real-subject",
+    "evidence-output"
+  ],
+  "required_release_bindings": [
+    "signed-package-index",
+    "detached-index-signature",
+    "real-subject-package-artifacts"
+  ],
+  "required_runtime_requirements": [
+    "repository-external-isolated-install-roots"
+  ],
+  "required_live_evidence": [
+    "release-metadata-receipt",
+    "release-asset-name-size-digest-receipt",
+    "index-signature-verification",
+    "artifact-signature-and-digest-verification",
+    "at-least-one-real-subject-artifact-bound-to-current-source-and-evidence-graph",
+    "isolated-real-cli-fetch-verify-and-managed-cleanup-probe",
+    "evidence-dependency-graph-current"
+  ],
+  "forbidden_substitutions": [
+    "fixture-signing-key-as-production-trust",
+    "tracked-repository-archive-as-public-release-fetch",
+    "local-cache-as-public-release-fetch",
+    "synthetic-release-or-download-receipt",
+    "draft-or-prerelease-without-explicit-profile",
+    "mutable-tag-without-exact-target-commit-binding",
+    "fixture-subject-as-real-subject-package",
+    "matrix-pass-as-distribution-completion"
+  ],
+  "claim_boundary": {
+    "github_release_fetch": "not-run",
+    "release_assets_observed": "not-run",
+    "production_trust_verified": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "owner_managed_live_command": "required-not-run",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false,
+    "subject_definitive": "not-asserted"
+  }
+}

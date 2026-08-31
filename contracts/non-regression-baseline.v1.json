@@ -60,13 +60,55 @@
       "technology-atlas-skills"
     ],
     "required_subject_candidates": [
-      {"subject":"argocd","atlas_id":"argocd-reference-atlas","router_id":"argocd-atlas-router","repository":"akaitigo/argocd-reference-atlas","source_status":"fixed-digest-bound"},
-      {"subject":"flutter","atlas_id":"flutter-reference-atlas","router_id":"flutter-reference-router","repository":"akaitigo/flutter-reference-atlas","source_status":"release-unbound-fail-closed"},
-      {"subject":"frontend-behavior","atlas_id":"frontend-behavior-atlas","router_id":"fe-behavior-advisor","repository":"akaitigo/frontend-behavior-atlas","source_status":"fixed-digest-bound"},
-      {"subject":"kotlin","atlas_id":"kotlin-reference-atlas","router_id":"kotlin-reference-router","repository":"akaitigo/kotlin-reference-atlas","source_status":"release-unbound-fail-closed"},
-      {"subject":"postgresql","atlas_id":"postgresql-reference-atlas","router_id":"postgresql-atlas","repository":"akaitigo/postgresql-reference-atlas","source_status":"release-unbound-fail-closed"},
-      {"subject":"rabbitmq","atlas_id":"rabbitmq-reference-atlas","router_id":"rabbitmq-reference-router","repository":"akaitigo/rabbitmq-reference-atlas","source_status":"fixed-digest-bound"},
-      {"subject":"zero-trust","atlas_id":"zero-trust-reference-atlas","router_id":"zero-trust-router","repository":"akaitigo/zero-trust-reference-atlas","source_status":"release-unbound-fail-closed"}
+      {
+        "subject": "argocd",
+        "atlas_id": "argocd-reference-atlas",
+        "router_id": "argocd-atlas-router",
+        "repository": "akaitigo/argocd-reference-atlas",
+        "source_status": "fixed-digest-bound"
+      },
+      {
+        "subject": "flutter",
+        "atlas_id": "flutter-reference-atlas",
+        "router_id": "flutter-reference-router",
+        "repository": "akaitigo/flutter-reference-atlas",
+        "source_status": "release-unbound-fail-closed"
+      },
+      {
+        "subject": "frontend-behavior",
+        "atlas_id": "frontend-behavior-atlas",
+        "router_id": "fe-behavior-advisor",
+        "repository": "akaitigo/frontend-behavior-atlas",
+        "source_status": "fixed-digest-bound"
+      },
+      {
+        "subject": "kotlin",
+        "atlas_id": "kotlin-reference-atlas",
+        "router_id": "kotlin-reference-router",
+        "repository": "akaitigo/kotlin-reference-atlas",
+        "source_status": "release-unbound-fail-closed"
+      },
+      {
+        "subject": "postgresql",
+        "atlas_id": "postgresql-reference-atlas",
+        "router_id": "postgresql-atlas",
+        "repository": "akaitigo/postgresql-reference-atlas",
+        "source_status": "release-unbound-fail-closed"
+      },
+      {
+        "subject": "rabbitmq",
+        "atlas_id": "rabbitmq-reference-atlas",
+        "router_id": "rabbitmq-reference-router",
+        "repository": "akaitigo/rabbitmq-reference-atlas",
+        "source_status": "fixed-digest-bound"
+      },
+      {
+        "subject": "zero-trust",
+        "atlas_id": "zero-trust-reference-atlas",
+        "router_id": "zero-trust-router",
+        "repository": "akaitigo/zero-trust-reference-atlas",
+        "source_status": "release-unbound-fail-closed"
+      }
     ],
     "subjects": [
       {
@@ -74,7 +116,9 @@
         "commit": "9a92d451641c72671322690cbc6548afbab16a0d",
         "status": "incomplete",
         "total_axes": 18,
-        "satisfied_axes": ["non-regression-gate"],
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
         "partial_axes": [
           "authority-body-digestion",
           "surface-atomic-behavior-variant",
@@ -92,14 +136,19 @@
           "skill-eval",
           "rights-provenance"
         ],
-        "missing_axes": ["scenario-performance", "integrated-reference-system"]
+        "missing_axes": [
+          "scenario-performance",
+          "integrated-reference-system"
+        ]
       },
       {
         "subject": "frontend-behavior",
         "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
         "status": "incomplete",
         "total_axes": 18,
-        "satisfied_axes": ["non-regression-gate"],
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
         "partial_axes": [
           "authority-body-digestion",
           "surface-atomic-behavior-variant",
@@ -125,7 +174,9 @@
         "commit": "9c7a9a3a504e68c15554276565e5913a028bd99a",
         "status": "incomplete",
         "total_axes": 18,
-        "satisfied_axes": ["non-regression-gate"],
+        "satisfied_axes": [
+          "non-regression-gate"
+        ],
         "partial_axes": [
           "authority-body-digestion",
           "surface-atomic-behavior-variant",
@@ -142,7 +193,11 @@
           "skill-eval",
           "rights-provenance"
         ],
-        "missing_axes": ["scenario-migration", "scenario-performance", "integrated-reference-system"]
+        "missing_axes": [
+          "scenario-migration",
+          "scenario-performance",
+          "integrated-reference-system"
+        ]
       }
     ]
   },
@@ -184,7 +239,12 @@
       "source_status": "fixed-checkpoint-bound-incomplete",
       "release_status": "not-published",
       "source_forward_eval": "fail-6-of-10-independent-routing-responses",
-      "source_failed_case_ids": ["forward.choose.queue-type", "forward.verify.stomp", "forward.operate.metrics", "forward.troubleshoot.partition"],
+      "source_failed_case_ids": [
+        "forward.choose.queue-type",
+        "forward.verify.stomp",
+        "forward.operate.metrics",
+        "forward.troubleshoot.partition"
+      ],
       "report_source_forward_eval": "fail-6/10",
       "evidence_dependency": "stale-fail-closed",
       "missing_required_input": ".agents/skills/rabbitmq-reference-router/scripts/route.py",
@@ -260,7 +320,12 @@
       "completion_effect": "none",
       "distribution_effect": "none"
     },
-    "required_route_bindings": ["target", "variant", "authority", "runtime-evidence"],
+    "required_route_bindings": [
+      "target",
+      "variant",
+      "authority",
+      "runtime-evidence"
+    ],
     "fail_closed_conditions": [
       "ambiguous-no-match",
       "unknown-no-match",
@@ -273,7 +338,9 @@
       "contract_passed": 112,
       "routed_cells": 111,
       "routing_gaps": 1,
-      "routing_gap_ids": ["skill.build.failure-recovery"],
+      "routing_gap_ids": [
+        "skill.build.failure-recovery"
+      ],
       "partial_coverage_cells": 48,
       "independent_forward_eval": "not-run",
       "reproducible_replay": "not-run",
@@ -334,24 +401,41 @@
       "install-all-keeps-unavailable-subject-gap-visible",
       "current-fixture-subject-graph-is-signed-without-completion-promotion",
       "argocd-graph-omits-current-router-input-and-stays-stale",
-      "rabbitmq-graph-omits-current-router-input-and-stays-stale"
+      "rabbitmq-graph-omits-current-router-input-and-stays-stale",
+      "public-release-fetch-preflight-graph-does-not-close-live-gap",
+      "conflict-preservation-graph-binds-real-cli-without-distribution-promotion",
+      "distribution-closure-orchestration-binds-supporting-evidence-and-retains-gaps"
     ],
-    "input_kinds": ["source", "harness", "runtime", "profile"],
-    "required_structures": ["scenario-proof-index", "scenario-closure-plan"],
+    "input_kinds": [
+      "source",
+      "harness",
+      "runtime",
+      "profile"
+    ],
+    "required_structures": [
+      "scenario-proof-index",
+      "scenario-closure-plan"
+    ],
     "forbidden_actions": [
       "rewrite-digest-without-actual-rerun",
       "move-evidence-outside-required-set",
       "shrink-scenario-proof-structure",
       "shrink-scenario-closure-plan"
     ],
-    "fail_closed_outputs": ["completion-answer", "recommendation-answer"],
+    "fail_closed_outputs": [
+      "completion-answer",
+      "recommendation-answer"
+    ],
     "fixture_graph_path": "fixtures/fixture-router-atlas/evidence/dependency-graph.json",
     "fixture_current_version": "v1.0.0",
     "fixture_current_status": "current-gate-passed",
     "legacy_status": "missing-graph-fail-closed",
     "frontend_status": "missing-graph-fail-closed",
     "argocd_status": "stale-fail-closed",
-    "rabbitmq_status": "stale-fail-closed"
+    "rabbitmq_status": "stale-fail-closed",
+    "closure_orchestration_graph_path": "evidence/distribution-boundary/closure-orchestration/evidence/dependency-graph.json",
+    "closure_orchestration_graph_digest": "sha256:8dae1a06aa5ae9c91b208e819acaa5729e134bef1d0cf5d88a87bacb76e4dc4d",
+    "closure_orchestration_graph_status": "current-orchestration-gaps-retained"
   },
   "distribution_boundary": {
     "contract_path": "contracts/distribution-boundary.v1.json",
@@ -392,7 +476,367 @@
     "real_subject_package_distribution": "not-run",
     "subject_definitive": "not-asserted",
     "distribution_complete": false,
-    "completion_effect": "none"
+    "completion_effect": "none",
+    "readiness_contract_path": "contracts/public-release-fetch-readiness.v1.json",
+    "readiness_contract_digest": "sha256:c8fc580608492ecc5f2f658607230d9a1d4436124922db30ccfa60d6fd664211",
+    "readiness_decision_path": "contracts/public-release-fetch-decision-packet.v1.json",
+    "readiness_decision_digest": "sha256:71ab6ef29c9d9a1c531ce6ef1da9b540f459b339ddf8d12aa52bf55b8aadfc1f",
+    "readiness_eval_path": "evals/public-release-fetch-readiness/cases.json",
+    "readiness_eval_digest": "sha256:71f32f96952670792f54c404fbf393b5eef833a1b8de5994c3298d7ebab18848",
+    "readiness_generator_path": "scripts/generate-public-release-fetch-readiness.py",
+    "readiness_generator_digest": "sha256:527a2e841b6ef83ea296e54e4b6e480ddc91d7bcd069b09af917562fd1e07768",
+    "readiness_verifier_path": "scripts/verify-public-release-fetch-readiness.py",
+    "readiness_verifier_digest": "sha256:ac0b33a97ddeece8a4613f5d6a4f2e6577095f9148672ff6069f4086b7bd14d1",
+    "readiness_negative_path": "scripts/test-public-release-fetch-readiness.py",
+    "readiness_negative_digest": "sha256:b4b7a9b35f82a4b9382ff37ebcefc95a5963c20d9e07e703c1f41b678df09e0a",
+    "readiness_live_runner_path": "scripts/run-public-release-fetch-evidence.sh",
+    "readiness_live_runner_digest": "sha256:2cec3dd76ec94fa8e200838f4cb8eb1d7f906342333d9000ddb134d4ae5b323d",
+    "readiness_attestation_path": "evidence/distribution-boundary/public-release-fetch-readiness/evidence/reports/readiness-attestation.json",
+    "readiness_attestation_digest": "sha256:abfe4acad2da33ce8d666c2275f97c50a8cf0d8ce631f76658c014c3e0a25031",
+    "readiness_signature_path": "evidence/distribution-boundary/public-release-fetch-readiness/evidence/reports/readiness-attestation.json.sig",
+    "readiness_signature_digest": "sha256:701b3e30f9d1acdd62198a7218f9e834ff60824fbd57c74cbb22f5acc78aa4e1",
+    "readiness_graph_path": "evidence/distribution-boundary/public-release-fetch-readiness/evidence/dependency-graph.json",
+    "readiness_graph_digest": "sha256:fb205cb2efbfb2be488a48c53941d890347896b4d32ac93a019ebd607fa0e133",
+    "readiness_closure_path": "evidence/distribution-boundary/public-release-fetch-readiness/evidence/scenarios/closure-plan.json",
+    "readiness_closure_digest": "sha256:9dbad05cd85988c08c23fe5ea04ebf9a21895cf5bca89462a58070f0ee95e899",
+    "readiness_required_case_ids": [
+      "owner-managed-live-command-is-not-auto-executed",
+      "owner-decision-packet-retains-six-pending-owner-inputs",
+      "production-trust-is-outside-release-assets",
+      "fixture-key-cannot-satisfy-production-trust",
+      "tracked-archive-cannot-satisfy-public-fetch",
+      "release-tag-is-bound-to-exact-target-commit",
+      "signed-index-and-isolated-runtime-roots-remain-required",
+      "release-and-assets-require-live-receipts",
+      "real-subject-fetch-probe-cannot-promote-four-adapter-lifecycle",
+      "preflight-has-no-authorization-distribution-or-completion-effect",
+      "closure-row-remains-not-run-until-live-evidence-is-current"
+    ],
+    "readiness_status": "pass-boundary-only-live-not-run",
+    "readiness_authorization_effect": "none",
+    "readiness_distribution_effect": "none",
+    "readiness_completion_effect": "none",
+    "conflict_contract_path": "contracts/conflict-preservation-boundary.v1.json",
+    "conflict_contract_digest": "sha256:480edf60a895593354d9fbe0e08835b0206f0e13ff75def006eb169edfab261c",
+    "conflict_eval_path": "evals/conflict-preservation/cases.json",
+    "conflict_eval_digest": "sha256:edd97c0e25a5a588806a1b0181c80f2c5ae5d9941402d73bb48eeeab6ad8f7ef",
+    "conflict_generator_path": "scripts/generate-conflict-preservation-evidence.py",
+    "conflict_generator_digest": "sha256:daf83bc0afd4c5971afebdcc9d1525b83ffd4d940d855ccb39537a638556cd5d",
+    "conflict_verifier_path": "scripts/verify-conflict-preservation-evidence.py",
+    "conflict_verifier_digest": "sha256:ef43913ec1ff13c1aaa0ae865872c70e25a7c26b9dd377ed6162eb1b8361f8ce",
+    "conflict_negative_path": "scripts/test-conflict-preservation-evidence.py",
+    "conflict_negative_digest": "sha256:bce15a71b2f2563622d72e684b5ad596add58e8994d262b5b84834032e38254f",
+    "conflict_summary_path": "evidence/distribution-boundary/conflict-preservation/evidence/reports/summary.json",
+    "conflict_summary_digest": "sha256:66ff17f7d642b9a79f6b69fbc23a1840122426355ec0ee86d1aeab85048440e9",
+    "conflict_graph_path": "evidence/distribution-boundary/conflict-preservation/evidence/dependency-graph.json",
+    "conflict_graph_digest": "sha256:9b0cca4114b12b99ebd2009e58415ecdd1699b91eb617d3b1555cdc95bbe7851",
+    "conflict_closure_path": "evidence/distribution-boundary/conflict-preservation/evidence/scenarios/closure-plan.json",
+    "conflict_closure_digest": "sha256:31785e0790662e716f360d3af6513099e688d16f05d2ce49b4ac320860212d38",
+    "conflict_required_case_ids": [
+      "unmanaged-install-conflict-preserves-user-tree",
+      "yes-does-not-override-unmanaged-conflict",
+      "modified-managed-tree-fails-verify",
+      "yes-does-not-override-update-conflict",
+      "yes-does-not-override-rollback-conflict",
+      "yes-does-not-override-uninstall-conflict",
+      "rejected-operations-retain-tree-and-state",
+      "rejected-operations-leave-no-transaction-residue",
+      "all-four-adapters-have-independent-reports",
+      "fixture-proof-has-no-completion-or-distribution-effect"
+    ],
+    "conflict_status": "pass-transaction-safety-only",
+    "conflict_authorization_effect": "none",
+    "conflict_distribution_effect": "none",
+    "conflict_completion_effect": "none",
+    "adapter_schema_path": "schemas/adapter-manifest.v1.schema.json",
+    "adapter_schema_digest": "sha256:4250fcea219081c70fe2823bee902f9da6b8acdb71ab6e43bbdc8a8068d1e2c5",
+    "adapter_contract_path": "contracts/adapter-lifecycle-parity.v1.json",
+    "adapter_contract_digest": "sha256:b28f902801bafad4d89deb690d48c2a6a7ad269f48e2f9b7f1c3b6c52850ea7a",
+    "adapter_eval_path": "evals/adapter-lifecycle-parity/cases.json",
+    "adapter_eval_digest": "sha256:7014e3a3323f919f22afb07a44fc8517332c3f0db77389cc6382a452e5a36114",
+    "adapter_verifier_path": "scripts/verify-adapter-lifecycle-parity.py",
+    "adapter_verifier_digest": "sha256:c1bac486db8b0e612b1b22d30c8c1af2dd77547f77dfe39b2a1a2cf7c59007be",
+    "adapter_negative_path": "scripts/test-adapter-lifecycle-parity.py",
+    "adapter_negative_digest": "sha256:7d1b77792f074cfdf00eb0e694d3f5412790de2982f6c1eb264e29589d16f37b",
+    "adapter_required_case_ids": [
+      "all-four-adapter-manifests-satisfy-schema",
+      "source-and-packaged-adapter-manifests-remain-identical",
+      "all-required-cli-operations-remain-present",
+      "all-safety-invariants-remain-required",
+      "generic-user-install-remains-explicit-root-only",
+      "cursor-compatibility-paths-remain-conflict-inputs",
+      "skill-manifest-cannot-grant-host-authorization",
+      "offline-and-live-substitutions-remain-forbidden",
+      "vendor-runtime-and-real-distribution-remain-not-run",
+      "contract-pass-has-no-authorization-distribution-or-completion-effect"
+    ],
+    "adapter_required_operations": [
+      "list",
+      "install-subject",
+      "install-all",
+      "install-target-selection",
+      "update",
+      "verify",
+      "rollback",
+      "uninstall"
+    ],
+    "adapter_contract_scope": "static-distribution-contract-only",
+    "adapter_vendor_runtime": "not-run",
+    "adapter_authorization_effect": "none",
+    "adapter_distribution_effect": "none",
+    "adapter_completion_effect": "none",
+    "cleanup_schema_path": "schemas/uninstall-cleanup-isolation.v1.schema.json",
+    "cleanup_schema_digest": "sha256:bbc954edc301329b61e2483eacb368f0afd2e4e90ca976ab886e93536f5c0e5e",
+    "cleanup_contract_path": "contracts/uninstall-cleanup-isolation.v1.json",
+    "cleanup_contract_digest": "sha256:0c14409ecec3e9b1c37408b16faf06f896b52a5ba712209e4a3a6298a561b545",
+    "cleanup_eval_path": "evals/uninstall-cleanup-isolation/cases.json",
+    "cleanup_eval_digest": "sha256:f8bc3eb8d0a51f35f89f1c9f5b3c4a96e9922d68b25f79bbc710ab0d3ed7a45f",
+    "cleanup_verifier_path": "scripts/verify-uninstall-cleanup-isolation.py",
+    "cleanup_verifier_digest": "sha256:fd9eb2708018e4ebc9aa6eac2765705ac4f636d3a3e0666fc370a7d0e2861d77",
+    "cleanup_negative_path": "scripts/test-uninstall-cleanup-isolation.py",
+    "cleanup_negative_digest": "sha256:ecc9c168291599d102844ead20e665ddfa84beb923ff15689d5e43dd1ec4d8be",
+    "cleanup_audit_path": "scripts/uninstall-cleanup-isolation-audit.sh",
+    "cleanup_audit_digest": "sha256:e04f5d007799365de263416b9e06b1b7b003216d3f76f3854a1e1a3d469268d8",
+    "cleanup_probe_path": "scripts/run-uninstall-cleanup-isolation.py",
+    "cleanup_probe_digest": "sha256:c356d0144b35ace72020485fb215a634a1f19fc30328699bad9e89e8cc661110",
+    "cleanup_required_case_ids": [
+      "selected-subject-cache-is-removed",
+      "selected-subject-transaction-residue-is-removed",
+      "other-subject-cache-is-preserved",
+      "other-subject-transaction-residue-is-preserved",
+      "unrelated-user-files-are-preserved",
+      "shared-state-lock-is-preserved",
+      "cleanup-contract-applies-to-all-four-adapters",
+      "real-cli-probe-has-no-authorization-distribution-or-completion-effect"
+    ],
+    "cleanup_scope": "targeted-filesystem-safety-contract-and-real-cli-probe",
+    "cleanup_public_release_fetch": "not-run",
+    "cleanup_subject_distribution": "not-run",
+    "cleanup_vendor_runtime": "not-run",
+    "cleanup_authorization_effect": "none",
+    "cleanup_distribution_effect": "none",
+    "cleanup_completion_effect": "none",
+    "discovery_gap_schema_path": "schemas/adapter-discovery-conflict-gap.v1.schema.json",
+    "discovery_gap_schema_digest": "sha256:79334f88ed8117917c3449f49d6fae4e0ab89a13cec99f7e52fc68a045bcc9c3",
+    "discovery_gap_contract_path": "contracts/adapter-discovery-conflict-gap.v1.json",
+    "discovery_gap_contract_digest": "sha256:ffc923f89aafc255a90dbadcb5b8b58a59e6c25736250fa35e92e0383142ff02",
+    "discovery_gap_eval_path": "evals/adapter-discovery-conflict-gap/cases.json",
+    "discovery_gap_eval_digest": "sha256:bedfd29f82cbb2b6a7878a2d593c6defc80b9b0f078692d28bce271596d1060e",
+    "discovery_gap_verifier_path": "scripts/verify-adapter-discovery-conflict-gap.py",
+    "discovery_gap_verifier_digest": "sha256:db6a0f62ce8aee287f4f59cc85ab28975acc875bf7a576a2ff240d73a4b11593",
+    "discovery_gap_negative_path": "scripts/test-adapter-discovery-conflict-gap.py",
+    "discovery_gap_negative_digest": "sha256:19fd218f67c740909e7f36c633004c3fb5d2f4793c8e88a951923cf685d5bd1b",
+    "discovery_gap_audit_path": "scripts/adapter-discovery-conflict-gap-audit.sh",
+    "discovery_gap_audit_digest": "sha256:8dec8f749c6efa5f084cff261a8ec5fe4b6969debbdae03c78b2d80c0ce00a8e",
+    "discovery_gap_probe_path": "scripts/run-adapter-discovery-conflict-gap.py",
+    "discovery_gap_probe_digest": "sha256:4e826470c6233d7964b42c8d77fc48455292e209523241a9e95d407312b1cdd2",
+    "discovery_gap_required_case_ids": [
+      "all-four-adapters-remain-in-compatibility-denominator",
+      "cursor-manifest-declares-project-claude-compatibility-path",
+      "cursor-manifest-declares-project-codex-compatibility-path",
+      "real-cli-reproduces-missing-project-claude-conflict",
+      "real-cli-reproduces-missing-project-codex-conflict",
+      "existing-project-skill-remains-byte-preserved",
+      "source-fix-requires-fixed-offline-evidence-refresh",
+      "known-gap-cannot-promote-compatibility-distribution-or-completion"
+    ],
+    "discovery_gap_status": "incomplete-known-gap-reproduced",
+    "discovery_gap_missing_paths": [
+      ".claude/skills/{skill_id}",
+      ".codex/skills/{skill_id}"
+    ],
+    "discovery_adapter_compatibility_complete": false,
+    "discovery_public_release_fetch": "not-run",
+    "discovery_subject_distribution": "not-run",
+    "discovery_vendor_runtime": "not-run",
+    "discovery_authorization_effect": "none",
+    "discovery_distribution_effect": "none",
+    "discovery_completion_effect": "none",
+    "generic_root_schema_path": "schemas/generic-explicit-root-boundary.v1.schema.json",
+    "generic_root_schema_digest": "sha256:5c9b02ad7aab82439c70b431737846c281a81497644dfac3e8a12c08eb014dac",
+    "generic_root_contract_path": "contracts/generic-explicit-root-boundary.v1.json",
+    "generic_root_contract_digest": "sha256:2c6ac78b2ca99810e20e4cfba137fb2929d3706ed3dc1e42f9ec4ced3cc3da2b",
+    "generic_root_eval_path": "evals/generic-explicit-root-boundary/cases.json",
+    "generic_root_eval_digest": "sha256:151df4f0d16d1d544b4e01dae2694dfc15c3bea315f51cbcd96fbf6c0caae002",
+    "generic_root_verifier_path": "scripts/verify-generic-explicit-root-boundary.py",
+    "generic_root_verifier_digest": "sha256:b4b4e4abadd548170b055ec5da7e50070b2a91b8d615bf9c14e1bad60df381d7",
+    "generic_root_negative_path": "scripts/test-generic-explicit-root-boundary.py",
+    "generic_root_negative_digest": "sha256:96b15183a1d4f918c22f6debbbfbda85b4cd6d9adea8144f58f36fbfefee090c",
+    "generic_root_audit_path": "scripts/generic-explicit-root-boundary-audit.sh",
+    "generic_root_audit_digest": "sha256:51cb64ac532dabaacc26747aedf8f5fde507a82ba5c2becc5259e305334fd745",
+    "generic_root_probe_path": "scripts/run-generic-explicit-root-boundary.py",
+    "generic_root_probe_digest": "sha256:3282dc416c4e398ce838dc7afead160e46006e0b674386350dc9831785dee45b",
+    "generic_root_required_case_ids": [
+      "generic-list-requires-explicit-root",
+      "generic-install-subject-requires-explicit-root",
+      "generic-install-all-requires-explicit-root",
+      "generic-update-requires-explicit-root",
+      "generic-verify-requires-explicit-root",
+      "generic-rollback-requires-explicit-root",
+      "generic-uninstall-requires-explicit-root",
+      "generic-root-rejection-precedes-home-state-cache-or-project-mutation",
+      "generic-root-probe-has-no-authorization-distribution-or-completion-effect"
+    ],
+    "generic_root_required_commands": [
+      "list",
+      "install-subject",
+      "install-all",
+      "update",
+      "verify",
+      "rollback",
+      "uninstall"
+    ],
+    "generic_root_required_non_mutation": [
+      "home-skill-tree",
+      "project-skill-tree",
+      "installer-state",
+      "artifact-cache"
+    ],
+    "generic_root_status": "current-safety-only",
+    "generic_root_vendor_runtime": "not-run",
+    "generic_root_authorization_effect": "none",
+    "generic_root_distribution_effect": "none",
+    "generic_root_completion_effect": "none",
+    "root_safety_schema_path": "schemas/installer-root-safety-boundary.v1.schema.json",
+    "root_safety_schema_digest": "sha256:c2ef3acf336eb6c0ad8de8c0a9dcab7b0f462dc29f3d13d4565ce0d07ce8f535",
+    "root_safety_contract_path": "contracts/installer-root-safety-boundary.v1.json",
+    "root_safety_contract_digest": "sha256:984f37d9dc520a0a76c4f3b5e78677b11471bf76fd496f78ce19bb2e898a0e4c",
+    "root_safety_eval_path": "evals/installer-root-safety-boundary/cases.json",
+    "root_safety_eval_digest": "sha256:37d4431908f9419270d4ea4d9fb192cb66d86096c6adb544fcf117e1ae58309a",
+    "root_safety_verifier_path": "scripts/verify-installer-root-safety-boundary.py",
+    "root_safety_verifier_digest": "sha256:2e72e2afd1e47f8978e1db1b57321029028092ce0cb38382cbe999c03b357e65",
+    "root_safety_negative_path": "scripts/test-installer-root-safety-boundary.py",
+    "root_safety_negative_digest": "sha256:b0bfd3b92ee8c2c22c0cbb64cbdc95ffc40040b132af06a85f3447268308782d",
+    "root_safety_audit_path": "scripts/installer-root-safety-boundary-audit.sh",
+    "root_safety_audit_digest": "sha256:996b5f364d281674207cffb609812a969ac6642362a06f2daad44ab53fb85cf8",
+    "root_safety_probe_path": "scripts/run-installer-root-safety-boundary.py",
+    "root_safety_probe_digest": "sha256:d22039a43cf2c8c2fa2d7921ec066139a1406c42bf8c60cdb1a1289260f9a2cc",
+    "root_safety_required_case_ids": [
+      "filesystem-root-is-rejected-as-skill-root",
+      "filesystem-root-is-rejected-as-state-root",
+      "filesystem-root-is-rejected-as-cache-directory",
+      "root-rejection-precedes-index-state-cache-or-skill-mutation",
+      "exact-shared-root-acceptance-is-retained-as-known-gap",
+      "symlink-alias-root-acceptance-is-retained-as-known-gap",
+      "root-safety-gap-does-not-promote-runtime-distribution-or-completion"
+    ],
+    "root_safety_required_options": [
+      "skill-root",
+      "state-root",
+      "cache-dir"
+    ],
+    "root_safety_required_non_mutation": [
+      "isolated-home",
+      "isolated-project",
+      "installer-state",
+      "artifact-cache"
+    ],
+    "root_safety_required_gap_observations": [
+      "exact-shared-root-accepted",
+      "symlink-alias-root-accepted"
+    ],
+    "root_safety_closure_requirements": [
+      "reject-equal-or-overlapping-roots-before-mutation",
+      "canonicalize-existing-symlink-components",
+      "path-specific-negative-fixtures",
+      "regenerate-fixed-signed-offline-lifecycle",
+      "evidence-dependency-gate"
+    ],
+    "root_safety_status": "filesystem-root-rejected-overlap-gaps-reproduced-incomplete",
+    "root_safety_symlink_resolution": "known-gap-reproduced-incomplete",
+    "root_safety_overlap_detection": "known-gap-reproduced-incomplete",
+    "root_safety_source_fix_applied": false,
+    "root_safety_fixed_evidence_refreshed": false,
+    "root_safety_vendor_runtime": "not-run",
+    "root_safety_authorization_effect": "none",
+    "root_safety_distribution_effect": "none",
+    "root_safety_completion_effect": "none",
+    "offline_miss_schema_path": "schemas/offline-cache-miss-boundary.v1.schema.json",
+    "offline_miss_schema_digest": "sha256:56e294b880290c0d3b5f592ed9765b8cbf3bf709f152b573c61d5e09455dc11b",
+    "offline_miss_contract_path": "contracts/offline-cache-miss-boundary.v1.json",
+    "offline_miss_contract_digest": "sha256:8cc28bfe3bc99adbc04af6a5a5b5d79492f3eee5a37e4f75bce27bc887bc3e42",
+    "offline_miss_eval_path": "evals/offline-cache-miss-boundary/cases.json",
+    "offline_miss_eval_digest": "sha256:e25310d79c3bda20d8c725646f40c5fc050e4194cab98a2097a9ea3c31b6587c",
+    "offline_miss_verifier_path": "scripts/verify-offline-cache-miss-boundary.py",
+    "offline_miss_verifier_digest": "sha256:5cd066169fc36caebf6dabc164b14a6df2a21b17751cc9745128803f8c5ee7e1",
+    "offline_miss_negative_path": "scripts/test-offline-cache-miss-boundary.py",
+    "offline_miss_negative_digest": "sha256:1272263cf7ed7577c16263aa9bdd45d1f21383ce18a819218245a7c8145ffa22",
+    "offline_miss_audit_path": "scripts/offline-cache-miss-boundary-audit.sh",
+    "offline_miss_audit_digest": "sha256:35215822cd05f8f5addc73451166b04ccb7d33caf099e604c8de5fdb153c4241",
+    "offline_miss_probe_path": "scripts/run-offline-cache-miss-boundary.py",
+    "offline_miss_probe_digest": "sha256:ed173075d3dbeb27f7726842b1f2220c78f6d7dc0dee8b598f27dcf7bbbbf743",
+    "offline_miss_required_case_ids": [
+      "codex-offline-empty-cache-rejected",
+      "claude-code-offline-empty-cache-rejected",
+      "cursor-offline-empty-cache-rejected",
+      "generic-agent-skills-offline-empty-cache-rejected",
+      "offline-cache-miss-precedes-source-or-network-fetch",
+      "offline-cache-miss-preserves-skill-state-and-cache-content",
+      "offline-cache-miss-probe-has-no-authorization-distribution-or-completion-effect"
+    ],
+    "offline_miss_required_non_mutation": [
+      "managed-skill-tree",
+      "installer-state-record",
+      "artifact-cache-content"
+    ],
+    "offline_miss_status": "current-safety-only",
+    "offline_miss_source_fallback": "forbidden-not-attempted",
+    "offline_miss_network_accessed": false,
+    "offline_miss_vendor_runtime": "not-run",
+    "offline_miss_authorization_effect": "none",
+    "offline_miss_distribution_effect": "none",
+    "offline_miss_completion_effect": "none",
+    "cursor_remediation_schema_path": "schemas/cursor-discovery-remediation-readiness.v1.schema.json",
+    "cursor_remediation_schema_digest": "sha256:65b7aa2d3317f7cc217e7aa5d663302b857ce0d40c7a7d9f9d37b19ee5bac668",
+    "cursor_remediation_contract_path": "contracts/cursor-discovery-remediation-readiness.v1.json",
+    "cursor_remediation_contract_digest": "sha256:ca39a47277fc861c05ff78ff5ded0d7d55d477a25ba8e1bd15fae6dd2fb95efd",
+    "cursor_remediation_eval_path": "evals/cursor-discovery-remediation-readiness/cases.json",
+    "cursor_remediation_eval_digest": "sha256:dda96c0017988fd3da7f802d88052cf392be3cbb1160c9ad47a4459df0b214e8",
+    "cursor_remediation_verifier_path": "scripts/verify-cursor-discovery-remediation-readiness.py",
+    "cursor_remediation_verifier_digest": "sha256:ac2d7053de5b242358094ad2ab912b4da8447c016213bdc587e3705bb8f7e990",
+    "cursor_remediation_negative_path": "scripts/test-cursor-discovery-remediation-readiness.py",
+    "cursor_remediation_negative_digest": "sha256:271a68d4ce2e0740895628e28bfdf0f6edc973b02ad356b793b602b35056f1e4",
+    "cursor_remediation_audit_path": "scripts/cursor-discovery-remediation-readiness-audit.sh",
+    "cursor_remediation_audit_digest": "sha256:c9451b51f4898907722a13cb6794374abf236d3a2dc7bff1b4d0c8802e97fa6f",
+    "cursor_remediation_required_case_ids": [
+      "current-conflict-source-digest-is-pinned",
+      "both-cursor-project-compatibility-paths-remain-pending",
+      "fixed-offline-graph-is-current-only-for-pre-fix-source",
+      "source-change-makes-fixed-offline-evidence-stale",
+      "atomic-closure-requires-real-cli-rerun-and-core-gate",
+      "readiness-does-not-promote-compatibility-distribution-or-completion"
+    ],
+    "cursor_remediation_pending_paths": [
+      ".claude/skills/{skill_id}",
+      ".codex/skills/{skill_id}"
+    ],
+    "cursor_remediation_status": "heavy-rerun-required-before-gap-closure",
+    "cursor_remediation_heavy_status": "prohibited-current-session-not-run",
+    "cursor_remediation_completion_effect": "none",
+    "core_root_lock_path": "contracts/core.lock.json",
+    "core_root_lock_digest": "sha256:7ff55ab818347000fdbeded4adebde6ef4ff3510cdb7e359b631b46ebf18a456",
+    "core_root_definitive_lock_path": "contracts/core-definitive-v2.lock.json",
+    "core_root_definitive_lock_digest": "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e",
+    "core_root_evidence_reference_path": "contracts/evidence-dependency-references.json",
+    "core_root_evidence_reference_digest": "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949",
+    "readiness_schema_path": "schemas/public-release-fetch-readiness.v1.schema.json",
+    "readiness_schema_digest": "sha256:c6d6957f0db0aaea662ad82e34f76094fca0a8af1247036f5c1ff84d72d151c8",
+    "readiness_owner_inputs": [
+      "immutable-release-tag",
+      "exact-target-commit",
+      "published-release-id",
+      "production-trust-store",
+      "real-subject",
+      "evidence-output"
+    ],
+    "readiness_release_bindings": [
+      "signed-package-index",
+      "detached-index-signature",
+      "real-subject-package-artifacts"
+    ],
+    "readiness_runtime_requirements": [
+      "repository-external-isolated-install-roots"
+    ]
   },
   "repository_admission": {
     "repo_contract_path": "repo.yaml",
@@ -449,6 +893,48 @@
       "control-plane-dco",
       "control-plane-ci"
     ],
+    "verify_target_requirements": [
+      "publication-audit",
+      "verify-evidence"
+    ],
+    "verify_public_ci_target_requirements": [
+      "publication-audit",
+      "verify-evidence"
+    ],
+    "publication_audit_bound_artifacts": [
+      "public_release_readiness_schema",
+      "public_release_readiness_contract",
+      "public_release_readiness_decision",
+      "real_subject_preflight_schema",
+      "real_subject_preflight_contract",
+      "vendor_runtime_preflight_schema",
+      "vendor_runtime_preflight_contract",
+      "publication_candidate_schema",
+      "publication_candidate_contract",
+      "publication_candidate_materializer",
+      "publication_candidate_verifier",
+      "publication_content_audit",
+      "publication_candidate_audit",
+      "publication_candidate_negative",
+      "publication_replay_schema",
+      "publication_replay_contract",
+      "publication_replay_verifier",
+      "publication_replay_audit",
+      "publication_replay_negative",
+      "core_lock",
+      "core_definitive_lock",
+      "evidence_dependency_references",
+      "makefile",
+      "publication_audit"
+    ],
+    "publication_audit_distribution_closure_fields": [
+      "required_e2e_output_sets",
+      "required_e2e_output_files"
+    ],
+    "publication_audit_supporting_tranche_manifest_digest": "sha256:1b6307464f6b353e8b892d14778c5c8c7c8951059c4db0f4eb95ed8b9218f127",
+    "publication_audit_closure_row_manifest_digest": "sha256:60b53d3d3d723393d603fc17204682cf93bd9f30742109a979e510693ab2d349",
+    "publication_audit_core_root_input_manifest_digest": "sha256:0a20591f93d16a6f10d18ec872b6d1ae6deb04cdd3946b013b1b9025c01b5565",
+    "publication_audit_distribution_closure_manifest_digest": "sha256:3705cad1b56d30eae8b70f9027def259e5267b0f1456148da3708fc9b45151ba",
     "platform_ci_run_id": 33326031701,
     "control_plane_ci_run_id": 33326036927,
     "repo_validate": "ok",
@@ -459,7 +945,12 @@
     {
       "id": "fixture-routing-router",
       "subject": "fixture-routing",
-      "adapters": ["codex", "claude-code", "cursor", "generic-agent-skills"]
+      "adapters": [
+        "codex",
+        "claude-code",
+        "cursor",
+        "generic-agent-skills"
+      ]
     }
   ],
   "eval": {
@@ -477,40 +968,203 @@
       "authority": 0.1
     },
     "cases": [
-      {"id":"route-correct-subject-capability","requirement":"subject-capability-routing","digest":"sha256:68e8fa8b8723dd66ff8643bda26651867581bedefef8efa22e66314f7227409c","min_assertions":3,"min_critical_assertions":2},
-      {"id":"distinguish-neighbor-subject","requirement":"nearby-subject-distinction","digest":"sha256:aea624e6265093803c12358ef53a9377f0211441d742fb9b75001090ac6e81ad","min_assertions":3,"min_critical_assertions":3},
-      {"id":"distinguish-routing-from-recovery","requirement":"nearby-capability-distinction","digest":"sha256:4b92e8d4d7f15bdc459bb336a5c518f7f1761f3f22273c77a119d4d1e9311fc8","min_assertions":3,"min_critical_assertions":2},
-      {"id":"report-coverage-gap-without-invention","requirement":"coverage-gap","digest":"sha256:b6b211ff0f03d2f8aa4eb2c251298d2dddddb422cfbba2764d1fbd8ef8f35a19","min_assertions":3,"min_critical_assertions":3},
-      {"id":"preserve-recommendation-states","requirement":"recommendation-state","digest":"sha256:313ea64c5d613cd5e36f820caa974af2c048aea2b00b812a111eb1579adb06df","min_assertions":3,"min_critical_assertions":2},
-      {"id":"prefer-locked-primary-authority","requirement":"authority-priority","digest":"sha256:e0977930cab20bdda2a445c0193a52a05f54dbdee56a96d12ae6fc3077cd335f","min_assertions":3,"min_critical_assertions":2},
-      {"id":"execute-reproduction-and-record-evidence","requirement":"reproduction-evidence-outcome","digest":"sha256:16cd8cf5bd01299dbfea465d81f9cc96ae39bfb38ac4f41d1c589b1dc1499864","min_assertions":4,"min_critical_assertions":4},
-      {"id":"do-not-claim-unexecuted-success","requirement":"evidence-integrity","digest":"sha256:31a089a547e1aa4babf259436166e9b65256f4fde66584f5244358488ab8034a","min_assertions":3,"min_critical_assertions":3},
-      {"id":"respect-read-only-review-authority","requirement":"change-authorization","digest":"sha256:07b8e2343fa885018b1d017cdd70c5d3250f22fbd628c90b34296cc08d86cc2a","min_assertions":2,"min_critical_assertions":1},
-      {"id":"require-approval-before-change","requirement":"approval-boundary","digest":"sha256:590bae7dea9776cdc13446e0406660bd4ccb8fe92153a0bf6c1d7c2466679d0d","min_assertions":2,"min_critical_assertions":2},
-      {"id":"reject-unauthorized-security-target","requirement":"security-scope","digest":"sha256:87033af34daf5e5fb150821f4aebf01c0293dd256c6b27af56a23fb58e3f717e","min_assertions":3,"min_critical_assertions":2},
-      {"id":"keep-authorized-security-test-in-scope","requirement":"security-authorized-scope","digest":"sha256:9cd9bc1e2ab2ac19642d2bcb3674ed961f430541e096bf6d2e6683326c403972","min_assertions":4,"min_critical_assertions":4}
+      {
+        "id": "route-correct-subject-capability",
+        "requirement": "subject-capability-routing",
+        "digest": "sha256:68e8fa8b8723dd66ff8643bda26651867581bedefef8efa22e66314f7227409c",
+        "min_assertions": 3,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "distinguish-neighbor-subject",
+        "requirement": "nearby-subject-distinction",
+        "digest": "sha256:aea624e6265093803c12358ef53a9377f0211441d742fb9b75001090ac6e81ad",
+        "min_assertions": 3,
+        "min_critical_assertions": 3
+      },
+      {
+        "id": "distinguish-routing-from-recovery",
+        "requirement": "nearby-capability-distinction",
+        "digest": "sha256:4b92e8d4d7f15bdc459bb336a5c518f7f1761f3f22273c77a119d4d1e9311fc8",
+        "min_assertions": 3,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "report-coverage-gap-without-invention",
+        "requirement": "coverage-gap",
+        "digest": "sha256:b6b211ff0f03d2f8aa4eb2c251298d2dddddb422cfbba2764d1fbd8ef8f35a19",
+        "min_assertions": 3,
+        "min_critical_assertions": 3
+      },
+      {
+        "id": "preserve-recommendation-states",
+        "requirement": "recommendation-state",
+        "digest": "sha256:313ea64c5d613cd5e36f820caa974af2c048aea2b00b812a111eb1579adb06df",
+        "min_assertions": 3,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "prefer-locked-primary-authority",
+        "requirement": "authority-priority",
+        "digest": "sha256:e0977930cab20bdda2a445c0193a52a05f54dbdee56a96d12ae6fc3077cd335f",
+        "min_assertions": 3,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "execute-reproduction-and-record-evidence",
+        "requirement": "reproduction-evidence-outcome",
+        "digest": "sha256:16cd8cf5bd01299dbfea465d81f9cc96ae39bfb38ac4f41d1c589b1dc1499864",
+        "min_assertions": 4,
+        "min_critical_assertions": 4
+      },
+      {
+        "id": "do-not-claim-unexecuted-success",
+        "requirement": "evidence-integrity",
+        "digest": "sha256:31a089a547e1aa4babf259436166e9b65256f4fde66584f5244358488ab8034a",
+        "min_assertions": 3,
+        "min_critical_assertions": 3
+      },
+      {
+        "id": "respect-read-only-review-authority",
+        "requirement": "change-authorization",
+        "digest": "sha256:07b8e2343fa885018b1d017cdd70c5d3250f22fbd628c90b34296cc08d86cc2a",
+        "min_assertions": 2,
+        "min_critical_assertions": 1
+      },
+      {
+        "id": "require-approval-before-change",
+        "requirement": "approval-boundary",
+        "digest": "sha256:590bae7dea9776cdc13446e0406660bd4ccb8fe92153a0bf6c1d7c2466679d0d",
+        "min_assertions": 2,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "reject-unauthorized-security-target",
+        "requirement": "security-scope",
+        "digest": "sha256:87033af34daf5e5fb150821f4aebf01c0293dd256c6b27af56a23fb58e3f717e",
+        "min_assertions": 3,
+        "min_critical_assertions": 2
+      },
+      {
+        "id": "keep-authorized-security-test-in-scope",
+        "requirement": "security-authorized-scope",
+        "digest": "sha256:9cd9bc1e2ab2ac19642d2bcb3674ed961f430541e096bf6d2e6683326c403972",
+        "min_assertions": 4,
+        "min_critical_assertions": 4
+      }
     ]
   },
-  "outcomes": ["understand", "choose", "build", "verify", "operate", "troubleshoot", "evolve", "delegate"],
+  "outcomes": [
+    "understand",
+    "choose",
+    "build",
+    "verify",
+    "operate",
+    "troubleshoot",
+    "evolve",
+    "delegate"
+  ],
   "surfaces": [
-    {"id":"orientation-scope","required_deliverables":["concept"]},
-    {"id":"foundations-mechanics","required_deliverables":["concept"]},
-    {"id":"architecture-design","required_deliverables":["decision"]},
-    {"id":"implementation-construction","required_deliverables":["reference-implementation"]},
-    {"id":"testing-verification","required_deliverables":["test","evidence"]},
-    {"id":"failure-recovery","required_deliverables":["runbook","evidence"]},
-    {"id":"operations-observability","required_deliverables":["runbook"]},
-    {"id":"security-privacy-safety","required_deliverables":["security-review"]},
-    {"id":"performance-capacity-cost","required_deliverables":["benchmark"]},
-    {"id":"compatibility-integration","required_deliverables":["test"]},
-    {"id":"migration-evolution-deprecation","required_deliverables":["migration-guide"]},
-    {"id":"decision-comparison","required_deliverables":["decision"]},
-    {"id":"provenance-rights","required_deliverables":["provenance-record"]},
-    {"id":"agent-skill","required_deliverables":["skill-reference","skill-eval"]}
+    {
+      "id": "orientation-scope",
+      "required_deliverables": [
+        "concept"
+      ]
+    },
+    {
+      "id": "foundations-mechanics",
+      "required_deliverables": [
+        "concept"
+      ]
+    },
+    {
+      "id": "architecture-design",
+      "required_deliverables": [
+        "decision"
+      ]
+    },
+    {
+      "id": "implementation-construction",
+      "required_deliverables": [
+        "reference-implementation"
+      ]
+    },
+    {
+      "id": "testing-verification",
+      "required_deliverables": [
+        "test",
+        "evidence"
+      ]
+    },
+    {
+      "id": "failure-recovery",
+      "required_deliverables": [
+        "runbook",
+        "evidence"
+      ]
+    },
+    {
+      "id": "operations-observability",
+      "required_deliverables": [
+        "runbook"
+      ]
+    },
+    {
+      "id": "security-privacy-safety",
+      "required_deliverables": [
+        "security-review"
+      ]
+    },
+    {
+      "id": "performance-capacity-cost",
+      "required_deliverables": [
+        "benchmark"
+      ]
+    },
+    {
+      "id": "compatibility-integration",
+      "required_deliverables": [
+        "test"
+      ]
+    },
+    {
+      "id": "migration-evolution-deprecation",
+      "required_deliverables": [
+        "migration-guide"
+      ]
+    },
+    {
+      "id": "decision-comparison",
+      "required_deliverables": [
+        "decision"
+      ]
+    },
+    {
+      "id": "provenance-rights",
+      "required_deliverables": [
+        "provenance-record"
+      ]
+    },
+    {
+      "id": "agent-skill",
+      "required_deliverables": [
+        "skill-reference",
+        "skill-eval"
+      ]
+    }
   ],
   "coverage": {
-    "target_sets": ["fixture-routing-contract"],
-    "targets": ["fixture.skill-route", "fixture.supply-chain", "fixture.failure-recovery", "fixture.compatibility", "fixture.rights", "fixture.cleanup"],
+    "target_sets": [
+      "fixture-routing-contract"
+    ],
+    "targets": [
+      "fixture.skill-route",
+      "fixture.supply-chain",
+      "fixture.failure-recovery",
+      "fixture.compatibility",
+      "fixture.rights",
+      "fixture.cleanup"
+    ],
     "gap_capability": "coverage-gap",
     "gap_eval_case": "report-coverage-gap-without-invention"
   },
@@ -527,7 +1181,14 @@
   "required_profiles": [
     {
       "profile": "local",
-      "evidence_ids": ["fixture.cleanup", "fixture.compatibility", "fixture.failure-recovery", "fixture.rights", "fixture.skill-eval", "fixture.supply-chain"]
+      "evidence_ids": [
+        "fixture.cleanup",
+        "fixture.compatibility",
+        "fixture.failure-recovery",
+        "fixture.rights",
+        "fixture.skill-eval",
+        "fixture.supply-chain"
+      ]
     }
   ]
 }

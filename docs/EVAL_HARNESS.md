@@ -51,6 +51,32 @@ Evidence Dependency Suiteは`evals/evidence-dependency/cases.json`の12 required
 
 Distribution Boundary Suiteは`evals/distribution-boundary/cases.json`の7 required caseを使います。固定public commitと署名Index、4 Adapterの実CLI lifecycle、Offline Cacheの署名／Digest拒否、失敗後Tree保持、Uninstallの管理対象限定Cleanup、4 input kindのEvidence Dependency、Fixture proofからのCompletion昇格拒否を個別に固定します。GitHub Release、Vendor runtime、実Subject packageは`not-run`であり、Suite passを全配布完了として扱いません。
 
+Public Release Fetch Readiness Suiteは`evals/public-release-fetch-readiness/cases.json`の11 required caseを使います。owner-managed commandの自動実行禁止、owner decision 6入力の分母固定、Release外のProduction Trust、Fixture鍵／tracked archive／local cache／synthetic receiptの代替禁止、tagとexact commitの束縛、署名Indexと隔離runtime rootの必須binding、実Subject fetch probeと後続4 Adapter lifecycleの分離、effect none、live EvidenceなしのClosure昇格拒否を固定します。readiness passはネットワーク実行や配布完了ではありません。
+
+Publication Candidate Tree Suiteは`make publication-candidate-tree-audit`と`python3 scripts/test-publication-candidate-tree.py`で検証します。pre-commitのdirty repositoryからtracked+untracked current filesystem contentをrepository外の一時candidate rootへmaterializeし、candidate rootだけをsecret/private/archive/content監査します。invalid output root、untracked omission、source drift、secret/private leak、dirty live root direct scanをnegative fixtureで拒否します。このgateは公開可否のcontent境界だけを確認し、DCO、署名commit、push admission、live release、配布完了は別gateのままです。
+
+Publication Post-Commit Replay Suiteは`python3 scripts/test-publication-post-commit-replay.py`で検証します。pre-commitで記録した candidate manifest を repository 外に保持し、同内容を commit した clean tree で `verify-publication-post-commit-replay.py` を実行して tracked manifest 一致を確認します。dirty replay、pre-commit後drift、candidate manifest改ざんを拒否し、一致後だけ既存の `publication-audit` を再実行できる境界を固定します。
+
+Conflict Preservation Suiteは`evals/conflict-preservation/cases.json`の10 required caseを使います。4 Adapterごとに管理外install Conflict、利用者変更済み管理Treeのverify／update／rollback／uninstall Conflict、`--yes`の非override、Tree／State保持、Transaction残渣不在を実CLIで観測します。Fixtureは操作安全性の観測に限定し、配布GapやCompletionを昇格しません。
+
+Adapter Lifecycle Parity Suiteは`evals/adapter-lifecycle-parity/cases.json`の10 required caseを使います。`schemas/adapter-manifest.v1.schema.json`に対する4 Adapter manifest、SourceとFixture Package内manifestのbyte parity、8 lifecycle操作、8 safety invariant、探索Path、Generic explicit-root、Cursor compatibility conflict、Host権限境界を検証します。これは静的契約の非後退確認であり、Vendor Agent実行、Public Release取得、実Subject配布を実行済みにはしません。
+
+Uninstall Cleanup Isolation Suiteは`evals/uninstall-cleanup-isolation/cases.json`の8 required caseを使います。対象SubjectのCache／Transaction残渣を削除しながら、別SubjectのResource、利用者ファイル、共有State lockを保持することをrepository外rootの実CLI probeで4 Adapterそれぞれ観測します。Vendor runtime、Public Release、実Subject lifecycleの代替にはしません。
+
+Adapter Discovery Conflict Gap Suiteは`evals/adapter-discovery-conflict-gap/cases.json`の8 required caseを使います。CursorのProject互換Path `.claude/skills`／`.codex/skills`がmanifestには存在するがConflict scanには未実装である状態を実CLIで再現し、既存Tree保持と未完表示を固定します。passは互換性合格ではなく、Source修正後に固定offline配布Evidenceを実再生成する要件を保持します。
+
+Generic Explicit Root Boundary Suiteは`evals/generic-explicit-root-boundary/cases.json`の9 required caseを使います。Generic Targetの7 CLI経路が明示root不足をIndex／State／Cache／Skill変更前に拒否し、隔離HOMEとProjectを保持することを実CLIで確認します。Generic Client探索やVendor runtimeの実行証拠にはしません。
+
+Installer Root Safety Suiteは`evals/installer-root-safety-boundary/cases.json`の7 required caseを使います。Filesystem rootのskill／state／cache指定を実CLIで拒否して隔離Resourceの非変更を確認する一方、同一rootとsymlink aliasが受理される2 Gapをrepository外temp rootで再現します。source fixと固定offline lifecycle再生成は未実施で、Vendor runtime、配布、Completionへ昇格しません。
+
+Offline Cache Miss Boundary Suiteは`evals/offline-cache-miss-boundary/cases.json`の7 required caseを使います。repository外rootの空Cacheに対して4 Adapterの実CLI `install --offline`を実行し、Source fetch前の拒否、Skill tree／`state.json`／Cache content保持を確認します。再利用される`.atlas-state.lock`以外のstate残渣を拒否し、Public Release、実Subject、Vendor runtime、配布・完成の代替にはしません。
+
+Cursor Discovery Remediation Readiness Suiteは`evals/cursor-discovery-remediation-readiness/cases.json`の6 required caseを使います。現在Sourceと固定offline GraphのDigest、未実装2 Path、Source変更後のstale化、実CLI再生成とCore Gateの原子的順序を固定します。Source修正やheavy rerunを実施済みにはしません。
+
+Index Sequence Anti-Rollback Suiteは`evals/index-sequence-anti-rollback/cases.json`の6 required caseを使います。sequence 15を保持するStateに対し、fixture鍵で正しく署名されたsequence 14をrepository外の隔離rootで実CLIへ渡し、Managerが変更前に拒否してSkill／Cache／State／Install recordを保持することを確認します。Public Release、Production Trust、実Subject、Vendor runtimeの証拠にはしません。
+
+Distribution Closure Orchestration Suiteは`evals/distribution-closure-orchestration/cases.json`の28 required caseを使います。履歴offline bundle、Conflict、Adapter parity、Uninstall Cleanup isolation、Generic explicit-root safety、Installer root safety、Offline Cache miss safety、Cursor remediation readiness、Index sequence anti-rollbackと既知Conflict探索Gap、署名済みPublic Release readinessとdecision packet、repository admission mode separationに加え、Core正式main commitと3 tracked lockを4 input kindへ束縛します。公開側は署名・追跡済みdigestだけを検証し、private／platform checkoutやlive `repoctl`を代替しません。さらに未完rowの実行出力分母を`required_e2e_outputs`として3 set / 26 filesへ固定し、`public-release-fetch` 8 files、`real-subject-package-lifecycle` 10 files、`vendor-agent-runtime` 8 filesが揃うまでGapを閉じません。`real-subject-package-lifecycle` rowは別途 `contracts/real-subject-package-lifecycle-preflight.v1.json` で、4 Adapterの隔離root、6段の操作列、offline tamper / rollback retention / uninstall cleanup の必須観測を固定します。`vendor-agent-runtime` rowは `contracts/vendor-agent-runtime-preflight.v1.json` で、4 Adapterの実vendor process観測、authority boundary、repository外出力、8 output files の必須観測を固定します。Public Release `live-inputs-not-provided`、実Subject／Vendor `not-run`、効果`none`を正本Plan／Graphで検証し、tracked lock bindingや局所的な実CLI probeをlocal Core実Gate、実Subject rerun、Vendor runtimeの代替にしません。
+
 ## Case形式
 
 `cases.json` の各Caseは次を持つ。

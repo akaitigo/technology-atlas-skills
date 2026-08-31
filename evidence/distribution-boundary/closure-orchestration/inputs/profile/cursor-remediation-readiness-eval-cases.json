@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "suite": "cursor-discovery-remediation-readiness",
+  "cases": [
+    {"id": "current-conflict-source-digest-is-pinned", "status": "required"},
+    {"id": "both-cursor-project-compatibility-paths-remain-pending", "status": "required"},
+    {"id": "fixed-offline-graph-is-current-only-for-pre-fix-source", "status": "required"},
+    {"id": "source-change-makes-fixed-offline-evidence-stale", "status": "required"},
+    {"id": "atomic-closure-requires-real-cli-rerun-and-core-gate", "status": "required"},
+    {"id": "readiness-does-not-promote-compatibility-distribution-or-completion", "status": "required"}
+  ]
+}

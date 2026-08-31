@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "installer-root-safety-boundary-001",
+  "scope": "repository-external-real-cli-safety-boundary",
+  "status": "filesystem-root-rejected-overlap-gaps-reproduced-incomplete",
+  "implementation_path": "internal/skills/paths.go",
+  "probe_path": "scripts/run-installer-root-safety-boundary.py",
+  "protected_root": "filesystem-root",
+  "required_options": ["skill-root", "state-root", "cache-dir"],
+  "required_failure": "reject-before-index-state-cache-or-skill-mutation",
+  "required_non_mutation": ["isolated-home", "isolated-project", "installer-state", "artifact-cache"],
+  "required_gap_observations": ["exact-shared-root-accepted", "symlink-alias-root-accepted"],
+  "closure_requirements": [
+    "reject-equal-or-overlapping-roots-before-mutation",
+    "canonicalize-existing-symlink-components",
+    "path-specific-negative-fixtures",
+    "regenerate-fixed-signed-offline-lifecycle",
+    "evidence-dependency-gate"
+  ],
+  "claim_boundary": {
+    "behavior_scope": "repository-external-real-cli-probe",
+    "filesystem_root_rejected": true,
+    "symlink_resolution": "known-gap-reproduced-incomplete",
+    "path_overlap_detection": "known-gap-reproduced-incomplete",
+    "source_fix_applied": false,
+    "fixed_offline_evidence_refreshed": false,
+    "vendor_agent_runtime": "not-run",
+    "public_release_fetch": "not-run",
+    "real_subject_package_distribution": "not-run",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none",
+    "distribution_complete": false
+  }
+}

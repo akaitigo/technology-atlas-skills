@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "public-release-fetch-owner-decision-001",
+  "scope": "owner-managed-live-input-selection-only",
+  "status": "pending-owner-inputs",
+  "repository": "akaitigo/technology-atlas-skills",
+  "decisions": [
+    {
+      "id": "immutable-release-tag",
+      "status": "pending",
+      "value_type": "github-release-tag",
+      "constraints": ["explicit", "immutable-by-policy", "matches-release-metadata"]
+    },
+    {
+      "id": "exact-target-commit",
+      "status": "pending",
+      "value_type": "lowercase-40-hex-git-commit",
+      "constraints": ["matches-release-targetCommitish", "cryptographically-signed-source-checkpoint"]
+    },
+    {
+      "id": "published-release-id",
+      "status": "pending",
+      "value_type": "positive-github-release-database-id",
+      "constraints": ["non-draft", "non-prerelease", "matches-live-release-metadata"]
+    },
+    {
+      "id": "production-trust-store",
+      "status": "pending",
+      "value_type": "absolute-owner-managed-public-key-file-path",
+      "constraints": ["outside-release-assets", "outside-repository-fixture-store", "no-private-key-material", "no-fixture-purpose-or-key-id"]
+    },
+    {
+      "id": "real-subject",
+      "status": "pending",
+      "value_type": "non-fixture-subject-id",
+      "constraints": ["https-artifact", "source-checkpoint-current", "evidence-dependency-current-gate-passed", "license-cleared"]
+    },
+    {
+      "id": "evidence-output",
+      "status": "pending",
+      "value_type": "new-absolute-repository-external-directory",
+      "constraints": ["owner-managed-host", "not-shared-or-production", "contains-no-token-or-private-key"]
+    }
+  ],
+  "license_boundary": {
+    "required": ["artifact-license-identifier", "redistribution-not-review-required", "third-party-attribution", "sbom-entry", "source-provenance"],
+    "forbidden": ["unknown-license", "review-required-redistribution", "untracked-third-party-payload"],
+    "decision_effect": "none-until-owner-review"
+  },
+  "secret_boundary": {
+    "production_trust_store_content": "public-keys-only-not-secret",
+    "private_signing_key": "forbidden-as-input-or-evidence",
+    "github_token": "must-not-be-recorded",
+    "environment_dump": "forbidden",
+    "release_receipts": "public-metadata-only"
+  },
+  "authority_boundary": {
+    "allowed_after-explicit-owner-input": ["read-public-release-metadata", "download-public-release-assets", "write-repository-external-local-evidence"],
+    "forbidden": ["create-release", "edit-release", "upload-release-asset", "delete-release", "mutate-production-trust", "record-credential", "write-shared-or-production-environment"],
+    "automatic_execution": "forbidden",
+    "authorization_effect": "none",
+    "distribution_effect": "none",
+    "completion_effect": "none"
+  },
+  "substitution_policy": {
+    "fixture-signing-key": "forbidden",
+    "tracked-archive": "forbidden",
+    "local-cache": "forbidden",
+    "synthetic-receipt": "forbidden"
+  }
+}

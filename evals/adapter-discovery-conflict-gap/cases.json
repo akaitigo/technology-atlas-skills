@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "suite": "adapter-discovery-conflict-gap",
+  "cases": [
+    {"id": "all-four-adapters-remain-in-compatibility-denominator", "status": "required"},
+    {"id": "cursor-manifest-declares-project-claude-compatibility-path", "status": "required"},
+    {"id": "cursor-manifest-declares-project-codex-compatibility-path", "status": "required"},
+    {"id": "real-cli-reproduces-missing-project-claude-conflict", "status": "required"},
+    {"id": "real-cli-reproduces-missing-project-codex-conflict", "status": "required"},
+    {"id": "existing-project-skill-remains-byte-preserved", "status": "required"},
+    {"id": "source-fix-requires-fixed-offline-evidence-refresh", "status": "required"},
+    {"id": "known-gap-cannot-promote-compatibility-distribution-or-completion", "status": "required"}
+  ]
+}

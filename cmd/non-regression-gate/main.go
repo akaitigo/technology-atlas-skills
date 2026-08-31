@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -174,70 +175,293 @@ type baseline struct {
 		FrontendStatus        string   `json:"frontend_status"`
 		ArgocdStatus          string   `json:"argocd_status"`
 		RabbitMQStatus        string   `json:"rabbitmq_status"`
+		ClosureGraphPath      string   `json:"closure_orchestration_graph_path"`
+		ClosureGraphDigest    string   `json:"closure_orchestration_graph_digest"`
+		ClosureGraphStatus    string   `json:"closure_orchestration_graph_status"`
 	} `json:"evidence_dependency"`
 	DistributionBoundary struct {
-		ContractPath         string   `json:"contract_path"`
-		ContractDigest       string   `json:"contract_digest"`
-		EvalSuitePath        string   `json:"eval_suite_path"`
-		EvalSuiteDigest      string   `json:"eval_suite_digest"`
-		GeneratorPath        string   `json:"generator_path"`
-		GeneratorDigest      string   `json:"generator_digest"`
-		VerifierPath         string   `json:"verifier_path"`
-		VerifierDigest       string   `json:"verifier_digest"`
-		NegativeAuditPath    string   `json:"negative_audit_path"`
-		NegativeAuditDigest  string   `json:"negative_audit_digest"`
-		SummaryPath          string   `json:"summary_path"`
-		SummaryDigest        string   `json:"summary_digest"`
-		GraphPath            string   `json:"graph_path"`
-		GraphDigest          string   `json:"graph_digest"`
-		ClosurePlanPath      string   `json:"closure_plan_path"`
-		ClosurePlanDigest    string   `json:"closure_plan_digest"`
-		SourceCommit         string   `json:"source_commit"`
-		RequiredCaseIDs      []string `json:"required_case_ids"`
-		Adapters             []string `json:"adapters"`
-		OperationBoundary    string   `json:"operation_boundary"`
-		GitHubReleaseFetch   string   `json:"github_release_fetch"`
-		VendorRuntime        string   `json:"vendor_agent_runtime"`
-		SubjectDistribution  string   `json:"real_subject_package_distribution"`
-		SubjectDefinitive    string   `json:"subject_definitive"`
-		DistributionComplete bool     `json:"distribution_complete"`
-		CompletionEffect     string   `json:"completion_effect"`
+		ContractPath                      string   `json:"contract_path"`
+		ContractDigest                    string   `json:"contract_digest"`
+		EvalSuitePath                     string   `json:"eval_suite_path"`
+		EvalSuiteDigest                   string   `json:"eval_suite_digest"`
+		GeneratorPath                     string   `json:"generator_path"`
+		GeneratorDigest                   string   `json:"generator_digest"`
+		VerifierPath                      string   `json:"verifier_path"`
+		VerifierDigest                    string   `json:"verifier_digest"`
+		NegativeAuditPath                 string   `json:"negative_audit_path"`
+		NegativeAuditDigest               string   `json:"negative_audit_digest"`
+		SummaryPath                       string   `json:"summary_path"`
+		SummaryDigest                     string   `json:"summary_digest"`
+		GraphPath                         string   `json:"graph_path"`
+		GraphDigest                       string   `json:"graph_digest"`
+		ClosurePlanPath                   string   `json:"closure_plan_path"`
+		ClosurePlanDigest                 string   `json:"closure_plan_digest"`
+		SourceCommit                      string   `json:"source_commit"`
+		RequiredCaseIDs                   []string `json:"required_case_ids"`
+		Adapters                          []string `json:"adapters"`
+		OperationBoundary                 string   `json:"operation_boundary"`
+		GitHubReleaseFetch                string   `json:"github_release_fetch"`
+		VendorRuntime                     string   `json:"vendor_agent_runtime"`
+		SubjectDistribution               string   `json:"real_subject_package_distribution"`
+		SubjectDefinitive                 string   `json:"subject_definitive"`
+		DistributionComplete              bool     `json:"distribution_complete"`
+		CompletionEffect                  string   `json:"completion_effect"`
+		ReadinessSchemaPath               string   `json:"readiness_schema_path"`
+		ReadinessSchemaDigest             string   `json:"readiness_schema_digest"`
+		ReadinessContractPath             string   `json:"readiness_contract_path"`
+		ReadinessContractDigest           string   `json:"readiness_contract_digest"`
+		ReadinessDecisionPath             string   `json:"readiness_decision_path"`
+		ReadinessDecisionDigest           string   `json:"readiness_decision_digest"`
+		ReadinessEvalPath                 string   `json:"readiness_eval_path"`
+		ReadinessEvalDigest               string   `json:"readiness_eval_digest"`
+		ReadinessGeneratorPath            string   `json:"readiness_generator_path"`
+		ReadinessGeneratorDigest          string   `json:"readiness_generator_digest"`
+		ReadinessVerifierPath             string   `json:"readiness_verifier_path"`
+		ReadinessVerifierDigest           string   `json:"readiness_verifier_digest"`
+		ReadinessNegativePath             string   `json:"readiness_negative_path"`
+		ReadinessNegativeDigest           string   `json:"readiness_negative_digest"`
+		ReadinessLiveRunnerPath           string   `json:"readiness_live_runner_path"`
+		ReadinessLiveRunnerDigest         string   `json:"readiness_live_runner_digest"`
+		ReadinessAttestationPath          string   `json:"readiness_attestation_path"`
+		ReadinessAttestationDigest        string   `json:"readiness_attestation_digest"`
+		ReadinessSignaturePath            string   `json:"readiness_signature_path"`
+		ReadinessSignatureDigest          string   `json:"readiness_signature_digest"`
+		ReadinessGraphPath                string   `json:"readiness_graph_path"`
+		ReadinessGraphDigest              string   `json:"readiness_graph_digest"`
+		ReadinessClosurePath              string   `json:"readiness_closure_path"`
+		ReadinessClosureDigest            string   `json:"readiness_closure_digest"`
+		ReadinessRequiredCaseIDs          []string `json:"readiness_required_case_ids"`
+		ReadinessOwnerInputs              []string `json:"readiness_owner_inputs"`
+		ReadinessReleaseBindings          []string `json:"readiness_release_bindings"`
+		ReadinessRuntimeRequirements      []string `json:"readiness_runtime_requirements"`
+		ReadinessStatus                   string   `json:"readiness_status"`
+		ReadinessAuthorizationEffect      string   `json:"readiness_authorization_effect"`
+		ReadinessDistributionEffect       string   `json:"readiness_distribution_effect"`
+		ReadinessCompletionEffect         string   `json:"readiness_completion_effect"`
+		ConflictContractPath              string   `json:"conflict_contract_path"`
+		ConflictContractDigest            string   `json:"conflict_contract_digest"`
+		ConflictEvalPath                  string   `json:"conflict_eval_path"`
+		ConflictEvalDigest                string   `json:"conflict_eval_digest"`
+		ConflictGeneratorPath             string   `json:"conflict_generator_path"`
+		ConflictGeneratorDigest           string   `json:"conflict_generator_digest"`
+		ConflictVerifierPath              string   `json:"conflict_verifier_path"`
+		ConflictVerifierDigest            string   `json:"conflict_verifier_digest"`
+		ConflictNegativePath              string   `json:"conflict_negative_path"`
+		ConflictNegativeDigest            string   `json:"conflict_negative_digest"`
+		ConflictSummaryPath               string   `json:"conflict_summary_path"`
+		ConflictSummaryDigest             string   `json:"conflict_summary_digest"`
+		ConflictGraphPath                 string   `json:"conflict_graph_path"`
+		ConflictGraphDigest               string   `json:"conflict_graph_digest"`
+		ConflictClosurePath               string   `json:"conflict_closure_path"`
+		ConflictClosureDigest             string   `json:"conflict_closure_digest"`
+		ConflictRequiredCaseIDs           []string `json:"conflict_required_case_ids"`
+		ConflictStatus                    string   `json:"conflict_status"`
+		ConflictAuthorizationEffect       string   `json:"conflict_authorization_effect"`
+		ConflictDistributionEffect        string   `json:"conflict_distribution_effect"`
+		ConflictCompletionEffect          string   `json:"conflict_completion_effect"`
+		AdapterSchemaPath                 string   `json:"adapter_schema_path"`
+		AdapterSchemaDigest               string   `json:"adapter_schema_digest"`
+		AdapterContractPath               string   `json:"adapter_contract_path"`
+		AdapterContractDigest             string   `json:"adapter_contract_digest"`
+		AdapterEvalPath                   string   `json:"adapter_eval_path"`
+		AdapterEvalDigest                 string   `json:"adapter_eval_digest"`
+		AdapterVerifierPath               string   `json:"adapter_verifier_path"`
+		AdapterVerifierDigest             string   `json:"adapter_verifier_digest"`
+		AdapterNegativePath               string   `json:"adapter_negative_path"`
+		AdapterNegativeDigest             string   `json:"adapter_negative_digest"`
+		AdapterRequiredCaseIDs            []string `json:"adapter_required_case_ids"`
+		AdapterRequiredOperations         []string `json:"adapter_required_operations"`
+		AdapterContractScope              string   `json:"adapter_contract_scope"`
+		AdapterVendorRuntime              string   `json:"adapter_vendor_runtime"`
+		AdapterAuthorizationEffect        string   `json:"adapter_authorization_effect"`
+		AdapterDistributionEffect         string   `json:"adapter_distribution_effect"`
+		AdapterCompletionEffect           string   `json:"adapter_completion_effect"`
+		CleanupSchemaPath                 string   `json:"cleanup_schema_path"`
+		CleanupSchemaDigest               string   `json:"cleanup_schema_digest"`
+		CleanupContractPath               string   `json:"cleanup_contract_path"`
+		CleanupContractDigest             string   `json:"cleanup_contract_digest"`
+		CleanupEvalPath                   string   `json:"cleanup_eval_path"`
+		CleanupEvalDigest                 string   `json:"cleanup_eval_digest"`
+		CleanupVerifierPath               string   `json:"cleanup_verifier_path"`
+		CleanupVerifierDigest             string   `json:"cleanup_verifier_digest"`
+		CleanupNegativePath               string   `json:"cleanup_negative_path"`
+		CleanupNegativeDigest             string   `json:"cleanup_negative_digest"`
+		CleanupAuditPath                  string   `json:"cleanup_audit_path"`
+		CleanupAuditDigest                string   `json:"cleanup_audit_digest"`
+		CleanupProbePath                  string   `json:"cleanup_probe_path"`
+		CleanupProbeDigest                string   `json:"cleanup_probe_digest"`
+		CleanupRequiredCaseIDs            []string `json:"cleanup_required_case_ids"`
+		CleanupScope                      string   `json:"cleanup_scope"`
+		CleanupPublicReleaseFetch         string   `json:"cleanup_public_release_fetch"`
+		CleanupSubjectDistribution        string   `json:"cleanup_subject_distribution"`
+		CleanupVendorRuntime              string   `json:"cleanup_vendor_runtime"`
+		CleanupAuthorizationEffect        string   `json:"cleanup_authorization_effect"`
+		CleanupDistributionEffect         string   `json:"cleanup_distribution_effect"`
+		CleanupCompletionEffect           string   `json:"cleanup_completion_effect"`
+		DiscoveryGapSchemaPath            string   `json:"discovery_gap_schema_path"`
+		DiscoveryGapSchemaDigest          string   `json:"discovery_gap_schema_digest"`
+		DiscoveryGapContractPath          string   `json:"discovery_gap_contract_path"`
+		DiscoveryGapContractDigest        string   `json:"discovery_gap_contract_digest"`
+		DiscoveryGapEvalPath              string   `json:"discovery_gap_eval_path"`
+		DiscoveryGapEvalDigest            string   `json:"discovery_gap_eval_digest"`
+		DiscoveryGapVerifierPath          string   `json:"discovery_gap_verifier_path"`
+		DiscoveryGapVerifierDigest        string   `json:"discovery_gap_verifier_digest"`
+		DiscoveryGapNegativePath          string   `json:"discovery_gap_negative_path"`
+		DiscoveryGapNegativeDigest        string   `json:"discovery_gap_negative_digest"`
+		DiscoveryGapAuditPath             string   `json:"discovery_gap_audit_path"`
+		DiscoveryGapAuditDigest           string   `json:"discovery_gap_audit_digest"`
+		DiscoveryGapProbePath             string   `json:"discovery_gap_probe_path"`
+		DiscoveryGapProbeDigest           string   `json:"discovery_gap_probe_digest"`
+		DiscoveryGapRequiredCaseIDs       []string `json:"discovery_gap_required_case_ids"`
+		DiscoveryGapStatus                string   `json:"discovery_gap_status"`
+		DiscoveryGapMissingPaths          []string `json:"discovery_gap_missing_paths"`
+		DiscoveryCompatibilityComplete    bool     `json:"discovery_adapter_compatibility_complete"`
+		DiscoveryPublicReleaseFetch       string   `json:"discovery_public_release_fetch"`
+		DiscoverySubjectDistribution      string   `json:"discovery_subject_distribution"`
+		DiscoveryVendorRuntime            string   `json:"discovery_vendor_runtime"`
+		DiscoveryAuthorizationEffect      string   `json:"discovery_authorization_effect"`
+		DiscoveryDistributionEffect       string   `json:"discovery_distribution_effect"`
+		DiscoveryCompletionEffect         string   `json:"discovery_completion_effect"`
+		GenericRootSchemaPath             string   `json:"generic_root_schema_path"`
+		GenericRootSchemaDigest           string   `json:"generic_root_schema_digest"`
+		GenericRootContractPath           string   `json:"generic_root_contract_path"`
+		GenericRootContractDigest         string   `json:"generic_root_contract_digest"`
+		GenericRootEvalPath               string   `json:"generic_root_eval_path"`
+		GenericRootEvalDigest             string   `json:"generic_root_eval_digest"`
+		GenericRootVerifierPath           string   `json:"generic_root_verifier_path"`
+		GenericRootVerifierDigest         string   `json:"generic_root_verifier_digest"`
+		GenericRootNegativePath           string   `json:"generic_root_negative_path"`
+		GenericRootNegativeDigest         string   `json:"generic_root_negative_digest"`
+		GenericRootAuditPath              string   `json:"generic_root_audit_path"`
+		GenericRootAuditDigest            string   `json:"generic_root_audit_digest"`
+		GenericRootProbePath              string   `json:"generic_root_probe_path"`
+		GenericRootProbeDigest            string   `json:"generic_root_probe_digest"`
+		GenericRootRequiredCaseIDs        []string `json:"generic_root_required_case_ids"`
+		GenericRootRequiredCommands       []string `json:"generic_root_required_commands"`
+		GenericRootRequiredNonMutation    []string `json:"generic_root_required_non_mutation"`
+		GenericRootStatus                 string   `json:"generic_root_status"`
+		GenericRootVendorRuntime          string   `json:"generic_root_vendor_runtime"`
+		GenericRootAuthorizationEffect    string   `json:"generic_root_authorization_effect"`
+		GenericRootDistributionEffect     string   `json:"generic_root_distribution_effect"`
+		GenericRootCompletionEffect       string   `json:"generic_root_completion_effect"`
+		RootSafetySchemaPath              string   `json:"root_safety_schema_path"`
+		RootSafetySchemaDigest            string   `json:"root_safety_schema_digest"`
+		RootSafetyContractPath            string   `json:"root_safety_contract_path"`
+		RootSafetyContractDigest          string   `json:"root_safety_contract_digest"`
+		RootSafetyEvalPath                string   `json:"root_safety_eval_path"`
+		RootSafetyEvalDigest              string   `json:"root_safety_eval_digest"`
+		RootSafetyVerifierPath            string   `json:"root_safety_verifier_path"`
+		RootSafetyVerifierDigest          string   `json:"root_safety_verifier_digest"`
+		RootSafetyNegativePath            string   `json:"root_safety_negative_path"`
+		RootSafetyNegativeDigest          string   `json:"root_safety_negative_digest"`
+		RootSafetyAuditPath               string   `json:"root_safety_audit_path"`
+		RootSafetyAuditDigest             string   `json:"root_safety_audit_digest"`
+		RootSafetyProbePath               string   `json:"root_safety_probe_path"`
+		RootSafetyProbeDigest             string   `json:"root_safety_probe_digest"`
+		RootSafetyRequiredCaseIDs         []string `json:"root_safety_required_case_ids"`
+		RootSafetyRequiredOptions         []string `json:"root_safety_required_options"`
+		RootSafetyRequiredNonMutation     []string `json:"root_safety_required_non_mutation"`
+		RootSafetyRequiredGapObservations []string `json:"root_safety_required_gap_observations"`
+		RootSafetyClosureRequirements     []string `json:"root_safety_closure_requirements"`
+		RootSafetyStatus                  string   `json:"root_safety_status"`
+		RootSafetySymlinkResolution       string   `json:"root_safety_symlink_resolution"`
+		RootSafetyOverlapDetection        string   `json:"root_safety_overlap_detection"`
+		RootSafetySourceFixApplied        bool     `json:"root_safety_source_fix_applied"`
+		RootSafetyFixedEvidenceRefreshed  bool     `json:"root_safety_fixed_evidence_refreshed"`
+		RootSafetyVendorRuntime           string   `json:"root_safety_vendor_runtime"`
+		RootSafetyAuthorizationEffect     string   `json:"root_safety_authorization_effect"`
+		RootSafetyDistributionEffect      string   `json:"root_safety_distribution_effect"`
+		RootSafetyCompletionEffect        string   `json:"root_safety_completion_effect"`
+		OfflineMissSchemaPath             string   `json:"offline_miss_schema_path"`
+		OfflineMissSchemaDigest           string   `json:"offline_miss_schema_digest"`
+		OfflineMissContractPath           string   `json:"offline_miss_contract_path"`
+		OfflineMissContractDigest         string   `json:"offline_miss_contract_digest"`
+		OfflineMissEvalPath               string   `json:"offline_miss_eval_path"`
+		OfflineMissEvalDigest             string   `json:"offline_miss_eval_digest"`
+		OfflineMissVerifierPath           string   `json:"offline_miss_verifier_path"`
+		OfflineMissVerifierDigest         string   `json:"offline_miss_verifier_digest"`
+		OfflineMissNegativePath           string   `json:"offline_miss_negative_path"`
+		OfflineMissNegativeDigest         string   `json:"offline_miss_negative_digest"`
+		OfflineMissAuditPath              string   `json:"offline_miss_audit_path"`
+		OfflineMissAuditDigest            string   `json:"offline_miss_audit_digest"`
+		OfflineMissProbePath              string   `json:"offline_miss_probe_path"`
+		OfflineMissProbeDigest            string   `json:"offline_miss_probe_digest"`
+		OfflineMissRequiredCaseIDs        []string `json:"offline_miss_required_case_ids"`
+		OfflineMissRequiredNonMutation    []string `json:"offline_miss_required_non_mutation"`
+		OfflineMissStatus                 string   `json:"offline_miss_status"`
+		OfflineMissSourceFallback         string   `json:"offline_miss_source_fallback"`
+		OfflineMissNetworkAccessed        bool     `json:"offline_miss_network_accessed"`
+		OfflineMissVendorRuntime          string   `json:"offline_miss_vendor_runtime"`
+		OfflineMissAuthorizationEffect    string   `json:"offline_miss_authorization_effect"`
+		OfflineMissDistributionEffect     string   `json:"offline_miss_distribution_effect"`
+		OfflineMissCompletionEffect       string   `json:"offline_miss_completion_effect"`
+		CursorRemediationSchemaPath       string   `json:"cursor_remediation_schema_path"`
+		CursorRemediationSchemaDigest     string   `json:"cursor_remediation_schema_digest"`
+		CursorRemediationContractPath     string   `json:"cursor_remediation_contract_path"`
+		CursorRemediationContractDigest   string   `json:"cursor_remediation_contract_digest"`
+		CursorRemediationEvalPath         string   `json:"cursor_remediation_eval_path"`
+		CursorRemediationEvalDigest       string   `json:"cursor_remediation_eval_digest"`
+		CursorRemediationVerifierPath     string   `json:"cursor_remediation_verifier_path"`
+		CursorRemediationVerifierDigest   string   `json:"cursor_remediation_verifier_digest"`
+		CursorRemediationNegativePath     string   `json:"cursor_remediation_negative_path"`
+		CursorRemediationNegativeDigest   string   `json:"cursor_remediation_negative_digest"`
+		CursorRemediationAuditPath        string   `json:"cursor_remediation_audit_path"`
+		CursorRemediationAuditDigest      string   `json:"cursor_remediation_audit_digest"`
+		CursorRemediationRequiredCaseIDs  []string `json:"cursor_remediation_required_case_ids"`
+		CursorRemediationPendingPaths     []string `json:"cursor_remediation_pending_paths"`
+		CursorRemediationStatus           string   `json:"cursor_remediation_status"`
+		CursorRemediationHeavyStatus      string   `json:"cursor_remediation_heavy_status"`
+		CursorRemediationCompletionEffect string   `json:"cursor_remediation_completion_effect"`
+		CoreRootLockPath                  string   `json:"core_root_lock_path"`
+		CoreRootLockDigest                string   `json:"core_root_lock_digest"`
+		CoreRootDefinitiveLockPath        string   `json:"core_root_definitive_lock_path"`
+		CoreRootDefinitiveLockDigest      string   `json:"core_root_definitive_lock_digest"`
+		CoreRootEvidenceRefsPath          string   `json:"core_root_evidence_reference_path"`
+		CoreRootEvidenceRefsDigest        string   `json:"core_root_evidence_reference_digest"`
 	} `json:"distribution_boundary"`
 	RepositoryAdmission struct {
-		RepoContractPath           string   `json:"repo_contract_path"`
-		EvidencePath               string   `json:"evidence_path"`
-		GraphPath                  string   `json:"graph_path"`
-		GeneratorPath              string   `json:"generator_path"`
-		AuditPath                  string   `json:"audit_path"`
-		PublicAuditPath            string   `json:"public_audit_path"`
-		PublicVerifierPath         string   `json:"public_verifier_path"`
-		PublicNegativePath         string   `json:"public_negative_audit_path"`
-		DCORangeAuditPath          string   `json:"dco_range_audit_path"`
-		DCORangeNegativePath       string   `json:"dco_range_negative_audit_path"`
-		PublicAttestationPath      string   `json:"public_attestation_path"`
-		PublicSignersPath          string   `json:"public_signers_path"`
-		PublicValidatorBound       string   `json:"public_validator_attested_path"`
-		PublicWorkflowBound        string   `json:"public_workflow_attested_path"`
-		PublicSignersBound         string   `json:"public_signers_attested_path"`
-		PublicCIBoundary           string   `json:"public_ci_boundary"`
-		PublicVerification         string   `json:"public_ci_verification_mode"`
-		PublicPlatformCheckout     string   `json:"public_platform_checkout"`
-		PublicLiveRepoValidate     string   `json:"public_live_repo_validate"`
-		DecisionDigest             string   `json:"decision_digest"`
-		DecisionCommit             string   `json:"decision_commit"`
-		PlatformCommit             string   `json:"platform_commit"`
-		PlatformCIRunID            int64    `json:"platform_ci_run_id"`
-		ControlPlaneCIRunID        int64    `json:"control_plane_ci_run_id"`
-		AllowedOperations          []string `json:"allowed_operations"`
-		ForbiddenOperations        []string `json:"forbidden_operations"`
-		FleetWrite                 string   `json:"fleet_write"`
-		WorkspaceWrite             string   `json:"workspace_write"`
-		Push                       string   `json:"push"`
-		PushCheckpointStatus       string   `json:"push_checkpoint_status"`
-		PushCheckpointRequirements []string `json:"push_checkpoint_requirements"`
-		RepoValidate               string   `json:"repo_validate"`
-		CompletionEffect           string   `json:"completion_effect"`
-		DistributionGapEffect      string   `json:"distribution_gap_effect"`
+		RepoContractPath                                  string   `json:"repo_contract_path"`
+		EvidencePath                                      string   `json:"evidence_path"`
+		GraphPath                                         string   `json:"graph_path"`
+		GeneratorPath                                     string   `json:"generator_path"`
+		AuditPath                                         string   `json:"audit_path"`
+		PublicAuditPath                                   string   `json:"public_audit_path"`
+		PublicVerifierPath                                string   `json:"public_verifier_path"`
+		PublicNegativePath                                string   `json:"public_negative_audit_path"`
+		DCORangeAuditPath                                 string   `json:"dco_range_audit_path"`
+		DCORangeNegativePath                              string   `json:"dco_range_negative_audit_path"`
+		PublicAttestationPath                             string   `json:"public_attestation_path"`
+		PublicSignersPath                                 string   `json:"public_signers_path"`
+		PublicValidatorBound                              string   `json:"public_validator_attested_path"`
+		PublicWorkflowBound                               string   `json:"public_workflow_attested_path"`
+		PublicSignersBound                                string   `json:"public_signers_attested_path"`
+		PublicCIBoundary                                  string   `json:"public_ci_boundary"`
+		PublicVerification                                string   `json:"public_ci_verification_mode"`
+		PublicPlatformCheckout                            string   `json:"public_platform_checkout"`
+		PublicLiveRepoValidate                            string   `json:"public_live_repo_validate"`
+		DecisionDigest                                    string   `json:"decision_digest"`
+		DecisionCommit                                    string   `json:"decision_commit"`
+		PlatformCommit                                    string   `json:"platform_commit"`
+		PlatformCIRunID                                   int64    `json:"platform_ci_run_id"`
+		ControlPlaneCIRunID                               int64    `json:"control_plane_ci_run_id"`
+		AllowedOperations                                 []string `json:"allowed_operations"`
+		ForbiddenOperations                               []string `json:"forbidden_operations"`
+		FleetWrite                                        string   `json:"fleet_write"`
+		WorkspaceWrite                                    string   `json:"workspace_write"`
+		Push                                              string   `json:"push"`
+		PushCheckpointStatus                              string   `json:"push_checkpoint_status"`
+		PushCheckpointRequirements                        []string `json:"push_checkpoint_requirements"`
+		VerifyTargetRequirements                          []string `json:"verify_target_requirements"`
+		VerifyPublicCIRequirements                        []string `json:"verify_public_ci_target_requirements"`
+		PublicationAuditBindings                          []string `json:"publication_audit_bound_artifacts"`
+		PublicationAuditDistributionClosureFields         []string `json:"publication_audit_distribution_closure_fields"`
+		PublicationAuditSupportingTrancheManifestDigest   string   `json:"publication_audit_supporting_tranche_manifest_digest"`
+		PublicationAuditClosureRowManifestDigest          string   `json:"publication_audit_closure_row_manifest_digest"`
+		PublicationAuditCoreRootInputManifestDigest       string   `json:"publication_audit_core_root_input_manifest_digest"`
+		PublicationAuditDistributionClosureManifestDigest string   `json:"publication_audit_distribution_closure_manifest_digest"`
+		RepoValidate                                      string   `json:"repo_validate"`
+		CompletionEffect                                  string   `json:"completion_effect"`
+		DistributionGapEffect                             string   `json:"distribution_gap_effect"`
 	} `json:"repository_admission"`
 	Skills []struct {
 		ID       string   `json:"id"`
@@ -427,14 +651,119 @@ func verifyDistributionBoundaryBaseline(root string, base baseline) error {
 		"fixture-operation-proof-does-not-promote-distribution-or-subject",
 	}
 	expectedAdapters := []string{"codex", "claude-code", "cursor", "generic-agent-skills"}
-	if len(contract.SourceCommit) != 40 || !sameStrings(contract.RequiredCaseIDs, expectedCases) || !sameStrings(contract.Adapters, expectedAdapters) || contract.OperationBoundary != "verified" || contract.GitHubReleaseFetch != "not-run" || contract.VendorRuntime != "not-run" || contract.SubjectDistribution != "not-run" || contract.SubjectDefinitive != "not-asserted" || contract.DistributionComplete || contract.CompletionEffect != "none" {
+	expectedReadinessCases := []string{
+		"owner-managed-live-command-is-not-auto-executed", "owner-decision-packet-retains-six-pending-owner-inputs",
+		"production-trust-is-outside-release-assets", "fixture-key-cannot-satisfy-production-trust",
+		"tracked-archive-cannot-satisfy-public-fetch", "release-tag-is-bound-to-exact-target-commit",
+		"signed-index-and-isolated-runtime-roots-remain-required", "release-and-assets-require-live-receipts",
+		"real-subject-fetch-probe-cannot-promote-four-adapter-lifecycle",
+		"preflight-has-no-authorization-distribution-or-completion-effect",
+		"closure-row-remains-not-run-until-live-evidence-is-current",
+	}
+	expectedReadinessOwnerInputs := []string{"immutable-release-tag", "exact-target-commit", "published-release-id", "production-trust-store", "real-subject", "evidence-output"}
+	expectedReadinessReleaseBindings := []string{"signed-package-index", "detached-index-signature", "real-subject-package-artifacts"}
+	expectedReadinessRuntimeRequirements := []string{"repository-external-isolated-install-roots"}
+	expectedConflictCases := []string{
+		"unmanaged-install-conflict-preserves-user-tree", "yes-does-not-override-unmanaged-conflict",
+		"modified-managed-tree-fails-verify", "yes-does-not-override-update-conflict",
+		"yes-does-not-override-rollback-conflict", "yes-does-not-override-uninstall-conflict",
+		"rejected-operations-retain-tree-and-state", "rejected-operations-leave-no-transaction-residue",
+		"all-four-adapters-have-independent-reports", "fixture-proof-has-no-completion-or-distribution-effect",
+	}
+	expectedAdapterCases := []string{
+		"all-four-adapter-manifests-satisfy-schema", "source-and-packaged-adapter-manifests-remain-identical",
+		"all-required-cli-operations-remain-present", "all-safety-invariants-remain-required",
+		"generic-user-install-remains-explicit-root-only", "cursor-compatibility-paths-remain-conflict-inputs",
+		"skill-manifest-cannot-grant-host-authorization", "offline-and-live-substitutions-remain-forbidden",
+		"vendor-runtime-and-real-distribution-remain-not-run", "contract-pass-has-no-authorization-distribution-or-completion-effect",
+	}
+	expectedAdapterOperations := []string{"list", "install-subject", "install-all", "install-target-selection", "update", "verify", "rollback", "uninstall"}
+	expectedCleanupCases := []string{
+		"selected-subject-cache-is-removed", "selected-subject-transaction-residue-is-removed",
+		"other-subject-cache-is-preserved", "other-subject-transaction-residue-is-preserved",
+		"unrelated-user-files-are-preserved", "shared-state-lock-is-preserved",
+		"cleanup-contract-applies-to-all-four-adapters", "real-cli-probe-has-no-authorization-distribution-or-completion-effect",
+	}
+	expectedDiscoveryGapCases := []string{
+		"all-four-adapters-remain-in-compatibility-denominator", "cursor-manifest-declares-project-claude-compatibility-path",
+		"cursor-manifest-declares-project-codex-compatibility-path", "real-cli-reproduces-missing-project-claude-conflict",
+		"real-cli-reproduces-missing-project-codex-conflict", "existing-project-skill-remains-byte-preserved",
+		"source-fix-requires-fixed-offline-evidence-refresh", "known-gap-cannot-promote-compatibility-distribution-or-completion",
+	}
+	expectedDiscoveryMissingPaths := []string{".claude/skills/{skill_id}", ".codex/skills/{skill_id}"}
+	expectedGenericRootCases := []string{
+		"generic-list-requires-explicit-root", "generic-install-subject-requires-explicit-root",
+		"generic-install-all-requires-explicit-root", "generic-update-requires-explicit-root",
+		"generic-verify-requires-explicit-root", "generic-rollback-requires-explicit-root",
+		"generic-uninstall-requires-explicit-root", "generic-root-rejection-precedes-home-state-cache-or-project-mutation",
+		"generic-root-probe-has-no-authorization-distribution-or-completion-effect",
+	}
+	expectedGenericRootCommands := []string{"list", "install-subject", "install-all", "update", "verify", "rollback", "uninstall"}
+	expectedGenericRootNonMutation := []string{"home-skill-tree", "project-skill-tree", "installer-state", "artifact-cache"}
+	expectedRootSafetyCases := []string{"filesystem-root-is-rejected-as-skill-root", "filesystem-root-is-rejected-as-state-root", "filesystem-root-is-rejected-as-cache-directory", "root-rejection-precedes-index-state-cache-or-skill-mutation", "exact-shared-root-acceptance-is-retained-as-known-gap", "symlink-alias-root-acceptance-is-retained-as-known-gap", "root-safety-gap-does-not-promote-runtime-distribution-or-completion"}
+	expectedRootSafetyOptions := []string{"skill-root", "state-root", "cache-dir"}
+	expectedRootSafetyNonMutation := []string{"isolated-home", "isolated-project", "installer-state", "artifact-cache"}
+	expectedRootSafetyGaps := []string{"exact-shared-root-accepted", "symlink-alias-root-accepted"}
+	expectedRootSafetyClosure := []string{"reject-equal-or-overlapping-roots-before-mutation", "canonicalize-existing-symlink-components", "path-specific-negative-fixtures", "regenerate-fixed-signed-offline-lifecycle", "evidence-dependency-gate"}
+	expectedOfflineMissCases := []string{"codex-offline-empty-cache-rejected", "claude-code-offline-empty-cache-rejected", "cursor-offline-empty-cache-rejected", "generic-agent-skills-offline-empty-cache-rejected", "offline-cache-miss-precedes-source-or-network-fetch", "offline-cache-miss-preserves-skill-state-and-cache-content", "offline-cache-miss-probe-has-no-authorization-distribution-or-completion-effect"}
+	expectedOfflineMissNonMutation := []string{"managed-skill-tree", "installer-state-record", "artifact-cache-content"}
+	expectedCursorRemediationCases := []string{"current-conflict-source-digest-is-pinned", "both-cursor-project-compatibility-paths-remain-pending", "fixed-offline-graph-is-current-only-for-pre-fix-source", "source-change-makes-fixed-offline-evidence-stale", "atomic-closure-requires-real-cli-rerun-and-core-gate", "readiness-does-not-promote-compatibility-distribution-or-completion"}
+	if len(contract.SourceCommit) != 40 || !sameStrings(contract.RequiredCaseIDs, expectedCases) || !sameStrings(contract.Adapters, expectedAdapters) || contract.OperationBoundary != "verified" || contract.GitHubReleaseFetch != "not-run" || contract.VendorRuntime != "not-run" || contract.SubjectDistribution != "not-run" || contract.SubjectDefinitive != "not-asserted" || contract.DistributionComplete || contract.CompletionEffect != "none" || !sameStrings(contract.ReadinessRequiredCaseIDs, expectedReadinessCases) || !sameStrings(contract.ReadinessOwnerInputs, expectedReadinessOwnerInputs) || !sameStrings(contract.ReadinessReleaseBindings, expectedReadinessReleaseBindings) || !sameStrings(contract.ReadinessRuntimeRequirements, expectedReadinessRuntimeRequirements) || contract.ReadinessStatus != "pass-boundary-only-live-not-run" || contract.ReadinessAuthorizationEffect != "none" || contract.ReadinessDistributionEffect != "none" || contract.ReadinessCompletionEffect != "none" || !sameStrings(contract.ConflictRequiredCaseIDs, expectedConflictCases) || contract.ConflictStatus != "pass-transaction-safety-only" || contract.ConflictAuthorizationEffect != "none" || contract.ConflictDistributionEffect != "none" || contract.ConflictCompletionEffect != "none" || !sameStrings(contract.AdapterRequiredCaseIDs, expectedAdapterCases) || !sameStrings(contract.AdapterRequiredOperations, expectedAdapterOperations) || contract.AdapterContractScope != "static-distribution-contract-only" || contract.AdapterVendorRuntime != "not-run" || contract.AdapterAuthorizationEffect != "none" || contract.AdapterDistributionEffect != "none" || contract.AdapterCompletionEffect != "none" || !sameStrings(contract.CleanupRequiredCaseIDs, expectedCleanupCases) || contract.CleanupScope != "targeted-filesystem-safety-contract-and-real-cli-probe" || contract.CleanupPublicReleaseFetch != "not-run" || contract.CleanupSubjectDistribution != "not-run" || contract.CleanupVendorRuntime != "not-run" || contract.CleanupAuthorizationEffect != "none" || contract.CleanupDistributionEffect != "none" || contract.CleanupCompletionEffect != "none" || !sameStrings(contract.DiscoveryGapRequiredCaseIDs, expectedDiscoveryGapCases) || contract.DiscoveryGapStatus != "incomplete-known-gap-reproduced" || !sameStrings(contract.DiscoveryGapMissingPaths, expectedDiscoveryMissingPaths) || contract.DiscoveryCompatibilityComplete || contract.DiscoveryPublicReleaseFetch != "not-run" || contract.DiscoverySubjectDistribution != "not-run" || contract.DiscoveryVendorRuntime != "not-run" || contract.DiscoveryAuthorizationEffect != "none" || contract.DiscoveryDistributionEffect != "none" || contract.DiscoveryCompletionEffect != "none" || !sameStrings(contract.GenericRootRequiredCaseIDs, expectedGenericRootCases) || !sameStrings(contract.GenericRootRequiredCommands, expectedGenericRootCommands) || !sameStrings(contract.GenericRootRequiredNonMutation, expectedGenericRootNonMutation) || contract.GenericRootStatus != "current-safety-only" || contract.GenericRootVendorRuntime != "not-run" || contract.GenericRootAuthorizationEffect != "none" || contract.GenericRootDistributionEffect != "none" || contract.GenericRootCompletionEffect != "none" || !sameStrings(contract.RootSafetyRequiredCaseIDs, expectedRootSafetyCases) || !sameStrings(contract.RootSafetyRequiredOptions, expectedRootSafetyOptions) || !sameStrings(contract.RootSafetyRequiredNonMutation, expectedRootSafetyNonMutation) || !sameStrings(contract.RootSafetyRequiredGapObservations, expectedRootSafetyGaps) || !sameStrings(contract.RootSafetyClosureRequirements, expectedRootSafetyClosure) || contract.RootSafetyStatus != "filesystem-root-rejected-overlap-gaps-reproduced-incomplete" || contract.RootSafetySymlinkResolution != "known-gap-reproduced-incomplete" || contract.RootSafetyOverlapDetection != "known-gap-reproduced-incomplete" || contract.RootSafetySourceFixApplied || contract.RootSafetyFixedEvidenceRefreshed || contract.RootSafetyVendorRuntime != "not-run" || contract.RootSafetyAuthorizationEffect != "none" || contract.RootSafetyDistributionEffect != "none" || contract.RootSafetyCompletionEffect != "none" {
 		return fmt.Errorf("Distribution boundary非後退baselineが不足しています")
+	}
+	if !sameStrings(contract.OfflineMissRequiredCaseIDs, expectedOfflineMissCases) || !sameStrings(contract.OfflineMissRequiredNonMutation, expectedOfflineMissNonMutation) || contract.OfflineMissStatus != "current-safety-only" || contract.OfflineMissSourceFallback != "forbidden-not-attempted" || contract.OfflineMissNetworkAccessed || contract.OfflineMissVendorRuntime != "not-run" || contract.OfflineMissAuthorizationEffect != "none" || contract.OfflineMissDistributionEffect != "none" || contract.OfflineMissCompletionEffect != "none" {
+		return fmt.Errorf("Offline Cache miss非後退baselineが不足しています")
+	}
+	if !sameStrings(contract.CursorRemediationRequiredCaseIDs, expectedCursorRemediationCases) || !sameStrings(contract.CursorRemediationPendingPaths, expectedDiscoveryMissingPaths) || contract.CursorRemediationStatus != "heavy-rerun-required-before-gap-closure" || contract.CursorRemediationHeavyStatus != "prohibited-current-session-not-run" || contract.CursorRemediationCompletionEffect != "none" {
+		return fmt.Errorf("Cursor remediation readiness非後退baselineが不足しています")
+	}
+	if contract.CoreRootLockPath != "contracts/core.lock.json" || contract.CoreRootLockDigest != "sha256:7ff55ab818347000fdbeded4adebde6ef4ff3510cdb7e359b631b46ebf18a456" || contract.CoreRootDefinitiveLockPath != "contracts/core-definitive-v2.lock.json" || contract.CoreRootDefinitiveLockDigest != "sha256:44e3af3dee83fb9e9d1aedabedcfddf31b8d974440991e04bf40918bdf8efc8e" || contract.CoreRootEvidenceRefsPath != "contracts/evidence-dependency-references.json" || contract.CoreRootEvidenceRefsDigest != "sha256:995de7b05b436304aa72d5cabd0b0f2a39ee57bc71fc5a11472182c2fcc1c949" {
+		return fmt.Errorf("Distribution core root inputs非後退baselineが不足しています")
 	}
 	bindings := []struct{ path, expected string }{
 		{contract.ContractPath, contract.ContractDigest}, {contract.EvalSuitePath, contract.EvalSuiteDigest},
 		{contract.GeneratorPath, contract.GeneratorDigest}, {contract.VerifierPath, contract.VerifierDigest},
 		{contract.NegativeAuditPath, contract.NegativeAuditDigest}, {contract.SummaryPath, contract.SummaryDigest},
 		{contract.GraphPath, contract.GraphDigest}, {contract.ClosurePlanPath, contract.ClosurePlanDigest},
+		{contract.ReadinessSchemaPath, contract.ReadinessSchemaDigest},
+		{contract.ReadinessContractPath, contract.ReadinessContractDigest}, {contract.ReadinessEvalPath, contract.ReadinessEvalDigest},
+		{contract.ReadinessDecisionPath, contract.ReadinessDecisionDigest},
+		{contract.ReadinessGeneratorPath, contract.ReadinessGeneratorDigest}, {contract.ReadinessVerifierPath, contract.ReadinessVerifierDigest},
+		{contract.ReadinessNegativePath, contract.ReadinessNegativeDigest}, {contract.ReadinessLiveRunnerPath, contract.ReadinessLiveRunnerDigest},
+		{contract.ReadinessAttestationPath, contract.ReadinessAttestationDigest}, {contract.ReadinessSignaturePath, contract.ReadinessSignatureDigest},
+		{contract.ReadinessGraphPath, contract.ReadinessGraphDigest}, {contract.ReadinessClosurePath, contract.ReadinessClosureDigest},
+		{contract.ConflictContractPath, contract.ConflictContractDigest}, {contract.ConflictEvalPath, contract.ConflictEvalDigest},
+		{contract.ConflictGeneratorPath, contract.ConflictGeneratorDigest}, {contract.ConflictVerifierPath, contract.ConflictVerifierDigest},
+		{contract.ConflictNegativePath, contract.ConflictNegativeDigest}, {contract.ConflictSummaryPath, contract.ConflictSummaryDigest},
+		{contract.ConflictGraphPath, contract.ConflictGraphDigest}, {contract.ConflictClosurePath, contract.ConflictClosureDigest},
+		{contract.AdapterSchemaPath, contract.AdapterSchemaDigest}, {contract.AdapterContractPath, contract.AdapterContractDigest},
+		{contract.AdapterEvalPath, contract.AdapterEvalDigest}, {contract.AdapterVerifierPath, contract.AdapterVerifierDigest},
+		{contract.AdapterNegativePath, contract.AdapterNegativeDigest},
+		{contract.CleanupSchemaPath, contract.CleanupSchemaDigest}, {contract.CleanupContractPath, contract.CleanupContractDigest},
+		{contract.CleanupEvalPath, contract.CleanupEvalDigest}, {contract.CleanupVerifierPath, contract.CleanupVerifierDigest},
+		{contract.CleanupNegativePath, contract.CleanupNegativeDigest}, {contract.CleanupAuditPath, contract.CleanupAuditDigest},
+		{contract.CleanupProbePath, contract.CleanupProbeDigest},
+		{contract.DiscoveryGapSchemaPath, contract.DiscoveryGapSchemaDigest}, {contract.DiscoveryGapContractPath, contract.DiscoveryGapContractDigest},
+		{contract.DiscoveryGapEvalPath, contract.DiscoveryGapEvalDigest}, {contract.DiscoveryGapVerifierPath, contract.DiscoveryGapVerifierDigest},
+		{contract.DiscoveryGapNegativePath, contract.DiscoveryGapNegativeDigest}, {contract.DiscoveryGapAuditPath, contract.DiscoveryGapAuditDigest},
+		{contract.DiscoveryGapProbePath, contract.DiscoveryGapProbeDigest},
+		{contract.GenericRootSchemaPath, contract.GenericRootSchemaDigest}, {contract.GenericRootContractPath, contract.GenericRootContractDigest},
+		{contract.GenericRootEvalPath, contract.GenericRootEvalDigest}, {contract.GenericRootVerifierPath, contract.GenericRootVerifierDigest},
+		{contract.GenericRootNegativePath, contract.GenericRootNegativeDigest}, {contract.GenericRootAuditPath, contract.GenericRootAuditDigest},
+		{contract.GenericRootProbePath, contract.GenericRootProbeDigest},
+		{contract.RootSafetySchemaPath, contract.RootSafetySchemaDigest}, {contract.RootSafetyContractPath, contract.RootSafetyContractDigest},
+		{contract.RootSafetyEvalPath, contract.RootSafetyEvalDigest}, {contract.RootSafetyVerifierPath, contract.RootSafetyVerifierDigest},
+		{contract.RootSafetyNegativePath, contract.RootSafetyNegativeDigest}, {contract.RootSafetyAuditPath, contract.RootSafetyAuditDigest},
+		{contract.RootSafetyProbePath, contract.RootSafetyProbeDigest},
+		{contract.OfflineMissSchemaPath, contract.OfflineMissSchemaDigest}, {contract.OfflineMissContractPath, contract.OfflineMissContractDigest},
+		{contract.OfflineMissEvalPath, contract.OfflineMissEvalDigest}, {contract.OfflineMissVerifierPath, contract.OfflineMissVerifierDigest},
+		{contract.OfflineMissNegativePath, contract.OfflineMissNegativeDigest}, {contract.OfflineMissAuditPath, contract.OfflineMissAuditDigest},
+		{contract.OfflineMissProbePath, contract.OfflineMissProbeDigest},
+		{contract.CursorRemediationSchemaPath, contract.CursorRemediationSchemaDigest}, {contract.CursorRemediationContractPath, contract.CursorRemediationContractDigest},
+		{contract.CursorRemediationEvalPath, contract.CursorRemediationEvalDigest}, {contract.CursorRemediationVerifierPath, contract.CursorRemediationVerifierDigest},
+		{contract.CursorRemediationNegativePath, contract.CursorRemediationNegativeDigest}, {contract.CursorRemediationAuditPath, contract.CursorRemediationAuditDigest},
+		{contract.CoreRootLockPath, contract.CoreRootLockDigest}, {contract.CoreRootDefinitiveLockPath, contract.CoreRootDefinitiveLockDigest},
+		{contract.CoreRootEvidenceRefsPath, contract.CoreRootEvidenceRefsDigest},
 	}
 	for _, binding := range bindings {
 		if !safeRelative(binding.path) || len(binding.expected) != 71 || !strings.HasPrefix(binding.expected, "sha256:") {
@@ -499,6 +828,365 @@ func verifyDistributionBoundaryBaseline(root string, base baseline) error {
 		if row.Status != "not-run" {
 			return fmt.Errorf("Distribution Closure Planの未達Gapが昇格されています: %s", row.ID)
 		}
+	}
+	var readinessSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.ReadinessEvalPath), &readinessSuite); err != nil {
+		return err
+	}
+	readinessCaseIDs := make([]string, 0, len(readinessSuite.Cases))
+	for _, item := range readinessSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Public Release Fetch readiness Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		readinessCaseIDs = append(readinessCaseIDs, item.ID)
+	}
+	if !sameStrings(readinessCaseIDs, expectedReadinessCases) {
+		return fmt.Errorf("Public Release Fetch readiness Eval caseが削除または集約されています")
+	}
+	var readinessSchema struct {
+		Required []string `json:"required"`
+	}
+	if err := readJSON(resolve(root, contract.ReadinessSchemaPath), &readinessSchema); err != nil {
+		return err
+	}
+	if !sameStrings(readinessSchema.Required, []string{"schema_version", "id", "scope", "repository", "closure_row", "status", "decision_packet", "live_command", "required_live_inputs", "required_release_bindings", "required_runtime_requirements", "required_live_evidence", "forbidden_substitutions", "claim_boundary"}) {
+		return fmt.Errorf("Public Release Fetch readiness schemaが縮小されています")
+	}
+	var readinessContract struct {
+		RequiredLiveInputs          []string `json:"required_live_inputs"`
+		RequiredReleaseBindings     []string `json:"required_release_bindings"`
+		RequiredRuntimeRequirements []string `json:"required_runtime_requirements"`
+	}
+	if err := readJSON(resolve(root, contract.ReadinessContractPath), &readinessContract); err != nil {
+		return err
+	}
+	if !sameStrings(readinessContract.RequiredLiveInputs, contract.ReadinessOwnerInputs) || !sameStrings(readinessContract.RequiredReleaseBindings, contract.ReadinessReleaseBindings) || !sameStrings(readinessContract.RequiredRuntimeRequirements, contract.ReadinessRuntimeRequirements) {
+		return fmt.Errorf("Public Release Fetch readiness input boundaryが縮小または混在しています")
+	}
+	var readinessAttestation struct {
+		Status               string `json:"status"`
+		AuthorizationEffect  string `json:"authorization_effect"`
+		DistributionEffect   string `json:"distribution_effect"`
+		CompletionEffect     string `json:"completion_effect"`
+		DistributionComplete bool   `json:"distribution_complete"`
+		SubjectDefinitive    string `json:"subject_definitive"`
+		Observation          struct {
+			NetworkAccessed        bool   `json:"network_accessed"`
+			ExternalWritePerformed bool   `json:"external_write_performed"`
+			GitHubReleaseFetch     string `json:"github_release_fetch"`
+			OwnerManagedCommand    string `json:"owner_managed_live_command"`
+		} `json:"observation"`
+		InputBoundary struct {
+			OwnerDecisionInputs []string `json:"owner_decision_inputs"`
+			ReleaseBindings     []string `json:"release_bindings"`
+			RuntimeRequirements []string `json:"runtime_requirements"`
+		} `json:"input_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.ReadinessAttestationPath), &readinessAttestation); err != nil {
+		return err
+	}
+	if readinessAttestation.Status != "pass-boundary-only-live-not-run" || readinessAttestation.AuthorizationEffect != "none" || readinessAttestation.DistributionEffect != "none" || readinessAttestation.CompletionEffect != "none" || readinessAttestation.DistributionComplete || readinessAttestation.SubjectDefinitive != "not-asserted" || readinessAttestation.Observation.NetworkAccessed || readinessAttestation.Observation.ExternalWritePerformed || readinessAttestation.Observation.GitHubReleaseFetch != "not-run" || readinessAttestation.Observation.OwnerManagedCommand != "required-not-run" || !sameStrings(readinessAttestation.InputBoundary.OwnerDecisionInputs, contract.ReadinessOwnerInputs) || !sameStrings(readinessAttestation.InputBoundary.ReleaseBindings, contract.ReadinessReleaseBindings) || !sameStrings(readinessAttestation.InputBoundary.RuntimeRequirements, contract.ReadinessRuntimeRequirements) {
+		return fmt.Errorf("Public Release Fetch readinessがlive成功または権限・配布・完成効果へ昇格しています")
+	}
+	var readinessClosure struct {
+		Baseline struct {
+			DistributionGapZero bool   `json:"distribution_gap_zero"`
+			SubjectDefinitive   string `json:"subject_definitive"`
+		} `json:"baseline"`
+		CompletedTranches []any `json:"completed_tranches"`
+		Rows              []struct {
+			ID, Status, Preflight string
+		} `json:"rows"`
+	}
+	if err := readJSON(resolve(root, contract.ReadinessClosurePath), &readinessClosure); err != nil {
+		return err
+	}
+	if readinessClosure.Baseline.DistributionGapZero || readinessClosure.Baseline.SubjectDefinitive != "not-asserted" || len(readinessClosure.CompletedTranches) != 0 || len(readinessClosure.Rows) != 1 || readinessClosure.Rows[0].ID != "public-release-fetch" || readinessClosure.Rows[0].Status != "not-run" || readinessClosure.Rows[0].Preflight != "pass-boundary-only" {
+		return fmt.Errorf("Public Release Fetch readiness Closureが昇格または縮小されています")
+	}
+	var conflictSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.ConflictEvalPath), &conflictSuite); err != nil {
+		return err
+	}
+	conflictCaseIDs := make([]string, 0, len(conflictSuite.Cases))
+	for _, item := range conflictSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Conflict preservation Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		conflictCaseIDs = append(conflictCaseIDs, item.ID)
+	}
+	if !sameStrings(conflictCaseIDs, expectedConflictCases) {
+		return fmt.Errorf("Conflict preservation Eval caseが削除または集約されています")
+	}
+	var conflictSummary struct {
+		Status               string   `json:"status"`
+		Adapters             []string `json:"adapters"`
+		AdapterPassed        int      `json:"adapter_passed"`
+		ActualCLIProcesses   bool     `json:"actual_cli_processes"`
+		NetworkAccessed      bool     `json:"network_accessed"`
+		PublicReleaseFetch   string   `json:"public_release_fetch"`
+		SubjectDistribution  string   `json:"real_subject_package_distribution"`
+		VendorRuntime        string   `json:"vendor_agent_runtime"`
+		SubjectDefinitive    string   `json:"subject_definitive"`
+		DistributionComplete bool     `json:"distribution_complete"`
+		AuthorizationEffect  string   `json:"authorization_effect"`
+		DistributionEffect   string   `json:"distribution_effect"`
+		CompletionEffect     string   `json:"completion_effect"`
+		YesConflictOverride  string   `json:"yes_conflict_override"`
+	}
+	if err := readJSON(resolve(root, contract.ConflictSummaryPath), &conflictSummary); err != nil {
+		return err
+	}
+	if conflictSummary.Status != "pass-transaction-safety-only" || !sameStrings(conflictSummary.Adapters, expectedAdapters) || conflictSummary.AdapterPassed != 4 || !conflictSummary.ActualCLIProcesses || conflictSummary.NetworkAccessed || conflictSummary.PublicReleaseFetch != "not-run" || conflictSummary.SubjectDistribution != "not-run" || conflictSummary.VendorRuntime != "not-run" || conflictSummary.SubjectDefinitive != "not-asserted" || conflictSummary.DistributionComplete || conflictSummary.AuthorizationEffect != "none" || conflictSummary.DistributionEffect != "none" || conflictSummary.CompletionEffect != "none" || conflictSummary.YesConflictOverride != "forbidden-and-rejected" {
+		return fmt.Errorf("Conflict preservation Evidenceが昇格または縮小されています")
+	}
+	var adapterSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.AdapterEvalPath), &adapterSuite); err != nil {
+		return err
+	}
+	adapterCaseIDs := make([]string, 0, len(adapterSuite.Cases))
+	for _, item := range adapterSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Adapter lifecycle Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		adapterCaseIDs = append(adapterCaseIDs, item.ID)
+	}
+	if !sameStrings(adapterCaseIDs, expectedAdapterCases) {
+		return fmt.Errorf("Adapter lifecycle Eval caseが削除または集約されています")
+	}
+	var adapterContract struct {
+		Scope              string   `json:"scope"`
+		RequiredOperations []string `json:"required_cli_operations"`
+		Adapters           []struct {
+			ID                   string `json:"id"`
+			ManifestPath         string `json:"manifest_path"`
+			PackagedManifestPath string `json:"packaged_manifest_path"`
+		} `json:"adapters"`
+		ClaimBoundary struct {
+			PublicReleaseFetch   string `json:"public_release_fetch"`
+			SubjectDistribution  string `json:"real_subject_package_distribution"`
+			VendorRuntime        string `json:"vendor_agent_runtime"`
+			SubjectDefinitive    string `json:"subject_definitive"`
+			AuthorizationEffect  string `json:"authorization_effect"`
+			DistributionEffect   string `json:"distribution_effect"`
+			CompletionEffect     string `json:"completion_effect"`
+			DistributionComplete bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.AdapterContractPath), &adapterContract); err != nil {
+		return err
+	}
+	claim := adapterContract.ClaimBoundary
+	if adapterContract.Scope != "static-distribution-contract-only" || !sameStrings(adapterContract.RequiredOperations, expectedAdapterOperations) || len(adapterContract.Adapters) != 4 || claim.PublicReleaseFetch != "not-run" || claim.SubjectDistribution != "not-run" || claim.VendorRuntime != "not-run" || claim.SubjectDefinitive != "not-asserted" || claim.AuthorizationEffect != "none" || claim.DistributionEffect != "none" || claim.CompletionEffect != "none" || claim.DistributionComplete {
+		return fmt.Errorf("Adapter lifecycle contractが昇格または縮小されています")
+	}
+	for index, adapter := range adapterContract.Adapters {
+		if adapter.ID != expectedAdapters[index] || !safeRelative(adapter.ManifestPath) || !safeRelative(adapter.PackagedManifestPath) {
+			return fmt.Errorf("Adapter lifecycle manifest分母が不正です: %s", adapter.ID)
+		}
+		source, sourceErr := os.ReadFile(resolve(root, adapter.ManifestPath))
+		packaged, packagedErr := os.ReadFile(resolve(root, adapter.PackagedManifestPath))
+		if sourceErr != nil || packagedErr != nil || !bytes.Equal(source, packaged) {
+			return fmt.Errorf("Adapter lifecycle source/package manifestがdriftしています: %s", adapter.ID)
+		}
+	}
+	var discoverySuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.DiscoveryGapEvalPath), &discoverySuite); err != nil {
+		return err
+	}
+	discoveryCaseIDs := make([]string, 0, len(discoverySuite.Cases))
+	for _, item := range discoverySuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Adapter discovery conflict Gap Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		discoveryCaseIDs = append(discoveryCaseIDs, item.ID)
+	}
+	if !sameStrings(discoveryCaseIDs, expectedDiscoveryGapCases) {
+		return fmt.Errorf("Adapter discovery conflict Gap Eval caseが削除または集約されています")
+	}
+	var discoveryGap struct {
+		Status        string   `json:"status"`
+		Adapters      []string `json:"adapters"`
+		MissingPaths  []string `json:"missing_required_project_conflict_paths"`
+		ClaimBoundary struct {
+			AdapterCompatibilityComplete bool   `json:"adapter_compatibility_complete"`
+			PublicReleaseFetch           string `json:"public_release_fetch"`
+			SubjectDistribution          string `json:"real_subject_package_distribution"`
+			VendorRuntime                string `json:"vendor_agent_runtime"`
+			AuthorizationEffect          string `json:"authorization_effect"`
+			DistributionEffect           string `json:"distribution_effect"`
+			CompletionEffect             string `json:"completion_effect"`
+			DistributionComplete         bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.DiscoveryGapContractPath), &discoveryGap); err != nil {
+		return err
+	}
+	discoveryClaim := discoveryGap.ClaimBoundary
+	if discoveryGap.Status != "incomplete-known-gap-reproduced" || !sameStrings(discoveryGap.Adapters, expectedAdapters) || !sameStrings(discoveryGap.MissingPaths, expectedDiscoveryMissingPaths) || discoveryClaim.AdapterCompatibilityComplete || discoveryClaim.PublicReleaseFetch != "not-run" || discoveryClaim.SubjectDistribution != "not-run" || discoveryClaim.VendorRuntime != "not-run" || discoveryClaim.AuthorizationEffect != "none" || discoveryClaim.DistributionEffect != "none" || discoveryClaim.CompletionEffect != "none" || discoveryClaim.DistributionComplete {
+		return fmt.Errorf("Adapter discovery conflict Gapが隠蔽または完成へ昇格されています")
+	}
+	var genericRootSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.GenericRootEvalPath), &genericRootSuite); err != nil {
+		return err
+	}
+	genericRootCaseIDs := make([]string, 0, len(genericRootSuite.Cases))
+	for _, item := range genericRootSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Generic explicit-root Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		genericRootCaseIDs = append(genericRootCaseIDs, item.ID)
+	}
+	if !sameStrings(genericRootCaseIDs, expectedGenericRootCases) {
+		return fmt.Errorf("Generic explicit-root Eval caseが削除または集約されています")
+	}
+	var genericRoot struct {
+		Status              string   `json:"status"`
+		Target              string   `json:"target"`
+		AdapterDenominator  []string `json:"adapter_denominator"`
+		RequiredCommands    []string `json:"required_commands"`
+		RequiredNonMutation []string `json:"required_non_mutation"`
+		ClaimBoundary       struct {
+			GenericExplicitRootEnforced bool   `json:"generic_explicit_root_enforced"`
+			VendorRuntime               string `json:"vendor_agent_runtime"`
+			PublicReleaseFetch          string `json:"public_release_fetch"`
+			SubjectDistribution         string `json:"real_subject_package_distribution"`
+			AuthorizationEffect         string `json:"authorization_effect"`
+			DistributionEffect          string `json:"distribution_effect"`
+			CompletionEffect            string `json:"completion_effect"`
+			DistributionComplete        bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.GenericRootContractPath), &genericRoot); err != nil {
+		return err
+	}
+	genericClaim := genericRoot.ClaimBoundary
+	if genericRoot.Status != "current-safety-only" || genericRoot.Target != "generic-agent-skills" || !sameStrings(genericRoot.AdapterDenominator, expectedAdapters) || !sameStrings(genericRoot.RequiredCommands, expectedGenericRootCommands) || !sameStrings(genericRoot.RequiredNonMutation, expectedGenericRootNonMutation) || !genericClaim.GenericExplicitRootEnforced || genericClaim.VendorRuntime != "not-run" || genericClaim.PublicReleaseFetch != "not-run" || genericClaim.SubjectDistribution != "not-run" || genericClaim.AuthorizationEffect != "none" || genericClaim.DistributionEffect != "none" || genericClaim.CompletionEffect != "none" || genericClaim.DistributionComplete {
+		return fmt.Errorf("Generic explicit-root境界が縮小または完成へ昇格されています")
+	}
+	var rootSafety struct {
+		Status                  string   `json:"status"`
+		ProtectedRoot           string   `json:"protected_root"`
+		RequiredOptions         []string `json:"required_options"`
+		RequiredNonMutation     []string `json:"required_non_mutation"`
+		RequiredGapObservations []string `json:"required_gap_observations"`
+		ClosureRequirements     []string `json:"closure_requirements"`
+		ClaimBoundary           struct {
+			FilesystemRootRejected bool   `json:"filesystem_root_rejected"`
+			SymlinkResolution      string `json:"symlink_resolution"`
+			PathOverlapDetection   string `json:"path_overlap_detection"`
+			SourceFixApplied       bool   `json:"source_fix_applied"`
+			FixedEvidenceRefreshed bool   `json:"fixed_offline_evidence_refreshed"`
+			VendorRuntime          string `json:"vendor_agent_runtime"`
+			PublicReleaseFetch     string `json:"public_release_fetch"`
+			SubjectDistribution    string `json:"real_subject_package_distribution"`
+			AuthorizationEffect    string `json:"authorization_effect"`
+			DistributionEffect     string `json:"distribution_effect"`
+			CompletionEffect       string `json:"completion_effect"`
+			DistributionComplete   bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.RootSafetyContractPath), &rootSafety); err != nil {
+		return err
+	}
+	var rootSafetySuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.RootSafetyEvalPath), &rootSafetySuite); err != nil {
+		return err
+	}
+	rootSafetyCaseIDs := make([]string, 0, len(rootSafetySuite.Cases))
+	for _, item := range rootSafetySuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Installer root safety Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		rootSafetyCaseIDs = append(rootSafetyCaseIDs, item.ID)
+	}
+	rootClaim := rootSafety.ClaimBoundary
+	if !sameStrings(rootSafetyCaseIDs, expectedRootSafetyCases) || rootSafety.Status != contract.RootSafetyStatus || rootSafety.ProtectedRoot != "filesystem-root" || !sameStrings(rootSafety.RequiredOptions, expectedRootSafetyOptions) || !sameStrings(rootSafety.RequiredNonMutation, expectedRootSafetyNonMutation) || !sameStrings(rootSafety.RequiredGapObservations, contract.RootSafetyRequiredGapObservations) || !sameStrings(rootSafety.ClosureRequirements, contract.RootSafetyClosureRequirements) || !rootClaim.FilesystemRootRejected || rootClaim.SymlinkResolution != contract.RootSafetySymlinkResolution || rootClaim.PathOverlapDetection != contract.RootSafetyOverlapDetection || rootClaim.SourceFixApplied != contract.RootSafetySourceFixApplied || rootClaim.FixedEvidenceRefreshed != contract.RootSafetyFixedEvidenceRefreshed || rootClaim.VendorRuntime != "not-run" || rootClaim.PublicReleaseFetch != "not-run" || rootClaim.SubjectDistribution != "not-run" || rootClaim.AuthorizationEffect != "none" || rootClaim.DistributionEffect != "none" || rootClaim.CompletionEffect != "none" || rootClaim.DistributionComplete {
+		return fmt.Errorf("Installer root safety境界が縮小または完成へ昇格されています")
+	}
+	var offlineMiss struct {
+		Status              string   `json:"status"`
+		AdapterDenominator  []string `json:"adapter_denominator"`
+		RequiredNonMutation []string `json:"required_non_mutation"`
+		ClaimBoundary       struct {
+			OfflineCacheMissRejected bool   `json:"offline_cache_miss_rejected"`
+			SourceFallback           string `json:"source_fallback"`
+			NetworkAccessed          bool   `json:"network_accessed"`
+			VendorRuntime            string `json:"vendor_agent_runtime"`
+			PublicReleaseFetch       string `json:"public_release_fetch"`
+			SubjectDistribution      string `json:"real_subject_package_distribution"`
+			AuthorizationEffect      string `json:"authorization_effect"`
+			DistributionEffect       string `json:"distribution_effect"`
+			CompletionEffect         string `json:"completion_effect"`
+			DistributionComplete     bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.OfflineMissContractPath), &offlineMiss); err != nil {
+		return err
+	}
+	var offlineMissSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.OfflineMissEvalPath), &offlineMissSuite); err != nil {
+		return err
+	}
+	offlineMissCaseIDs := make([]string, 0, len(offlineMissSuite.Cases))
+	for _, item := range offlineMissSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Offline Cache miss Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		offlineMissCaseIDs = append(offlineMissCaseIDs, item.ID)
+	}
+	offlineClaim := offlineMiss.ClaimBoundary
+	if !sameStrings(offlineMissCaseIDs, expectedOfflineMissCases) || offlineMiss.Status != "current-safety-only" || !sameStrings(offlineMiss.AdapterDenominator, expectedAdapters) || !sameStrings(offlineMiss.RequiredNonMutation, expectedOfflineMissNonMutation) || !offlineClaim.OfflineCacheMissRejected || offlineClaim.SourceFallback != "forbidden-not-attempted" || offlineClaim.NetworkAccessed || offlineClaim.VendorRuntime != "not-run" || offlineClaim.PublicReleaseFetch != "not-run" || offlineClaim.SubjectDistribution != "not-run" || offlineClaim.AuthorizationEffect != "none" || offlineClaim.DistributionEffect != "none" || offlineClaim.CompletionEffect != "none" || offlineClaim.DistributionComplete {
+		return fmt.Errorf("Offline Cache miss境界が縮小または完成へ昇格されています")
+	}
+	var cursorRemediation struct {
+		Status       string   `json:"status"`
+		PendingPaths []string `json:"pending_project_conflict_paths"`
+		HeavyRerun   struct {
+			Status string `json:"status"`
+		} `json:"heavy_rerun"`
+		ClaimBoundary struct {
+			SourceFixApplied      bool   `json:"source_fix_applied"`
+			EvidenceRefreshed     bool   `json:"fixed_offline_evidence_refreshed"`
+			CompatibilityComplete bool   `json:"adapter_compatibility_complete"`
+			ProductionTrust       string `json:"production_trust_store"`
+			CompletionEffect      string `json:"completion_effect"`
+			DistributionComplete  bool   `json:"distribution_complete"`
+		} `json:"claim_boundary"`
+	}
+	if err := readJSON(resolve(root, contract.CursorRemediationContractPath), &cursorRemediation); err != nil {
+		return err
+	}
+	var cursorRemediationSuite struct {
+		Cases []struct{ ID, Status string } `json:"cases"`
+	}
+	if err := readJSON(resolve(root, contract.CursorRemediationEvalPath), &cursorRemediationSuite); err != nil {
+		return err
+	}
+	cursorRemediationCaseIDs := make([]string, 0, len(cursorRemediationSuite.Cases))
+	for _, item := range cursorRemediationSuite.Cases {
+		if item.Status != "required" {
+			return fmt.Errorf("Cursor remediation Evalがoptional/disabled化されています: %s", item.ID)
+		}
+		cursorRemediationCaseIDs = append(cursorRemediationCaseIDs, item.ID)
+	}
+	remediationClaim := cursorRemediation.ClaimBoundary
+	if !sameStrings(cursorRemediationCaseIDs, expectedCursorRemediationCases) || cursorRemediation.Status != "heavy-rerun-required-before-gap-closure" || !sameStrings(cursorRemediation.PendingPaths, expectedDiscoveryMissingPaths) || cursorRemediation.HeavyRerun.Status != "prohibited-current-session-not-run" || remediationClaim.SourceFixApplied || remediationClaim.EvidenceRefreshed || remediationClaim.CompatibilityComplete || remediationClaim.ProductionTrust != "not-provided" || remediationClaim.CompletionEffect != "none" || remediationClaim.DistributionComplete {
+		return fmt.Errorf("Cursor remediation readinessがGapまたはheavy rerunを隠蔽しています")
 	}
 	return nil
 }
@@ -665,6 +1353,27 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	if contract.RepoContractPath != "repo.yaml" || contract.FleetWrite != "blocked-existing-repositories-denied" || contract.WorkspaceWrite != "allowed" || contract.Push != "allowed" || contract.PushCheckpointStatus != "source-authority-checkpoints-verified" || contract.RepoValidate != "ok" || contract.CompletionEffect != "none" || contract.DistributionGapEffect != "none" || contract.PublicCIBoundary != "recorded-owner-attestation-valid-not-live-authority-recheck" || contract.PublicVerification != "signed-attestation-and-recorded-digests-only" || contract.PublicPlatformCheckout != "not-requested" || contract.PublicLiveRepoValidate != "local-gate-required-not-replaced" || len(contract.DecisionDigest) != 71 || !strings.HasPrefix(contract.DecisionDigest, "sha256:") || len(contract.DecisionCommit) != 40 || len(contract.PlatformCommit) != 40 || contract.PlatformCIRunID != 33326031701 || contract.ControlPlaneCIRunID != 33326036927 {
 		return fmt.Errorf("Repository admission非後退baselineが不足しています")
 	}
+	if !sameStrings(contract.VerifyTargetRequirements, []string{"publication-audit", "verify-evidence"}) || !sameStrings(contract.VerifyPublicCIRequirements, []string{"publication-audit", "verify-evidence"}) {
+		return fmt.Errorf("Repository admission verify entrypoint非後退baselineが不足しています")
+	}
+	if !sameStrings(contract.PublicationAuditBindings, []string{"public_release_readiness_schema", "public_release_readiness_contract", "public_release_readiness_decision", "real_subject_preflight_schema", "real_subject_preflight_contract", "vendor_runtime_preflight_schema", "vendor_runtime_preflight_contract", "publication_candidate_schema", "publication_candidate_contract", "publication_candidate_materializer", "publication_candidate_verifier", "publication_content_audit", "publication_candidate_audit", "publication_candidate_negative", "publication_replay_schema", "publication_replay_contract", "publication_replay_verifier", "publication_replay_audit", "publication_replay_negative", "core_lock", "core_definitive_lock", "evidence_dependency_references", "makefile", "publication_audit"}) {
+		return fmt.Errorf("Repository admission publication audit binding非後退baselineが不足しています")
+	}
+	if !sameStrings(contract.PublicationAuditDistributionClosureFields, []string{"required_e2e_output_sets", "required_e2e_output_files"}) {
+		return fmt.Errorf("Repository admission publication audit distribution closure field baselineが不足しています")
+	}
+	if contract.PublicationAuditSupportingTrancheManifestDigest != "sha256:1b6307464f6b353e8b892d14778c5c8c7c8951059c4db0f4eb95ed8b9218f127" {
+		return fmt.Errorf("Repository admission publication audit supporting tranche manifest digest baselineが不足しています")
+	}
+	if contract.PublicationAuditClosureRowManifestDigest != "sha256:60b53d3d3d723393d603fc17204682cf93bd9f30742109a979e510693ab2d349" {
+		return fmt.Errorf("Repository admission publication audit closure row manifest digest baselineが不足しています")
+	}
+	if contract.PublicationAuditCoreRootInputManifestDigest != "sha256:0a20591f93d16a6f10d18ec872b6d1ae6deb04cdd3946b013b1b9025c01b5565" {
+		return fmt.Errorf("Repository admission publication audit core root manifest digest baselineが不足しています")
+	}
+	if contract.PublicationAuditDistributionClosureManifestDigest != "sha256:3705cad1b56d30eae8b70f9027def259e5267b0f1456148da3708fc9b45151ba" {
+		return fmt.Errorf("Repository admission publication audit distribution closure manifest digest baselineが不足しています")
+	}
 	for _, relative := range []string{contract.GeneratorPath, contract.AuditPath, contract.PublicAuditPath, contract.PublicVerifierPath, contract.PublicNegativePath, contract.DCORangeAuditPath, contract.DCORangeNegativePath, contract.PublicSignersPath} {
 		if !safeRelative(relative) {
 			return fmt.Errorf("Repository admission再実行Pathが不正です: %s", relative)
@@ -695,6 +1404,36 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	}
 	if repoContract.SchemaVersion != 1 || repoContract.ID != "technology-atlas-skills" || repoContract.Classification != "platform" || repoContract.Lifecycle != "active" || repoContract.Sensitivity != "public" || repoContract.HostClass != "managed-development-mac" || repoContract.Commands.Verify != "make verify" || repoContract.ExternalWrites.GitHub != "allowed" || repoContract.ExternalWrites.Cloud != "denied" || repoContract.ExternalWrites.ExistingRepositories != "denied" {
 		return fmt.Errorf("Repository admission契約が縮小または緩和されています")
+	}
+	publicationAudit, err := os.ReadFile(resolve(root, "scripts/publication-audit.sh"))
+	if err != nil {
+		return fmt.Errorf("publication auditを読めません: %w", err)
+	}
+	publicationAuditText := string(publicationAudit)
+	for _, item := range contract.PublicationAuditBindings {
+		if !strings.Contains(publicationAuditText, ".artifact_digests."+item) {
+			return fmt.Errorf("publication auditがrequired artifact digestを拘束していません: %s", item)
+		}
+	}
+	for _, item := range contract.PublicationAuditDistributionClosureFields {
+		if !strings.Contains(publicationAuditText, ".distribution_closure_orchestration."+item) {
+			return fmt.Errorf("publication auditがdistribution closure summary fieldを拘束していません: %s", item)
+		}
+	}
+	if !strings.Contains(publicationAuditText, `.distribution_closure_orchestration.supporting_tranche_manifest_digest == "`+contract.PublicationAuditSupportingTrancheManifestDigest+`"`) {
+		return fmt.Errorf("publication auditがsupporting tranche manifest digestを拘束していません")
+	}
+	if !strings.Contains(publicationAuditText, `.distribution_closure_orchestration.closure_row_manifest_digest == "`+contract.PublicationAuditClosureRowManifestDigest+`"`) {
+		return fmt.Errorf("publication auditがclosure row manifest digestを拘束していません")
+	}
+	if !strings.Contains(publicationAuditText, `.distribution_closure_orchestration.required_e2e_output_manifest_digest == "`+contract.PublicationAuditDistributionClosureManifestDigest+`"`) {
+		return fmt.Errorf("publication auditがdistribution closure manifest digestを拘束していません")
+	}
+	if !strings.Contains(publicationAuditText, `.distribution_closure_orchestration.core_root_input_manifest_digest == "`+contract.PublicationAuditCoreRootInputManifestDigest+`"`) {
+		return fmt.Errorf("publication auditがcore root input manifest digestを拘束していません")
+	}
+	if !strings.Contains(publicationAuditText, `--arg publication_audit_digest "$publication_audit_digest"`) || !strings.Contains(publicationAuditText, `.artifact_digests.publication_audit == $publication_audit_digest`) {
+		return fmt.Errorf("publication auditが自己digest拘束を保持していません")
 	}
 	var summary struct {
 		Status                string `json:"status"`
@@ -852,6 +1591,17 @@ func verifyRepositoryAdmissionBaseline(root string, base baseline) error {
 	}
 	if !strings.Contains(workflow, "make verify-public-ci") || !strings.Contains(workflow, "ATLAS_ADMISSION_MODE: public-attestation") {
 		return fmt.Errorf("Repository admission public CI attestation入口がありません")
+	}
+	makefileData, err := os.ReadFile(resolve(root, "Makefile"))
+	if err != nil {
+		return fmt.Errorf("Makefileを検証できません: %w", err)
+	}
+	makefile := string(makefileData)
+	if !makeTargetHasRequirements(makefile, "verify", contract.VerifyTargetRequirements) {
+		return fmt.Errorf("local verify targetがpublication audit/evidence verifyを欠いています")
+	}
+	if !makeTargetHasRequirements(makefile, "verify-public-ci", contract.VerifyPublicCIRequirements) {
+		return fmt.Errorf("public CI verify targetがpublication audit/evidence verifyを欠いています")
 	}
 	for _, required := range []string{"ATLAS_DCO_EVENT_NAME", "ATLAS_DCO_PR_BASE", "ATLAS_DCO_PUSH_BEFORE", "ATLAS_DCO_HEAD", "ATLAS_DCO_DEFAULT_REF"} {
 		if !strings.Contains(workflow, required) {
@@ -1033,8 +1783,18 @@ func verifyIndependentForwardEvalBaseline(root string, base baseline) error {
 }
 
 func verifyEvidenceDependencyBaseline(root string, base baseline) error {
-	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 12 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 || base.EvidenceDependency.FixtureGraphPath == "" || base.EvidenceDependency.FixtureCurrentVersion != "v1.0.0" || base.EvidenceDependency.FixtureCurrentStatus != "current-gate-passed" || base.EvidenceDependency.LegacyStatus != "missing-graph-fail-closed" || base.EvidenceDependency.FrontendStatus != "missing-graph-fail-closed" || base.EvidenceDependency.ArgocdStatus != "stale-fail-closed" || base.EvidenceDependency.RabbitMQStatus != "stale-fail-closed" {
+	if len(base.EvidenceDependency.CoreCommit) != 40 || base.EvidenceDependency.AdapterHandling != "fail-closed-and-route-actual-rerun" || len(base.EvidenceDependency.RequiredCaseIDs) != 15 || len(base.EvidenceDependency.InputKinds) != 4 || len(base.EvidenceDependency.RequiredStructures) != 2 || len(base.EvidenceDependency.ForbiddenActions) != 4 || len(base.EvidenceDependency.FailClosedOutputs) != 2 || base.EvidenceDependency.FixtureGraphPath == "" || base.EvidenceDependency.FixtureCurrentVersion != "v1.0.0" || base.EvidenceDependency.FixtureCurrentStatus != "current-gate-passed" || base.EvidenceDependency.LegacyStatus != "missing-graph-fail-closed" || base.EvidenceDependency.FrontendStatus != "missing-graph-fail-closed" || base.EvidenceDependency.ArgocdStatus != "stale-fail-closed" || base.EvidenceDependency.RabbitMQStatus != "stale-fail-closed" || base.EvidenceDependency.ClosureGraphStatus != "current-orchestration-gaps-retained" || !safeRelative(base.EvidenceDependency.ClosureGraphPath) || len(base.EvidenceDependency.ClosureGraphDigest) != 71 {
 		return fmt.Errorf("Evidence Dependency非後退baselineが不足しています")
+	}
+	closureGraphData, err := os.ReadFile(resolve(root, base.EvidenceDependency.ClosureGraphPath))
+	if err != nil || digestBytes(closureGraphData) != base.EvidenceDependency.ClosureGraphDigest {
+		return fmt.Errorf("Distribution closure orchestration graphがdriftしています")
+	}
+	var closureGraph struct {
+		Status string `json:"status"`
+	}
+	if err := json.Unmarshal(closureGraphData, &closureGraph); err != nil || closureGraph.Status != base.EvidenceDependency.ClosureGraphStatus {
+		return fmt.Errorf("Distribution closure orchestration graph状態が不正です")
 	}
 	var references struct {
 		ContractState      string   `json:"contract_state"`
@@ -1966,6 +2726,37 @@ func hasLine(text, expected string) bool {
 		if strings.TrimSpace(line) == expected {
 			return true
 		}
+	}
+	return false
+}
+
+func makeTargetHasRequirements(makefile string, target string, required []string) bool {
+	prefix := target + ":"
+	lines := strings.Split(makefile, "\n")
+	for index, line := range lines {
+		if !strings.HasPrefix(line, prefix) {
+			continue
+		}
+		block := []string{line}
+		for next := index + 1; next < len(lines); next++ {
+			current := lines[next]
+			if strings.TrimSpace(current) == "" {
+				block = append(block, current)
+				continue
+			}
+			if strings.HasPrefix(current, "\t") || strings.HasPrefix(current, " ") {
+				block = append(block, current)
+				continue
+			}
+			break
+		}
+		text := strings.Join(block, "\n")
+		for _, item := range required {
+			if !strings.Contains(text, item) {
+				return false
+			}
+		}
+		return true
 	}
 	return false
 }

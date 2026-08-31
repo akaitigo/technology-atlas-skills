@@ -1,0 +1,14 @@
+{
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "id": "fixture-release-key-v1",
+      "not_after": "2099-12-31T23:59:59Z",
+      "not_before": "2026-01-01T00:00:00Z",
+      "public_key": "ldQJtFPLp1C8WUjKbEht2SGSBFoyAQRjNynpL4iRyZs=",
+      "purpose": "fixture-e2e-only; production releaseでは外部管理鍵へ置換する",
+      "revoked": false
+    }
+  ],
+  "schema_version": 1
+}
